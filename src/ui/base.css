@@ -33,10 +33,14 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* Barra inferior de móvil: píldora de vidrio flotante, solo iconos (opción B aprobada) */
 .tabs{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;
   display:flex;justify-content:space-between;gap:4px;padding:6px;border-radius:999px;
-  border:1px solid rgb(255 255 255/.7);background:rgb(255 255 255/.55);
-  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
-  box-shadow:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.06)}
-[data-theme="dark"] .tabs{border-color:rgb(255 255 255/.1);background:rgb(23 27 35/.6)}
+  border:1px solid rgb(15 20 40/.08);background:rgb(255 255 255/.8);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.9),0 12px 32px rgb(15 20 40/.16),0 2px 6px rgb(15 20 40/.08)}
+[data-theme="dark"] .tabs{border-color:rgb(255 255 255/.12);background:rgb(30 35 46/.82);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.06),0 12px 32px rgb(0 0 0/.55),0 2px 6px rgb(0 0 0/.35)}
+/* Fundido bajo la barra: el contenido se apaga al pasar por debajo (solo donde hay barra inferior) */
+body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;
+  background:linear-gradient(to top,var(--bg) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,transparent)}
 .tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s}
 .tabs a:active{transform:scale(.94)}
 .tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -72,6 +76,7 @@ main{max-width:1120px;margin:0 auto;padding:var(--s4) var(--s4) calc(96px + env(
 @media (min-width:640px){ main{padding-left:var(--s6);padding-right:var(--s6)} }
 @media (min-width:1000px){
   .top{display:flex} .mhead,.tabs{display:none}
+  body:has(.tabs)::after{display:none}
   main{padding-top:var(--s3);padding-bottom:var(--s7)}
 }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
