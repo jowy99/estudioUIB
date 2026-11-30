@@ -39,7 +39,9 @@ const Contraste = z.object({
 const Lista = z.object({ tipo: z.literal('lista'), ordenada: z.boolean().default(false), items: z.array(md).min(1) });
 const Imagen = z.object({ tipo: z.literal('imagen'), src: z.string().min(1), alt: z.string().min(1), pie: md.optional() });
 
-export const Bloque = z.discriminatedUnion('tipo', [Texto, Idea, ErrorFrecuente, Aula, Tabla, Desplegable, Contraste, Lista, Imagen]);
+// Esquema de texto con forma (flechas, líneas): se muestra tal cual, en monoespaciada
+const Esquema = z.object({ tipo: z.literal('esquema'), texto: z.string().min(1) });
+export const Bloque = z.discriminatedUnion('tipo', [Texto, Idea, ErrorFrecuente, Aula, Tabla, Desplegable, Contraste, Lista, Imagen, Esquema]);
 
 // ── Estructura académica ─────────────────────────────────
 /** `esencial`: frases clave del apartado (formato «Lo esencial» y repaso rápido antes del examen). */
@@ -116,3 +118,4 @@ export type Actividad = z.infer<typeof Actividad>;
 export type Concepto = z.infer<typeof Concepto>;
 export type Tema = z.infer<typeof Tema>;
 export type Apartado = z.infer<typeof Apartado>;
+export type Subtema = z.infer<typeof Subtema>;
