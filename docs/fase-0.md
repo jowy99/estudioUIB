@@ -137,6 +137,12 @@ Aprendido hoy (pendiente de tu permiso para tocar la skill):
 - Ritmo: plan por fases sin prisas.
 
 ## 10. Pendiente
-- Datos del servidor (sistema, acceso, Cloudflare ya configurado, dominio).
 - Papel de `claude-pc`.
 - Fase 1: nombre, logotipo, paleta, tipografías y prototipos.
+
+## 11. Servidor (comprobado por SSH en modo lectura, 30-11-2026)
+- Contenedor Debian 12 en TrueNAS: x86_64, 4 núcleos, 6 GB de RAM, 240 GB libres. Acceso con `ssh -p 2223 jowy@192.168.86.150` y llave (sin contraseña). `sudo` pide contraseña.
+- nginx + túnel de Cloudflare «casa» (servicio `cloudflared`, gestionado desde Zero Trust) → `localhost:80`. Dominio `joelarnaud.com` en Cloudflare.
+- Convenciones (`/srv/README.md`): web en `/srv/web/<nombre>` (clon git compilado allí), `/etc/nginx/conf.d/<nombre>.conf`, `web-<nombre>.service` para servidores Node, secretos en `/etc/apps/<nombre>.env`, despliegue con `sudo deploy-web <nombre>`.
+- Node 26 LTS disponible (incluye `node:sqlite`). No hay docker ni la orden `sqlite3`.
+- Encaje [R]: PWA estática servida por nginx + API Hono con `node:sqlite` como `web-<nombre>.service`. Producción en un subdominio y pruebas en otro. Copias: archivo SQLite rotado; queda por ver si hay instantáneas de TrueNAS.
