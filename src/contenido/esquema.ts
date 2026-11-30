@@ -25,6 +25,7 @@ const Aula = z.object({ tipo: z.literal('aula'), md, alternativas: z.array(md).d
 const Tabla = z.object({
   tipo: z.literal('tabla'),
   titulo: z.string().min(1),
+  esquina: z.string().optional(), // encabezado de la columna de las filas
   columnas: z.array(z.string()).min(1),
   filas: z.array(z.object({ cabecera: z.string().min(1), celdas: z.array(md) })).min(1),
 }).refine(t => t.filas.every(f => f.celdas.length === t.columnas.length), 'cada fila necesita una celda por columna');
@@ -41,8 +42,10 @@ const Imagen = z.object({ tipo: z.literal('imagen'), src: z.string().min(1), alt
 export const Bloque = z.discriminatedUnion('tipo', [Texto, Idea, ErrorFrecuente, Aula, Tabla, Desplegable, Contraste, Lista, Imagen]);
 
 // ── Estructura académica ─────────────────────────────────
-export const Apartado = z.object({ id, numero: z.string().min(1), titulo: z.string().min(1), bloques: z.array(Bloque).min(1), ...meta });
-export const Subtema = z.object({ id, numero: z.string().min(1), titulo: z.string().min(1), apartados: z.array(Apartado).min(1) });
+/** `esencial`: frases clave del apartado (formato «Lo esencial» y repaso rápido antes del examen). */
+export const Apartado = z.object({ id, numero: z.string().min(1), titulo: z.string().min(1), bloques: z.array(Bloque).min(1), esencial: z.array(md).default([]), ...meta });
+/** `ideas`: ideas clave del subtema entero (resumen). */
+export const Subtema = z.object({ id, numero: z.string().min(1), titulo: z.string().min(1), ideas: z.array(md).default([]), apartados: z.array(Apartado).min(1) });
 export const Tema = z.object({ id, numero: z.number().int().positive(), titulo: z.string().min(1), subtemas: z.array(Subtema).default([]) });
 
 export const Concepto = z.object({

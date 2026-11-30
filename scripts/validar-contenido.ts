@@ -17,6 +17,8 @@ for (const ruta of rutas) {
     const n = p.temas.reduce((a, t) => a + t.subtemas.reduce((b, s) => b + s.apartados.length, 0), 0);
     console.log(`✓ ${ruta}: ${p.asignatura.nombreCorto} · ${p.temas.length} temas · ${n} apartados · ${p.conceptos.length} conceptos · ${p.actividades.length} actividades`);
   } else { fallos++; console.log(`✗ ${ruta}`); r.errores.forEach(e => console.log(`   error  ${e.ruta}: ${e.mensaje}`)); }
-  r.avisos.forEach(a => console.log(`   aviso  ${a.ruta}: ${a.mensaje}`));
+  const porMensaje = new Map<string, string[]>();
+  r.avisos.forEach(a => porMensaje.set(a.mensaje, [...(porMensaje.get(a.mensaje) ?? []), a.ruta]));
+  for (const [m, rs] of porMensaje) console.log(`   aviso  ${m} (${rs.length}${rs.length > 1 ? ': ' + rs.slice(0, 4).join(', ') + (rs.length > 4 ? '…' : '') : ': ' + rs[0]})`);
 }
 process.exit(fallos ? 1 : 0);
