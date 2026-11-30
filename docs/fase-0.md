@@ -146,3 +146,4 @@ Aprendido hoy (pendiente de tu permiso para tocar la skill):
 - Convenciones (`/srv/README.md`): web en `/srv/web/<nombre>` (clon git compilado allí), `/etc/nginx/conf.d/<nombre>.conf`, `web-<nombre>.service` para servidores Node, secretos en `/etc/apps/<nombre>.env`, despliegue con `sudo deploy-web <nombre>`.
 - Node 26 LTS disponible (incluye `node:sqlite`). No hay docker ni la orden `sqlite3`.
 - Encaje [R]: PWA estática servida por nginx + API Hono con `node:sqlite` como `web-<nombre>.service`. Producción en un subdominio y pruebas en otro. Copias: archivo SQLite rotado; queda por ver si hay instantáneas de TrueNAS.
+- (30-11) Tema de 5Regnes = **Tema 4 «Els grans grups d'organismes»** de 22123 (no el 8). Fuente de la teoría: **solo el T4** (`fuentes/22123/T4_…_CA.md`, ceñido a los apuntes). Lo que 5Regnes añadía fuera del T4 se descarta; sus actividades se recolocan en los apartados del T4 y las que no encajan quedan en borrador (no se usan).
