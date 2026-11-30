@@ -35,34 +35,86 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
   const { paquetes } = datos;
   const disp = disponibles(paquetes);
 
+  const ultimo = ultimoApartado(datos.eventos);
+  const primerTema = paquetes[0]?.temas[0] ?? null;
+  let temaActual = ultimo
+    ? paquetes.flatMap(p => p.temas).find(t =>
+        t.subtemas.some(s => s.apartados.some(a => a.id === ultimo)))
+    : null;
+  if (!temaActual && primerTema) temaActual = primerTema;
+
+  const errores = erroresPendientes(datos.eventos).length;
+
   return (
     <div class="p-juegos">
-      <h1 class="jg-h1">Juegos</h1>
-      <p class="jg-sub">Aprende jugando</p>
+      <header class="jg-top">
+        <h1 class="jg-h1">Juegos</h1>
+        <p class="jg-sub">Aprende jugando con lo que estudias</p>
+      </header>
+
+      <button class="jg-banner" onClick={() => navegar(`/jugar?tipo=test&temas=${temaActual?.id ?? primerTema?.id}&n=10&errores=1`)}>
+        <span class="jg-banner-t">
+          <span class="jg-eb">PARTIDA RÁPIDA</span>
+          <b>10 preguntas de lo que estás estudiando</b>
+          <small>{errores ? `Con tus ${errores} errores primero` : 'Test mezclado del tema actual'}</small>
+        </span>
+        <span class="jg-banner-ir"><Icono id="i-arrow" /></span>
+      </button>
+
       <div class="jg-rejilla">
         {JUEGOS.map(({ id, nombre, frase, icono, c, t, usa }) => {
           const n = disp[usa];
           if (n === 0) return null;
           return (
             <a class="jg-tarjeta" href={`/juegos/${id}`} onClick={alPulsarEnlace} style={{ '--c': c, '--t': t }}>
+              <svg class="jg-fondo" aria-hidden="true"><use href={`#${icono}`} /></svg>
               <span class="jg-mono"><Icono id={icono} /></span>
-              <b>{nombre}</b>
-              <small>{n} {n === 1 ? 'pregunta' : 'preguntas'}</small>
+              <span class="jg-tt">
+                <b>{nombre}</b>
+                <small>{frase}</small>
+              </span>
+              <span class="jg-pie">
+                <span class="jg-n">{n} preguntas</span>
+                <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
+              </span>
             </a>
           );
         })}
+
         {/* Encuentra la parte */}
         {(() => {
           const numDiagramas = paquetes.reduce((sum, p) => sum + p.diagramas.length, 0);
           if (numDiagramas === 0) return null;
           return (
             <a class="jg-tarjeta" href="/juegos/parte" onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+              <svg class="jg-fondo" aria-hidden="true"><use href="#g-parte" /></svg>
               <span class="jg-mono"><Icono id="g-parte" /></span>
-              <b>Encuentra la parte</b>
-              <small>{numDiagramas} {numDiagramas === 1 ? 'dibujo' : 'dibujos'}</small>
+              <span class="jg-tt">
+                <b>Encuentra la parte</b>
+                <small>Toca la parte del dibujo</small>
+              </span>
+              <span class="jg-pie">
+                <span class="jg-n">{numDiagramas} {numDiagramas === 1 ? 'dibujo' : 'dibujos'}</span>
+                <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
+              </span>
             </a>
           );
         })()}
+
+        {errores > 0 && (
+          <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': '#c2571b', '--t': '#fbe9df' }}>
+            <svg class="jg-fondo" aria-hidden="true"><use href="#i-errors" /></svg>
+            <span class="jg-mono"><Icono id="i-errors" /></span>
+            <span class="jg-tt">
+              <b>Repasa tus errores</b>
+              <small>Las preguntas que fallaste</small>
+            </span>
+            <span class="jg-pie">
+              <span class="jg-n">{errores} pendientes</span>
+              <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
+            </span>
+          </a>
+        )}
       </div>
     </div>
   );

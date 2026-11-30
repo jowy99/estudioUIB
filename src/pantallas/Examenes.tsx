@@ -1,20 +1,30 @@
 // Pantalla de fechas de examen.
 import './examenes.css';
-import { useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
-import { diasHasta, proximo, type FechaExamen } from '../estudio/examenes.ts';
+import { diasHasta, type FechaExamen } from '../estudio/examenes.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
 
 export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
+  const dialogo = useRef<HTMLDialogElement>(null);
   const [asig, setAsig] = useState<string>(PLAN_3[0]!.id);
   const [titulo, setTitulo] = useState<string>('Parcial');
   const [fecha, setFecha] = useState<string>('');
 
-  const examenes = [...datos.examenes].sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const examenes = [...datos.examenes].sort((a, b) => {
+    const da = diasHasta(a.fecha, new Date());
+    const db = diasHasta(b.fecha, new Date());
+    const aPasado = da < 0;
+    const bPasado = db < 0;
+    if (aPasado && !bPasado) return 1;
+    if (!aPasado && bPasado) return -1;
+    return a.fecha.localeCompare(b.fecha);
+  });
 
-  function guardar() {
+  function guardar(e: SubmitEvent): void {
+    e.preventDefault();
     if (!fecha) return;
     const nueva: FechaExamen = {
       id: crypto.randomUUID(),
@@ -24,6 +34,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
     };
     void guardarAjuste('examenes', [...datos.examenes, nueva]);
     recargarDatos();
+    dialogo.current?.close();
     setFecha('');
   }
 
@@ -32,8 +43,8 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
     recargarDatos();
   }
 
-  function nombreAsignatura(asigId: string): string {
-    return PLAN_3.find(a => a.id === asigId)?.nombre ?? asigId;
+  function nombreCorto(asigId: string): string {
+    return PLAN_3.find(a => a.id === asigId)?.nombreCorto ?? asigId;
   }
 
   function textoDias(fechaStr: string): string {
@@ -46,37 +57,19 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
 
   return (
     <div class="p-examenes">
-      <h1 class="ex-h1">Exámenes</h1>
-      <p class="ex-sub">Añade tus fechas: Brot te avisará en Inicio y, más adelante, repartirá el estudio hasta ese día.</p>
-
-      <section class="card ex-form" aria-labelledby="ex-nuevo">
-        <h2 id="ex-nuevo">Añadir examen</h2>
-        <label>
-          Asignatura
-          <select value={asig} onInput={e => setAsig((e.target as HTMLSelectElement).value)}>
-            {PLAN_3.filter(a => a.semestre === 1).map(a => (
-              <option value={a.id}>{a.nombre}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Nombre
-          <input value={titulo} onInput={e => setTitulo((e.target as HTMLInputElement).value)} />
-        </label>
-        <label>
-          Fecha
-          <input type="date" value={fecha} onInput={e => setFecha((e.target as HTMLInputElement).value)} />
-        </label>
-        <button class="btn primary" disabled={!fecha} onClick={guardar}>Guardar</button>
-      </section>
-
-      <h2 class="ex-h2">Tus exámenes</h2>
+      <header class="ex-top">
+        <div>
+          <h1 class="ex-h1">Exámenes</h1>
+          <p class="ex-sub">Tus fechas y, pronto, simulacros con nota.</p>
+        </div>
+        <button class="btn primary" onClick={() => dialogo.current?.showModal()}>+ Añadir examen</button>
+      </header>
 
       {examenes.length === 0
-        ? <p class="ex-vacio">Todavía no has añadido ninguno.</p>
+        ? <div class="card ex-vacio"><b>Aún no tienes exámenes</b><p>Añade la fecha de cada parcial: Brot te avisará en Inicio con la cuenta atrás.</p><button class="btn primary" onClick={() => dialogo.current?.showModal()}>Añadir el primero</button></div>
         : <ul class="ex-lista">
             {examenes.map(e => {
-              const dias = textoDias(e.fecha);
+              const d = diasHasta(e.fecha, new Date());
               const fechaLarga = new Date(e.fecha + 'T12:00').toLocaleDateString('es-ES', {
                 weekday: 'long',
                 day: 'numeric',
@@ -84,10 +77,12 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
               });
               return (
                 <li class="card ex-item">
-                  <span class="ex-dias">{dias}</span>
+                  <span class="ex-cuenta">
+                    {d === 0 ? <b>Hoy</b> : d < 0 ? <>✓<small>pasado</small></> : <><b>{d}</b><small>{d === 1 ? 'día' : 'días'}</small></>}
+                  </span>
                   <span class="ex-t">
                     <b>{e.titulo}</b>
-                    <small>{nombreAsignatura(e.asignatura)} · {fechaLarga}</small>
+                    <small>{nombreCorto(e.asignatura)} · {fechaLarga}</small>
                   </span>
                   <button class="iconbtn" aria-label={`Borrar ${e.titulo}`} onClick={() => borrar(e.id)}>✕</button>
                 </li>
@@ -96,7 +91,34 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           </ul>
       }
 
-      <p class="ex-nota">Los modos de examen (por temas y simulacro con tiempo) llegarán con el juego de preguntas.</p>
+      <section class="ex-modos">
+        <h2 class="ex-h2">Practicar para el examen</h2>
+        <div class="card ex-modo"><b>Examen por temas</b><small>Nota sobre 10 con penalización · muy pronto</small></div>
+        <div class="card ex-modo"><b>Simulacro con tiempo</b><small>Preguntas abiertas y cronómetro · muy pronto</small></div>
+      </section>
+
+      <dialog class="ex-dialogo" ref={dialogo} aria-labelledby="ex-dt">
+        <form method="dialog" class="ex-form" onSubmit={guardar}>
+          <h2 id="ex-dt">Añadir examen</h2>
+          <label>Asignatura
+            <select value={asig} onInput={e => setAsig((e.target as HTMLSelectElement).value)}>
+              {PLAN_3.map(a => (
+                <option value={a.id}>{a.nombreCorto}</option>
+              ))}
+            </select>
+          </label>
+          <label>Nombre
+            <input value={titulo} onInput={e => setTitulo((e.target as HTMLInputElement).value)} />
+          </label>
+          <label>Fecha
+            <input type="date" required value={fecha} onInput={e => setFecha((e.target as HTMLInputElement).value)} />
+          </label>
+          <div class="ex-acc">
+            <button type="button" class="btn soft" onClick={() => dialogo.current?.close()}>Cancelar</button>
+            <button class="btn primary" disabled={!fecha}>Guardar</button>
+          </div>
+        </form>
+      </dialog>
     </div>
   );
 }
