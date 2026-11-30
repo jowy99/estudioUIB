@@ -16,6 +16,7 @@ const JUEGOS = [
   { id: 'test',        nombre: 'Test',                     frase: 'Elige la respuesta correcta',        icono: 'g-test',  c: '#5b63c7', t: '#e8e9fb', usa: 'test' },
   { id: 'vf',          nombre: 'Verdadero o falso',        frase: '¿Es cierto o no?',                   icono: 'g-vf',    c: '#c2571b', t: '#fbe9df', usa: 'vf' },
   { id: 'contrarreloj',nombre: 'Contrarreloj',             frase: 'Verdadero o falso en 60 segundos',   icono: 'g-crono', c: '#8e3d8a', t: '#f5e6f4', usa: 'vf' },
+  { id: 'relaciona',   nombre: 'Relaciona',                frase: 'Une cada término con su definición', icono: 'g-rel',   c: '#2e7d32', t: '#e6f2e6', usa: 'relaciona' },
 ] as const;
 
 /* ── Helpers ──────────────────────────────────────────────── */
@@ -49,7 +50,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
   const s = semana(datos.eventos, new Date());
   const rep = paraRepasar(datos.paquetes, datos.eventos);
   const ult = partidas(datos.eventos).slice(0, 4);
-  const NOMBRE: Record<string, string> = { test: 'Test', vf: 'Verdadero o falso', contrarreloj: 'Contrarreloj' };
+  const NOMBRE: Record<string, string> = { test: 'Test', vf: 'Verdadero o falso', contrarreloj: 'Contrarreloj', relaciona: 'Relaciona' };
   const { frase: fraseCrono, ...resto } = JUEGOS.find(j => j.id === 'contrarreloj') ?? {};
   const rec = resto ? record(datos.eventos, 'contrarreloj') : null;
 
@@ -89,7 +90,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
                   </span>
                   <span class="jg-barra" aria-hidden="true"><i style={{ width: `${prog ?? 0}%` }} /></span>
                   <span class="jg-pie">
-                    <span class="jg-n">{n} preguntas</span>
+                    <span class="jg-n">{n} {id === 'relaciona' ? 'términos' : 'preguntas'}</span>
                     <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
                   </span>
                 </a>
@@ -269,7 +270,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
           >
             <span class="n">{t.numero}</span>
             <b>{t.titulo}</b>
-            <small>{n ? `${n} preguntas` : 'Aún sin preguntas'}</small>
+            <small>{n ? `${n} ${juego.id === 'relaciona' ? 'términos' : 'preguntas'}` : 'Aún sin preguntas'}</small>
           </button>
         ))}
       </div>

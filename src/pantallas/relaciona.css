@@ -1,0 +1,22 @@
+/* Juego «Relaciona»: cada opción de un color distinto; las parejas acertadas, en verde. */
+@scope (.p-relaciona) {
+  .rl-ayuda{color:var(--muted);margin:var(--s3) 0}
+  .rl-cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s2)}
+  .rl-col{display:grid;gap:var(--s2);align-content:start}
+  .rl-op{all:unset;box-sizing:border-box;display:flex;align-items:center;min-height:56px;padding:10px 12px;border-radius:14px;line-height:1.3;font-size:15px;cursor:pointer;
+    background:var(--oc);color:var(--fg);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ob) 35%,transparent);transition:transform .15s,box-shadow .15s,background .15s}
+  .rl-col:first-child .rl-op{font-weight:700}
+  .rl-op:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .rl-op.sel{box-shadow:inset 0 0 0 3px var(--ob);transform:translateY(-2px)}
+  .rl-op.hecho{background:color-mix(in srgb,var(--ok) 16%,var(--surface));box-shadow:inset 0 0 0 2px var(--ok);color:var(--fg);cursor:default}
+  .rl-op.mal{background:var(--warn-soft);box-shadow:inset 0 0 0 2px var(--warn);animation:shake .3s}
+  .op1{--oc:#e8e9fb;--ob:#5b63c7}.op2{--oc:#e3f0ef;--ob:#0b7a75}.op3{--oc:#fbe9df;--ob:#c2571b}.op4{--oc:#f5e6f4;--ob:#8e3d8a}.op5{--oc:#e3edf8;--ob:#1d5fa6}.op6{--oc:#fdf3d7;--ob:#a87a00}
+  .neutro{--oc:var(--surface);--ob:var(--muted)}
+  .rl-cuenta{margin-top:var(--s3);color:var(--muted);text-align:center}
+  @media (max-width:380px){.rl-op{font-size:14px;padding:8px 10px}}
+  @media (prefers-reduced-motion:reduce){.rl-op{transition:none}.rl-op.mal{animation:none}}
+}
+[data-theme="dark"] .p-relaciona .op1{--oc:#2a2d4a}[data-theme="dark"] .p-relaciona .op2{--oc:#173533}
+[data-theme="dark"] .p-relaciona .op3{--oc:#3a2418}[data-theme="dark"] .p-relaciona .op4{--oc:#33203a}
+[data-theme="dark"] .p-relaciona .op5{--oc:#1a2a40}[data-theme="dark"] .p-relaciona .op6{--oc:#3a3018}
+[data-theme="dark"] .p-relaciona .rl-op{--ob:#b4a8fb}
