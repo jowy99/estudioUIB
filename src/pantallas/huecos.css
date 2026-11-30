@@ -1,0 +1,18 @@
+/* Juego «Completa los huecos». */
+@scope (.p-huecos) {
+  .hc-frase{font:500 clamp(18px,4.4vw,22px)/1.65 var(--font);margin:var(--s3) 0 var(--s5)}
+  .hc-hueco{display:inline-flex;align-items:center;justify-content:center;min-width:110px;min-height:38px;margin:0 4px;padding:0 10px;vertical-align:middle;border-radius:10px;border:2px dashed color-mix(in srgb,var(--cx) 55%,var(--line));color:var(--cx);font-weight:700;transition:background .15s,border-color .15s,transform .15s}
+  .hc-hueco.encima{background:color-mix(in srgb,var(--cx) 14%,var(--surface));border-style:solid;transform:scale(1.04)}
+  .hc-hueco.bien{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok)}
+  .hc-hueco.mal{border:2px solid var(--warn);background:var(--warn-soft);color:var(--warn);animation:shake .3s}
+  .hc-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .hc-chip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:14px;background:var(--surface-2);font-weight:700;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 1px 0 rgb(0 0 0/.05)}
+  .hc-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .hc-chip:active{cursor:grabbing}
+  .hc-chip.usada{opacity:.35}
+  .hc-chip.correcta{background:color-mix(in srgb,var(--ok) 16%,var(--surface));box-shadow:inset 0 0 0 2px var(--ok)}
+  .hc-chip[disabled]{cursor:default}
+  @media (prefers-reduced-motion:reduce){.hc-hueco{transition:none}.hc-hueco.mal{animation:none}}
+}
+/* La palabra que se arrastra sigue al dedo, por encima de todo */
+.hc-fantasma{position:fixed;z-index:80;transform:translate(-50%,-60%) rotate(-3deg);padding:10px 16px;border-radius:14px;background:var(--surface);color:var(--fg);font-weight:700;box-shadow:0 12px 26px rgb(0 0 0/.22);pointer-events:none}

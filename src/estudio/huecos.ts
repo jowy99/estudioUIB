@@ -20,7 +20,7 @@ export function huecos(paquetes: Paquete[], temas?: string[]): Hueco[] {
       const items: Omit<Hueco, 'opciones'>[] = [];
       for (const a of s.apartados) {
         const vistos = new Set<string>();
-        for (const b of a.bloques) {
+        for (const b of a.bloques ?? []) {
           if (b.tipo !== 'texto' && b.tipo !== 'idea') continue;
           for (const f of frases(b.md)) {
             for (const m of f.matchAll(ENLACE)) {

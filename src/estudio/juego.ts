@@ -1,10 +1,11 @@
 // Motor de los juegos de preguntas: qué juegos hay para cada tema, preparar una partida y puntuarla.
 import type { Actividad, Paquete } from '../contenido/esquema.ts';
+import { huecos } from './huecos.ts';
 
-export type TipoJuego = 'test' | 'vf' | 'clasificar' | 'ordenar' | 'relaciona';
+export type TipoJuego = 'test' | 'vf' | 'clasificar' | 'ordenar' | 'relaciona' | 'huecos';
 
 /** Lo que pide cada juego para poder jugarse con un conjunto de contenido. */
-const MINIMO: Record<TipoJuego, number> = { test: 3, vf: 3, clasificar: 1, ordenar: 1, relaciona: 4 };
+const MINIMO: Record<TipoJuego, number> = { test: 3, vf: 3, clasificar: 1, ordenar: 1, relaciona: 4, huecos: 3 };
 
 export interface Filtro { asignatura?: string; temas?: string[]; apartados?: string[] }
 
@@ -35,7 +36,7 @@ export function conceptos(paquetes: Paquete[], f: Filtro = {}) {
 export function disponibles(paquetes: Paquete[], f: Filtro = {}): Record<TipoJuego, number> {
   const acts = actividades(paquetes, f);
   const n = (t: Actividad['tipo']) => acts.filter(a => a.tipo === t).length;
-  const r: Record<TipoJuego, number> = { test: n('test'), vf: n('vf'), clasificar: n('clasificar'), ordenar: n('ordenar'), relaciona: conceptos(paquetes, f).length };
+  const r: Record<TipoJuego, number> = { test: n('test'), vf: n('vf'), clasificar: n('clasificar'), ordenar: n('ordenar'), relaciona: conceptos(paquetes, f).length, huecos: huecos(paquetes.filter(p => !f.asignatura || p.asignatura.id === f.asignatura), f.temas).length };
   for (const k of Object.keys(r) as TipoJuego[]) if (r[k] < MINIMO[k]) r[k] = 0;
   return r;
 }

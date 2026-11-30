@@ -12,6 +12,7 @@ import { Estudiar, Errores, Proximamente } from './pantallas/Secciones.tsx';
 import { Juegos, JuegoInicio } from './pantallas/Juegos.tsx';
 import { Partida } from './pantallas/Partida.tsx';
 import { Relaciona } from './pantallas/Relaciona.tsx';
+import { Huecos } from './pantallas/Huecos.tsx';
 import { Apuntes } from './pantallas/Apuntes.tsx';
 import { Buscador } from './ui/Buscador.tsx';
 import { Examenes } from './pantallas/Examenes.tsx';
@@ -52,7 +53,7 @@ export function App() {
             : ruta.nombre === 'errores' ? <Errores datos={datos} />
             : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
             : ruta.nombre === 'juego' ? <JuegoInicio datos={datos} tipo={ruta.tipo} />
-            : ruta.nombre === 'jugar' ? (new URLSearchParams(location.search).get('tipo') === 'relaciona' ? <Relaciona key={location.search} datos={datos} /> : <Partida key={location.search} datos={datos} />)
+            : ruta.nombre === 'jugar' ? (new URLSearchParams(location.search).get('tipo') === 'relaciona' ? <Relaciona key={location.search} datos={datos} /> : new URLSearchParams(location.search).get('tipo') === 'huecos' ? <Huecos key={location.search} datos={datos} /> : <Partida key={location.search} datos={datos} />)
             : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
             : ruta.nombre === 'repaso' ? <Proximamente titulo={`Repaso de ${ruta.minutos} minutos`} texto="Un repaso corto con lo que más te conviene repasar hoy. Llegará con el sistema de repaso espaciado." />
