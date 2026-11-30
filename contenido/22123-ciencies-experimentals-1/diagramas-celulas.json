@@ -99,8 +99,8 @@
         "id": "paretv",
         "nombre": "Paret de cel·lulosa",
         "info": "Externa a la membrana; la paret primària, rica en cel·lulosa, hemicel·luloses i pectines, resisteix la pressió interna. Algunes cèl·lules formen una paret secundària lignificada. *(Cèl·lules vegetals (i moltes algues verdes).)*",
-        "x": 230,
-        "y": 295
+        "x": 290,
+        "y": 18
       },
       {
         "id": "membrana",
@@ -113,8 +113,8 @@
         "id": "citoplasma",
         "nombre": "Citoplasma",
         "info": "Contingut cel·lular dins la membrana, format pel citosol i diverses estructures. Hi tenen lloc molts processos metabòlics. *(Totes les cèl·lules.)*",
-        "x": 230,
-        "y": 42
+        "x": 320,
+        "y": 262
       },
       {
         "id": "vacuolc",
@@ -127,8 +127,8 @@
         "id": "cloroplast",
         "nombre": "Cloroplast",
         "info": "Fa la fotosíntesi oxigènica: la fase lluminosa als tilacoides i el cicle de Calvin a l'estroma. Conté clorofil·les a i b. Prové d'un cianobacteri (endosimbiosi). *(Plantes i moltes algues (no animals ni fongs).)*",
-        "x": 300,
-        "y": 234
+        "x": 112,
+        "y": 226
       },
       {
         "id": "nucli",
@@ -162,15 +162,15 @@
         "id": "rer",
         "nombre": "Reticle endoplasmàtic rugós",
         "info": "Sintetitza proteïnes destinades a la secreció, a les membranes i a altres compartiments. Té ribosomes associats (per això és «rugós»). *(Cèl·lules eucariotes.)*",
-        "x": 242,
-        "y": 64
+        "x": 240,
+        "y": 40
       },
       {
         "id": "plasmodesmes",
         "nombre": "Plasmodesmes",
         "info": "Canals que travessen les parets i connecten el citoplasma de cèl·lules veïnes, facilitant la comunicació. *(Cèl·lules vegetals.)*",
-        "x": 95,
-        "y": 112
+        "x": 78,
+        "y": 118
       }
     ]
   },
