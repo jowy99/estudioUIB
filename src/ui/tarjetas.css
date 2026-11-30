@@ -1,0 +1,119 @@
+@scope (.tarjetas) {
+  :scope {
+    margin: var(--s6) 0 var(--s5);
+  }
+
+  .tj-cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s3);
+  }
+
+  .tj-cab h3 {
+    font: 700 20px var(--display);
+  }
+
+  .tj-cuenta,
+  .tj-ayuda {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .tj-ayuda {
+    margin: 4px 0 var(--s3);
+  }
+
+  .tj-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .tj {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    perspective: 900px;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+  }
+
+  .tj-cara {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: var(--s4);
+    border-radius: var(--r-md);
+    backface-visibility: hidden;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    box-shadow: var(--shadow);
+    overflow: auto;
+  }
+
+  .tj-frente {
+    background: var(--surface);
+  }
+
+  .tj-frente b {
+    font: 700 18px var(--display);
+    overflow-wrap: anywhere;
+  }
+
+  .tj-frente small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .tj-dorso {
+    background: var(--accent-soft);
+    transform: rotateY(180deg);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .tj[aria-pressed="true"] .tj-frente {
+    transform: rotateY(-180deg);
+  }
+
+  .tj[aria-pressed="true"] .tj-dorso {
+    transform: rotateY(0);
+  }
+
+  .tj:focus-visible .tj-cara {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tj-cara {
+      transition: none;
+    }
+
+    .tj-dorso {
+      transform: none;
+      opacity: 0;
+    }
+
+    .tj[aria-pressed="true"] .tj-frente {
+      transform: none;
+      opacity: 0;
+    }
+
+    .tj[aria-pressed="true"] .tj-dorso {
+      opacity: 1;
+    }
+  }
+}

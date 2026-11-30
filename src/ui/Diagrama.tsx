@@ -28,6 +28,7 @@ export function Diagrama({ d, md }: { d: DatosDiagrama; md: (texto: string) => p
   const partesRef = useRef<Map<string, { nombre: string; x: number; y: number; info: string }>>(new Map());
   const manejadoresRef = useRef<(() => void)[]>([]);
   const viewBoxRef = useRef<{ w: number; h: number } | null>(null);
+  const [, setVbListo] = useState(false);   // fuerza repintar las etiquetas al conocer el viewBox
 
   // Cargar SVG y resetear estado
   useEffect(() => {
@@ -67,7 +68,7 @@ export function Diagrama({ d, md }: { d: DatosDiagrama; md: (texto: string) => p
       const vb = svgEl.getAttribute('viewBox');
       if (vb) {
         const partes = vb.split(/[\s,]+/).map(Number);
-        if (partes.length === 4) viewBoxRef.current = { w: partes[2]!, h: partes[3]! };
+        if (partes.length === 4) { viewBoxRef.current = { w: partes[2]!, h: partes[3]! }; setVbListo(true); }
       }
     }
 

@@ -10,6 +10,7 @@ import { apartadosLeidos } from '../datos/eventos.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
+import { Tarjetas } from '../ui/Tarjetas.tsx';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
 type Abrir = (id: string, el: HTMLElement) => void;
@@ -76,7 +77,7 @@ function barajar<T>(xs: T[], semilla: string): T[] {
   return xs.map((x, i) => ({ x, k: Math.sin(h + i) })).sort((a, b) => a.k - b.k).map(o => o.x);
 }
 
-function Comprobar({ a, g }: { a: Extract<Actividad, { tipo: 'test' }>; g: Abrir }) {
+function Comprobar({ a, g, rapida }: { a: Extract<Actividad, { tipo: 'test' }>; g: Abrir; rapida?: boolean }) {
   const [elegida, setElegida] = useState<string | null>(null);
   const opciones = barajar([a.correcta, ...a.distractores], a.id);
   const responder = (o: string) => {
@@ -86,7 +87,7 @@ function Comprobar({ a, g }: { a: Extract<Actividad, { tipo: 'test' }>; g: Abrir
   };
   return (
     <section class="card check-q" aria-labelledby={`q-${a.id}`}>
-      <p class="eyebrow">Comprueba el apartado · 1 pregunta</p>
+      <p class="eyebrow">{rapida ? 'Pregunta rápida' : 'Comprueba el apartado · 1 pregunta'}</p>
       <h2 id={`q-${a.id}`}><Md md={a.pregunta} glosario={g} /></h2>
       <div class="opts">{opciones.map((o, i) => (
         <button class={`opt${elegida && o === a.correcta ? ' right' : elegida === o ? ' wrong' : ''}`} disabled={!!elegida && o !== elegida && o !== a.correcta} onClick={() => responder(o)}>
@@ -150,10 +151,18 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     const c = p.conceptos.find(x => x.id === id);
     if (!c) return;
     const r = el.getBoundingClientRect();
-    setGlosa({ c, x: Math.max(16, Math.min(r.left + scrollX, scrollX + innerWidth - 336)), y: r.bottom + scrollY + 8 });
+    setGlosa({ c, x: Math.max(16, Math.min(r.left + scrollX, scrollX + innerWidth - 336)), y: r.bottom + 230 > innerHeight ? r.top + scrollY - 208 : r.bottom + scrollY + 8 });   // si no cabe debajo (barra de lectura), arriba
   };
   const tieneSencillo = a.bloques.some(b => b.tipo === 'texto' && b.sencillo);
-  const pregunta = p.actividades.find((x): x is Extract<Actividad, { tipo: 'test' }> => x.tipo === 'test' && x.apartado === a.id && x.estado === 'aprobado');
+  const preguntas = p.actividades.filter((x): x is Extract<Actividad, { tipo: 'test' }> => x.tipo === 'test' && x.apartado === a.id && x.estado === 'aprobado');
+  const pregunta = preguntas[0];
+  // Con dos o más preguntas y bastante texto, una va a mitad del apartado
+  const intermedia = preguntas.length > 1 && a.bloques.length >= 4 ? preguntas[1] : undefined;
+  const mitad = Math.ceil(a.bloques.length / 2);
+  // Lo esencial: los términos del vocabulario que aparecen enlazados en el apartado
+  const ids = [...new Set([...JSON.stringify(a.bloques).matchAll(/\[\[([a-z0-9-]+)/g)].map(m => m[1]!))];
+  const tarjetas = ids.map(id => p.conceptos.find(c => c.id === id)).filter(c => c !== undefined)
+    .slice(0, 6).map(c => ({ id: c.id, frente: c.termino, dorso: `**${c.termino}:** ${c.definicion}` }));
   const n = s.apartados.findIndex(x => x.id === a.id) + 1;
   const estilo = { '--c': p.asignatura.color.claro, '--cd': p.asignatura.color.oscuro } as Record<string, string>;
   const cambiarTam = () => { const n2 = (tam + 1) % TAMANOS.length; setTam(n2); setAviso(`Letra: ${NOMBRES_TAMANO[n2]}`); };
@@ -183,8 +192,10 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           </div>
           <div class="prose">
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <p><Md md={i} glosario={glosario} /></p>)}
-            <Bloques bloques={a.bloques} g={glosario} ds={p.diagramas} />
+            <Bloques bloques={intermedia ? a.bloques.slice(0, mitad) : a.bloques} g={glosario} ds={p.diagramas} />
+            {intermedia && <><Comprobar key={intermedia.id} a={intermedia} g={glosario} rapida /><Bloques bloques={a.bloques.slice(mitad)} g={glosario} ds={p.diagramas} /></>}
           </div>
+          <Tarjetas key={a.id} tarjetas={tarjetas} md={t => <Md md={t} glosario={glosario} />} />
           {pregunta && <Comprobar key={pregunta.id} a={pregunta} g={glosario} />}
           <nav class="next-prev" aria-label="Apartados" ref={fin}>
             {antes ? <a class="np" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><small>← Anterior</small><span>{etiqueta(antes)}</span></a> : <span />}
