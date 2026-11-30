@@ -77,6 +77,10 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
   const alternar = (sid: string) => setElegidos(prev => { const n = new Set(prev); if (n.has(sid)) n.delete(sid); else n.add(sid); return n; });
   const nElegidos = subs.filter(s => elegidos.has(s.id)).reduce((n, s) => n + s.apartados.length, 0);
 
+  // ¿Ha respondido alguna pregunta de este subtema?
+  const respondidas = new Set(eventos.filter(e => e.tipo === 'respuesta').map(e => String((e.datos as { actividad?: string }).actividad)));
+  const practicado = (s: Subtema) => p!.actividades.some(x => respondidas.has(x.id) && s.apartados.some(a => a.id === x.apartado));
+
   const tesela = (s: Subtema, i: number) => {
     const hechos = s.apartados.filter(a => leidos.has(a.id)).length;
     const leido = hechos === s.apartados.length;
@@ -91,7 +95,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           <span class="name">{s.titulo}</span>
           {ahora && <span class="bar" role="progressbar" aria-label="Leído" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></span>}
           <span class="foot">
-            {leido ? <><span>Dominio <b>{dominio(eventos, conceptosDe(p!, new Set(s.apartados.map(a => a.id))))} %</b></span>
+            {leido ? <><span>{practicado(s) ? <>Dominio <b>{dominio(eventos, conceptosDe(p!, new Set(s.apartados.map(a => a.id))))} %</b></> : 'Leído'}</span>
                 <span class="check" aria-label="Leído"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span></>
               : ahora ? <><span><b>{v} %</b> leído</span><span class="seguir">Seguir<Icono id="i-arrow" /></span></>
               : 'Sin empezar'}
@@ -142,7 +146,9 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
                 onChange={e => setElegidos(e.currentTarget.checked ? new Set(subs.map(s => s.id)) : new Set())} />Todo el tema</label>
             </div>
           )}
-          <ul class="tiles">{subs.map((s, i) => tesela(s, i))}</ul>
+          {subs.length
+            ? <ul class="tiles">{subs.map((s, i) => tesela(s, i))}</ul>
+            : <p class="card vacio-tema">Este tema todavía no tiene apuntes.</p>}
         </section>
 
         <aside class="side" aria-label="Resumen de la asignatura">
