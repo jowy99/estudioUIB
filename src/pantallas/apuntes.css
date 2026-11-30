@@ -1,0 +1,15 @@
+@scope (.p-apuntes) {
+  .ap-h1 { font: 700 32px var(--display); letter-spacing: -0.02em; }
+  .ap-sub { color: var(--muted); margin: 4px 0 var(--s4); }
+  .ap-acciones { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s4); }
+  .ap-campo { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
+  .ap-campo svg.i { width: 20px; height: 20px; color: var(--muted); }
+  .ap-campo input { flex: 1; min-width: 0; border: 0; background: none; font: 500 16px var(--font); color: var(--fg); outline: none; }
+  .ap-campo:focus-within { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+  .ap-lista { display: grid; gap: var(--s2); margin: 0; }
+  @media (min-width: 760px) { .ap-lista { grid-template-columns: 1fr 1fr; } }
+  .ap-item { padding: var(--s3) var(--s4); }
+  .ap-item dt { font-weight: 700; }
+  .ap-item dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
+  .ap-vacio { color: var(--muted); padding: var(--s3); }
+}
