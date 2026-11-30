@@ -1,0 +1,36 @@
+/* Pantallas de estado de Brot (404, vacío, pronto, error, sin conexión): mismo lila de marca y mismos tokens. */
+@scope (.estado) {
+  :scope{display:grid;justify-items:center;text-align:center;gap:var(--s3);max-width:520px;margin:clamp(24px,8vh,80px) auto;padding:var(--s4)}
+  .es-ilu{width:min(240px,70vw);height:auto;overflow:visible}
+  .es-titulo{font:800 clamp(26px,5vw,34px)/1.15 var(--display);letter-spacing:-.02em}
+  .es-texto{color:var(--muted);font-size:17px;line-height:1.55;max-width:42ch}
+  .es-acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2);margin-top:var(--s2)}
+  .es-acciones .btn:not(.primary){background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+
+  /* Ilustración: lila de Brot (#8b7cf6) para lo vivo, tierra cálida para la maceta */
+  .es-cod{font:900 54px var(--display);fill:#8b7cf6;opacity:.9;letter-spacing:2px}
+  .es-sombra{fill:rgb(27 31 39/.08)}
+  .es-maceta{fill:#e9a47c;stroke:#b8693f;stroke-width:2.5;stroke-linejoin:round}
+  .es-borde{fill:#f2b892;stroke:#b8693f;stroke-width:2.5}
+  .es-tierra{fill:none;stroke:#8a5a3b;stroke-width:3;stroke-linecap:round}
+  .es-tallo{fill:none;stroke:#3f8f5a;stroke-width:4;stroke-linecap:round}
+  .es-hoja{fill:#8b7cf6;stroke:#6a58dc;stroke-width:2.5;stroke-linejoin:round}
+  .es-hoja2{fill:#b9aefb}
+  .es-mustia{fill:#c9c3e8;stroke:#9a90c8}
+  .es-semilla{fill:#8a5a3b}
+  .es-linea{fill:none;stroke:#d7d9e3;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 10}
+  .es-punto{fill:#8b7cf6}
+  .es-reloj{fill:#efecfe;stroke:#8b7cf6;stroke-width:3}
+  .es-aguja{fill:none;stroke:#6a58dc;stroke-width:3;stroke-linecap:round}
+  .es-gota{fill:#9fc7ea;stroke:#5c95c9;stroke-width:2}
+  .es-nube{fill:#efecfe;stroke:#8b7cf6;stroke-width:3;stroke-linejoin:round}
+  .es-raya{stroke:#c2571b;stroke-width:4;stroke-linecap:round}
+
+  /* Movimiento suave: la hoja «respira» (se desactiva si el sistema pide menos movimiento) */
+  .es-hoja{transform-box:fill-box;transform-origin:left bottom;animation:es-brisa 3.2s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.es-hoja{animation:none}}
+}
+@keyframes es-brisa{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+[data-theme="dark"] .estado .es-sombra{fill:rgb(0 0 0/.35)}
+[data-theme="dark"] .estado .es-reloj,[data-theme="dark"] .estado .es-nube{fill:#2a2542}
+[data-theme="dark"] .estado .es-linea{stroke:#3a3f4b}

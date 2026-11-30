@@ -1,5 +1,6 @@
 // Armazón de la app: iconos, navegación y pantalla según la ruta.
 import { Sprite } from './ui/Iconos.tsx';
+import { Estado } from './ui/Estado.tsx';
 import { BarraSuperior, BarraInferior, CabeceraMovil, type Seccion } from './ui/Navegacion.tsx';
 import { useRuta, type Ruta } from './router.ts';
 import { useDatos } from './datos/useDatos.ts';
@@ -43,8 +44,8 @@ export function App() {
           : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
           : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
           : ruta.nombre === 'repaso' ? <Proximamente titulo={`Repaso de ${ruta.minutos} minutos`} texto="Un repaso corto con lo que más te conviene repasar hoy. Llegará con el sistema de repaso espaciado." />
-          : <><h1 style={{ font: '700 32px var(--display)' }}>{ruta.nombre === 'no-encontrada' ? 'Página no encontrada' : 'En construcción'}</h1>
-              <p class="card" style={{ marginTop: 16 }}>Ruta: {JSON.stringify(ruta)}</p></>}
+          : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
+              acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />}
       </main>
       <BarraInferior actual={seccion(ruta)} errores={datos ? erroresPendientes(datos.eventos).length : 0} />
     </>
