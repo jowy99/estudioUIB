@@ -9,7 +9,8 @@
 .eyebrow svg.i{width:16px;height:16px}
 
 /* Widgets */
-#semana{grid-area:semana} #errores{grid-area:errores} #examen{grid-area:examen} #continuar{grid-area:continuar} #misiones{grid-area:misiones}
+#semana{grid-area:semana} #errores{grid-area:errores} #examen{grid-area:examen} #continuar{grid-area:continuar} #misiones{grid-area:misiones} #resumen{grid-area:resumen}
+.resumen{display:none}
 .big{font:700 26px/1.15 var(--display);letter-spacing:-.01em;margin-top:var(--s2)}
 .big small{font:600 15px var(--font);color:var(--muted)}
 .days{display:flex;gap:4px;margin-top:var(--s3);list-style:none;padding:0}
@@ -83,11 +84,15 @@
 
 
 @media (max-width:639px){
-  #examen{flex-direction:column;align-items:flex-start}
-  .days li{max-width:34px}
+  .grid{grid-template-areas:"continuar continuar" "resumen resumen" "misiones misiones"}
+  #semana,#errores,#examen{display:none}
+  .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+  .mini{display:grid;justify-items:center;gap:2px;padding:var(--s3) var(--s2);text-align:center;color:var(--fg);text-decoration:none}
+  .mini b{font:800 20px var(--display)}
+  .mini small{font-size:12px;line-height:1.25;color:var(--muted)}
 }
 @media (max-width:399px){
-  .grid{grid-template-areas:"semana semana" "errores errores" "examen examen" "continuar continuar" "misiones misiones"}
+  .grid{grid-template-areas:"continuar continuar" "resumen resumen" "misiones misiones"}
   #examen{flex-direction:row;align-items:center}
   .actions{flex-direction:column;align-items:stretch}
   .quick{display:grid;grid-template-columns:repeat(3,1fr)}

@@ -72,7 +72,6 @@ export function Inicio({ datos }: { datos: Datos }) {
               return <li class={clase}><span aria-hidden="true">{d}</span><span class="sr">{DIAS_LARGOS[i]}, {estado}</span></li>;
             })}
           </ol>
-          <p class="note">1 protección disponible este mes</p>
         </section>
 
         <a class="card widget-link" id="errores" href="/errores" onClick={alPulsarEnlace}>
@@ -109,13 +108,15 @@ export function Inicio({ datos }: { datos: Datos }) {
             </div>
             <div class="actions">
               <a class="btn primary" href={`/teoria/${sitio.a.id}`} onClick={alPulsarEnlace}>{ultimo ? 'Continuar el tema' : 'Empezar'}<Icono id="i-arrow" /></a>
-              <div class="quick" role="group" aria-label="Repaso rápido">
-                <span>o repaso rápido:</span>
-                {[5, 10, 15].map(n => <a class="chip" href={`/repaso/${n}`} onClick={alPulsarEnlace} aria-label={`Repaso de ${n} minutos`}>{n} min</a>)}
-              </div>
             </div>
           </section>
         )}
+
+        <div class="resumen" id="resumen">
+          <div class="card mini"><b>{hechos}/{OBJETIVO_DIAS}</b><small>días esta semana</small></div>
+          <a class="card mini" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><small>{errores.length === 1 ? 'error' : 'errores'}</small></a>
+          <div class="card mini"><b>—</b><small>sin examen</small></div>
+        </div>
 
         <section class="card" id="misiones" aria-labelledby="h-mis">
           <h2 id="h-mis">Misiones</h2>
@@ -143,7 +144,7 @@ export function Inicio({ datos }: { datos: Datos }) {
           if (!p) return (
             <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
               <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
-              <span class="empty">Sin apuntes todavía <em>Añadir</em></span>
+              <span class="empty">Sin apuntes todavía</span>
             </a>
           );
           const aps = apartadosDe(p);
