@@ -9,6 +9,8 @@ import { registrar } from '../datos/db.ts';
 import { apartadosLeidos } from '../datos/eventos.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
+import { Diagrama } from '../ui/Diagrama.tsx';
+import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
 type Abrir = (id: string, el: HTMLElement) => void;
 const TAMANOS = ['17px', '19px', '21px'];
@@ -47,7 +49,7 @@ function Tabla({ b, g }: { b: Extract<Bloque, { tipo: 'tabla' }>; g: Abrir }) {
   );
 }
 
-function Bloques({ bloques, g }: { bloques: Bloque[]; g: Abrir }) {
+function Bloques({ bloques, g, ds }: { bloques: Bloque[]; g: Abrir; ds: DatosDiagrama[] }) {
   return <>{bloques.map(b => {
     switch (b.tipo) {
       case 'texto': return b.sencillo
@@ -61,6 +63,7 @@ function Bloques({ bloques, g }: { bloques: Bloque[]; g: Abrir }) {
       case 'contraste': return <details class="more" open><summary>{b.titulo} <svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary>
         <div class="body"><div class="vs"><div><b>{b.a.titulo}</b><Md md={b.a.md} glosario={g} /></div><div><b>{b.b.titulo}</b><Md md={b.b.md} glosario={g} /></div></div></div></details>;
       case 'lista': { const items = b.items.map(i => <li><Md md={i} glosario={g} /></li>); return b.ordenada ? <ol>{items}</ol> : <ul>{items}</ul>; }
+      case 'diagrama': { const d = ds.find(x => x.id === b.diagrama); return d ? <Diagrama key={d.id} d={d} md={t => <Md md={t} glosario={g} />} /> : null; }
       case 'esquema': return <pre class="esquema">{b.texto}</pre>;
       case 'imagen': return <figure><img src={b.src} alt={b.alt} loading="lazy" />{b.pie && <figcaption><Md md={b.pie} glosario={g} /></figcaption>}</figure>;
     }
@@ -180,7 +183,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           </div>
           <div class="prose">
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <p><Md md={i} glosario={glosario} /></p>)}
-            <Bloques bloques={a.bloques} g={glosario} />
+            <Bloques bloques={a.bloques} g={glosario} ds={p.diagramas} />
           </div>
           {pregunta && <Comprobar key={pregunta.id} a={pregunta} g={glosario} />}
           <nav class="next-prev" aria-label="Apartados" ref={fin}>

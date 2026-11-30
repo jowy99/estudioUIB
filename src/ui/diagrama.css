@@ -1,0 +1,187 @@
+/* Estilos del componente de diagrama interactivo. */
+
+@scope (.diagrama) {
+  /* ── Contenedor principal ──────────────────────────── */
+  :scope {
+    margin: var(--s5) 0;
+    padding: var(--s4);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  /* ── Cabecera ──────────────────────────────────────── */
+  .dg-cab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2) var(--s3);
+  }
+  .dg-cab h3 {
+    flex: 1 1 100%;
+    font: 700 18px var(--display);
+  }
+  @media (min-width: 640px) {
+    .dg-cab h3 { flex: 1 1 auto; }
+  }
+
+  /* ── Interruptor y botones ─────────────────────────── */
+  .dg-sw,
+  .dg-btn,
+  .dg-chip,
+  .dg-quitar {
+    min-height: 40px;
+    border-radius: 999px;
+    padding: 0 14px;
+    font: 600 14px var(--font);
+    background: var(--surface-2);
+    color: var(--fg);
+    border: none;
+    cursor: pointer;
+  }
+  .dg-chip[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .dg-sw:focus-visible,
+  .dg-btn:focus-visible,
+  .dg-chip:focus-visible,
+  .dg-quitar:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .dg-sw, .dg-btn, .dg-quitar { display: inline-flex; align-items: center; gap: 8px; }
+  .dg-sw input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+
+  /* ── Lienzo ────────────────────────────────────────── */
+  .dg-lienzo {
+    position: relative;
+    margin-top: var(--s3);
+    border-radius: var(--r-md);
+    background: #f7f5ef;
+    padding: 8px;
+  }
+
+  /* ── SVG ───────────────────────────────────────────── */
+  .dg-svg svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: manipulation;
+  }
+
+  /* ── Partes del SVG ────────────────────────────────── */
+  [data-parte] {
+    cursor: pointer;
+    transition: opacity .15s, filter .15s;
+    outline: none;
+  }
+  [data-parte]:hover,
+  [data-parte]:focus-visible {
+    filter: brightness(1.08) drop-shadow(0 0 3px rgb(0 0 0 / .35));
+  }
+
+  /* ── Selección ─────────────────────────────────────── */
+  :scope.con-sel [data-parte]:not([data-sel]) {
+    opacity: .22;
+  }
+  [data-parte][data-sel] {
+    filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px var(--accent)) drop-shadow(0 0 2px var(--accent));
+  }
+
+  /* ── Etiqueta de nombre ────────────────────────────── */
+  .dg-etq {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .92);
+    color: #1b1f27;
+    font: 600 13px var(--font);
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 1px 4px rgb(0 0 0 / .18);
+  }
+  @media (min-width: 640px) {
+    .dg-etq { font-size: 14px; }
+  }
+
+  /* Móvil: las etiquetas son números (la leyenda está en los chips) */
+  .dg-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 12px var(--font); }
+  .dg-chip .dg-n { margin-right: 6px; }
+  .dg-etq .dg-n { display: none; }
+  @media (max-width: 639px) {
+    .dg-etq { padding: 0; background: none; box-shadow: none; }
+    .dg-etq .dg-n { display: inline-grid; min-width: 24px; height: 24px; font-size: 13px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+    .dg-etq .dg-t { display: none; }
+  }
+
+  /* ── Chips ─────────────────────────────────────────── */
+  .dg-chips {
+    display: flex;
+    gap: var(--s2);
+    margin-top: var(--s3);
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .dg-chip { flex: none; }
+  @media (min-width: 640px) {
+    .dg-chips { flex-wrap: wrap; overflow: visible; }
+  }
+  :scope.jugando .dg-chips { display: none; }
+
+  /* ── Reto ──────────────────────────────────────────── */
+  .dg-reto {
+    margin-top: var(--s3);
+    font: 600 17px var(--font);
+  }
+
+  /* ── Información ───────────────────────────────────── */
+  .dg-info {
+    margin-top: var(--s3);
+    min-height: 3em;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .dg-info h4 {
+    font: 700 17px var(--display);
+    margin-bottom: 4px;
+  }
+  .dg-quitar { margin-top: var(--s3); }
+
+  /* ── Juego: acierto/fallo ──────────────────────────── */
+  .ok {
+    filter: drop-shadow(0 0 8px #2e9e5b);
+  }
+  .mal {
+    opacity: .5;
+    animation: dg-temblor .3s;
+  }
+  @keyframes dg-temblor {
+    0%, 100% { translate: 0; }
+    25% { translate: 3px 0; }
+    75% { translate: -3px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mal { animation: none; }
+  }
+}
+
+/* ── Globo (fuera del scope) ─────────────────────────── */
+.dg-globo {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #1b1f27;
+  color: #fff;
+  font: 600 14px var(--font);
+  box-shadow: 0 4px 12px rgb(0 0 0 / .25);
+}
+
+/* ── Modo oscuro: lienzo (fuera del scope) ───────────── */
+[data-theme="dark"] .diagrama .dg-lienzo {
+  background: #dcd8cd;
+}
