@@ -8,6 +8,8 @@ export type Ruta =
   | { nombre: 'teoria'; apartado: string }
   | { nombre: 'estudiar' }
   | { nombre: 'juegos' }
+  | { nombre: 'juego'; tipo: string }
+  | { nombre: 'jugar' }
   | { nombre: 'examenes' }
   | { nombre: 'errores' }
   | { nombre: 'apuntes' }
@@ -34,6 +36,14 @@ export function analizar(ruta: string): Ruta {
   // Rutas simples.
   if (limpio === '/estudiar') return { nombre: 'estudiar' };
   if (limpio === '/juegos') return { nombre: 'juegos' };
+
+  // /juegos/<tipo>.
+  const mJuego = limpio.match(/^\/juegos\/([a-z-]+)$/);
+  if (mJuego) return { nombre: 'juego', tipo: mJuego[1]! };
+
+  // /jugar.
+  if (limpio === '/jugar') return { nombre: 'jugar' };
+
   if (limpio === '/examenes') return { nombre: 'examenes' };
   if (limpio === '/errores') return { nombre: 'errores' };
   if (limpio === '/apuntes') return { nombre: 'apuntes' };

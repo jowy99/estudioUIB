@@ -1,0 +1,155 @@
+// Partida de un juego de preguntas (test, verdadero o falso, contrarreloj). Estilos: juego.css (prototipo aprobado).
+import './juego.css';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { Actividad } from '../contenido/esquema.ts';
+import { trocear } from '../contenido/markdown.ts';
+import type { Datos } from '../datos/useDatos.ts';
+import { recargarDatos } from '../datos/useDatos.ts';
+import { registrar } from '../datos/db.ts';
+import { actividades, corregir, partida, type Pregunta } from '../estudio/juego.ts';
+import { erroresPendientes } from '../estudio/resumen.ts';
+import { alPulsarEnlace, navegar } from '../router.ts';
+import { Icono } from '../ui/Iconos.tsx';
+
+const SEGUNDOS = 60;
+const COLOR: Record<string, [string, string]> = { test: ['#5b63c7', '#a9b3ff'], vf: ['#c2571b', '#ffb48f'], contrarreloj: ['#8e3d8a', '#e3a6df'] };
+
+/** Texto con el Markdown permitido, sin enlaces de glosario (en juego no se abre la definición). */
+function Md({ md }: { md: string }) {
+  return <>{trocear(md).map(t => { let el: preact.ComponentChild = t.texto; if (t.cursiva) el = <em>{el}</em>; if (t.negrita) el = <strong>{el}</strong>; return el; })}</>;
+}
+const enunciado = (a: Actividad) => a.tipo === 'vf' ? a.afirmacion : a.tipo === 'test' ? a.pregunta : '';
+const explicacion = (a: Actividad) => a.tipo === 'vf' || a.tipo === 'test' ? a.explicacion : '';
+
+export function Partida({ datos }: { datos: Datos }): preact.JSX.Element {
+  const q = new URLSearchParams(location.search);
+  const tipo = q.get('tipo') ?? 'test';
+  const reloj = tipo === 'contrarreloj';
+  const [c, cd] = COLOR[tipo] ?? COLOR.test!;
+
+  // La partida se prepara una sola vez (aunque los datos se recarguen al registrar respuestas)
+  const [preguntas] = useState<Pregunta[]>(() => {
+    const temas = q.get('temas')?.split(',').filter(Boolean);
+    const errores = erroresPendientes(datos.eventos);
+    let acts = actividades(datos.paquetes, temas ? { temas } : {});
+    if (q.get('solo') === 'errores') acts = acts.filter(a => errores.includes(a.id));
+    const n = reloj ? 200 : Number(q.get('n') ?? 10) || 10;
+    return partida(acts, reloj ? 'vf' : tipo === 'vf' ? 'vf' : 'test', n, q.get('errores') ? errores : []);
+  });
+
+  const [i, setI] = useState(0);
+  const [elegida, setElegida] = useState<unknown>(null);        // respuesta de la pregunta actual
+  const [resultados, setResultados] = useState<boolean[]>([]);
+  const [acabada, setAcabada] = useState(false);
+  const [quedan, setQuedan] = useState(SEGUNDOS);
+  const inicio = useRef(Date.now());
+  const actual = preguntas[i];
+
+  // Contrarreloj: cuenta atrás; al llegar a 0 se acaba
+  useEffect(() => {
+    if (!reloj || acabada) return;
+    const t = setInterval(() => setQuedan(s => { if (s <= 1) { clearInterval(t); setAcabada(true); return 0; } return s - 1; }), 1000);
+    return () => clearInterval(t);
+  }, [reloj, acabada]);
+  useEffect(() => { if (acabada) recargarDatos(); }, [acabada]);
+
+  const responder = (r: unknown) => {
+    if (!actual || elegida !== null || acabada) return;
+    const ok = corregir(actual.actividad, r);
+    setElegida(r);
+    setResultados(rs => [...rs, ok]);
+    void registrar('respuesta', { actividad: actual.actividad.id, conceptos: actual.actividad.conceptos, acierto: ok });
+    if (reloj) setTimeout(siguiente, ok ? 350 : 700);   // en contrarreloj no hay hoja de corrección
+  };
+  function siguiente() {
+    setElegida(null);
+    setI(n => { if (n + 1 >= preguntas.length) { setAcabada(true); return n; } return n + 1; });
+  }
+
+  // Teclado: 1-4 (o V/F) para responder, Intro para seguir
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (!actual || acabada) return;
+      if (e.key === 'Enter' && elegida !== null && !reloj) { e.preventDefault(); siguiente(); return; }
+      if (actual.actividad.tipo === 'vf') { if (/^[v1]$/i.test(e.key)) responder(true); if (/^[f2]$/i.test(e.key)) responder(false); return; }
+      const n = Number(e.key); if (n >= 1 && n <= (actual.opciones?.length ?? 0)) responder(actual.opciones![n - 1]);
+    };
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k);
+  });
+
+  const salir = () => navegar(`/juegos/${tipo}`);
+  const aciertos = resultados.filter(Boolean).length;
+  const estilo = { '--c': c, '--cd': cd } as Record<string, string>;
+
+  if (!preguntas.length) return (
+    <div class="p-juego" style={estilo}><div class="card" style={{ padding: 'var(--s5)' }}>
+      <h1 class="qtext">No hay preguntas para esta partida</h1>
+      <p>Prueba con otros temas o con todo el contenido.</p>
+      <a class="btn primary" href={`/juegos/${tipo}`} onClick={alPulsarEnlace}>Volver</a>
+    </div></div>
+  );
+
+  if (acabada) {
+    const total = resultados.length, pct = total ? Math.round(aciertos / total * 100) : 0;
+    const segundos = Math.round((Date.now() - inicio.current) / 1000);
+    const falladas = preguntas.slice(0, total).filter((_, k) => !resultados[k]);
+    return (
+      <div class="p-juego" style={estilo}>
+        <section class="screen on" aria-labelledby="r-h">
+          <div class="card res-top">
+            <div class="bigring" style={{ '--v': pct }}><b>{pct} %<small>aciertos</small></b></div>
+            <h1 id="r-h">{pct >= 80 ? '¡Muy bien!' : pct >= 50 ? 'Vas por buen camino' : 'A repasar un poco'}</h1>
+            <p>{reloj ? `${aciertos} aciertos en ${SEGUNDOS} segundos.` : `${aciertos} de ${total} correctas.`}</p>
+            <div class="stats"><div><b>{aciertos}</b><span>Aciertos</span></div><div><b>{total - aciertos}</b><span>Errores</span></div><div><b>{Math.floor(segundos / 60)}:{String(segundos % 60).padStart(2, '0')}</b><span>Tiempo</span></div></div>
+          </div>
+          {falladas.length > 0 && <div class="res-sec"><h2>Preguntas falladas</h2><div class="missed">
+            {falladas.map(f => <details class="card"><summary><Md md={enunciado(f.actividad)} /></summary><p><Md md={explicacion(f.actividad)} /></p>
+              <a class="linkish" href={`/teoria/${f.actividad.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></details>)}
+          </div></div>}
+          <div class="res-actions">
+            <button class="btn primary" onClick={() => { location.reload(); }}>Jugar otra vez</button>
+            <a class="btn soft" href={`/juegos/${tipo}`} onClick={alPulsarEnlace}>Volver a {reloj ? 'Contrarreloj' : tipo === 'vf' ? 'Verdadero o falso' : 'Test'}</a>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  const a = actual!.actividad;
+  const ok = elegida !== null ? corregir(a, elegida) : null;
+  const claseOpcion = (valor: unknown) => elegida === null ? 'opt' : corregir(a, valor) ? 'opt right' : valor === elegida ? 'opt wrong' : 'opt dim';
+  return (
+    <div class="p-juego" style={estilo}>
+      <div class="ghead">
+        <button class="iconbtn" aria-label="Salir del juego" onClick={salir}>✕</button>
+        {reloj ? <span class="count" aria-live="polite"><b>{quedan}s</b> · {aciertos} aciertos</span>
+          : <div class="segs" aria-hidden="true">{preguntas.map((_, k) => <i class={k < resultados.length ? (resultados[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>}
+        {!reloj && <span class="count" aria-live="polite">{i + 1}/{preguntas.length}</span>}
+      </div>
+      <section class="screen on" aria-live="polite">
+        <div class="card qcard">
+          <div class="qmeta"><span>{a.tipo === 'vf' ? '¿Verdadero o falso?' : 'Elige la respuesta correcta'}</span><span>{reloj ? 'Contrarreloj' : 'Sin límite de tiempo'}</span></div>
+          <h1 class="qtext"><Md md={enunciado(a)} /></h1>
+          <div class="opts">
+            {a.tipo === 'vf'
+              ? [true, false].map((v, k) => <button class={claseOpcion(v)} disabled={elegida !== null} onClick={() => responder(v)}><span class="k">{k ? 'F' : 'V'}</span>{v ? 'Verdadero' : 'Falso'}</button>)
+              : actual!.opciones!.map((o, k) => <button class={claseOpcion(o)} disabled={elegida !== null} onClick={() => responder(o)}><span class="k">{k + 1}</span><Md md={o} /></button>)}
+          </div>
+          {!reloj && <p class="kbd">Atajos: <kbd>1</kbd>–<kbd>{a.tipo === 'vf' ? 2 : actual!.opciones!.length}</kbd> responder · <kbd>Intro</kbd> siguiente</p>}
+        </div>
+      </section>
+      {!reloj && (
+        <div class={`fb${elegida !== null ? ' show' : ''}${ok === true ? ' ok' : ok === false ? ' bad' : ''}`} role="region" aria-label="Corrección">
+          <div class="fb-in">
+            <h2>{ok ? '¡Correcto!' : 'No es esta'}</h2>
+            <p><Md md={explicacion(a)} /></p>
+            <div class="fb-actions">
+              <a class="linkish" href={`/teoria/${a.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a>
+              <button class="btn primary" onClick={siguiente}>{i + 1 >= preguntas.length ? 'Ver resultados' : 'Siguiente'}<Icono id="i-arrow" /></button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

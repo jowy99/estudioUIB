@@ -1,6 +1,6 @@
 // Pantallas de secciones: Estudiar, Errores, Juegos y Próximamente.
 import './secciones.css';
-import type { Paquete, Actividad, Diagrama } from '../contenido/esquema.ts';
+import type { Paquete, Actividad } from '../contenido/esquema.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
@@ -88,47 +88,6 @@ export function Errores({ datos }: { datos: Datos }): preact.JSX.Element {
             ))}
           </div>
       }
-    </div>
-  );
-}
-
-/* ── Juegos ───────────────────────────────────────────────── */
-
-function primerApartadoConDiagrama(paquetes: Paquete[], d: Diagrama): string | null {
-  for (const p of paquetes) {
-    for (const t of p.temas) for (const s of t.subtemas) {
-      for (const a of s.apartados) {
-        if (a.bloques.some(b => b.tipo === 'diagrama' && b.diagrama === d.id)) return a.id;
-      }
-    }
-  }
-  return null;
-}
-
-export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
-  const { paquetes } = datos;
-
-  const juegos = datos.paquetes.flatMap(p =>
-    p.diagramas.map(d => {
-      const apartado = primerApartadoConDiagrama(paquetes, d);
-      return apartado ? { d, apartado } : null;
-    }).filter((x): x is NonNullable<typeof x> => x !== null)
-  );
-
-  return (
-    <div class="p-secciones">
-      <h1 class="sec-h1">Juegos</h1>
-      <p class="sec-sub">Aprende jugando</p>
-      <h2 class="sec-h2">Encuentra la parte</h2>
-      <div class="sec-lista">
-        {juegos.map(({ d, apartado }) => (
-          <a class="card sec-item" href={`/teoria/${apartado}`} onClick={alPulsarEnlace}>
-            <span class="sec-t"><b>{d.titulo}</b><small>{d.partes.length} {d.partes.length === 1 ? 'parte' : 'partes'}</small></span>
-            <Icono id="i-arrow" />
-          </a>
-        ))}
-      </div>
-      <div class="card sec-vacio"><b>Más juegos en camino</b><p>Test, verdadero o falso y clasificar llegarán pronto.</p></div>
     </div>
   );
 }

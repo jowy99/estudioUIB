@@ -1,0 +1,216 @@
+// Pantalla de juegos: catálogo y «Elige cómo jugar».
+import './juegos.css';
+import { useState } from 'preact/hooks';
+import type { Datos } from '../datos/useDatos.ts';
+import type { Paquete, Diagrama } from '../contenido/esquema.ts';
+import { disponibles } from '../estudio/juego.ts';
+import { erroresPendientes, ultimoApartado } from '../estudio/resumen.ts';
+import { alPulsarEnlace, navegar } from '../router.ts';
+import { Icono } from '../ui/Iconos.tsx';
+
+/* ── Catálogo de juegos ───────────────────────────────────── */
+
+const JUEGOS = [
+  { id: 'test',        nombre: 'Test',                     frase: 'Elige la respuesta correcta',        icono: 'g-test',  c: '#5b63c7', t: '#e8e9fb', usa: 'test' },
+  { id: 'vf',          nombre: 'Verdadero o falso',        frase: '¿Es cierto o no?',                   icono: 'g-vf',    c: '#c2571b', t: '#fbe9df', usa: 'vf' },
+  { id: 'contrarreloj',nombre: 'Contrarreloj',             frase: 'Verdadero o falso en 60 segundos',   icono: 'g-crono', c: '#8e3d8a', t: '#f5e6f4', usa: 'vf' },
+] as const;
+
+/* ── Helpers ──────────────────────────────────────────────── */
+
+function primerApartadoConDiagrama(paquetes: Paquete[], d: Diagrama): string | null {
+  for (const p of paquetes) {
+    for (const t of p.temas) for (const s of t.subtemas) {
+      for (const a of s.apartados) {
+        if (a.bloques.some(b => b.tipo === 'diagrama' && b.diagrama === d.id)) return a.id;
+      }
+    }
+  }
+  return null;
+}
+
+/* ── Catálogo de juegos ───────────────────────────────────── */
+
+export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
+  const { paquetes } = datos;
+  const disp = disponibles(paquetes);
+
+  return (
+    <div class="p-juegos">
+      <h1 class="jg-h1">Juegos</h1>
+      <p class="jg-sub">Aprende jugando</p>
+      <div class="jg-rejilla">
+        {JUEGOS.map(({ id, nombre, frase, icono, c, t, usa }) => {
+          const n = disp[usa];
+          if (n === 0) return null;
+          return (
+            <a class="jg-tarjeta" href={`/juegos/${id}`} onClick={alPulsarEnlace} style={{ '--c': c, '--t': t }}>
+              <span class="jg-mono"><Icono id={icono} /></span>
+              <b>{nombre}</b>
+              <small>{n} {n === 1 ? 'pregunta' : 'preguntas'}</small>
+            </a>
+          );
+        })}
+        {/* Encuentra la parte */}
+        {(() => {
+          const numDiagramas = paquetes.reduce((sum, p) => sum + p.diagramas.length, 0);
+          if (numDiagramas === 0) return null;
+          return (
+            <a class="jg-tarjeta" href="/juegos/parte" onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+              <span class="jg-mono"><Icono id="g-parte" /></span>
+              <b>Encuentra la parte</b>
+              <small>{numDiagramas} {numDiagramas === 1 ? 'dibujo' : 'dibujos'}</small>
+            </a>
+          );
+        })()}
+      </div>
+    </div>
+  );
+}
+
+/* ── Elige cómo jugar ─────────────────────────────────────── */
+
+export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): preact.JSX.Element {
+  const { paquetes } = datos;
+
+  // Modo «Encuentra la parte»
+  if (tipo === 'parte') {
+    const juegos = paquetes.flatMap(p =>
+      p.diagramas.map(d => {
+        const apartado = primerApartadoConDiagrama(paquetes, d);
+        return apartado ? { d, apartado } : null;
+      }).filter((x): x is NonNullable<typeof x> => x !== null)
+    );
+
+    if (juegos.length === 0) {
+      return (
+        <div class="p-juegos" style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+          <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+          <p>Este juego no tiene preguntas todavía.</p>
+        </div>
+      );
+    }
+
+    return (
+      <div class="p-juegos" style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <div class="jg-cab">
+          <span class="jg-mono"><Icono id="g-parte" /></span>
+          <span><b>Encuentra la parte</b><small>Identifica las partes del diagrama</small></span>
+        </div>
+        <div class="jg-rejilla">
+          {juegos.map(({ d, apartado }) => (
+            <a class="jg-tarjeta" href={`/teoria/${apartado}`} onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+              <span class="jg-mono"><Icono id="g-parte" /></span>
+              <b>{d.titulo}</b>
+              <small>{d.partes.length} {d.partes.length === 1 ? 'parte' : 'partes'}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Buscar el juego en el catálogo
+  const juego = JUEGOS.find(j => j.id === tipo);
+  if (!juego) {
+    return (
+      <div class="p-juegos">
+        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <p>Este juego no tiene preguntas todavía.</p>
+      </div>
+    );
+  }
+
+  // Comprobar si hay contenido disponible
+  const n = disponibles(paquetes)[juego.usa];
+  if (n === 0) {
+    return (
+      <div class="p-juegos" style={{ '--c': juego.c, '--t': juego.t }}>
+        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <p>Este juego no tiene preguntas todavía.</p>
+      </div>
+    );
+  }
+
+  // Temas disponibles
+  const temas = paquetes.flatMap(p =>
+    p.temas.map(t => {
+      const c = disponibles([p], { asignatura: p.asignatura.id, temas: [t.id] });
+      return { t, n: c[juego.usa] };
+    })
+  );
+
+  // Tema actual: el que contiene el último apartado leído, o el primero con contenido
+  const ultimo = ultimoApartado(datos.eventos);
+  let temaActual = temas.find(({ t, n }) => n > 0)?.t ?? null;
+  if (ultimo) {
+    const ultimoTema = temas.find(({ t }) => t.subtemas.some(s => s.apartados.some(a => a.id === ultimo)));
+    if (ultimoTema) temaActual = ultimoTema.t;
+  }
+  if (!temaActual) {
+    return (
+      <div class="p-juegos" style={{ '--c': juego.c, '--t': juego.t }}>
+        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <p>Este juego no tiene preguntas todavía.</p>
+      </div>
+    );
+  }
+
+  const errores = erroresPendientes(datos.eventos).length;
+  const [elegidos, setElegidos] = useState<Set<string>>(new Set());
+
+  function alternar(id: string): void {
+    setElegidos(prev => {
+      const siguiente = new Set(prev);
+      if (siguiente.has(id)) siguiente.delete(id);
+      else siguiente.add(id);
+      return siguiente;
+    });
+  }
+
+  function jugar(qs: string): void {
+    navegar('/jugar?' + qs);
+  }
+
+  return (
+    <div class="p-juegos" style={{ '--c': juego.c, '--t': juego.t }}>
+      <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+      <div class="jg-cab">
+        <span class="jg-mono"><Icono id={juego.icono} /></span>
+        <span><b>{juego.nombre}</b><small>{juego.frase}</small></span>
+      </div>
+      <button class="jg-rapida" onClick={() => jugar(`tipo=${juego.id}&temas=${temaActual!.id}&n=10&errores=1`)}>
+        <span class="jg-eb">PARTIDA RÁPIDA</span>
+        <span class="jg-rt">10 preguntas de «{temaActual.titulo}»</span>
+        <span class="jg-rp">{errores ? `Lo que estás estudiando, con tus ${errores} errores primero.` : 'Lo que estás estudiando ahora.'}</span>
+        <span class="jg-ir">Jugar ya<i><Icono id="i-arrow" /></i></span>
+      </button>
+      <div class="jg-h">O elige temas <small>Toca para marcar</small></div>
+      <div class="jg-temas">
+        {temas.map(({ t, n }) => (
+          <button
+            class={`jg-tx${elegidos.has(t.id) ? ' on' : ''}${n === 0 ? ' off' : ''}`}
+            disabled={n === 0}
+            aria-pressed={elegidos.has(t.id)}
+            onClick={() => alternar(t.id)}
+          >
+            <span class="n">{t.numero}</span>
+            <b>{t.titulo}</b>
+            <small>{n ? `${n} preguntas` : 'Aún sin preguntas'}</small>
+          </button>
+        ))}
+      </div>
+      {elegidos.size > 0 && (
+        <button class="jg-empezar" onClick={() => jugar(`tipo=${juego.id}&temas=${[...elegidos].join(',')}&n=10`)}>
+          Empezar con {elegidos.size} {elegidos.size === 1 ? 'tema' : 'temas'}
+        </button>
+      )}
+      {errores > 0 && (
+        <button class="jg-errores" onClick={() => jugar(`tipo=${juego.id}&solo=errores&n=${errores}`)}>
+          <Icono id="i-errors" />Solo mis errores<span>{errores}</span>
+        </button>
+      )}
+    </div>
+  );
+}

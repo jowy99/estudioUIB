@@ -6,7 +6,9 @@ import { useDatos } from './datos/useDatos.ts';
 import { Inicio } from './pantallas/Inicio.tsx';
 import { Asignatura } from './pantallas/Asignatura.tsx';
 import { Teoria } from './pantallas/Teoria.tsx';
-import { Estudiar, Errores, Juegos, Proximamente } from './pantallas/Secciones.tsx';
+import { Estudiar, Errores, Proximamente } from './pantallas/Secciones.tsx';
+import { Juegos, JuegoInicio } from './pantallas/Juegos.tsx';
+import { Partida } from './pantallas/Partida.tsx';
 import { Apuntes } from './pantallas/Apuntes.tsx';
 import { Buscar } from './pantallas/Buscar.tsx';
 import { Examenes } from './pantallas/Examenes.tsx';
@@ -14,7 +16,8 @@ import { erroresPendientes } from './estudio/resumen.ts';
 
 function seccion(r: Ruta): Seccion | null {
   if (r.nombre === 'asignatura' || r.nombre === 'teoria' || r.nombre === 'estudiar') return 'estudiar';
-  if (r.nombre === 'inicio' || r.nombre === 'juegos' || r.nombre === 'examenes' || r.nombre === 'errores' || r.nombre === 'apuntes') return r.nombre;
+  if (r.nombre === 'juegos' || r.nombre === 'juego' || r.nombre === 'jugar') return 'juegos';
+  if (r.nombre === 'inicio' || r.nombre === 'examenes' || r.nombre === 'errores' || r.nombre === 'apuntes') return r.nombre;
   return null;
 }
 
@@ -35,6 +38,8 @@ export function App() {
           : ruta.nombre === 'estudiar' ? <Estudiar datos={datos} />
           : ruta.nombre === 'errores' ? <Errores datos={datos} />
           : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
+          : ruta.nombre === 'juego' ? <JuegoInicio datos={datos} tipo={ruta.tipo} />
+          : ruta.nombre === 'jugar' ? <Partida key={location.search} datos={datos} />
           : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
           : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
           : ruta.nombre === 'repaso' ? <Proximamente titulo={`Repaso de ${ruta.minutos} minutos`} texto="Un repaso corto con lo que más te conviene repasar hoy. Llegará con el sistema de repaso espaciado." />
