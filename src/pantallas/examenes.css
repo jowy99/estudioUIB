@@ -1,0 +1,18 @@
+@scope (.p-examenes) {
+  .ex-h1{font:700 32px var(--display);letter-spacing:-.02em}
+  .ex-sub{color:var(--muted);margin:4px 0 var(--s4);max-width:60ch}
+  .ex-form{display:grid;gap:var(--s3);padding:var(--s4)}
+  .ex-form h2,.ex-h2{font:700 18px var(--display)}
+  .ex-h2{margin:var(--s5) 0 var(--s3)}
+  .ex-form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+  .ex-form select,.ex-form input{width:100%;min-width:0;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:500 16px var(--font)}
+  .ex-form .btn{justify-self:start}
+  @media (min-width:760px){.ex-form{grid-template-columns:2fr 1fr 1fr auto;align-items:end}.ex-form h2{grid-column:1/-1}}
+  .ex-lista{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+  .ex-item{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4)}
+  .ex-dias{flex:none;min-width:76px;padding:8px 10px;border-radius:12px;background:#fde7da;color:#9a3d12;font:700 14px var(--display);text-align:center}
+  .ex-t{flex:1;min-width:0;display:grid;gap:2px}.ex-t small{color:var(--muted)}
+  .ex-vacio,.ex-nota{color:var(--muted);margin-top:var(--s3)}
+}
+
+[data-theme="dark"] .ex-dias{background:#3a2418;color:#ffb48f}

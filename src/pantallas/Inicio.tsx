@@ -5,6 +5,7 @@ import { PLAN_3 } from '../contenido/plan.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { apartadosLeidos, dominio } from '../datos/eventos.ts';
 import { diasEstudiados, erroresPendientes, misiones, ultimoApartado } from '../estudio/resumen.ts';
+import { diasHasta, proximo } from '../estudio/examenes.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 
@@ -48,6 +49,9 @@ export function Inicio({ datos }: { datos: Datos }) {
     return undefined;
   }).filter(Boolean)).size;
   const m = misiones(eventos, ahora);
+  const ex = proximo(datos.examenes, ahora);
+  const dex = ex ? diasHasta(ex.fecha, ahora) : null;
+  const asigEx = ex ? (PLAN_3.find(a => a.id === ex.asignatura)?.nombreCorto ?? '') : '';
 
   // Continuar: último apartado leído, o el primero del primer paquete
   const ultimo = ultimoApartado(eventos);
@@ -88,7 +92,7 @@ export function Inicio({ datos }: { datos: Datos }) {
         <section class="card" id="examen" aria-labelledby="h-examen">
           <span class="exam-txt">
             <h2 class="eyebrow" id="h-examen"><Icono id="i-flag" />Próximo examen</h2>
-            <span>Todavía no has añadido fechas de examen.</span>
+            {ex ? <span><b>{ex.titulo}</b> · {asigEx} · {dex === 0 ? 'hoy' : dex === 1 ? 'mañana' : `en ${dex} días`}</span> : <a href="/examenes" onClick={alPulsarEnlace}>Añade tus fechas de examen</a>}
           </span>
         </section>
 
@@ -115,7 +119,7 @@ export function Inicio({ datos }: { datos: Datos }) {
         <div class="resumen" id="resumen">
           <div class="card mini"><b>{hechos}/{OBJETIVO_DIAS}</b><small>días esta semana</small></div>
           <a class="card mini" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><small>{errores.length === 1 ? 'error' : 'errores'}</small></a>
-          <div class="card mini"><b>—</b><small>sin examen</small></div>
+          <a class="card mini" href="/examenes" onClick={alPulsarEnlace}><b>{dex ?? '—'}</b><small>{ex ? (dex === 1 ? 'día al examen' : 'días al examen') : 'sin examen'}</small></a>
         </div>
 
         <section class="card" id="misiones" aria-labelledby="h-mis">

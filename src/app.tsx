@@ -9,6 +9,7 @@ import { Teoria } from './pantallas/Teoria.tsx';
 import { Estudiar, Errores, Juegos, Proximamente } from './pantallas/Secciones.tsx';
 import { Apuntes } from './pantallas/Apuntes.tsx';
 import { Buscar } from './pantallas/Buscar.tsx';
+import { Examenes } from './pantallas/Examenes.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 
 function seccion(r: Ruta): Seccion | null {
@@ -34,7 +35,7 @@ export function App() {
           : ruta.nombre === 'estudiar' ? <Estudiar datos={datos} />
           : ruta.nombre === 'errores' ? <Errores datos={datos} />
           : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
-          : ruta.nombre === 'examenes' ? <Proximamente titulo="Exámenes" texto="Aquí podrás hacer simulacros de examen con nota (aprobado con un 5 y penalización por fallo). Llegará cuando estén los juegos de preguntas." />
+          : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
           : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
           : ruta.nombre === 'repaso' ? <Proximamente titulo={`Repaso de ${ruta.minutos} minutos`} texto="Un repaso corto con lo que más te conviene repasar hoy. Llegará con el sistema de repaso espaciado." />
           : <><h1 style={{ font: '700 32px var(--display)' }}>{ruta.nombre === 'no-encontrada' ? 'Página no encontrada' : 'En construcción'}</h1>
