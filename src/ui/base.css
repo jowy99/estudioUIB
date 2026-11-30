@@ -57,4 +57,11 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .go svg.i{width:16px;height:16px}
 [style*="--c:"]{--cx:var(--c)}
 [data-theme="dark"] [style*="--c:"]{--cx:var(--cd)}
+/* ── Página y navegación según el ancho (prototipo: «Página», «Tableta», «Escritorio») ── */
+main{max-width:1120px;margin:0 auto;padding:var(--s4) var(--s4) calc(96px + env(safe-area-inset-bottom))}
+@media (min-width:640px){ main{padding-left:var(--s6);padding-right:var(--s6)} }
+@media (min-width:1000px){
+  .top{display:flex} .mhead,.tabs{display:none}
+  main{padding-top:var(--s3);padding-bottom:var(--s7)}
+}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
