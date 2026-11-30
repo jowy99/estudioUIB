@@ -1,0 +1,60 @@
+/* Estilos base y navegación compartidos. Fuente: prototipos/fase1/inicio-v2.html */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── Barra superior (escritorio) ──────────────────────── */
+.top{position:sticky;top:0;z-index:20;display:none;align-items:center;gap:var(--s4);height:68px;padding:0 var(--s6);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
+.top.scrolled{box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:var(--s2);font:700 21px/1 var(--display);letter-spacing:-.01em}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent)}
+.logo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{margin:0 auto;display:flex;gap:2px;padding:4px;background:var(--surface);border-radius:999px;box-shadow:var(--shadow)}
+[data-theme="dark"] .pill{box-shadow:var(--shadow)}
+.pill a{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--muted);transition:background var(--t),color var(--t)}
+.pill a svg.i{width:18px;height:18px}
+.pill a:hover{color:var(--fg);background:var(--surface-2)}
+.pill a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--surface);box-shadow:var(--shadow);transition:color var(--t)}
+[data-theme="dark"] .iconbtn{box-shadow:var(--shadow)}
+.iconbtn:hover{color:var(--fg)}
+[data-theme="dark"] .sun,[data-theme="light"] .moon{display:none}
+
+/* ── Cabecera móvil ───────────────────────────────────── */
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4) 0}
+
+/* ── Barra inferior (móvil y tableta) ─────────────────── */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 -1px 0 var(--line)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:var(--r-sm);font-size:12px;font-weight:600;color:var(--muted)}
+.tabs a[aria-current="page"]{color:var(--accent)}
+.tabs a[aria-current="page"] svg.i{stroke-width:2.2}
+
+/* ── Componentes comunes ── */
+.card{background:var(--surface);border-radius:var(--r-lg);padding:var(--s4);box-shadow:var(--shadow);min-width:0}
+[data-theme="dark"] .card{box-shadow:var(--shadow)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+.eyebrow svg.i{width:16px;height:16px}
+.btn{min-height:48px;padding:0 var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{transform:translateY(-1px)}
+.chip{min-height:44px;padding:0 var(--s4);border-radius:999px;background:var(--surface-2);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;transition:background var(--t),color var(--t)}
+.chip:hover{background:var(--accent-soft);color:var(--accent)}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--cx,var(--accent))}
+.mono{flex:none;width:44px;height:44px;border-radius:13px;background:var(--cx);color:#fff;display:grid;place-items:center;font:700 16px var(--display)}
+.mono svg.i{width:24px;height:24px}
+[data-theme="dark"] .mono{color:#111}
+.go{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14.5px;color:var(--accent);margin-top:var(--s2)}
+.go svg.i{width:16px;height:16px}
+[style*="--c:"]{--cx:var(--c)}
+[data-theme="dark"] [style*="--c:"]{--cx:var(--cd)}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
