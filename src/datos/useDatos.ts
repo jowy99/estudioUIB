@@ -1,8 +1,7 @@
 // Carga los paquetes de contenido y los eventos guardados, y los ofrece a las pantallas.
-// Los paquetes incluidos en la web se validan y se copian en la base local la primera vez (o si cambian).
+// Los paquetes incluidos en la web se validan al compilar y se copian en la base local la primera vez (o si cambian).
 import { useEffect, useState } from 'preact/hooks';
 import type { Paquete } from '../contenido/esquema.ts';
-import { validarPaquete } from '../contenido/validar.ts';
 import { bd, guardarPaquete, paquetes as paquetesGuardados, todosLosEventos } from './db.ts';
 import type { Evento } from './eventos.ts';
 
@@ -13,11 +12,10 @@ const INCLUIDOS = [() => import('../../contenido/22123-ciencies-experimentals-1/
 
 async function cargar(): Promise<Datos> {
   for (const imp of INCLUIDOS) {
-    const crudo = (await imp()).default;
-    const r = validarPaquete(crudo);
-    if (!r.ok) { console.error('Paquete incluido no válido', r.errores.slice(0, 5)); continue; }
-    const guardado = await bd.paquetes.get(r.paquete.asignatura.id);
-    if (!guardado || JSON.stringify(guardado.paquete) !== JSON.stringify(r.paquete)) await guardarPaquete(r.paquete);
+    // Validado al compilar (pnpm validar, se ejecuta antes de vite build)
+    const paquete = (await imp()).default as unknown as Paquete;
+    const guardado = await bd.paquetes.get(paquete.asignatura.id);
+    if (!guardado || JSON.stringify(guardado.paquete) !== JSON.stringify(paquete)) await guardarPaquete(paquete);
   }
   return { paquetes: await paquetesGuardados(), eventos: await todosLosEventos() };
 }
