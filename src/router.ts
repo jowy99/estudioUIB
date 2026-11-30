@@ -11,7 +11,7 @@ export type Ruta =
 /** Analiza una cadena de ruta y devuelve el objeto Ruta correspondiente. */
 export function analizar(ruta: string): Ruta {
   // Eliminar barra final si existe (solo una).
-  const limpio = ruta.endsWith('/') ? ruta.slice(0, -1) : ruta;
+  const limpio = /^\/[^/].*\/$/.test(ruta) ? ruta.slice(0, -1) : ruta;
 
   // Inicio.
   if (limpio === '/') return { nombre: 'inicio' };
