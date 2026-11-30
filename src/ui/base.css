@@ -13,7 +13,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
   background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
 .top.scrolled{box-shadow:0 1px 0 var(--line)}
 .brand{display:flex;align-items:center;gap:var(--s2);font:700 21px/1 var(--display);letter-spacing:-.01em}
-.logo{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent)}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff}
 .logo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pill{margin:0 auto;display:flex;gap:2px;padding:4px;background:var(--surface);border-radius:999px;box-shadow:var(--shadow)}
 [data-theme="dark"] .pill{box-shadow:var(--shadow)}
