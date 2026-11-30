@@ -7,6 +7,7 @@ import { Inicio } from './pantallas/Inicio.tsx';
 import { Asignatura } from './pantallas/Asignatura.tsx';
 import { Teoria } from './pantallas/Teoria.tsx';
 import { Estudiar, Errores, Juegos, Proximamente } from './pantallas/Secciones.tsx';
+import { Buscar } from './pantallas/Buscar.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 
 function seccion(r: Ruta): Seccion | null {
@@ -28,6 +29,7 @@ export function App() {
           : ruta.nombre === 'inicio' ? <Inicio datos={datos} />
           : ruta.nombre === 'asignatura' ? <Asignatura key={ruta.id} datos={datos} id={ruta.id} />
           : ruta.nombre === 'teoria' ? <Teoria datos={datos} apartado={ruta.apartado} />
+          : ruta.nombre === 'buscar' ? <Buscar datos={datos} />
           : ruta.nombre === 'estudiar' ? <Estudiar datos={datos} />
           : ruta.nombre === 'errores' ? <Errores datos={datos} />
           : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
