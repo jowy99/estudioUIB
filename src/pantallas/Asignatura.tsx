@@ -62,8 +62,11 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
   const idsTodos = new Set(todos.map(a => a.id));
   const progreso = todos.length ? pct(todos.filter(a => leidos.has(a.id)).length / todos.length * 100) : 0;
   const dom = dominio(eventos, conceptosDe(p, idsTodos));
-  const tema = p.temas.find(t => t.id === temaId) ?? p.temas[0];
   const ultimo = ultimoApartado(eventos);
+  // Abierto: el que elija la persona; si no, el del último apartado leído; si no, el primero con apuntes
+  const temaDeUltimo = p.temas.find(t => t.subtemas.some(s => s.apartados.some(a => a.id === ultimo)));
+  const abierto = temaId === '' ? null : p.temas.find(t => t.id === temaId) ?? temaDeUltimo ?? p.temas.find(t => t.subtemas.length > 0) ?? null;
+  const tema = abierto ?? undefined;
 
   // Conceptos con más fallos que aciertos en esta asignatura
   const marcas = marcadorPorConcepto(eventos);
@@ -131,24 +134,38 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
             <button class="chip sel-toggle" aria-pressed={eligiendo} onClick={() => { setEligiendo(!eligiendo); setElegidos(new Set()); }}>
               <span>{eligiendo ? 'Cancelar' : 'Elegir varios'}</span></button>
           </div>
-          {p.temas.length > 1 && (
-            <nav class="tema-tabs" aria-label="Temas de la asignatura">
-              {p.temas.map(t => <a href="#" aria-current={t.id === tema?.id ? 'true' : undefined}
-                onClick={e => { e.preventDefault(); setTemaId(t.id); setElegidos(new Set()); }}><span class="n">{t.numero}</span>{t.titulo}</a>)}
-            </nav>
-          )}
-          {tema && (
-            <div class="tema-head">
-              <h3>{p.temas.length > 1 ? tema.titulo : `Tema ${tema.numero}. ${tema.titulo}`}</h3>
-              <label class="pick-all"><input type="checkbox" class="pick-topic"
-                checked={subs.length > 0 && subs.every(s => elegidos.has(s.id))}
-                indeterminate={subs.some(s => elegidos.has(s.id)) && !subs.every(s => elegidos.has(s.id))}
-                onChange={e => setElegidos(e.currentTarget.checked ? new Set(subs.map(s => s.id)) : new Set())} />Todo el tema</label>
-            </div>
-          )}
-          {subs.length
-            ? <ul class="tiles">{subs.map((s, i) => tesela(s, i))}</ul>
-            : <p class="card vacio-tema">Este tema todavía no tiene apuntes.</p>}
+          <ul class="temas">
+            {p.temas.map(t => {
+              const aps = t.subtemas.flatMap(s => s.apartados);
+              const v = aps.length ? pct(aps.filter(a => leidos.has(a.id)).length / aps.length * 100) : 0;
+              const esAbierto = t.id === tema?.id;
+              return (
+                <li class={`tema${esAbierto ? ' abierto' : ''}`} key={t.id}>
+                  <button type="button" class="tema-fila" aria-expanded={esAbierto} aria-controls={`tc-${t.id}`}
+                    onClick={() => { setTemaId(esAbierto ? '' : t.id); setElegidos(new Set()); }}>
+                    <span class="n">{t.numero}</span>
+                    <span class="tema-t"><b>{t.titulo}</b>
+                      {aps.length
+                        ? <span class="tema-prog"><span class="bar" aria-hidden="true"><i style={{ width: `${v}%` }} /></span>{v} %</span>
+                        : <small>Sin apuntes todavía</small>}
+                    </span>
+                    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  </button>
+                  {esAbierto && (
+                    <div class="tema-cuerpo" id={`tc-${t.id}`}>
+                      {subs.length > 0 && <label class="pick-all"><input type="checkbox" class="pick-topic"
+                        checked={subs.every(s => elegidos.has(s.id))}
+                        indeterminate={subs.some(s => elegidos.has(s.id)) && !subs.every(s => elegidos.has(s.id))}
+                        onChange={e => setElegidos(e.currentTarget.checked ? new Set(subs.map(s => s.id)) : new Set())} />Todo el tema</label>}
+                      {subs.length
+                        ? <ul class="tiles">{subs.map((s, i) => tesela(s, i))}</ul>
+                        : <p class="vacio-tema">Este tema todavía no tiene apuntes.</p>}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <aside class="side" aria-label="Resumen de la asignatura">
