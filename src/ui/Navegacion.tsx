@@ -110,12 +110,15 @@ export function BarraInferior({ actual }: { actual: Seccion | null }): JSX.Eleme
           key={seccion}
           href={href}
           onClick={alPulsarEnlace}
+          aria-label={texto}
+          title={texto}
           aria-current={actual === seccion ? 'page' : undefined}
         >
           <Icono id={icono} />
-          {texto}
+          <span class="sr">{texto}</span>
         </a>
       ))}
     </nav>
   );
 }
+
