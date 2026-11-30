@@ -10,6 +10,8 @@ body:has(.p-teoria.focus) .top,body:has(.p-teoria.focus) .mhead{display:none!imp
 body:has(.p-teoria.focus) main{padding-top:var(--s6)}
 @media (min-width:1000px){ .toast{bottom:32px} }
 
+.lectura{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}.lectura i{display:block;height:100%;background:var(--accent);transition:width .1s linear}
+
 @scope (.p-teoria) {
 /* ── Teoría interactiva ───────────────────────────────── */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:transparent}
@@ -172,4 +174,8 @@ dialog.sheet .toc{display:block}
   .reader > .toc{display:block;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}
 }
 .esquema{margin:var(--s4) 0;padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto}
+
+.retomar{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 var(--s4);border:0;border-radius:var(--r-md);background:var(--accent-soft);color:var(--fg);font:600 15px var(--font);cursor:pointer}
+.arriba{position:fixed;right:16px;bottom:96px;z-index:35;width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);font:700 20px var(--font);cursor:pointer}
+@media (min-width:1000px){.arriba{bottom:32px}}
 }

@@ -115,7 +115,14 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const sitio = localizar(datos.paquetes, apartado);
   const [sencillo, setSencillo] = useState(false);
   const [foco, setFoco] = useState(false);
-  const [tam, setTam] = useState(0);
+  const [tam, setTam] = useState(() => {
+    try { return Number(localStorage.getItem('tam-letra') ?? 0) || 0; } catch { return 0; }
+  });
+  const [avance, setAvance] = useState(0);
+  const [retomar, setRetomar] = useState<number | null>(null);
+  const [mostrarArriba, setMostrarArriba] = useState(false);
+  const artRef = useRef<HTMLElement>(null);
+  const reducedMotion = typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [aviso, setAviso] = useState('');
   const [glosa, setGlosa] = useState<{ c: Concepto; x: number; y: number } | null>(null);
   const fin = useRef<HTMLElement>(null);
@@ -132,7 +139,40 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     return () => io.disconnect();
   }, [apartado, !!sitio]);
 
-  useEffect(() => { scrollTo(0, 0); setGlosa(null); indice.current?.close(); }, [apartado]);
+  // Scroll: progreso, posición y volver arriba
+  useEffect(() => {
+    const r = artRef.current;
+    if (!r) return;
+    const handler = () => {
+      const rect = r.getBoundingClientRect();
+      const total = rect.height - innerHeight;
+      const av = total <= 0 ? 100 : Math.round(Math.min(Math.max(-rect.top / total * 100, 0), 100));
+      setAvance(p => p === av ? p : av);
+
+      const ahora = performance.now();
+      if (ahora - (handler._ultimo ?? 0) >= 500) {
+        handler._ultimo = ahora;
+        try { localStorage.setItem('pos-' + apartado, String(Math.round(scrollY))); } catch { /* noop */ }
+      }
+
+      if (retomar != null && Math.abs(scrollY - retomar) > 200) {
+        setRetomar(null);
+      }
+      setMostrarArriba(scrollY > 1200);
+    };
+    handler._ultimo = 0;
+    addEventListener('scroll', handler, { passive: true });
+    return () => removeEventListener('scroll', handler);
+  }, [apartado, retomar]);
+
+  useEffect(() => {
+    scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    setGlosa(null); indice.current?.close();
+    try {
+      const pos = Number(localStorage.getItem('pos-' + apartado));
+      setRetomar(pos > 400 ? pos : null);
+    } catch { setRetomar(null); }
+  }, [apartado, reducedMotion]);
   useEffect(() => { document.documentElement.style.setProperty('--read', TAMANOS[tam]!); }, [tam]);
   useEffect(() => () => document.documentElement.style.removeProperty('--read'), []);
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(''), 1800); return () => clearTimeout(t); }, [aviso]);
@@ -165,7 +205,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     .slice(0, 6).map(c => ({ id: c.id, frente: c.termino, dorso: `**${c.termino}:** ${c.definicion}` }));
   const n = s.apartados.findIndex(x => x.id === a.id) + 1;
   const estilo = { '--c': p.asignatura.color.claro, '--cd': p.asignatura.color.oscuro } as Record<string, string>;
-  const cambiarTam = () => { const n2 = (tam + 1) % TAMANOS.length; setTam(n2); setAviso(`Letra: ${NOMBRES_TAMANO[n2]}`); };
+  const cambiarTam = () => { const n2 = (tam + 1) % TAMANOS.length; setTam(n2); try { localStorage.setItem('tam-letra', String(n2)); } catch { /* noop */ } setAviso(`Letra: ${NOMBRES_TAMANO[n2]}`); };
   const etiqueta = (x: Apartado) => `${x.numero}. ${x.titulo}`;
 
   const toc = (
@@ -179,9 +219,10 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
 
   return (
     <div class={`p-teoria${foco ? ' focus' : ''}`} style={estilo}>
+      <div class="lectura" aria-hidden="true"><i style={{ width: `${avance}%` }} /></div>
       <div class="reader">
         {toc}
-        <article class={sencillo ? 'is-simple' : ''}>
+        <article ref={artRef} class={sencillo ? 'is-simple' : ''}>
           <div class="crumbs"><a href={`/asignatura/${p.asignatura.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{t.titulo}</a><span aria-hidden="true">·</span><span>{s.numero}. {s.titulo}</span></div>
           <h1>{etiqueta(a)}</h1>
           <div class="meta-row"><span>Apartado {n} de {s.apartados.length} · {Math.max(1, Math.round(palabras(a.bloques) / 200))} min</span><span class="src">{ORIGEN[a.origen]}</span></div>
@@ -190,6 +231,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
             <button class="tool" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
             <button class="tool" onClick={() => setFoco(true)}><Icono id="i-sun" />Concentración</button>
           </div>
+          {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
           <div class="prose">
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <p><Md md={i} glosario={glosario} /></p>)}
             <Bloques bloques={intermedia ? a.bloques.slice(0, mitad) : a.bloques} g={glosario} ds={p.diagramas} />
@@ -213,6 +255,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       )}
       <div class={`toast${aviso ? ' show' : ''}`} role="status" aria-live="polite">{aviso}</div>
       <button class="iconbtn exit-focus" aria-label="Salir del modo concentración" onClick={() => setFoco(false)}>✕</button>
+      {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
 
       <nav class="readbar" aria-label="Lectura">
         {antes ? <a class="prev" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{antes.numero}</a> : <span />}
