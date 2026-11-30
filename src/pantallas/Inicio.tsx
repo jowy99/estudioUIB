@@ -1,0 +1,162 @@
+// Pantalla de Inicio (diseño aprobado: prototipos/fase1/inicio-v2.html).
+import './inicio.css';
+import type { Paquete, Apartado } from '../contenido/esquema.ts';
+import { PLAN_3 } from '../contenido/plan.ts';
+import type { Datos } from '../datos/useDatos.ts';
+import { apartadosLeidos, dominio } from '../datos/eventos.ts';
+import { diasEstudiados, erroresPendientes, misiones, ultimoApartado } from '../estudio/resumen.ts';
+import { alPulsarEnlace } from '../router.ts';
+import { Icono } from '../ui/Iconos.tsx';
+
+const OBJETIVO_DIAS = 4;           // pendiente de la configuración de planificación
+const DESCANSO = [5, 6];           // sábado y domingo, pendiente de configuración
+const DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const DIAS_LARGOS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+function saludo(h: number) { return h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
+
+/** Busca un apartado y su contexto dentro de los paquetes. */
+function localizar(paquetes: Paquete[], id: string) {
+  for (const p of paquetes) for (const t of p.temas) for (const s of t.subtemas) {
+    const a = s.apartados.find(x => x.id === id);
+    if (a) return { p, t, s, a };
+  }
+  return null;
+}
+const apartadosDe = (p: Paquete): Apartado[] => p.temas.flatMap(t => t.subtemas.flatMap(s => s.apartados));
+const pct = (n: number) => Math.round(n);
+const color = (c: { claro: string; oscuro: string }) => ({ '--c': c.claro, '--cd': c.oscuro }) as Record<string, string>;
+
+function Medidor({ etiqueta, valor }: { etiqueta: string; valor: number }) {
+  return (
+    <span class="meter"><span>{etiqueta} <b>{valor} %</b></span>
+      <span class="bar" role="progressbar" aria-label={etiqueta} aria-valuenow={valor} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${valor}%` }} /></span>
+    </span>
+  );
+}
+
+export function Inicio({ datos }: { datos: Datos }) {
+  const { paquetes, eventos } = datos;
+  const ahora = new Date();
+  const hoy = (ahora.getDay() + 6) % 7;
+  const semana = diasEstudiados(eventos, ahora);
+  const hechos = semana.filter(Boolean).length;
+  const leidos = apartadosLeidos(eventos);
+  const errores = erroresPendientes(eventos);
+  const temasConErrores = new Set(errores.map(id => {
+    for (const p of paquetes) { const a = p.actividades.find(x => x.id === id); if (a) return localizar(paquetes, a.apartado)?.s.id; }
+    return undefined;
+  }).filter(Boolean)).size;
+  const m = misiones(eventos, ahora);
+
+  // Continuar: último apartado leído, o el primero del primer paquete
+  const ultimo = ultimoApartado(eventos);
+  const sitio = (ultimo && localizar(paquetes, ultimo)) || (paquetes[0] && localizar(paquetes, apartadosDe(paquetes[0])[0]?.id ?? ''));
+  const progresoSubtema = sitio ? pct(sitio.s.apartados.filter(a => leidos.has(a.id)).length / sitio.s.apartados.length * 100) : 0;
+
+  return (
+    <>
+      <div class="hello">
+        <h1>{saludo(ahora.getHours())}</h1>
+        <p>{ahora.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase())}</p>
+      </div>
+
+      <div class="grid">
+        <section class="card" id="semana" aria-labelledby="h-semana">
+          <h2 class="eyebrow" id="h-semana"><Icono id="i-cal" />Esta semana</h2>
+          <p class="big">{hechos} de {OBJETIVO_DIAS} <small>días</small></p>
+          <ol class="days" aria-label="Días de la semana">
+            {DIAS.map((d, i) => {
+              const clase = semana[i] ? 'done' : DESCANSO.includes(i) ? 'rest' : i === hoy ? 'today' : '';
+              const estado = semana[i] ? 'estudiado' : DESCANSO.includes(i) ? 'descanso' : i === hoy ? 'hoy, pendiente' : i < hoy ? 'sin estudiar' : 'pendiente';
+              return <li class={clase}><span aria-hidden="true">{d}</span><span class="sr">{DIAS_LARGOS[i]}, {estado}</span></li>;
+            })}
+          </ol>
+          <p class="note">1 protección disponible este mes</p>
+        </section>
+
+        <a class="card widget-link" id="errores" href="/errores" onClick={alPulsarEnlace}>
+          <span>
+            <span class="eyebrow"><Icono id="i-errors" />Repaso de errores</span>
+            {errores.length
+              ? <><span class="big" style={{ display: 'block' }}>{errores.length} <small>{errores.length === 1 ? 'pregunta' : 'preguntas'}</small></span>
+                  <span class="note" style={{ display: 'block' }}>en {temasConErrores} {temasConErrores === 1 ? 'tema' : 'temas'}</span></>
+              : <span class="note" style={{ display: 'block', marginTop: 8 }}>Sin errores pendientes. Los que tengas al jugar aparecerán aquí.</span>}
+          </span>
+          {errores.length > 0 && <span class="go">Repasarlas<Icono id="i-arrow" /></span>}
+        </a>
+
+        <section class="card" id="examen" aria-labelledby="h-examen">
+          <span class="exam-txt">
+            <h2 class="eyebrow" id="h-examen"><Icono id="i-flag" />Próximo examen</h2>
+            <span>Todavía no has añadido fechas de examen.</span>
+          </span>
+        </section>
+
+        {sitio && (
+          <section class="card" id="continuar" style={color(sitio.p.asignatura.color)} aria-labelledby="h-cont">
+            <p class="eyebrow">{ultimo ? 'Continuar donde lo dejaste' : 'Empieza por aquí'}</p>
+            <div class="cont-head">
+              <span class="mono" aria-hidden="true"><Icono id={PLAN_3.find(x => x.id === sitio.p.asignatura.id)?.icono ?? 's-ce'} /></span>
+              <div>
+                <h2 id="h-cont">{sitio.s.numero}. {sitio.s.titulo}</h2>
+                <p>{sitio.p.asignatura.nombreCorto} · {sitio.a.numero}. {sitio.a.titulo}</p>
+              </div>
+            </div>
+            <div class="prog">
+              <div class="bar" role="progressbar" aria-label="Progreso del subtema" aria-valuenow={progresoSubtema} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${progresoSubtema}%` }} /></div>
+              <span>{progresoSubtema} %</span>
+            </div>
+            <div class="actions">
+              <a class="btn primary" href={`/teoria/${sitio.a.id}`} onClick={alPulsarEnlace}>{ultimo ? 'Continuar el tema' : 'Empezar'}<Icono id="i-arrow" /></a>
+              <div class="quick" role="group" aria-label="Repaso rápido">
+                <span>o repaso rápido:</span>
+                {[5, 10, 15].map(n => <a class="chip" href={`/repaso/${n}`} onClick={alPulsarEnlace} aria-label={`Repaso de ${n} minutos`}>{n} min</a>)}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section class="card" id="misiones" aria-labelledby="h-mis">
+          <h2 id="h-mis">Misiones</h2>
+          <span class="tag">Hoy</span>
+          <ul class="missions">
+            <li class={m.respondidasHoy >= 20 ? 'done-m' : ''}><span>Responde 20 preguntas</span><span class="count">{m.respondidasHoy >= 20 ? 'Hecha ✓' : `${m.respondidasHoy}/20`}</span>
+              {m.respondidasHoy < 20 && <div class="bar" role="progressbar" aria-label="Responde 20 preguntas" aria-valuenow={m.respondidasHoy} aria-valuemin={0} aria-valuemax={20}><i style={{ width: `${m.respondidasHoy / 20 * 100}%` }} /></div>}</li>
+            <li class={m.leidoHoy ? 'done-m' : ''}><span>Lee un apartado nuevo</span><span class="count">{m.leidoHoy ? 'Hecha ✓' : '0/1'}</span></li>
+          </ul>
+          <span class="tag">Esta semana</span>
+          <ul class="missions">
+            <li class={m.asignaturasSemana >= 3 ? 'done-m' : ''}><span>Estudia 3 asignaturas distintas</span><span class="count">{Math.min(m.asignaturasSemana, 3)}/3</span>
+              <div class="bar" role="progressbar" aria-label="Estudia 3 asignaturas distintas" aria-valuenow={m.asignaturasSemana} aria-valuemin={0} aria-valuemax={3}><i style={{ width: `${Math.min(m.asignaturasSemana, 3) / 3 * 100}%` }} /></div></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="section-h">
+        <h2>Mis asignaturas</h2>
+        <p>3.º · 1.er semestre</p>
+      </div>
+      <div class="subjects">
+        {PLAN_3.filter(a => a.semestre === 1).map(a => {
+          const p = paquetes.find(x => x.asignatura.id === a.id);
+          if (!p) return (
+            <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
+              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
+              <span class="empty">Sin apuntes todavía <em>Añadir</em></span>
+            </a>
+          );
+          const aps = apartadosDe(p);
+          const prog = pct(aps.filter(x => leidos.has(x.id)).length / aps.length * 100);
+          const conceptos = [...new Set(p.actividades.flatMap(x => x.conceptos))];
+          return (
+            <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
+              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
+              <span class="meters"><Medidor etiqueta="Progreso" valor={prog} /><Medidor etiqueta="Dominio" valor={dominio(eventos, conceptos)} /></span>
+            </a>
+          );
+        })}
+      </div>
+    </>
+  );
+}

@@ -2,6 +2,9 @@
 import { Sprite } from './ui/Iconos.tsx';
 import { BarraSuperior, BarraInferior, CabeceraMovil, type Seccion } from './ui/Navegacion.tsx';
 import { useRuta, type Ruta } from './router.ts';
+import { useDatos } from './datos/useDatos.ts';
+import { Inicio } from './pantallas/Inicio.tsx';
+import { erroresPendientes } from './estudio/resumen.ts';
 
 function seccion(r: Ruta): Seccion | null {
   return r.nombre === 'inicio' ? 'inicio' : r.nombre === 'asignatura' || r.nombre === 'teoria' ? 'estudiar' : null;
@@ -9,14 +12,17 @@ function seccion(r: Ruta): Seccion | null {
 
 export function App() {
   const ruta = useRuta();
+  const datos = useDatos();
   return (
     <>
       <Sprite />
-      <BarraSuperior actual={seccion(ruta)} errores={14} />
+      <BarraSuperior actual={seccion(ruta)} errores={datos ? erroresPendientes(datos.eventos).length : 0} />
       <CabeceraMovil />
       <main>
-        <h1 style={{ font: '700 32px var(--display)' }}>{ruta.nombre === 'no-encontrada' ? 'Página no encontrada' : 'Brot'}</h1>
-        <p class="card" style={{ marginTop: 16 }}>Ruta: {JSON.stringify(ruta)}</p>
+        {!datos ? <p class="note" aria-live="polite">Cargando…</p>
+          : ruta.nombre === 'inicio' ? <Inicio datos={datos} />
+          : <><h1 style={{ font: '700 32px var(--display)' }}>{ruta.nombre === 'no-encontrada' ? 'Página no encontrada' : 'En construcción'}</h1>
+              <p class="card" style={{ marginTop: 16 }}>Ruta: {JSON.stringify(ruta)}</p></>}
       </main>
       <BarraInferior actual={seccion(ruta)} />
     </>
