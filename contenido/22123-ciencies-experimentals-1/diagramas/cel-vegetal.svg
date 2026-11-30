@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+  <g data-parte="paretv"><rect x="12" y="12" width="396" height="276" rx="20" fill="none" stroke="#7d9b3f" stroke-width="16"/></g>
+  <g data-parte="plasmodesmes" stroke="#fffdf6" stroke-width="5"><path d="M4 110 h18 M4 190 h18 M398 90 h18 M398 210 h18 M150 4 v18 M290 278 v18"/></g>
+  <g data-parte="citoplasma"><rect x="26" y="26" width="368" height="248" rx="12" fill="#e7f3cf"/></g>
+  <g data-parte="vacuolc"><path d="M70 70 C140 50 230 55 250 90 C270 130 260 210 220 230 C170 255 90 250 65 210 C45 170 45 90 70 70Z" fill="#c6e4f5" stroke="#4a92b8" stroke-width="3"/></g>
+  <g data-parte="nucli"><circle cx="320" cy="90" r="38" fill="#b9a3e3" stroke="#6d55a8" stroke-width="4"/></g>
+  <g data-parte="nucleol"><circle cx="330" cy="84" r="12" fill="#5e3f9e"/></g>
+  <g data-parte="cloroplast"><g transform="rotate(20 300 200)"><ellipse cx="300" cy="200" rx="32" ry="16" fill="#58a845" stroke="#2c6b22" stroke-width="3"/><path d="M280 194 v12 M290 192 v16 M300 191 v18 M310 192 v16 M320 194 v12" stroke="#1f4d18" stroke-width="3"/></g><g transform="rotate(-25 110 255)"><ellipse cx="110" cy="255" rx="28" ry="13" fill="#58a845" stroke="#2c6b22" stroke-width="3"/><path d="M95 250 v10 M104 248 v14 M113 248 v14 M122 250 v10" stroke="#1f4d18" stroke-width="3"/></g><g transform="rotate(10 365 245)"><ellipse cx="362" cy="245" rx="22" ry="11" fill="#58a845" stroke="#2c6b22" stroke-width="3"/></g><ellipse cx="60" cy="45" rx="22" ry="10" fill="#58a845" stroke="#2c6b22" stroke-width="3"/></g>
+  <g data-parte="mitocondri"><ellipse cx="200" cy="255" rx="24" ry="11" fill="#f08a6c" stroke="#b5482c" stroke-width="3"/><path d="M182 255 l6 -7 l6 14 l6 -14 l6 14 l6 -14 l6 7" fill="none" stroke="#b5482c" stroke-width="2"/><ellipse cx="370" cy="160" rx="11" ry="22" fill="#f08a6c" stroke="#b5482c" stroke-width="3"/></g>
+  <g data-parte="golgi" fill="none" stroke="#e08a2c" stroke-width="6" stroke-linecap="round"><path d="M285 140 q22 -16 44 0"/><path d="M281 152 q26 -18 52 0"/><path d="M285 164 q22 -16 44 0"/></g>
+  <g data-parte="rer" fill="none" stroke="#c9799b" stroke-width="5" stroke-linecap="round"><path d="M268 60 q-14 25 0 50"/><path d="M255 68 q-12 20 0 40"/><g fill="#7a3b56" stroke="none"><circle cx="262" cy="70" r="3"/><circle cx="262" cy="100" r="3"/><circle cx="249" cy="88" r="3"/></g></g>
+  <g data-parte="membrana"><rect x="26" y="26" width="368" height="248" rx="12" fill="none" stroke="#3f7f2c" stroke-width="4"/></g>
+  </svg>

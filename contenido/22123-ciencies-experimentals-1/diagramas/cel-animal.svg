@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+  <g data-parte="citoplasma"><path d="M70 60 C140 10 300 20 360 80 C410 130 400 220 340 260 C270 300 130 295 70 250 C20 210 15 110 70 60Z" fill="#fde3d6"/></g>
+  <g data-parte="citoesquelet" stroke="#e0a48a" stroke-width="2" fill="none"><path d="M60 150 L130 120 M330 70 L290 120 M350 230 L300 200 M110 250 L150 210 M380 150 L330 160"/></g>
+  <g data-parte="rer" fill="none" stroke="#c9799b" stroke-width="5" stroke-linecap="round"><path d="M262 100 q10 15 0 30 q-10 15 0 30 q10 15 0 30"/><path d="M280 95 q10 18 0 36 q-10 18 0 36 q10 18 0 36"/><g fill="#7a3b56" stroke="none"><circle cx="270" cy="108" r="3"/><circle cx="270" cy="140" r="3"/><circle cx="270" cy="172" r="3"/><circle cx="288" cy="115" r="3"/><circle cx="288" cy="150" r="3"/><circle cx="288" cy="190" r="3"/></g></g>
+  <g data-parte="rel" fill="none" stroke="#d7a64f" stroke-width="7" stroke-linecap="round"><path d="M100 200 q20 -12 40 0 t40 0"/><path d="M105 222 q20 -12 40 0 t40 0"/></g>
+  <g data-parte="nucli"><circle cx="200" cy="140" r="55" fill="#b9a3e3" stroke="#6d55a8" stroke-width="4"/></g>
+  <g data-parte="nucleol"><circle cx="212" cy="132" r="17" fill="#5e3f9e"/></g>
+  <g data-parte="golgi" fill="none" stroke="#e08a2c" stroke-width="6" stroke-linecap="round"><path d="M300 225 q25 -20 50 0"/><path d="M296 238 q29 -22 58 0"/><path d="M300 251 q25 -20 50 0"/><circle cx="360" cy="220" r="4" fill="#e08a2c" stroke="none"/></g>
+  <g data-parte="mitocondri"><ellipse cx="120" cy="100" rx="34" ry="17" fill="#f08a6c" stroke="#b5482c" stroke-width="3"/><path d="M95 100 l8 -9 l8 18 l8 -18 l8 18 l8 -18 l8 18 l8 -9" fill="none" stroke="#b5482c" stroke-width="2"/><ellipse cx="250" cy="250" rx="28" ry="14" transform="rotate(-15 250 250)" fill="#f08a6c" stroke="#b5482c" stroke-width="3"/><path d="M230 255 l7 -8 l7 15 l7 -15 l7 15 l7 -15 l5 7" transform="rotate(-15 250 250)" fill="none" stroke="#b5482c" stroke-width="2"/></g>
+  <g data-parte="lisosoma"><circle cx="330" cy="130" r="11" fill="#8fcf7a" stroke="#3f7f2c" stroke-width="2"/><circle cx="160" cy="255" r="9" fill="#8fcf7a" stroke="#3f7f2c" stroke-width="2"/></g>
+  <g data-parte="vacuol"><circle cx="90" cy="160" r="14" fill="#bfe3f5" stroke="#4a92b8" stroke-width="2"/><circle cx="345" cy="175" r="10" fill="#bfe3f5" stroke="#4a92b8" stroke-width="2"/></g>
+  <g data-parte="ribosomes" fill="#5a3d2e"><circle cx="160" cy="70" r="3"/><circle cx="175" cy="60" r="3"/><circle cx="310" cy="95" r="3"/><circle cx="85" cy="125" r="3"/><circle cx="215" cy="215" r="3"/><circle cx="230" cy="225" r="3"/><circle cx="370" cy="110" r="3"/><circle cx="140" cy="160" r="3"/></g>
+  <g data-parte="membrana"><path d="M70 60 C140 10 300 20 360 80 C410 130 400 220 340 260 C270 300 130 295 70 250 C20 210 15 110 70 60Z" fill="none" stroke="#d0674a" stroke-width="7"/></g>
+  </svg>

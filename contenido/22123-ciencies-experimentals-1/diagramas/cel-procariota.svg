@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+  <g data-parte="flagel"><path d="M352 150 q15 -25 30 0 t30 0" fill="none" stroke="#8a6d4a" stroke-width="5" stroke-linecap="round"/><path d="M352 150 q15 -25 30 0 t30 0" fill="none" stroke="transparent" stroke-width="18"/></g>
+  <g data-parte="pili" stroke="#8a6d4a" stroke-width="3" stroke-linecap="round"><path d="M110 78 l-8 -20 M160 68 l-3 -20 M220 66 l2 -20 M280 70 l6 -20 M120 222 l-8 20 M190 234 l0 20 M260 232 l6 20"/><path d="M110 78 l-8 -20 M160 68 l-3 -20 M220 66 l2 -20 M280 70 l6 -20 M120 222 l-8 20 M190 234 l0 20 M260 232 l6 20" stroke="transparent" stroke-width="14"/></g>
+  <g data-parte="capsula"><rect x="40" y="66" width="320" height="168" rx="84" fill="#f3e6b8" fill-opacity=".75" stroke="#c9a94a" stroke-width="3" stroke-dasharray="6 5"/></g>
+  <g data-parte="paretb"><rect x="56" y="80" width="288" height="140" rx="70" fill="#d9b8e8" stroke="#8d5aa8" stroke-width="3"/></g>
+  <g data-parte="citoplasma"><rect x="68" y="92" width="264" height="116" rx="58" fill="#f6eefb"/></g>
+  <g data-parte="membrana"><rect x="68" y="92" width="264" height="116" rx="58" fill="none" stroke="#c0674a" stroke-width="5"/></g>
+  <g data-parte="nucleoide"><path d="M150 150 c10 -40 60 -30 50 0 s-50 30 -20 25 s60 -50 80 -15 s-40 35 -60 10 s-40 -30 -50 -20z" fill="none" stroke="#5e3f9e" stroke-width="4"/><path d="M150 150 c10 -40 60 -30 50 0 s-50 30 -20 25 s60 -50 80 -15 s-40 35 -60 10 s-40 -30 -50 -20z" fill="none" stroke="transparent" stroke-width="16"/></g>
+  <g data-parte="plasmidi" fill="none" stroke="#2f8a7a" stroke-width="4"><circle cx="110" cy="130" r="10"/><circle cx="290" cy="180" r="8"/></g>
+  <g data-parte="ribosomes" fill="#5a3d2e"><circle cx="105" cy="170" r="4"/><circle cx="125" cy="185" r="4"/><circle cx="270" cy="115" r="4"/><circle cx="300" cy="135" r="4"/><circle cx="240" cy="190" r="4"/><circle cx="140" cy="112" r="4"/></g>
+  </svg>

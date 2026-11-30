@@ -41,7 +41,9 @@ const Imagen = z.object({ tipo: z.literal('imagen'), src: z.string().min(1), alt
 
 // Esquema de texto con forma (flechas, líneas): se muestra tal cual, en monoespaciada
 const Esquema = z.object({ tipo: z.literal('esquema'), texto: z.string().min(1) });
-export const Bloque = z.discriminatedUnion('tipo', [Texto, Idea, ErrorFrecuente, Aula, Tabla, Desplegable, Contraste, Lista, Imagen, Esquema]);
+// Dibujo interactivo: referencia a un diagrama del paquete
+const BloqueDiagrama = z.object({ tipo: z.literal('diagrama'), diagrama: id });
+export const Bloque = z.discriminatedUnion('tipo', [Texto, Idea, ErrorFrecuente, Aula, Tabla, Desplegable, Contraste, Lista, Imagen, Esquema, BloqueDiagrama]);
 
 // ── Estructura académica ─────────────────────────────────
 /** `esencial`: frases clave del apartado (formato «Lo esencial» y repaso rápido antes del examen). */
@@ -103,6 +105,13 @@ export const Asignatura = z.object({
   icono: z.string().min(1),
 });
 
+// Diagrama interactivo: un SVG propio (contenido/<asignatura>/diagramas/<archivo>) cuyas partes son
+// grupos <g data-parte="id">. x, y: dónde va la etiqueta, en unidades del viewBox.
+export const Diagrama = z.object({
+  id, titulo: z.string().min(1), archivo: z.string().regex(/^[a-z0-9-]+\.svg$/),
+  partes: z.array(z.object({ id, nombre: z.string().min(1), info: md, x: z.number(), y: z.number() })).min(2),
+});
+
 export const Paquete = z.object({
   formato: z.literal(VERSION_FORMATO),
   generado: z.object({ por: z.string().min(1), fecha: z.iso.date(), fuentes: z.array(z.string()).default([]) }),
@@ -110,6 +119,7 @@ export const Paquete = z.object({
   temas: z.array(Tema),
   conceptos: z.array(Concepto).default([]),
   actividades: z.array(Actividad).default([]),
+  diagramas: z.array(Diagrama).default([]),
 });
 
 export type Paquete = z.infer<typeof Paquete>;
@@ -118,4 +128,5 @@ export type Actividad = z.infer<typeof Actividad>;
 export type Concepto = z.infer<typeof Concepto>;
 export type Tema = z.infer<typeof Tema>;
 export type Apartado = z.infer<typeof Apartado>;
+export type Diagrama = z.infer<typeof Diagrama>;
 export type Subtema = z.infer<typeof Subtema>;

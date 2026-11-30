@@ -47,12 +47,18 @@ const usados = new Set(actividades.flatMap((a: { conceptos: string[] }) => a.con
 const conceptos = [...t4.conceptos];
 for (const c of viejo.conceptos) if (usados.has(c.id) && !conceptos.some(x => x.id === c.id)) { const { apartado: _, ...resto } = c; conceptos.push(resto); }
 
+// Diagramas (de scripts/migrar-celulas.ts) y dónde se muestran
+const diagramas = JSON.parse(readFileSync('contenido/22123-ciencies-experimentals-1/diagramas-celulas.json', 'utf8'));
+const DONDE: Record<string, string[]> = { 't4-1-1': ['cel-procariota', 'cel-animal', 'cel-vegetal'], 't4-2-1': ['cel-procariota'], 't4-5-1': ['cel-vegetal'] };
+for (const s of t4.tema.subtemas) for (const a of s.apartados) for (const d of DONDE[a.id] ?? []) a.bloques.push({ tipo: 'diagrama', diagrama: d });
+
 const paquete = {
   ...viejo,
   generado: { por: 'importación del T4 + actividades de 5Regnes recolocadas', fecha: new Date().toISOString().slice(0, 10), fuentes: [FUENTE] },
   temas: [{ ...t4.tema, subtemas: t4.tema.subtemas.map(s => ({ ...s, apartados: s.apartados.map(a => ({ ...a, origen: 'original', estado: 'aprobado' })) })) }],
   conceptos,
   actividades,
+  diagramas,
 };
 writeFileSync(DESTINO, JSON.stringify(paquete, null, 2) + '\n');
 console.log(`T4: ${apartados.length} apartados, ${conceptos.length} conceptos; actividades ${aprobadas}/${actividades.length} recolocadas, ${actividades.length - aprobadas} en borrador`);

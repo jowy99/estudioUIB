@@ -44,6 +44,13 @@ export function validarPaquete(datos: unknown): Resultado {
     if (a.conceptos.length === 0) avisos.push({ ruta: `actividades.${ai}`, mensaje: 'sin conceptos vinculados: no contará para el dominio' });
   });
 
+  // Diagramas: ids únicos y bloques que apuntan a uno existente
+  const diagramas = new Set<string>();
+  p.diagramas.forEach((d, di) => { registrar(d.id, `diagramas.${di}`); diagramas.add(d.id); });
+  p.temas.forEach((t, ti) => t.subtemas.forEach((s, si) => s.apartados.forEach((a, ai) => a.bloques.forEach((b, bi) => {
+    if (b.tipo === 'diagrama' && !diagramas.has(b.diagrama)) errores.push({ ruta: `temas.${ti}.subtemas.${si}.apartados.${ai}.bloques.${bi}`, mensaje: `diagrama «${b.diagrama}» inexistente` });
+  }))));
+
   // Enlaces de glosario dentro del texto: [[id-concepto|texto]]
   const revisarEnlaces = (texto: string, ruta: string) => {
     for (const m of texto.matchAll(ENLACE)) if (!conceptos.has(m[1]!)) errores.push({ ruta, mensaje: `enlace a concepto «${m[1]}» inexistente` });
