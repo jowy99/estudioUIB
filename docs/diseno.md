@@ -13,22 +13,23 @@ El estudio va en primer plano y lo urgente se lee de un vistazo. No es infantil.
 ## Tokens (claro / oscuro)
 | Token | Claro | Oscuro |
 |---|---|---|
-| `--bg` | #f2f2f6 | #0c0c11 |
-| `--surface` | #ffffff | #17171f |
-| `--surface-2` | #ebebf1 | #22222c |
-| `--fg` | #1d1e29 | #ececf3 |
-| `--muted` | #5f6175 | #a1a3b4 |
-| `--line` | #dcdce4 | #2c2c37 |
-| `--accent` | #5763b6 | #9aa6f2 |
-| `--accent-soft` | #e6e9fb | #262b4d |
-| `--on-accent` | #ffffff | #0c0c11 |
-| `--ok` | #2f7a3a | #7cc487 |
-| `--tint` | 10 % | 15 % |
+| `--bg` | #f2f2f6 | #111219 (con un halo suave del acento arriba) |
+| `--surface` | #ffffff | #1c1d26 |
+| `--surface-2` | #ebebf1 | #282a36 |
+| `--fg` | #1d1e29 | #eeeef5 |
+| `--muted` | #5f6175 | #a9abbd |
+| `--line` | #dcdce4 | #323444 |
+| `--accent` | #5763b6 | #a4aef7 |
+| `--accent-soft` | #e6e9fb | #2c3160 |
+| `--on-accent` | #ffffff | #111219 |
+| `--ok` | #2f7a3a | #86cc90 |
+| `--tint` | 10 % | 18 % |
 
 - **Color de asignatura**: `--c` (claro) y `--cd` (oscuro); `--cx` es el activo. El fondo teñido es `color-mix(in srgb, var(--cx) var(--tint), var(--surface))`. Para cumplir 4,5:1, cada color nuevo debe comprobarse sobre blanco, sobre su tinte y sobre `--surface` en oscuro.
 - **Radios**: 22 px en tarjetas, 14 px en piezas medianas, 10 px en pequeñas y 999 px en botones y chips.
 - **Espaciado**: 4, 8, 12, 16, 24, 32 y 48 px.
-- **Sombra**: solo en claro (`0 1px 2px` + `0 8px 24px`, muy suave); en oscuro, un borde interior de 1 px con `--line`.
+- **Sombra**: en claro, `0 1px 2px` + `0 8px 24px`, muy suave. En oscuro, luz superior de 1 px, un borde blanco al 4 % y una sombra negra al 35 %. Las tarjetas de color usan un degradado diagonal del 24 % al 7 % del color de la asignatura.
+- **Decoración de temas**: dibujo lineal representativo del tema en la esquina superior derecha (104 px, opacidad del 11-26 %), que gira un poco al pasar el ratón.
 - **Letra**: Outfit 700 para títulos y cifras grandes; Figtree 400, 600 y 700 para el texto. Tamaño base de 16 px y nada por debajo de 12 px.
 - **Movimiento**: 160 ms `cubic-bezier(.2,.7,.3,1)`. Las tarjetas suben 2 px al pasar el ratón. Con `prefers-reduced-motion`, sin transiciones.
 
