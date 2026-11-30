@@ -4,6 +4,8 @@ import { BarraSuperior, BarraInferior, CabeceraMovil, type Seccion } from './ui/
 import { useRuta, type Ruta } from './router.ts';
 import { useDatos } from './datos/useDatos.ts';
 import { Inicio } from './pantallas/Inicio.tsx';
+import { Asignatura } from './pantallas/Asignatura.tsx';
+import { Teoria } from './pantallas/Teoria.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 
 function seccion(r: Ruta): Seccion | null {
@@ -21,6 +23,8 @@ export function App() {
       <main>
         {!datos ? <p class="note" aria-live="polite">Cargando…</p>
           : ruta.nombre === 'inicio' ? <Inicio datos={datos} />
+          : ruta.nombre === 'asignatura' ? <Asignatura key={ruta.id} datos={datos} id={ruta.id} />
+          : ruta.nombre === 'teoria' ? <Teoria datos={datos} apartado={ruta.apartado} />
           : <><h1 style={{ font: '700 32px var(--display)' }}>{ruta.nombre === 'no-encontrada' ? 'Página no encontrada' : 'En construcción'}</h1>
               <p class="card" style={{ marginTop: 16 }}>Ruta: {JSON.stringify(ruta)}</p></>}
       </main>

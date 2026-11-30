@@ -17,7 +17,7 @@ async function cargar(): Promise<Datos> {
     const r = validarPaquete(crudo);
     if (!r.ok) { console.error('Paquete incluido no válido', r.errores.slice(0, 5)); continue; }
     const guardado = await bd.paquetes.get(r.paquete.asignatura.id);
-    if (!guardado || guardado.paquete.generado.fecha !== r.paquete.generado.fecha) await guardarPaquete(r.paquete);
+    if (!guardado || JSON.stringify(guardado.paquete) !== JSON.stringify(r.paquete)) await guardarPaquete(r.paquete);
   }
   return { paquetes: await paquetesGuardados(), eventos: await todosLosEventos() };
 }

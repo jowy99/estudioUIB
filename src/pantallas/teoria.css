@@ -147,9 +147,9 @@ dialog.sheet .toc{display:block}
 .sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s2)}
 
 /* Concentración */
-.focus .toc,.focus .tools,.focus .crumbs{display:none!important}
+:scope.focus .toc,:scope.focus .tools,:scope.focus .crumbs{display:none!important}
 .exit-focus{display:none;position:fixed;top:12px;right:12px;z-index:30}
-.focus .exit-focus{display:inline-flex}
+:scope.focus .exit-focus{display:inline-flex}
 
 @media (max-width:639px){
   .vs{grid-template-columns:1fr}
@@ -171,4 +171,5 @@ dialog.sheet .toc{display:block}
   .reader{grid-template-columns:250px minmax(0,1fr)}
   .reader > .toc{display:block;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}
 }
+.esquema{margin:var(--s4) 0;padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto}
 }
