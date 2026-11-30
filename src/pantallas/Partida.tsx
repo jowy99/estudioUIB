@@ -33,6 +33,8 @@ export function Partida({ datos }: { datos: Datos }): preact.JSX.Element {
     const errores = erroresPendientes(datos.eventos);
     let acts = actividades(datos.paquetes, temas ? { temas } : {});
     if (q.get('solo') === 'errores') acts = acts.filter(a => errores.includes(a.id));
+    const concepto = q.get('concepto');
+    if (concepto) acts = acts.filter(a => a.conceptos.includes(concepto));
     const n = reloj ? 200 : Number(q.get('n') ?? 10) || 10;
     return partida(acts, reloj ? 'vf' : tipo === 'vf' ? 'vf' : 'test', n, q.get('errores') ? errores : []);
   });
@@ -51,7 +53,12 @@ export function Partida({ datos }: { datos: Datos }): preact.JSX.Element {
     const t = setInterval(() => setQuedan(s => { if (s <= 1) { clearInterval(t); setAcabada(true); return 0; } return s - 1; }), 1000);
     return () => clearInterval(t);
   }, [reloj, acabada]);
-  useEffect(() => { if (acabada) recargarDatos(); }, [acabada]);
+  // Al acabar, se guarda la partida (para récords y «Últimas partidas») y se recargan los datos
+  useEffect(() => {
+    if (!acabada) return;
+    const temas = q.get('temas')?.split(',').filter(Boolean);
+    void registrar('sesion', { juego: tipo, aciertos: resultados.filter(Boolean).length, total: resultados.length, ...(temas ? { temas } : {}) }).then(recargarDatos);
+  }, [acabada]);
 
   const responder = (r: unknown) => {
     if (!actual || elegida !== null || acabada) return;
