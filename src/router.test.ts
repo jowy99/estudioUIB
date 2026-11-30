@@ -12,6 +12,17 @@ describe('analizar', () => {
     ['//', { nombre: 'no-encontrada' as const }],
     ['/teoria/a/b', { nombre: 'no-encontrada' as const }],
     ['/x', { nombre: 'no-encontrada' as const }],
+    ['/estudiar', { nombre: 'estudiar' as const }],
+    ['/juegos', { nombre: 'juegos' as const }],
+    ['/juegos/', { nombre: 'juegos' as const }],
+    ['/examenes', { nombre: 'examenes' as const }],
+    ['/errores', { nombre: 'errores' as const }],
+    ['/apuntes', { nombre: 'apuntes' as const }],
+    ['/repaso/10', { nombre: 'repaso' as const, minutos: 10 }],
+    ['/repaso/7', { nombre: 'no-encontrada' as const }],
+    ['/repaso/abc', { nombre: 'no-encontrada' as const }],
+    ['/repaso/5', { nombre: 'repaso' as const, minutos: 5 }],
+    ['/repaso/15', { nombre: 'repaso' as const, minutos: 15 }],
   ])('analizar("%s") → %j', (entrada: string, esperado: Ruta) => {
     expect(analizar(entrada)).toEqual(esperado);
   });

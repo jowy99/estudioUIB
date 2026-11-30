@@ -6,6 +6,12 @@ export type Ruta =
   | { nombre: 'inicio' }
   | { nombre: 'asignatura'; id: string }
   | { nombre: 'teoria'; apartado: string }
+  | { nombre: 'estudiar' }
+  | { nombre: 'juegos' }
+  | { nombre: 'examenes' }
+  | { nombre: 'errores' }
+  | { nombre: 'apuntes' }
+  | { nombre: 'repaso'; minutos: number }
   | { nombre: 'no-encontrada' };
 
 /** Analiza una cadena de ruta y devuelve el objeto Ruta correspondiente. */
@@ -23,6 +29,22 @@ export function analizar(ruta: string): Ruta {
   // /teoria/<apartado>.
   const mTeoria = limpio.match(/^\/teoria\/([a-z0-9-]+)$/);
   if (mTeoria) return { nombre: 'teoria', apartado: mTeoria[1]! };
+
+  // Rutas simples.
+  if (limpio === '/estudiar') return { nombre: 'estudiar' };
+  if (limpio === '/juegos') return { nombre: 'juegos' };
+  if (limpio === '/examenes') return { nombre: 'examenes' };
+  if (limpio === '/errores') return { nombre: 'errores' };
+  if (limpio === '/apuntes') return { nombre: 'apuntes' };
+
+  // /repaso/<minutos> — solo 5, 10 o 15.
+  const mRepaso = limpio.match(/^\/repaso\/(\d+)$/);
+  if (mRepaso) {
+    const minutos = Number(mRepaso[1]!);
+    if (minutos === 5 || minutos === 10 || minutos === 15) {
+      return { nombre: 'repaso', minutos };
+    }
+  }
 
   // Cualquier otra cosa.
   return { nombre: 'no-encontrada' };
