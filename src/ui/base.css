@@ -21,7 +21,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .pill a svg.i{width:18px;height:18px}
 .pill a:hover{color:var(--fg);background:var(--surface-2)}
 .pill a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
-.badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#c2571b;color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
 .iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--surface);box-shadow:var(--shadow);transition:color var(--t)}
 [data-theme="dark"] .iconbtn{box-shadow:var(--shadow)}
 .iconbtn:hover{color:var(--fg)}
@@ -43,6 +43,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tabs a svg.i{width:24px;height:24px}
 .tabs a[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .tabs a[aria-current="page"] svg.i{stroke-width:2.2}
+.tabs a{position:relative}
+.tabs .badge{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;font-size:11px;background:#c2571b;color:#fff}
 
 @media (prefers-reduced-transparency:reduce){.tabs{background:var(--surface)}}
 

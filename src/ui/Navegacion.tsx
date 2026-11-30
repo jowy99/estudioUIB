@@ -67,7 +67,7 @@ export function BarraSuperior({ actual, errores }: { actual: Seccion | null; err
         Brot
       </a>
       <nav class="pill" aria-label="Principal">
-        {APARTADOS.map(({ seccion, texto, href, icono }) => (
+        {APARTADOS.filter(({ seccion }) => seccion !== 'errores').map(({ seccion, texto, href, icono }) => (
           <a
             href={href}
             onClick={alPulsarEnlace}
@@ -75,8 +75,8 @@ export function BarraSuperior({ actual, errores }: { actual: Seccion | null; err
           >
             <Icono id={icono} />
             {texto}
-            {seccion === 'errores' && errores > 0
-              ? <span class="badge" aria-label={`${errores} pendientes`}>{errores}</span>
+            {seccion === 'inicio' && errores > 0
+              ? <span class="badge" aria-label={`${errores} ${errores === 1 ? "error pendiente" : "errores pendientes"}`}>{errores}</span>
               : null}
           </a>
         ))}
@@ -101,8 +101,8 @@ export function CabeceraMovil(): JSX.Element {
   );
 }
 
-/** Barra inferior de navegación (sin «Errores»). */
-export function BarraInferior({ actual }: { actual: Seccion | null }): JSX.Element {
+/** Barra inferior de navegación (sin Errores). */
+export function BarraInferior({ actual, errores }: { actual: Seccion | null; errores: number }): JSX.Element {
   return (
     <nav class="tabs" aria-label="Principal">
       {APARTADOS.filter(({ seccion }) => seccion !== 'errores').map(({ seccion, texto, href, icono }) => (
@@ -110,11 +110,12 @@ export function BarraInferior({ actual }: { actual: Seccion | null }): JSX.Eleme
           key={seccion}
           href={href}
           onClick={alPulsarEnlace}
-          aria-label={texto}
+          aria-label={seccion === 'inicio' && errores > 0 ? `${texto}, ${errores} ${errores === 1 ? "error pendiente" : "errores pendientes"}` : texto}
           title={texto}
           aria-current={actual === seccion ? 'page' : undefined}
         >
           <Icono id={icono} />
+          {seccion === 'inicio' && errores > 0 ? <span class="badge" aria-hidden="true">{errores}</span> : null}
           <span class="sr">{texto}</span>
         </a>
       ))}
