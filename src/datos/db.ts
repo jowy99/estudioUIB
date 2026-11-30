@@ -65,7 +65,6 @@ export async function ajuste<T>(
 ): Promise<T> {
   const existente = await b.ajustes.get(clave);
   if (existente) return existente.valor as T;
-  await b.ajustes.put({ clave, valor: porDefecto });
   return porDefecto;
 }
 
