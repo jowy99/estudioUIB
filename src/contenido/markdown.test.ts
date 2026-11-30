@@ -1,0 +1,62 @@
+import { describe, it, expect } from 'vitest';
+import { trocear } from './markdown.ts';
+
+describe('trocear', () => {
+  it('texto plano', () => {
+    expect(trocear('hola')).toEqual([{ texto: 'hola' }]);
+  });
+
+  it('negrita simple', () => {
+    expect(trocear('a **b** c')).toEqual([
+      { texto: 'a ' },
+      { texto: 'b', negrita: true },
+      { texto: ' c' },
+    ]);
+  });
+
+  it('cursiva múltiple', () => {
+    expect(trocear('*Bacillus* i *Clostridium*')).toEqual([
+      { texto: 'Bacillus', cursiva: true },
+      { texto: ' i ' },
+      { texto: 'Clostridium', cursiva: true },
+    ]);
+  });
+
+  it('cursiva dentro de negrita', () => {
+    expect(trocear('**a *b* c**')).toEqual([
+      { texto: 'a ', negrita: true },
+      { texto: 'b', negrita: true, cursiva: true },
+      { texto: ' c', negrita: true },
+    ]);
+  });
+
+  it('enlace con barra', () => {
+    expect(trocear('La [[peptidoglica|paret]] és')).toEqual([
+      { texto: 'La ' },
+      { texto: 'paret', concepto: 'peptidoglica' },
+      { texto: ' és' },
+    ]);
+  });
+
+  it('enlace dentro de negrita', () => {
+    expect(trocear('**[[adn]]**')).toEqual([
+      { texto: 'adn', negrita: true, concepto: 'adn' },
+    ]);
+  });
+
+  it('asterisco suelto', () => {
+    expect(trocear('2 * 3 = 6')).toEqual([{ texto: '2 * 3 = 6' }]);
+  });
+
+  it('negrita sin cerrar', () => {
+    expect(trocear('**sin cerrar')).toEqual([{ texto: '**sin cerrar' }]);
+  });
+
+  it('cadena vacía', () => {
+    expect(trocear('')).toEqual([]);
+  });
+
+  it('etiquetas HTML literales', () => {
+    expect(trocear('<b>x</b>')).toEqual([{ texto: '<b>x</b>' }]);
+  });
+});
