@@ -1,4 +1,5 @@
 // Armazón de la app: iconos, navegación y pantalla según la ruta.
+import { Component } from 'preact';
 import { Sprite } from './ui/Iconos.tsx';
 import { Estado } from './ui/Estado.tsx';
 import { BarraSuperior, BarraInferior, CabeceraMovil, type Seccion } from './ui/Navegacion.tsx';
@@ -14,6 +15,16 @@ import { Apuntes } from './pantallas/Apuntes.tsx';
 import { Buscar } from './pantallas/Buscar.tsx';
 import { Examenes } from './pantallas/Examenes.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
+
+class Barrera extends Component<{ children: preact.ComponentChildren }, { fallo: boolean }> {
+  state = { fallo: false };
+  componentDidCatch(e: unknown) { console.error(e); this.setState({ fallo: true }); }
+  render() {
+    return this.state.fallo
+      ? <Estado tipo="error" titulo="Algo se ha torcido" texto="Esta pantalla ha fallado. Tu progreso está a salvo." acciones={[{ texto: 'Recargar', onClick: () => location.reload(), principal: true }, { texto: 'Ir al inicio', href: '/' }]} />
+      : this.props.children;
+  }
+}
 
 function seccion(r: Ruta): Seccion | null {
   if (r.nombre === 'asignatura' || r.nombre === 'teoria' || r.nombre === 'estudiar') return 'estudiar';
@@ -31,21 +42,23 @@ export function App() {
       <BarraSuperior actual={seccion(ruta)} errores={datos ? erroresPendientes(datos.eventos).length : 0} />
       <CabeceraMovil />
       <main>
-        {!datos ? <p class="note" aria-live="polite">Cargando…</p>
-          : ruta.nombre === 'inicio' ? <Inicio datos={datos} />
-          : ruta.nombre === 'asignatura' ? <Asignatura key={ruta.id} datos={datos} id={ruta.id} />
-          : ruta.nombre === 'teoria' ? <Teoria datos={datos} apartado={ruta.apartado} />
-          : ruta.nombre === 'buscar' ? <Buscar datos={datos} />
-          : ruta.nombre === 'estudiar' ? <Estudiar datos={datos} />
-          : ruta.nombre === 'errores' ? <Errores datos={datos} />
-          : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
-          : ruta.nombre === 'juego' ? <JuegoInicio datos={datos} tipo={ruta.tipo} />
-          : ruta.nombre === 'jugar' ? <Partida key={location.search} datos={datos} />
-          : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
-          : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
-          : ruta.nombre === 'repaso' ? <Proximamente titulo={`Repaso de ${ruta.minutos} minutos`} texto="Un repaso corto con lo que más te conviene repasar hoy. Llegará con el sistema de repaso espaciado." />
-          : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
-              acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />}
+        <Barrera key={location.pathname}>
+          {!datos ? <p class="note" aria-live="polite">Cargando…</p>
+            : ruta.nombre === 'inicio' ? <Inicio datos={datos} />
+            : ruta.nombre === 'asignatura' ? <Asignatura key={ruta.id} datos={datos} id={ruta.id} />
+            : ruta.nombre === 'teoria' ? <Teoria datos={datos} apartado={ruta.apartado} />
+            : ruta.nombre === 'buscar' ? <Buscar datos={datos} />
+            : ruta.nombre === 'estudiar' ? <Estudiar datos={datos} />
+            : ruta.nombre === 'errores' ? <Errores datos={datos} />
+            : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
+            : ruta.nombre === 'juego' ? <JuegoInicio datos={datos} tipo={ruta.tipo} />
+            : ruta.nombre === 'jugar' ? <Partida key={location.search} datos={datos} />
+            : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
+            : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
+            : ruta.nombre === 'repaso' ? <Proximamente titulo={`Repaso de ${ruta.minutos} minutos`} texto="Un repaso corto con lo que más te conviene repasar hoy. Llegará con el sistema de repaso espaciado." />
+            : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
+                acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />}
+        </Barrera>
       </main>
       <BarraInferior actual={seccion(ruta)} errores={datos ? erroresPendientes(datos.eventos).length : 0} />
     </>

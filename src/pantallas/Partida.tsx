@@ -10,6 +10,7 @@ import { actividades, corregir, partida, type Pregunta } from '../estudio/juego.
 import { erroresPendientes } from '../estudio/resumen.ts';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
+import { Estado } from '../ui/Estado.tsx';
 
 const SEGUNDOS = 60;
 const COLOR: Record<string, [string, string]> = { test: ['#5b63c7', '#a9b3ff'], vf: ['#c2571b', '#ffb48f'], contrarreloj: ['#8e3d8a', '#e3a6df'] };
@@ -89,11 +90,7 @@ export function Partida({ datos }: { datos: Datos }): preact.JSX.Element {
   const estilo = { '--c': c, '--cd': cd } as Record<string, string>;
 
   if (!preguntas.length) return (
-    <div class="p-juego" style={estilo}><div class="card" style={{ padding: 'var(--s5)' }}>
-      <h1 class="qtext">No hay preguntas para esta partida</h1>
-      <p>Prueba con otros temas o con todo el contenido.</p>
-      <a class="btn primary" href={`/juegos/${tipo}`} onClick={alPulsarEnlace}>Volver</a>
-    </div></div>
+    <Estado tipo="vacio" titulo="No hay preguntas para esta partida" texto="Prueba con otros temas o juega con todo el contenido." acciones={[{ texto: 'Volver', href: `/juegos/${tipo}`, principal: true }]} />
   );
 
   if (acabada) {

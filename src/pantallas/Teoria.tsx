@@ -11,6 +11,7 @@ import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
+import { Estado } from '../ui/Estado.tsx';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
 type Abrir = (id: string, el: HTMLElement) => void;
@@ -184,7 +185,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     return () => { removeEventListener('keydown', k); removeEventListener('click', c); };
   }, [glosa, foco]);
 
-  if (!sitio) return <><h1 style={{ font: '700 32px var(--display)' }}>Apartado no encontrado</h1><a class="btn" href="/" onClick={alPulsarEnlace}>Volver al inicio</a></>;
+  if (!sitio) return <Estado tipo="404" titulo="Este apartado no existe" texto="Puede que haya cambiado de sitio al actualizar los apuntes." acciones={[{ texto: 'Ver asignaturas', href: '/estudiar', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />;
   const { p, t, s, a, antes, despues } = sitio;
 
   const glosario: Abrir = (id, el) => {

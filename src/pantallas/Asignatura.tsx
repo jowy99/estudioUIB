@@ -1,4 +1,5 @@
 // Pantalla de una asignatura (diseño aprobado: prototipos/fase1/asignatura.html).
+import { alPulsarEnlace } from '../router.ts';
 import './asignatura.css';
 import { useState } from 'preact/hooks';
 import type { Paquete, Subtema } from '../contenido/esquema.ts';
@@ -6,8 +7,8 @@ import { PLAN_3 } from '../contenido/plan.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { apartadosLeidos, dominio, marcadorPorConcepto } from '../datos/eventos.ts';
 import { ultimoApartado } from '../estudio/resumen.ts';
-import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
+import { Estado } from '../ui/Estado.tsx';
 
 const pct = (n: number) => Math.round(n);
 const conceptosDe = (p: Paquete, apartados: Set<string>) =>
@@ -35,8 +36,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
   const [eligiendo, setEligiendo] = useState(false);
   const [elegidos, setElegidos] = useState<Set<string>>(new Set());
 
-  if (!plan && !p) return <><h1 style={{ font: '700 32px var(--display)' }}>Asignatura no encontrada</h1>
-    <a class="btn" href="/" onClick={alPulsarEnlace}>Volver al inicio</a></>;
+  if (!plan && !p) return <Estado tipo="404" titulo="Esta asignatura no existe" texto="Puede que el enlace sea antiguo. Tus asignaturas están en Estudiar." acciones={[{ texto: 'Ver asignaturas', href: '/estudiar', principal: true }]} />;
 
   const color = p?.asignatura.color ?? plan!.color;
   const nombre = p?.asignatura.nombre ?? plan!.nombre;

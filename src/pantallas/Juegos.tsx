@@ -8,6 +8,7 @@ import { erroresPendientes, ultimoApartado } from '../estudio/resumen.ts';
 import { paraRepasar, partidas, progresoJuego, record, semana } from '../estudio/actividad.ts';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
+import { Estado } from '../ui/Estado.tsx';
 
 /* ── Catálogo de juegos ───────────────────────────────────── */
 
@@ -167,10 +168,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
 
     if (juegos.length === 0) {
       return (
-        <div class="p-juegos" style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
-          <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
-          <p>Este juego no tiene preguntas todavía.</p>
-        </div>
+        <Estado tipo="vacio" titulo="Aún no hay preguntas" texto="Este juego no tiene preguntas para estos apuntes. Prueba con otro juego." acciones={[{ texto: 'Ver juegos', href: '/juegos', principal: true }]} />
       );
     }
 
@@ -198,10 +196,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
   const juego = JUEGOS.find(j => j.id === tipo);
   if (!juego) {
     return (
-      <div class="p-juegos">
-        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
-        <p>Este juego no tiene preguntas todavía.</p>
-      </div>
+      <Estado tipo="vacio" titulo="Aún no hay preguntas" texto="Este juego no tiene preguntas para estos apuntes. Prueba con otro juego." acciones={[{ texto: 'Ver juegos', href: '/juegos', principal: true }]} />
     );
   }
 
@@ -209,10 +204,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
   const n = disponibles(paquetes)[juego.usa];
   if (n === 0) {
     return (
-      <div class="p-juegos" style={{ '--c': juego.c, '--t': juego.t }}>
-        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
-        <p>Este juego no tiene preguntas todavía.</p>
-      </div>
+      <Estado tipo="vacio" titulo="Aún no hay preguntas" texto="Este juego no tiene preguntas para estos apuntes. Prueba con otro juego." acciones={[{ texto: 'Ver juegos', href: '/juegos', principal: true }]} />
     );
   }
 
@@ -233,10 +225,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
   }
   if (!temaActual) {
     return (
-      <div class="p-juegos" style={{ '--c': juego.c, '--t': juego.t }}>
-        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
-        <p>Este juego no tiene preguntas todavía.</p>
-      </div>
+      <Estado tipo="vacio" titulo="Aún no hay preguntas" texto="Este juego no tiene preguntas para estos apuntes. Prueba con otro juego." acciones={[{ texto: 'Ver juegos', href: '/juegos', principal: true }]} />
     );
   }
 

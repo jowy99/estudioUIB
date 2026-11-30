@@ -1,11 +1,12 @@
 // Pantallas de secciones: Estudiar, Errores, Juegos y Próximamente.
+import { alPulsarEnlace } from '../router.ts';
 import './secciones.css';
 import type { Paquete, Actividad } from '../contenido/esquema.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
-import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
+import { Estado } from '../ui/Estado.tsx';
 
 const color = (c: { claro: string; oscuro: string }) => ({ '--c': c.claro, '--cd': c.oscuro }) as Record<string, string>;
 
@@ -96,10 +97,6 @@ export function Errores({ datos }: { datos: Datos }): preact.JSX.Element {
 
 export function Proximamente({ titulo, texto }: { titulo: string; texto: string }): preact.JSX.Element {
   return (
-    <div class="p-secciones">
-      <h1 class="sec-h1">{titulo}</h1>
-      <p class="sec-sub">{texto}</p>
-      <a class="btn" href="/" onClick={alPulsarEnlace}>Volver al inicio</a>
-    </div>
+    <Estado tipo="pronto" titulo={titulo} texto={texto} acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }]} />
   );
 }
