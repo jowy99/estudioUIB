@@ -1,0 +1,30 @@
+[
+  { "id": "flor", "titulo": "La flor de les angiospermes", "archivo": "flor.svg", "partes": [
+    { "id": "pedicel", "nombre": "Pedicel", "info": "Petit eix que uneix la flor amb la tija o amb la inflorescència. Sosté les peces florals.", "x": 248, "y": 272 },
+    { "id": "sepals", "nombre": "Sèpals (calze)", "info": "Peces que formen el **calze**. Solen protegir la flor quan encara és un botó floral.", "x": 112, "y": 236 },
+    { "id": "petals", "nombre": "Pètals (corol·la)", "info": "Peces que formen la **corol·la**. Sovint tenen colors o olors que atrauen pol·linitzadors.", "x": 330, "y": 150 },
+    { "id": "filament", "nombre": "Filament", "info": "Part de l'**estam** (òrgan masculí) que sosté l'antera.", "x": 262, "y": 176 },
+    { "id": "antera", "nombre": "Antera", "info": "Part de l'**estam** on es formen els **grans de pol·len**.", "x": 300, "y": 96 },
+    { "id": "estigma", "nombre": "Estigma", "info": "Part del **pistil** (òrgan femení): superfície que rep el pol·len.", "x": 210, "y": 70 },
+    { "id": "estil", "nombre": "Estil", "info": "Uneix l'estigma amb l'ovari; per dins hi pot créixer el tub pol·línic.", "x": 210, "y": 130 },
+    { "id": "ovari", "nombre": "Ovari", "info": "Part del **pistil** que conté els òvuls. Després de la fecundació es transforma habitualment en el **fruit**.", "x": 156, "y": 176 },
+    { "id": "ovuls", "nombre": "Òvuls", "info": "Contenen el gametòfit femení; després de la fecundació es transformen habitualment en **llavors**.", "x": 210, "y": 202 }
+  ]},
+  { "id": "saba", "titulo": "Xilema, floema i fotosíntesi", "archivo": "saba.svg", "partes": [
+    { "id": "arrels", "nombre": "Arrels", "info": "Absorbeixen **aigua i sals minerals** del sòl.", "x": 120, "y": 248 },
+    { "id": "xilema", "nombre": "Xilema", "info": "Transporta la **saba bruta** (aigua i sals minerals) de les arrels cap a les fulles.", "x": 150, "y": 170 },
+    { "id": "fulla", "nombre": "Fulla", "info": "Hi té lloc la **fotosíntesi**: amb llum, CO₂ i aigua es forma matèria orgànica i s'allibera O₂.", "x": 270, "y": 112 },
+    { "id": "floema", "nombre": "Floema", "info": "Transporta la **saba elaborada** (sucres) des de les fulles fins als òrgans que la necessiten.", "x": 262, "y": 176 },
+    { "id": "llum", "nombre": "Llum", "info": "Energia que les plantes capten per fer la fotosíntesi.", "x": 368, "y": 100 },
+    { "id": "co2", "nombre": "CO₂ de l'aire", "info": "Entra per les fulles i aporta el **carboni** de la matèria orgànica.", "x": 72, "y": 92 },
+    { "id": "sol-terra", "nombre": "Sòl", "info": "D'on les arrels obtenen l'aigua i les sals minerals.", "x": 340, "y": 256 }
+  ]},
+  { "id": "bolet", "titulo": "Un fong que forma bolet", "archivo": "bolet.svg", "partes": [
+    { "id": "barret", "nombre": "Barret", "info": "Part superior del **bolet**, l'estructura reproductora visible de molts basidiomicets.", "x": 210, "y": 82 },
+    { "id": "lamines", "nombre": "Làmines", "info": "Sota el barret. Hi ha els **basidis**, les cèl·lules que produeixen les espores sexuals (basidiòspores).", "x": 340, "y": 140 },
+    { "id": "espores", "nombre": "Espores", "info": "Serveixen per **reproduir-se i dispersar-se**. Una cèl·lula pot produir-ne moltes.", "x": 90, "y": 160 },
+    { "id": "peu", "nombre": "Peu", "info": "Sosté el barret i l'aixeca per dispersar millor les espores.", "x": 210, "y": 180 },
+    { "id": "miceli", "nombre": "Miceli", "info": "Conjunt d'**hifes** (filaments) que creix dins el substrat i n'absorbeix els nutrients. Pot viure molt més temps que el bolet.", "x": 300, "y": 240 },
+    { "id": "substrat", "nombre": "Substrat", "info": "Sòl, fusta o matèria orgànica on el fong fa la **digestió extracel·lular** i absorbeix els nutrients.", "x": 60, "y": 230 }
+  ]}
+]

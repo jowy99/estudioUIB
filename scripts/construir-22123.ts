@@ -47,9 +47,29 @@ const usados = new Set(actividades.flatMap((a: { conceptos: string[] }) => a.con
 const conceptos = [...t4.conceptos];
 for (const c of viejo.conceptos) if (usados.has(c.id) && !conceptos.some(x => x.id === c.id)) { const { apartado: _, ...resto } = c; conceptos.push(resto); }
 
+// Términos enlazados: la primera vez que sale un término del vocabulario del T4 en cada apartado
+const escapar = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const terminos = t4.conceptos.map(c => ({ id: c.id, re: new RegExp(`(?<![\\p{L}·\\[|])(${escapar(c.termino)})(?![\\p{L}·\\]])`, 'iu') }));
+let enlaces = 0;
+for (const s of t4.tema.subtemas) for (const a of s.apartados) {
+  const usados = new Set<string>();
+  const enlazar = (md: string) => {
+    for (const t of terminos) {
+      if (usados.has(t.id)) continue;
+      const nuevo = md.replace(t.re, `[[${t.id}|$1]]`);
+      if (nuevo !== md) { usados.add(t.id); enlaces++; md = nuevo; }
+    }
+    return md;
+  };
+  for (const b of a.bloques as Record<string, unknown>[]) {
+    if ((b.tipo === 'texto' || b.tipo === 'idea') && typeof b.md === 'string') b.md = enlazar(b.md);
+    if (b.tipo === 'lista') b.items = (b.items as string[]).map(enlazar);
+  }
+}
+
 // Diagramas (de scripts/migrar-celulas.ts) y dónde se muestran
-const diagramas = JSON.parse(readFileSync('contenido/22123-ciencies-experimentals-1/diagramas-celulas.json', 'utf8'));
-const DONDE: Record<string, string[]> = { 't4-1-1': ['cel-procariota', 'cel-animal', 'cel-vegetal'], 't4-2-1': ['cel-procariota'], 't4-5-1': ['cel-vegetal'] };
+const diagramas = ['diagramas-celulas.json', 'diagramas-t4.json'].flatMap(f => JSON.parse(readFileSync(`contenido/22123-ciencies-experimentals-1/${f}`, 'utf8')));
+const DONDE: Record<string, string[]> = { 't4-1-1': ['cel-procariota', 'cel-animal', 'cel-vegetal'], 't4-2-1': ['cel-procariota'], 't4-5-1': ['cel-vegetal'], 't4-4-1': ['bolet'], 't4-4-7': ['bolet'], 't4-5-8': ['saba'], 't4-5-9': ['flor'] };
 for (const s of t4.tema.subtemas) for (const a of s.apartados) for (const d of DONDE[a.id] ?? []) a.bloques.push({ tipo: 'diagrama', diagrama: d });
 
 const paquete = {
@@ -61,4 +81,4 @@ const paquete = {
   diagramas,
 };
 writeFileSync(DESTINO, JSON.stringify(paquete, null, 2) + '\n');
-console.log(`T4: ${apartados.length} apartados, ${conceptos.length} conceptos; actividades ${aprobadas}/${actividades.length} recolocadas, ${actividades.length - aprobadas} en borrador`);
+console.log(`T4: ${apartados.length} apartados, ${enlaces} términos enlazados, ${conceptos.length} conceptos; actividades ${aprobadas}/${actividades.length} recolocadas, ${actividades.length - aprobadas} en borrador`);

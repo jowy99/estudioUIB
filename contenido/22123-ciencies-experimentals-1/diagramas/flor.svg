@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+  <g data-parte="petals" fill="#f6a8c8" stroke="#c4527f" stroke-width="3" stroke-linejoin="round">
+    <path d="M200 222 C130 214 70 140 96 62 C150 70 190 140 204 210Z"/>
+    <path d="M220 222 C290 214 350 140 324 62 C270 70 230 140 216 210Z"/>
+    <path d="M196 220 C150 180 140 110 170 48 C190 90 200 150 206 208Z" fill="#f9bdd6"/>
+    <path d="M224 220 C270 180 280 110 250 48 C230 90 220 150 214 208Z" fill="#f9bdd6"/>
+  </g>
+  <g data-parte="sepals" fill="#7fbf5a" stroke="#3f7f2c" stroke-width="3" stroke-linejoin="round">
+    <path d="M204 226 C170 238 128 236 104 214 C140 204 178 210 206 220Z"/>
+    <path d="M216 226 C250 238 292 236 316 214 C280 204 242 210 214 220Z"/>
+  </g>
+  <g data-parte="pedicel"><path d="M203 230 C204 260 200 280 196 300 H224 C220 280 216 260 217 230Z" fill="#6aa84f" stroke="#3f7f2c" stroke-width="3"/></g>
+  <g data-parte="filament" fill="none" stroke="#e0b440" stroke-width="4" stroke-linecap="round">
+    <path d="M196 214 C176 180 160 150 150 118"/><path d="M224 214 C244 180 260 150 270 118"/>
+    <path d="M200 212 C190 184 182 160 178 136"/><path d="M220 212 C230 184 238 160 242 136"/>
+  </g>
+  <g data-parte="antera" fill="#f2a417" stroke="#a8670b" stroke-width="2.5">
+    <ellipse cx="148" cy="108" rx="9" ry="14" transform="rotate(-25 148 108)"/><ellipse cx="272" cy="108" rx="9" ry="14" transform="rotate(25 272 108)"/>
+    <ellipse cx="176" cy="126" rx="8" ry="12" transform="rotate(-12 176 126)"/><ellipse cx="244" cy="126" rx="8" ry="12" transform="rotate(12 244 126)"/>
+    <g stroke="none" fill="#f2a417"><circle cx="132" cy="92" r="3"/><circle cx="126" cy="104" r="2.5"/><circle cx="288" cy="92" r="3"/><circle cx="294" cy="104" r="2.5"/></g>
+  </g>
+  <g data-parte="ovari"><path d="M210 226 C176 226 172 196 186 178 C194 168 202 166 205 160 H215 C218 166 226 168 234 178 C248 196 244 226 210 226Z" fill="#a9d97c" stroke="#4f8a2c" stroke-width="3"/></g>
+  <g data-parte="ovuls" fill="#fff6d8" stroke="#b08a2c" stroke-width="2"><ellipse cx="200" cy="192" rx="6" ry="8"/><ellipse cx="220" cy="192" rx="6" ry="8"/><ellipse cx="200" cy="211" rx="6" ry="8"/><ellipse cx="220" cy="211" rx="6" ry="8"/></g>
+  <g data-parte="estil"><path d="M205 162 V96 H215 V162Z" fill="#c3e39b" stroke="#4f8a2c" stroke-width="3"/></g>
+  <g data-parte="estigma"><path d="M192 94 C192 80 228 80 228 94 C222 100 198 100 192 94Z" fill="#8bc34a" stroke="#4f8a2c" stroke-width="3"/></g>
+</svg>

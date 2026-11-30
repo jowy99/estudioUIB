@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+  <g data-parte="substrat"><path d="M0 212 C90 200 180 222 260 208 C330 196 380 206 420 202 V300 H0Z" fill="#c9a77c"/><g fill="#a8845a"><circle cx="60" cy="250" r="4"/><circle cx="330" cy="270" r="5"/><circle cx="380" cy="235" r="3"/><circle cx="120" cy="285" r="3"/></g></g>
+  <g data-parte="miceli" fill="none" stroke="#fbf3e2" stroke-width="3" stroke-linecap="round">
+    <path d="M205 228 C180 245 140 240 110 262 M110 262 C90 272 70 268 40 285 M150 248 C150 265 135 280 120 296 M215 230 C240 250 280 244 310 262 M310 262 C330 272 360 270 390 288 M270 250 C275 268 290 282 300 298 M210 232 C212 255 205 275 210 298 M125 255 C105 245 85 250 70 240 M330 268 C345 255 365 255 380 248"/>
+  </g>
+  <g data-parte="peu"><path d="M190 214 C192 180 194 150 192 128 H228 C226 150 228 180 230 214 C220 222 200 222 190 214Z" fill="#f4ead6" stroke="#9c7b4e" stroke-width="3"/></g>
+  <g data-parte="lamines" fill="#e8c9a0" stroke="#9c7b4e" stroke-width="2"><path d="M96 124 C140 140 280 140 324 124 C300 112 120 112 96 124Z"/><path d="M118 126 L150 134 M140 128 L168 136 M162 129 L186 137 M258 129 L234 137 M280 128 L252 136 M302 126 L270 134" fill="none"/></g>
+  <g data-parte="barret"><path d="M90 124 C92 64 150 30 210 30 C270 30 328 64 330 124 C290 112 130 112 90 124Z" fill="#c0573a" stroke="#7d2f1c" stroke-width="3"/><g fill="#f3dcc8"><ellipse cx="160" cy="70" rx="12" ry="8"/><ellipse cx="230" cy="52" rx="10" ry="7"/><ellipse cx="275" cy="88" rx="11" ry="7"/><ellipse cx="128" cy="100" rx="8" ry="5"/></g></g>
+  <g data-parte="espores" fill="#6b4a2b"><circle cx="150" cy="150" r="3"/><circle cx="138" cy="166" r="2.5"/><circle cx="162" cy="172" r="2.5"/><circle cx="268" cy="152" r="3"/><circle cx="282" cy="168" r="2.5"/><circle cx="258" cy="176" r="2.5"/><circle cx="150" cy="162" r="14" fill="transparent"/><circle cx="270" cy="164" r="14" fill="transparent"/></g>
+</svg>

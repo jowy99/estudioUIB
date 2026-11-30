@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300">
+  <g data-parte="llum"><circle cx="368" cy="46" r="22" fill="#ffd34d" stroke="#d9a400" stroke-width="3"/><path d="M368 12 v-8 M368 88 v-8 M334 46 h-8 M410 46 h-8 M344 22 l-6 -6 M392 70 l6 6 M392 22 l6 -6 M344 70 l-6 6" stroke="#d9a400" stroke-width="3" stroke-linecap="round"/></g>
+  <g data-parte="sol-terra"><rect x="0" y="210" width="420" height="90" fill="#d7b98e"/></g>
+  <g data-parte="arrels" fill="none" stroke="#8a6440" stroke-width="5" stroke-linecap="round"><path d="M200 212 C196 240 180 262 150 280 M200 230 C214 250 236 262 262 286 M198 246 C196 266 200 282 196 298 M172 266 C160 270 140 268 124 262 M232 260 C248 256 262 246 276 246"/></g>
+  <g data-parte="fulla" fill="#6fbf4a" stroke="#2f7a22" stroke-width="3"><path d="M200 120 C170 100 120 100 92 124 C120 146 170 146 200 126Z"/><path d="M204 86 C232 62 282 60 312 80 C286 106 236 108 204 92Z"/><path d="M200 120 L104 124 M204 90 L300 80" fill="none" stroke-width="2"/></g>
+  <g data-parte="xilema"><path d="M193 212 V70" stroke="#3d8fd6" stroke-width="8" stroke-linecap="round"/><path d="M181 80 L193 62 L205 80" fill="none" stroke="#3d8fd6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M193 212 V70" stroke="transparent" stroke-width="18"/></g>
+  <g data-parte="floema"><path d="M211 70 V212" stroke="#e8892c" stroke-width="8" stroke-linecap="round"/><path d="M199 200 L211 218 L223 200" fill="none" stroke="#e8892c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M211 70 V212" stroke="transparent" stroke-width="18"/></g>
+  <g data-parte="co2" font-family="system-ui,sans-serif" font-weight="700" fill="#4b5563"><text x="58" y="66" font-size="20">CO₂</text><path d="M84 74 C100 88 110 98 124 108" fill="none" stroke="#4b5563" stroke-width="3" stroke-dasharray="5 5"/></g>
+</svg>
