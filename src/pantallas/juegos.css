@@ -6,9 +6,24 @@
 .jg-banner-t{flex:1;display:grid;gap:4px}.jg-banner-t b{font:800 19px/1.2 var(--display)}.jg-banner-t small{opacity:.9}
 .jg-eb{font:700 11.5px var(--font);letter-spacing:.06em;opacity:.85}
 .jg-banner-ir{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:#5b63c7}
+.jg-dos{display:grid;gap:var(--s4)}
+@media (min-width:1000px){.jg-dos{grid-template-columns:minmax(0,2fr) minmax(280px,1fr);align-items:start}}
+.jg-izq{display:grid;gap:var(--s3);align-content:start}
+.jg-izq .jg-banner{margin-bottom:0}
 .jg-rejilla{display:grid;gap:var(--s3);grid-template-columns:1fr 1fr}
-@media (min-width:760px){.jg-rejilla{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1180px){.jg-rejilla{grid-template-columns:repeat(4,1fr)}}
+.jg-der{display:grid;gap:var(--s3);align-content:start}
+.jg-bloque{display:grid;gap:10px;padding:var(--s4)}
+.jg-bloque .jg-eb{color:var(--muted);font:700 12px var(--font);letter-spacing:.06em}
+.jg-cifras{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.jg-cifras b{display:block;font:800 24px var(--display)}.jg-cifras small{color:var(--muted);font-size:12.5px}
+.jg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.jg-chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:#fde7da;color:#9a3d12;font-weight:600;font-size:14px;text-decoration:none}
+.jg-vacio{color:var(--muted);font-size:14px;line-height:1.45}
+.jg-ult{list-style:none;margin:0;padding:0;display:grid}
+.jg-ult li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.jg-ult li:last-child{border-bottom:0}
+.jg-barra{display:block;height:6px;border-radius:6px;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.jg-barra i{display:block;height:100%;border-radius:6px;background:var(--c)}
 .jg-tarjeta{position:relative;overflow:hidden;display:grid;gap:10px;align-content:start;min-height:168px;padding:var(--s4);border-radius:var(--r-lg);background:var(--t);color:var(--fg);text-decoration:none;transition:transform .15s,box-shadow .15s}
 .jg-tarjeta:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 20%,transparent)}
 .jg-tarjeta:focus-visible{outline:3px solid var(--c);outline-offset:2px}
@@ -53,3 +68,4 @@
 [data-theme="dark"] .p-juegos .jg-tarjeta{background:color-mix(in srgb,var(--c) 22%,#20242c)}
 [data-theme="dark"] .p-juegos .jg-errores{background:#3a2418;color:#ffb48f}
 [data-theme="dark"] .p-juegos .jg-jugar{color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .p-juegos .jg-chip{background:#3a2418;color:#ffb48f}

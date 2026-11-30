@@ -5,6 +5,7 @@ import type { Datos } from '../datos/useDatos.ts';
 import type { Paquete, Diagrama } from '../contenido/esquema.ts';
 import { disponibles } from '../estudio/juego.ts';
 import { erroresPendientes, ultimoApartado } from '../estudio/resumen.ts';
+import { paraRepasar, partidas, progresoJuego, record, semana } from '../estudio/actividad.ts';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 
@@ -44,6 +45,12 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
   if (!temaActual && primerTema) temaActual = primerTema;
 
   const errores = erroresPendientes(datos.eventos).length;
+  const s = semana(datos.eventos, new Date());
+  const rep = paraRepasar(datos.paquetes, datos.eventos);
+  const ult = partidas(datos.eventos).slice(0, 4);
+  const NOMBRE: Record<string, string> = { test: 'Test', vf: 'Verdadero o falso', contrarreloj: 'Contrarreloj' };
+  const { frase: fraseCrono, ...resto } = JUEGOS.find(j => j.id === 'contrarreloj') ?? {};
+  const rec = resto ? record(datos.eventos, 'contrarreloj') : null;
 
   return (
     <div class="p-juegos">
@@ -52,69 +59,93 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
         <p class="jg-sub">Aprende jugando con lo que estudias</p>
       </header>
 
-      <button class="jg-banner" onClick={() => navegar(`/jugar?tipo=test&temas=${temaActual?.id ?? primerTema?.id}&n=10&errores=1`)}>
-        <span class="jg-banner-t">
-          <span class="jg-eb">PARTIDA RÁPIDA</span>
-          <b>10 preguntas de lo que estás estudiando</b>
-          <small>{errores ? `Con tus ${errores} errores primero` : 'Test mezclado del tema actual'}</small>
-        </span>
-        <span class="jg-banner-ir"><Icono id="i-arrow" /></span>
-      </button>
-
-      <div class="jg-rejilla">
-        {JUEGOS.map(({ id, nombre, frase, icono, c, t, usa }) => {
-          const n = disp[usa];
-          if (n === 0) return null;
-          return (
-            <a class="jg-tarjeta" href={`/juegos/${id}`} onClick={alPulsarEnlace} style={{ '--c': c, '--t': t }}>
-              <svg class="jg-fondo" aria-hidden="true"><use href={`#${icono}`} /></svg>
-              <span class="jg-mono"><Icono id={icono} /></span>
-              <span class="jg-tt">
-                <b>{nombre}</b>
-                <small>{frase}</small>
-              </span>
-              <span class="jg-pie">
-                <span class="jg-n">{n} preguntas</span>
-                <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
-              </span>
-            </a>
-          );
-        })}
-
-        {/* Encuentra la parte */}
-        {(() => {
-          const numDiagramas = paquetes.reduce((sum, p) => sum + p.diagramas.length, 0);
-          if (numDiagramas === 0) return null;
-          return (
-            <a class="jg-tarjeta" href="/juegos/parte" onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
-              <svg class="jg-fondo" aria-hidden="true"><use href="#g-parte" /></svg>
-              <span class="jg-mono"><Icono id="g-parte" /></span>
-              <span class="jg-tt">
-                <b>Encuentra la parte</b>
-                <small>Toca la parte del dibujo</small>
-              </span>
-              <span class="jg-pie">
-                <span class="jg-n">{numDiagramas} {numDiagramas === 1 ? 'dibujo' : 'dibujos'}</span>
-                <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
-              </span>
-            </a>
-          );
-        })()}
-
-        {errores > 0 && (
-          <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': '#c2571b', '--t': '#fbe9df' }}>
-            <svg class="jg-fondo" aria-hidden="true"><use href="#i-errors" /></svg>
-            <span class="jg-mono"><Icono id="i-errors" /></span>
-            <span class="jg-tt">
-              <b>Repasa tus errores</b>
-              <small>Las preguntas que fallaste</small>
+      <div class="jg-dos">
+        <div class="jg-izq">
+          <button class="jg-banner" onClick={() => navegar(`/jugar?tipo=test&temas=${temaActual?.id ?? primerTema?.id}&n=10&errores=1`)}>
+            <span class="jg-banner-t">
+              <span class="jg-eb">PARTIDA RÁPIDA</span>
+              <b>10 preguntas de lo que estás estudiando</b>
+              <small>{errores ? (errores === 1 ? "Con tu error primero" : `Con tus ${errores} errores primero`) : 'Test mezclado del tema actual'}</small>
             </span>
-            <span class="jg-pie">
-              <span class="jg-n">{errores} pendientes</span>
-              <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
-            </span>
-          </a>
-        )}
+            <span class="jg-banner-ir"><Icono id="i-arrow" /></span>
+          </button>
+
+          <div class="jg-rejilla">
+            {JUEGOS.map(({ id, nombre, frase, icono, c, t, usa }) => {
+              const n = disp[usa];
+              if (n === 0) return null;
+              const prog = progresoJuego(datos.eventos, id);
+              const texto = id === 'contrarreloj' && rec !== null
+                ? `Récord: ${rec} aciertos en 60 s`
+                : frase;
+              return (
+                <a class="jg-tarjeta" href={`/juegos/${id}`} onClick={alPulsarEnlace} style={{ '--c': c, '--t': t }}>
+                  <svg class="jg-fondo" aria-hidden="true"><use href={`#${icono}`} /></svg>
+                  <span class="jg-mono"><Icono id={icono} /></span>
+                  <span class="jg-tt">
+                    <b>{nombre}</b>
+                    <small>{texto}</small>
+                  </span>
+                  <span class="jg-barra" aria-hidden="true"><i style={{ width: `${prog ?? 0}%` }} /></span>
+                  <span class="jg-pie">
+                    <span class="jg-n">{n} preguntas</span>
+                    <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
+                  </span>
+                </a>
+              );
+            })}
+
+            {/* Encuentra la parte */}
+            {(() => {
+              const numDiagramas = paquetes.reduce((sum, p) => sum + p.diagramas.length, 0);
+              if (numDiagramas === 0) return null;
+              return (
+                <a class="jg-tarjeta" href="/juegos/parte" onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+                  <svg class="jg-fondo" aria-hidden="true"><use href="#g-parte" /></svg>
+                  <span class="jg-mono"><Icono id="g-parte" /></span>
+                  <span class="jg-tt">
+                    <b>Encuentra la parte</b>
+                    <small>Toca la parte del dibujo</small>
+                  </span>
+                  <span class="jg-pie">
+                    <span class="jg-n">{numDiagramas} {numDiagramas === 1 ? 'dibujo' : 'dibujos'}</span>
+                    <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
+                  </span>
+                </a>
+              );
+            })()}
+
+            {errores > 0 && (
+              <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': '#c2571b', '--t': '#fbe9df' }}>
+                <svg class="jg-fondo" aria-hidden="true"><use href="#i-errors" /></svg>
+                <span class="jg-mono"><Icono id="i-errors" /></span>
+                <span class="jg-tt">
+                  <b>Repasa tus errores</b>
+                  <small>Las preguntas que fallaste</small>
+                </span>
+                <span class="jg-pie">
+                  <span class="jg-n">{errores} {errores === 1 ? "pendiente" : "pendientes"}</span>
+                  <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
+                </span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <aside class="jg-der" aria-label="Tu actividad">
+          <section class="card jg-bloque"><h2 class="jg-eb">ESTA SEMANA</h2>
+            {s.preguntas > 0 ? <div class="jg-cifras"><div><b>{s.preguntas}</b><small>preguntas</small></div><div><b>{s.aciertos} %</b><small>aciertos</small></div><div><b>{rec ?? '—'}</b><small>récord crono</small></div></div> : <p class="jg-vacio">Juega una partida y verás aquí tu semana.</p>}
+          </section>
+          <section class="card jg-bloque"><h2 class="jg-eb">PARA REPASAR</h2>
+            {rep.length > 0 ? <>
+              <div class="jg-chips">{rep.map(c => <a class="jg-chip" href={`/jugar?tipo=test&concepto=${c.id}&n=10`} onClick={alPulsarEnlace}>{c.termino}</a>)}</div>
+              <p class="jg-vacio">Toca uno para jugar solo con él.</p>
+            </> : <p class="jg-vacio">Aquí saldrán los conceptos que más fallas.</p>}
+          </section>
+          <section class="card jg-bloque"><h2 class="jg-eb">ÚLTIMAS PARTIDAS</h2>
+            {ult.length > 0 ? <ul class="jg-ult">{ult.map(p => <li><span>{NOMBRE[p.juego] ?? p.juego}</span><b>{p.juego === 'contrarreloj' ? p.aciertos : `${p.aciertos}/${p.total}`}</b></li>)}</ul> : <p class="jg-vacio">Tus partidas aparecerán aquí.</p>}
+          </section>
+        </aside>
       </div>
     </div>
   );
@@ -235,7 +266,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
       <button class="jg-rapida" onClick={() => jugar(`tipo=${juego.id}&temas=${temaActual!.id}&n=10&errores=1`)}>
         <span class="jg-eb">PARTIDA RÁPIDA</span>
         <span class="jg-rt">10 preguntas de «{temaActual.titulo}»</span>
-        <span class="jg-rp">{errores ? `Lo que estás estudiando, con tus ${errores} errores primero.` : 'Lo que estás estudiando ahora.'}</span>
+        <span class="jg-rp">{errores ? (errores === 1 ? "Lo que estás estudiando, con tu error primero." : `Lo que estás estudiando, con tus ${errores} errores primero.`) : 'Lo que estás estudiando ahora.'}</span>
         <span class="jg-ir">Jugar ya<i><Icono id="i-arrow" /></i></span>
       </button>
       <div class="jg-h">O elige temas <small>Toca para marcar</small></div>
