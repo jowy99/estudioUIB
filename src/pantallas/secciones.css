@@ -1,0 +1,31 @@
+/* Pantallas de secciones: Estudiar, Errores, Juegos y Próximamente. */
+
+@scope (.p-secciones) {
+.sec-h1 { font: 700 32px var(--display); letter-spacing: -.02em; }
+.sec-sub { color: var(--muted); margin: 4px 0 var(--s5); }
+.sec-h2 { font: 700 20px var(--display); margin: var(--s5) 0 var(--s3); }
+
+.sec-lista { display: grid; gap: var(--s3); }
+@media (min-width: 760px) { .sec-lista { grid-template-columns: 1fr 1fr; } }
+
+.sec-item { display: flex; align-items: center; gap: var(--s3); padding: var(--s4); color: var(--fg); text-decoration: none; min-width: 0; transition: transform var(--t); }
+@media (hover: hover) { a.sec-item:hover { transform: translateY(-1px); } }
+.sec-item > .i:last-child { margin-left: auto; flex: none; color: var(--muted); }
+
+.sec-t { display: grid; gap: 2px; min-width: 0; }
+.sec-t b { font-weight: 650; overflow-wrap: anywhere; }
+.sec-t small { color: var(--muted); font-size: 14px; }
+
+.mono { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--c); color: #fff; }
+.mono svg.i { width: 24px; height: 24px; }
+
+.sec-vacio { padding: var(--s5); margin-top: var(--s3); }
+.sec-vacio p { color: var(--muted); margin-top: 4px; }
+
+/* Errores */
+article.sec-item { flex-wrap: wrap; }
+.chip { margin-left: auto; }
+}
+
+/* [data-theme="dark"] no se puede dentro de @scope: fuera */
+[data-theme="dark"] .p-secciones .mono { background: var(--cd); color: #111; }

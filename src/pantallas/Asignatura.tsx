@@ -20,6 +20,13 @@ function Anillo({ valor, nombre, detalle }: { valor: number; nombre: string; det
   );
 }
 
+/** «fuentes/22123/T4_Els_grans_grups_d_organismes_CA.md» → «Tema 4 · Els grans grups d organismes» */
+function nombreFuente(f: string) {
+  const base = f.replace(/^.*\//, '').replace(/\.(md|pdf)$/i, '').replace(/_(CA|ES|EN)$/, '');
+  const m = /^T(\d+)_(.*)$/.exec(base);
+  return m ? `Tema ${m[1]} · ${m[2]!.replaceAll('_', ' ').replace(/ d /g, ' d\u2019').replace(/ l /g, ' l\u2019')}` : base.replaceAll('_', ' ');
+}
+
 export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
   const { paquetes, eventos } = datos;
   const plan = PLAN_3.find(a => a.id === id);
@@ -78,7 +85,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
     const v = pct(hechos / s.apartados.length * 100);
     return (
       <li key={s.id}>
-        <a class={`tile${leido ? ' read' : ahora ? ' now' : ''}`} href={`/teoria/${siguiente?.id ?? ''}`} onClick={alPulsarEnlace}>
+        <a class={`tile${leido ? ' read' : ahora ? ' now' : ''}`} href={`/teoria/${siguiente?.id ?? ''}`} onClick={e => { if (eligiendo) { e.preventDefault(); alternar(s.id); } else alPulsarEnlace(e); }}>
           <span class="no">{s.numero}</span>
           <svg class="deco" aria-hidden="true"><use href={`#d-${i % 7}`} /></svg>
           <span class="name">{s.titulo}</span>
@@ -147,7 +154,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           </section>
           {p.generado.fuentes.length > 0 && <section class="card" aria-labelledby="h-docs">
             <h2 id="h-docs">Fuentes de los apuntes</h2>
-            <ul class="files">{p.generado.fuentes.map(f => <li><span class="ficon" aria-hidden="true">{/\.pdf$/i.test(f) ? 'PDF' : 'MD'}</span><span>{f.replace(/^.*\//, '').replace(/\.(md|pdf)$/i, '').replaceAll('_', ' ')}</span></li>)}</ul>
+            <ul class="files">{p.generado.fuentes.map(f => <li><span class="ficon" aria-hidden="true">{/\.pdf$/i.test(f) ? 'PDF' : 'MD'}</span><span>{nombreFuente(f)}</span></li>)}</ul>
           </section>}
         </aside>
       </div>
