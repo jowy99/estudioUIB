@@ -14,7 +14,6 @@ export type Ruta =
   | { nombre: 'errores' }
   | { nombre: 'apuntes' }
   | { nombre: 'repaso'; minutos: number }
-  | { nombre: 'buscar' }
   | { nombre: 'no-encontrada' };
 
 /** Analiza una cadena de ruta y devuelve el objeto Ruta correspondiente. */
@@ -47,7 +46,6 @@ export function analizar(ruta: string): Ruta {
   if (limpio === '/examenes') return { nombre: 'examenes' };
   if (limpio === '/errores') return { nombre: 'errores' };
   if (limpio === '/apuntes') return { nombre: 'apuntes' };
-  if (limpio === '/buscar') return { nombre: 'buscar' };
 
   // /repaso/<minutos> — solo 5, 10 o 15.
   const mRepaso = limpio.match(/^\/repaso\/(\d+)$/);

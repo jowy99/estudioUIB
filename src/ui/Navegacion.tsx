@@ -81,7 +81,7 @@ export function BarraSuperior({ actual, errores }: { actual: Seccion | null; err
           </a>
         ))}
       </nav>
-      <a class="iconbtn" href="/buscar" onClick={alPulsarEnlace} aria-label="Buscar" title="Buscar"><Icono id="i-search" /></a>
+      <button class="iconbtn" type="button" onClick={() => dispatchEvent(new Event('abrir-buscador'))} aria-label="Buscar (⌘K)" title="Buscar (⌘K)"><Icono id="i-search" /></button>
       <BotonTema />
     </header>
   );
@@ -98,7 +98,7 @@ export function CabeceraMovil(): JSX.Element {
         Brot
       </a>
       <span style={{ display: 'flex', gap: 8 }}>
-        <a class="iconbtn" href="/buscar" onClick={alPulsarEnlace} aria-label="Buscar" title="Buscar"><Icono id="i-search" /></a>
+        <button class="iconbtn" type="button" onClick={() => dispatchEvent(new Event('abrir-buscador'))} aria-label="Buscar (⌘K)" title="Buscar (⌘K)"><Icono id="i-search" /></button>
         <BotonTema />
       </span>
     </div>

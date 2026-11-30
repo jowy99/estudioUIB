@@ -13,7 +13,7 @@ import { Juegos, JuegoInicio } from './pantallas/Juegos.tsx';
 import { Partida } from './pantallas/Partida.tsx';
 import { Relaciona } from './pantallas/Relaciona.tsx';
 import { Apuntes } from './pantallas/Apuntes.tsx';
-import { Buscar } from './pantallas/Buscar.tsx';
+import { Buscador } from './ui/Buscador.tsx';
 import { Examenes } from './pantallas/Examenes.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 
@@ -48,7 +48,6 @@ export function App() {
             : ruta.nombre === 'inicio' ? <Inicio datos={datos} />
             : ruta.nombre === 'asignatura' ? <Asignatura key={ruta.id} datos={datos} id={ruta.id} />
             : ruta.nombre === 'teoria' ? <Teoria datos={datos} apartado={ruta.apartado} />
-            : ruta.nombre === 'buscar' ? <Buscar datos={datos} />
             : ruta.nombre === 'estudiar' ? <Estudiar datos={datos} />
             : ruta.nombre === 'errores' ? <Errores datos={datos} />
             : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
@@ -58,9 +57,10 @@ export function App() {
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
             : ruta.nombre === 'repaso' ? <Proximamente titulo={`Repaso de ${ruta.minutos} minutos`} texto="Un repaso corto con lo que más te conviene repasar hoy. Llegará con el sistema de repaso espaciado." />
             : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
-                acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />}
+                acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', onClick: () => dispatchEvent(new Event('abrir-buscador')) }]} />}
         </Barrera>
       </main>
+      {datos && <Buscador datos={datos} />}
       <BarraInferior actual={seccion(ruta)} errores={datos ? erroresPendientes(datos.eventos).length : 0} />
     </>
   );

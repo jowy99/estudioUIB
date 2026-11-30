@@ -22,7 +22,6 @@ describe('analizar', () => {
     ['/examenes', { nombre: 'examenes' as const }],
     ['/errores', { nombre: 'errores' as const }],
     ['/apuntes', { nombre: 'apuntes' as const }],
-    ['/buscar', { nombre: 'buscar' as const }],
     ['/repaso/10', { nombre: 'repaso' as const, minutos: 10 }],
     ['/repaso/7', { nombre: 'no-encontrada' as const }],
     ['/repaso/abc', { nombre: 'no-encontrada' as const }],
