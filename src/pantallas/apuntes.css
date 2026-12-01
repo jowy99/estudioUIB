@@ -6,6 +6,17 @@
   .ap-campo svg.i { width: 20px; height: 20px; color: var(--muted); }
   .ap-campo input { flex: 1; min-width: 0; border: 0; background: none; font: 500 16px var(--font); color: var(--fg); outline: none; }
   .ap-campo:focus-within { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+  .ap-campo input[type="search"]::-webkit-search-cancel-button { display: none; }   /* la propia (distinta por navegador); usamos solo la nuestra */
+  .ap-limpiar { border: 0; background: none; color: var(--muted); font-size: 14px; line-height: 1; padding: 6px; border-radius: 999px; cursor: pointer; }
+  .ap-limpiar:hover { color: var(--fg); background: var(--surface-2); }
+  .ap-item[role="button"] { cursor: pointer; }
+  .ap-item[role="button"]:hover { box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow); }
+  .ap-item[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* Detalle de un término: misma hoja inferior que el índice de Teoría (teoria.css), repetida aquí porque esa
+     hoja de estilos no se carga en esta pantalla. */
+  dialog.sheet { border: 0; padding: var(--s4); margin: auto 0 0; width: 100%; max-width: none; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface); color: var(--fg); max-height: 80vh; }
+  dialog.sheet::backdrop { background: rgb(0 0 0/.4); }
+  .sheet-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s2); }
   .ap-lista { display: grid; gap: var(--s2); margin: 0; }
   @media (min-width: 760px) { .ap-lista { grid-template-columns: 1fr 1fr; } }
   .ap-item { padding: var(--s3) var(--s4); }
