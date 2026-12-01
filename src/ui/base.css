@@ -31,7 +31,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .mhead{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4) 0}
 
 /* Barra inferior de móvil: píldora de vidrio flotante, solo iconos (opción B aprobada) */
-.tabs{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;
+.tabs{position:fixed;left:10px;right:10px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:20;
   display:flex;justify-content:space-between;gap:4px;padding:6px;border-radius:999px;
   border:1px solid rgb(15 20 40/.08);background:rgb(255 255 255/.8);
   -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);

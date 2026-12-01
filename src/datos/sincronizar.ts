@@ -3,6 +3,7 @@
 // (2 s después), cada 5 minutos, al recuperar la conexión y al volver a la pestaña.
 import type { Evento } from './eventos.ts';
 import { bd, type BaseDatos } from './db.ts';
+import { sesionActiva } from './sesiones.ts';
 
 export type EstadoSync = { estado: 'nunca' | 'sincronizando' | 'al-dia' | 'sin-conexion' | 'sin-clave' | 'error'; ultima?: string };
 let actual: EstadoSync = { estado: 'nunca' };
@@ -66,8 +67,10 @@ let enCurso: Promise<void> | null = null;
 export function sincronizar(alCambiar: () => void = () => {}): Promise<void> {
   return enCurso ??= (async () => {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) { fijar({ ...actual, estado: 'sin-conexion' }); return; }
-    // Clave del servidor: se guarda solo en este dispositivo (no viaja en la sincronización)
-    const clave = typeof localStorage !== 'undefined' ? localStorage.getItem(CLAVE_SYNC) : null;
+    // Clave del servidor: se guarda solo en este dispositivo (no viaja en la sincronización).
+    // Si estás viendo la sesión de otra persona, usa SU clave y nunca sube nada (ver sesiones.ts).
+    const ajena = sesionActiva();
+    const clave = ajena ? ajena.clave : typeof localStorage !== 'undefined' ? localStorage.getItem(CLAVE_SYNC) : null;
     if (!clave) { fijar({ ...actual, estado: 'sin-clave' }); return; }
     let rechazada = false;
     const pedir: Pedir = async (url, init = {}) => {
@@ -77,7 +80,7 @@ export function sincronizar(alCambiar: () => void = () => {}): Promise<void> {
     };
     fijar({ ...actual, estado: 'sincronizando' });
     try {
-      await subir(bd, pedir);
+      if (!ajena) await subir(bd, pedir);   // una sesión ajena es de solo ver: nunca escribe en su cuenta
       if (await bajar(bd, pedir)) alCambiar();
       fijar({ estado: 'al-dia', ultima: new Date().toISOString() });
     } catch (e) {
