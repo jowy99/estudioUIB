@@ -12,6 +12,7 @@ export type Ruta =
   | { nombre: 'jugar' }
   | { nombre: 'examenes' }
   | { nombre: 'examen' }
+  | { nombre: 'esquema'; tema: string }
   | { nombre: 'errores' }
   | { nombre: 'apuntes' }
   | { nombre: 'repaso'; minutos: number }
@@ -46,6 +47,8 @@ export function analizar(ruta: string): Ruta {
 
   if (limpio === '/examenes') return { nombre: 'examenes' };
   if (limpio === '/examen') return { nombre: 'examen' };
+  const mEsq = limpio.match(/^\/esquema\/([a-z0-9-]+)$/);
+  if (mEsq) return { nombre: 'esquema', tema: mEsq[1]! };
   if (limpio === '/errores') return { nombre: 'errores' };
   if (limpio === '/apuntes') return { nombre: 'apuntes' };
 
