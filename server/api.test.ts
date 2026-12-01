@@ -8,8 +8,8 @@ import { mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, leerRegistro, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS } from './api.ts';
-import { BaseDatos, ajuste, guardarAjuste, registrar, todosLosEventos } from '../src/datos/db.ts';
-import { bajar, crearCuenta as crearCuentaCliente, subir } from '../src/datos/sincronizar.ts';
+import { BaseDatos, ajuste, guardarAjuste, idDispositivo, registrar, todosLosEventos } from '../src/datos/db.ts';
+import { bajar, crearCuenta as crearCuentaCliente, reiniciarTodo, subir } from '../src/datos/sincronizar.ts';
 
 let servidor: Server, base = '';
 const db = abrir(':memory:');
@@ -200,6 +200,44 @@ describe('API', () => {
     expect(ultimo).toBe(409);
     const r1 = await fetch(url, { method: 'POST', body: JSON.stringify({ nombre: 'otra-persona', clave: 'una-clave-valida-99' }) });
     expect(r1.status).toBe(429);   // bloqueado aunque este intento en sí fuera válido
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('reiniciar borra eventos y ajustes de esa cuenta, exige la clave y pide confirmar', async () => {
+    const miDb = abrir(':memory:');
+    const otro = crearServidor(miDb, { clave: 'una-clave-de-prueba-ok' });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api`;
+    const cab = { 'content-type': 'application/json', 'x-brot-clave': 'una-clave-de-prueba-ok' };
+    await fetch(`${url}/eventos`, { method: 'POST', headers: cab, body: JSON.stringify({ eventos: [{ id: 'e-r1', tipo: 'nota', fecha: '2026-12-01T00:00:00Z', dispositivo: 'd', datos: {} }] }) });
+    await fetch(`${url}/ajustes`, { method: 'POST', headers: cab, body: JSON.stringify({ ajustes: [{ clave: 'examenes', valor: [], fecha: '2026-12-01T00:00:00Z' }] }) });
+
+    expect((await fetch(`${url}/reiniciar`, { method: 'POST' })).status).toBe(401);   // sin clave, no
+    expect((await fetch(`${url}/reiniciar`, { method: 'POST', headers: cab, body: JSON.stringify({}) })).status).toBe(400);   // sin confirmar, no
+
+    const r = await fetch(`${url}/reiniciar`, { method: 'POST', headers: cab, body: JSON.stringify({ confirmar: true }) });
+    expect(r.status).toBe(200);
+    expect((await (await fetch(`${url}/eventos`, { headers: cab })).json()).eventos).toEqual([]);
+    expect((await (await fetch(`${url}/ajustes`, { headers: cab })).json()).ajustes).toEqual([]);
+    await new Promise<void>(r2 => otro.close(() => r2()));
+  });
+
+  it('reiniciarTodo (cliente) borra el servidor y la base local, pero conserva el id del dispositivo', async () => {
+    const miDb = abrir(':memory:');
+    const otro = crearServidor(miDb, { clave: 'una-clave-de-prueba-ok' });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const otraBase = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api`;
+    const miMovil = new BaseDatos('movil-reinicio');
+    const id = await idDispositivo(miMovil);
+    await registrar('nota', { texto: 'se va a borrar' }, miMovil);
+    const pedir = async (u: string, init: RequestInit = {}) => fetch(u, { ...init, headers: { ...(init.headers as Record<string, string> | undefined), 'x-brot-clave': 'una-clave-de-prueba-ok' } });
+    await subir(miMovil, pedir, otraBase);
+
+    await reiniciarTodo(miMovil, pedir, otraBase);
+
+    expect(await todosLosEventos(miMovil)).toEqual([]);
+    expect(await idDispositivo(miMovil)).toBe(id);   // no se regenera
+    expect((await (await pedir(`${otraBase}/eventos`)).json()).eventos).toEqual([]);   // y en el servidor, también
     await new Promise<void>(r => otro.close(() => r()));
   });
 

@@ -23,6 +23,16 @@ export async function crearCuenta(nombre: string, clave: string, pedir: Pedir = 
   if (!r.ok) throw new Error((await r.json().catch(() => null) as { error?: string } | null)?.error ?? 'no se pudo crear la cuenta');
 }
 
+/** Borra TODO tu historial, aquí y en el servidor: sin marcha atrás. Solo quien tiene tu clave puede hacerlo
+ * (nadie más podría, aunque lo intentara). Pensado para un dispositivo de pruebas, no para el uso normal. */
+export async function reiniciarTodo(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/api'): Promise<void> {
+  const r = await pedir(`${base}/reiniciar`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ confirmar: true }) });
+  if (!r.ok) throw new Error('no se pudo reiniciar en el servidor');
+  await b.eventos.clear();
+  await b.pendientes.clear();
+  await b.ajustes.where('clave').notEqual('dispositivo').delete();   // el id del dispositivo se queda: no hace falta uno nuevo
+}
+
 /** Sube lo pendiente. Devuelve cuántos eventos se han subido. */
 export async function subir(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/api'): Promise<number> {
   const pend = (await b.pendientes.toArray()).map(p => p.id);

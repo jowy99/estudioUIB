@@ -10,4 +10,7 @@
 .aj-botones{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .aj-card input[type=password]{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid transparent;background:var(--surface-2);color:var(--fg);font:500 16px var(--font)}.aj-card input[type=password]:focus-visible{outline:none;border-color:var(--accent)}
 .aj-ok{color:var(--ok)!important;font-weight:600}.aj-err{color:var(--aviso-fg)!important;font-weight:600}.aj-info{color:var(--muted)!important;font-weight:600}
+.aj-peligro{border:1.5px solid var(--aviso-soft)}
+.btn.danger{background:var(--aviso-soft);color:var(--aviso-fg)}
+.btn.danger:disabled{opacity:.6}
 }

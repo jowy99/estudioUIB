@@ -178,6 +178,16 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         return json(res, 401, { error: 'clave incorrecta' });
       }
       fallos.delete(ip);   // clave correcta: se olvidan los fallos anteriores de esta IP
+      // Borra TODO lo de esta cuenta, en el servidor: la única excepción al «los eventos nunca se borran»,
+      // y solo porque quien la pide ya demostró tener la clave (nadie más puede). Pensado para una cuenta
+      // de pruebas, no para el uso normal: el cliente debe avisar bien antes de llamar a esto.
+      if (req.method === 'POST' && url.pathname === '/api/reiniciar') {
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        const b = await cuerpo(req) as { confirmar?: unknown } | null;
+        if (b?.confirmar !== true) return json(res, 400, { error: 'falta confirmar: true' });
+        db.exec('DELETE FROM eventos; DELETE FROM ajustes;');
+        return json(res, 200, { ok: true });
+      }
       const { insertar, leer, ajuste, ajustes, maximo } = de(db);
       if (req.method === 'GET' && url.pathname === '/api/eventos') {
         const desde = Math.max(0, Number(url.searchParams.get('desde')) || 0);

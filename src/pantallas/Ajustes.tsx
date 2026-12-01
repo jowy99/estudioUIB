@@ -6,7 +6,7 @@ import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
 import { exportar, importar } from '../datos/copia.ts';
 import { CONFIG_SIMULACROS, type ConfigSimulacros } from '../estudio/simulacros.ts';
-import { CLAVE_SYNC, crearCuenta, estadoSync, sincronizar } from '../datos/sincronizar.ts';
+import { CLAVE_SYNC, crearCuenta, estadoSync, reiniciarTodo, sincronizar } from '../datos/sincronizar.ts';
 import { anadirSesion, PRINCIPAL, quitarSesion, sesionActiva, sesiones, activarSesion } from '../datos/sesiones.ts';
 
 export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
@@ -21,6 +21,9 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [verClaveVer, setVerClaveVer] = useState(false);
   const [nombreAlta, setNombreAlta] = useState('');
   const [errorAlta, setErrorAlta] = useState<string | null>(null);
+  const [confirmarReinicio, setConfirmarReinicio] = useState(false);
+  const [reiniciando, setReiniciando] = useState(false);
+  const [errorReinicio, setErrorReinicio] = useState<string | null>(null);
   const cfg = datos.simulacros;
   const viendo = sesionActiva();
 
@@ -54,6 +57,14 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
       setClave(nueva);
       void sincronizar();
     } catch (e) { setErrorAlta(e instanceof Error ? e.message : 'no se pudo crear la cuenta'); }
+  }
+
+  /** Borra todo tu historial, aquí y en el servidor. Pide confirmar una vez antes de hacerlo. */
+  async function reiniciarHistorial() {
+    if (!confirmarReinicio) { setConfirmarReinicio(true); return; }
+    setReiniciando(true); setErrorReinicio(null);
+    try { await reiniciarTodo(); location.reload(); }
+    catch (e) { setErrorReinicio(e instanceof Error ? e.message : 'no se pudo reiniciar'); setReiniciando(false); }
   }
 
   async function descargar() {
@@ -230,6 +241,18 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
           </div>
         </>}
       </section>
+
+      {hayClave && <section class="card aj-card aj-peligro">
+        <h2>Borrar todo mi historial</h2>
+        <p>Borra tu progreso de este dispositivo y del servidor, sin marcha atrás. Solo afecta a tu clave: nadie más puede hacerlo por ti, y a nadie más le pasa nada.</p>
+        {!confirmarReinicio
+          ? <button class="btn danger" type="button" onClick={reiniciarHistorial}>Borrar todo mi historial</button>
+          : <div class="aj-fila">
+              <button class="btn danger" type="button" disabled={reiniciando} onClick={reiniciarHistorial}>{reiniciando ? 'Borrando…' : 'Sí, borrarlo todo'}</button>
+              <button class="btn soft" type="button" disabled={reiniciando} onClick={() => setConfirmarReinicio(false)}>Cancelar</button>
+            </div>}
+        {errorReinicio && <p class="aj-err" role="alert">{errorReinicio}</p>}
+      </section>}
     </div>
   );
 }
