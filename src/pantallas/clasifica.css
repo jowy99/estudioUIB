@@ -34,6 +34,7 @@
 .mu-num::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 .mu-num.sel{background:var(--cx);color:var(--on-accent);transform:scale(1.15)}
 .mu-num.lleno{background:color-mix(in srgb,var(--cx) 30%,var(--surface))}
+@media (max-width:640px){.mu-num{width:28px;height:28px;font-size:13px}.mu-num::after{inset:-8px}}
 .mu-num.bien{background:var(--ok);color:#fff;box-shadow:0 2px 8px rgb(0 0 0/.25)}
 .mu-num.mal{background:var(--warn);color:#fff;box-shadow:0 2px 8px rgb(0 0 0/.25)}
 .mu-nombres{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}

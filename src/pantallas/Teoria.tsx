@@ -221,7 +221,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(''), 1800); return () => clearTimeout(t); }, [aviso]);
   useEffect(() => {
     if (!glosa && !foco) return;
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { setGlosa(null); if (!glosa) setFoco(false); } };
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { setGlosa(null); if (!glosa) { setFoco(false); setConc(false); } } };
     const c = (e: MouseEvent) => { const t = e.target as HTMLElement; if (!t.closest('.gloss,.term')) setGlosa(null); };
     addEventListener('keydown', k); addEventListener('click', c);
     return () => { removeEventListener('keydown', k); removeEventListener('click', c); };
@@ -274,7 +274,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       setSeg(fase === 'estudio' ? 25 * 60 : 5 * 60);
     } else { setPausado(true); }
   };
-  const salir = () => { setConc(false); setPausado(false); setSeg(25 * 60); setFase('estudio'); };
+  const salir = () => { setConc(false); setFoco(false); setPausado(false); setSeg(25 * 60); setFase('estudio'); };
 
   if (!sitio) return <Estado tipo="404" titulo="Este apartado no existe" texto="Puede que haya cambiado de sitio al actualizar los apuntes." acciones={[{ texto: 'Ver asignaturas', href: '/estudiar', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />;
   const { p, t, s, a, antes, despues } = sitio;
@@ -321,7 +321,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
             {tieneSencillo && <button class="tool" aria-pressed={sencillo} onClick={() => setSencillo(!sencillo)}><Icono id="i-study" />Más sencillo</button>}
             <button class="tool" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
             <button class="tool" onClick={() => { void copiar(preguntaApartado(p.asignatura.nombre, etiqueta(a), a.bloques, p.asignatura.idioma)).then(ok => setAviso(ok ? 'Copiada: pégala en claude.ai y escribe tu duda' : 'No se ha podido copiar')); }}><Icono id="i-notes" />Preguntar a Claude</button>
-            <button class="tool" onClick={() => setFoco(true)}><Icono id="i-sun" />Concentración</button>
+            <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
           <div class="prose" ref={prosa}>
@@ -350,15 +350,14 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       )}
       <BarraSeleccion m={marcas} />
       <div class={`toast${aviso ? ' show' : ''}`} role="status" aria-live="polite">{aviso}</div>
-      <button class="iconbtn exit-focus" aria-label="Salir del modo concentración" onClick={() => setFoco(false)}>✕</button>
-      {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={salir} aria-label="Salir del modo concentración">✕</button></div>}
+      <button class="iconbtn exit-focus" aria-label="Salir del modo concentración" onClick={salir}>✕</button>
+      {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={() => { setConc(false); setFoco(false); }} aria-label="Salir del modo concentración">✕</button></div>}
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
 
       <nav class="readbar" aria-label="Lectura">
         {antes ? <a class="prev" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{antes.numero}</a> : <span />}
         <button class="mid" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>Índice</button>
         <button class="mid" aria-label="Tamaño de letra" onClick={cambiarTam}>Aa</button>
-        <button class="mid soft conc-btn" aria-pressed={conc} onClick={() => setConc(c => !c)}>Concentración</button>
         {despues ? <a class="nextb" href={`/teoria/${despues.id}`} onClick={alPulsarEnlace}>{despues.numero}<Icono id="i-arrow" /></a> : <span />}
       </nav>
       <dialog class="sheet" ref={indice} aria-label="Índice" onClick={e => { if (e.target === e.currentTarget) indice.current?.close(); }}>

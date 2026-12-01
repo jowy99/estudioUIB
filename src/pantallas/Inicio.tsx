@@ -151,7 +151,9 @@ export function Inicio({ datos }: { datos: Datos }) {
                 </div>
               : <p class="cont-meta">{sitio.s.apartados.length} {sitio.s.apartados.length === 1 ? 'apartado' : 'apartados'} en este subtema</p>}
             <div class="actions">
-              <a class="btn primary" href={modo === 'hecho' ? '/juegos' : `/teoria/${sitio.a.id}`} onClick={alPulsarEnlace}>{modo === 'hecho' ? 'Practicar con juegos' : modo === 'continuar' ? 'Continuar el tema' : modo === 'siguiente' ? 'Empezar el apartado' : 'Empezar'}<Icono id="i-arrow" /></a>
+              {(() => { const textoCont = modo === 'hecho' ? 'Practicar con juegos' : modo === 'continuar' ? 'Continuar el tema' : modo === 'siguiente' ? 'Empezar el apartado' : 'Empezar'; return (
+                <a class="btn primary" href={modo === 'hecho' ? '/juegos' : `/teoria/${sitio.a.id}`} onClick={alPulsarEnlace} aria-label={`${textoCont}: ${sitio.a.numero}. ${sitio.a.titulo}`}>{textoCont}<Icono id="i-arrow" /></a>
+              ); })()}
             </div>
           </section>
         )}

@@ -270,7 +270,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     <>
       <figure class={claseFig.join(' ')}>
         <div class="dg-cab">
-          <h3>{d.titulo}</h3>
+          <p class="dg-titulo">{d.titulo}</p>
           <label class="dg-sw">
             <input type="checkbox" role="switch" checked={nombres} onChange={e => setNombres((e.target as HTMLInputElement).checked)} />
             Nombres

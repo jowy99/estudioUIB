@@ -100,7 +100,7 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
           <input type="password" autocomplete="off" placeholder="Clave del servidor" value={clave} onInput={e => setClave((e.target as HTMLInputElement).value)} />
           <button class="btn primary" onClick={guardarClave}>Guardar clave</button>
         </div>
-        {estado.estado !== 'nunca' && <p class={`aj-ok${estado.estado === 'error' || estado.estado === 'sin-clave' ? '' : ''}`} style={{ color: estado.estado === 'al-dia' ? 'var(--ok)' : estado.estado === 'sin-clave' ? 'var(--aviso)' : 'inherit' }}>{etiqueta()}</p>}
+        {estado.estado !== 'nunca' && <p class={estado.estado === 'al-dia' ? 'aj-ok' : estado.estado === 'sin-clave' || estado.estado === 'error' ? 'aj-err' : 'aj-info'}>{etiqueta()}</p>}
         {hayClave && <button class="btn soft" onClick={olvidarClave}>Olvidar clave</button>}
       </section>
 

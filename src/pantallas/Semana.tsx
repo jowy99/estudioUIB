@@ -42,13 +42,17 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
       <section class="card se-bloque" aria-labelledby="se-tiempo">
         <h2 id="se-tiempo">Tiempo de estudio</h2>
         <p class="se-tiempo-total">{total >= 60 ? `${Math.floor(total / 60)} h ${total % 60}` : total} min</p>
-        <div class="se-barras" role="img" aria-label={`Minutos por día: lunes ${mins[0]}, martes ${mins[1]}, miércoles ${mins[2]}, jueves ${mins[3]}, viernes ${mins[4]}, sábado ${mins[5]}, domingo ${mins[6]}`}>
-          {mins.map((m, i) => (
-            <div class={`se-barra${i === hoy ? ' hoy' : ''}`} style={{ '--h': m > 0 ? Math.max(m / max * 100, 4) : 0 }}>
-              {m > 0 && <span class="se-barra-min">{m}</span>}
+        {total === 0
+          ? <p class="se-vacio">Aún no hay minutos esta semana. Se cuentan solos mientras estudias o juegas.</p>
+          : <div class="se-barras" role="img" aria-label={`Minutos por día: lunes ${mins[0]}, martes ${mins[1]}, miércoles ${mins[2]}, jueves ${mins[3]}, viernes ${mins[4]}, sábado ${mins[5]}, domingo ${mins[6]}`}>
+              {mins.map((m, i) => (
+                <div class={`se-barra${i === hoy ? ' hoy' : ''}`} style={{ '--h': m > 0 ? Math.max(m / max * 100, 4) : 0 }}>
+                  {m > 0 && <span class="se-barra-min">{m}</span>}
+                  <span class="se-dia-label" style={{ display: 'block', textAlign: 'center', fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>{['L', 'M', 'X', 'J', 'V', 'S', 'D'][i]}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+        }
       </section>
 
       <div class="se-cifras">

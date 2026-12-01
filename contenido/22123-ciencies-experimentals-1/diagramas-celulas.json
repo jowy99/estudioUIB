@@ -134,8 +134,8 @@
         "id": "nucli",
         "nombre": "Nucli",
         "info": "Allotja i organitza el genoma nuclear; està envoltat per un embolcall nuclear. Matís: algunes cèl·lules especialitzades, com els glòbuls vermells madurs dels mamífers, no en tenen. *(Cèl·lules eucariotes.)*",
-        "x": 302,
-        "y": 99
+        "x": 312,
+        "y": 114
       },
       {
         "id": "nucleol",
