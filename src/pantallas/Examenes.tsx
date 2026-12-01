@@ -137,8 +137,9 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
                     {d > 0 && diasPlan.length > 0 && <details class="ex-plan"><summary>Ver plan · {diasPlan.length} días</summary>
                       <ol>{diasPlan.map((di, i) => {
                         const etiqueta = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : new Date(di.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
-                        let texto: string;
+                        let texto: preact.ComponentChild;
                         if (di.apartados.length === 0 && !di.repaso) texto = 'Repasa y practica';
+                        else if (di.repaso && i > 0 && diasPlan[i - 1]!.repaso) texto = 'Repasa y practica';
                         else if (di.repaso) texto = 'Repaso: errores y simulacro de prueba';
                         else texto = di.apartados.length > 0 ? <span class="ex-aps">{di.apartados.map(id => <a class="ex-ap" href={`/teoria/${id}`} onClick={alPulsarEnlace} title={nombreApartado(datos, id)}>{nombreApartado(datos, id).split(' ')[0]}</a>)}</span> : (() => { const prev = i > 0 ? diasPlan[i - 1] : null; return prev && prev.repaso ? null : 'Repasa y practica'; })();
                         return <li class={i === 0 ? 'hoy' : ''}><b>{etiqueta}</b><span>{texto}</span></li>;

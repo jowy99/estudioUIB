@@ -197,7 +197,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
         </div>
         {p.temas.map(t => {
           const map = dominioConceptos(eventos);
-          const porSubtema = new Map<string, typeof fichas>();
+          const porSubtema = new Map<string, (typeof t.subtemas)[number]>();
           const fichas: { id: string; termino: string; d: ReturnType<typeof dominioDe> }[] = [];
           for (const s of t.subtemas) for (const a of s.apartados) for (const c of conceptosDe(p, new Set([a.id]))) {
             const info = p.conceptos.find(k => k.id === c);
