@@ -103,6 +103,8 @@ export const Asignatura = z.object({
   idioma: z.enum(['ca', 'es', 'en']),
   color: z.object({ claro: color, oscuro: color }),
   icono: z.string().min(1),
+  /** Reglas de los exámenes de práctica (fase 0 §9): aprobado con 5 y penalización 1/(opciones-1) si no se indica otra cosa. */
+  examen: z.object({ aprobado: z.number().min(0).max(10).default(5), penaliza: z.boolean().default(true) }).optional(),
 });
 
 // Diagrama interactivo: un SVG propio (contenido/<asignatura>/diagramas/<archivo>) cuyas partes son

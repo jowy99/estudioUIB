@@ -8,7 +8,7 @@ import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { actividades, enunciado } from '../estudio/juego.ts';
-import { calificar, duracion, prepararExamen, type PreguntaExamen, type RespuestaExamen } from '../estudio/simulacro.ts';
+import { calificar, duracion, prepararExamen, REGLAS, type PreguntaExamen, type Reglas, type RespuestaExamen } from '../estudio/simulacro.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
@@ -22,6 +22,11 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
   const simulacro = q.get('modo') === 'simulacro';
   const temas = q.get('temas')?.split(',').filter(Boolean);
   const [preguntas] = useState<PreguntaExamen[]>(() => prepararExamen(actividades(datos.paquetes, temas ? { temas } : {}), Number(q.get('n')) || 20, simulacro));
+  // Reglas de la asignatura (si el examen mezcla asignaturas con reglas distintas, se usan las generales)
+  const reglas: Reglas = (() => {
+    const de = new Set(datos.paquetes.filter(p => preguntas.some(x => p.actividades.includes(x.actividad))).map(p => JSON.stringify({ ...REGLAS, ...p.asignatura.examen })));
+    return de.size === 1 ? JSON.parse([...de][0]!) as Reglas : REGLAS;
+  })();
   const [i, setI] = useState(0);
   const [rs, setRs] = useState<RespuestaExamen[]>(() => preguntas.map(() => undefined));
   const [confirmar, setConfirmar] = useState(false);
@@ -35,7 +40,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
   function entregar() {
     if (entregado) return;
     setConfirmar(false); setEntregado(true); scrollTo(0, 0);
-    const c = calificar(preguntas, rsRef.current);
+    const c = calificar(preguntas, rsRef.current, reglas);
     // Las cerradas respondidas cuentan para errores y repaso, como en los juegos
     preguntas.forEach((p, k) => { const d = c.detalle[k]; if (d === 'bien' || d === 'mal') void registrar('respuesta', { actividad: p.actividad.id, conceptos: p.actividad.conceptos, acierto: d === 'bien' }); });
     void registrar('sesion', { juego: simulacro ? 'simulacro' : 'examen', aciertos: c.aciertos, total, nota: c.nota, ...(temas ? { temas } : {}) });
@@ -68,7 +73,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
   if (!total) return <Estado tipo="vacio" titulo="No hay preguntas para este examen" texto="Prueba con otros temas o con todo el contenido." acciones={[{ texto: 'Volver', href: volver, principal: true }]} />;
 
   if (entregado) {
-    const c = calificar(preguntas, rs);
+    const c = calificar(preguntas, rs, reglas);
     const revisar = preguntas.map((p, k) => ({ p, k })).filter(({ k }) => c.detalle[k] === 'mal' || c.detalle[k] === 'blanca');
     const abiertas = preguntas.map((p, k) => ({ p, k })).filter(({ k }) => c.detalle[k] === 'abierta');
     const marcar = (k: number, j: number) => setRs(xs => xs.map((x, n) => { if (n !== k) return x; const s = new Set(Array.isArray(x) ? x : []); if (s.has(j)) s.delete(j); else s.add(j); return [...s]; }));
@@ -77,10 +82,10 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
         <section class="screen on" aria-labelledby="r-h">
           <div class="card res-top">
             <div class="bigring" style={{ '--v': Math.round(c.nota * 10) }}><b>{c.nota.toLocaleString('es-ES', { maximumFractionDigits: 2 })}<small>sobre 10</small></b></div>
-            <h1 id="r-h">{c.aprobado ? 'Aprobado' : 'Aún no llega al 5'}</h1>
+            <h1 id="r-h">{c.aprobado ? 'Aprobado' : `Aún no llega al ${reglas.aprobado.toLocaleString('es-ES')}`}</h1>
             <p>{c.aprobado ? 'Repasa las que fallaste para afianzarlo.' : 'Mira las que fallaste: ahí está lo que más te conviene repasar.'}</p>
             <div class="stats"><div><b>{c.aciertos}</b><span>Bien</span></div><div><b>{c.fallos}</b><span>Mal</span></div><div><b>{c.blancas}</b><span>En blanco</span></div></div>
-            <p class="ex-regla">Cada fallo resta 1/(opciones − 1): un tercio en test de 4 opciones y uno entero en verdadero o falso. En blanco no resta.</p>
+            <p class="ex-regla">{reglas.penaliza ? 'Cada fallo resta 1/(opciones − 1): un tercio en test de 4 opciones y uno entero en verdadero o falso. En blanco no resta.' : 'En esta asignatura los fallos no restan.'} Se aprueba con {reglas.aprobado.toLocaleString('es-ES')}.</p>
           </div>
           {abiertas.length > 0 && <div class="res-sec"><h2>Autoevalúa las preguntas abiertas</h2><p class="ex-ayuda">Compara con la respuesta modelo y marca lo que incluiste. La nota se actualiza al marcar.</p>
             {abiertas.map(({ p, k }) => { const a = p.actividad; if (a.tipo !== 'abierta' && a.tipo !== 'caso') return null; const r = rs[k]; return (

@@ -7,6 +7,8 @@ import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { actividades, barajar, corregir, enunciado, partida, type Pregunta } from '../estudio/juego.ts';
 import { sesionRepaso } from '../estudio/repaso.ts';
+import { copiar, preguntaActividad } from '../estudio/claude.ts';
+import { localizar } from '../contenido/util.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
@@ -44,6 +46,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   const [resultados, setResultados] = useState<boolean[]>([]);
   const [acabada, setAcabada] = useState(false);
   const [quedan, setQuedan] = useState(SEGUNDOS);
+  const [copiada, setCopiada] = useState(false);
   const inicio = useRef(Date.now());
   const actual = preguntas[i];
 
@@ -149,7 +152,13 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
             <h2>{ok ? '¡Correcto!' : 'No es esta'}</h2>
             <p><Md md={explicacion(a)} /></p>
             <div class="fb-actions">
-              <a class="linkish" href={`/teoria/${a.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a>
+              <span class="fb-links">
+                <a class="linkish" href={`/teoria/${a.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a>
+                <button class="linkish" onClick={() => {
+                  const l = localizar(datos.paquetes, a.apartado);
+                  void copiar(preguntaActividad(a, l?.p.asignatura.nombre ?? '', l ? `${l.a.numero} ${l.a.titulo}` : '', l?.p.asignatura.idioma ?? 'es', elegida === null ? undefined : typeof elegida === 'boolean' ? (elegida ? 'Verdadero' : 'Falso') : String(elegida))).then(ok => { setCopiada(ok); setTimeout(() => setCopiada(false), 2500); });
+                }}><Icono id="i-notes" /><span aria-live="polite">{copiada ? 'Copiada: pégala en claude.ai' : 'Copiar pregunta para Claude'}</span></button>
+              </span>
               <button class="btn primary" onClick={siguiente}>{i + 1 >= preguntas.length ? 'Ver resultados' : 'Siguiente'}<Icono id="i-arrow" /></button>
             </div>
           </div>

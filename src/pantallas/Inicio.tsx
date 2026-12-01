@@ -13,7 +13,6 @@ import { racha } from '../estudio/semana.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 
-const DESCANSO = [5, 6];           // sábado y domingo, pendiente de configuración
 const DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const DIAS_LARGOS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
@@ -64,8 +63,8 @@ export function Inicio({ datos }: { datos: Datos }) {
           <p class="big">{hechos} de {datos.objetivo} <small>días</small></p>
           <ol class="days" aria-label="Días de la semana">
             {DIAS.map((d, i) => {
-              const clase = semana[i] ? 'done' : DESCANSO.includes(i) ? 'rest' : i === hoy ? 'today' : '';
-              const estado = semana[i] ? 'estudiado' : DESCANSO.includes(i) ? 'descanso' : i === hoy ? 'hoy, pendiente' : i < hoy ? 'sin estudiar' : 'pendiente';
+              const clase = semana[i] ? 'done' : datos.descanso.includes(i) ? 'rest' : i === hoy ? 'today' : '';
+              const estado = semana[i] ? 'estudiado' : datos.descanso.includes(i) ? 'descanso' : i === hoy ? 'hoy, pendiente' : i < hoy ? 'sin estudiar' : 'pendiente';
               return <li class={clase}><span aria-hidden="true">{d}</span><span class="sr">{DIAS_LARGOS[i]}, {estado}</span></li>;
             })}
           </ol>

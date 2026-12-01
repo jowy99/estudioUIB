@@ -41,7 +41,10 @@ export interface Calificacion {
   detalle: ('bien' | 'mal' | 'blanca' | 'abierta')[];
 }
 
-export function calificar(ps: PreguntaExamen[], rs: RespuestaExamen[]): Calificacion {
+export interface Reglas { aprobado: number; penaliza: boolean }
+export const REGLAS: Reglas = { aprobado: APROBADO, penaliza: true };
+
+export function calificar(ps: PreguntaExamen[], rs: RespuestaExamen[], reglas: Reglas = REGLAS): Calificacion {
   let puntos = 0, aciertos = 0, fallos = 0, blancas = 0, abiertas = 0;
   const detalle: Calificacion['detalle'] = [];
   ps.forEach((p, i) => {
@@ -52,8 +55,8 @@ export function calificar(ps: PreguntaExamen[], rs: RespuestaExamen[]): Califica
       abiertas += v; puntos += v; detalle.push('abierta');
     } else if (r === undefined) { blancas++; detalle.push('blanca'); }
     else if (corregir(p.actividad, r)) { aciertos++; puntos++; detalle.push('bien'); }
-    else { fallos++; puntos -= penalizacion(p); detalle.push('mal'); }
+    else { fallos++; if (reglas.penaliza) puntos -= penalizacion(p); detalle.push('mal'); }
   });
   const nota = ps.length ? Math.round(Math.max(0, Math.min(10, puntos / ps.length * 10)) * 100) / 100 : 0;
-  return { aciertos, fallos, blancas, abiertas: Math.round(abiertas * 100) / 100, nota, aprobado: nota >= APROBADO, detalle };
+  return { aciertos, fallos, blancas, abiertas: Math.round(abiertas * 100) / 100, nota, aprobado: nota >= reglas.aprobado, detalle };
 }

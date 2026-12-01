@@ -66,6 +66,13 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
             {[2, 3, 4, 5, 6].map(n => <button aria-pressed={datos.objetivo === n} onClick={() => cambiar(n)}>{n}</button>)}
           </div>
         </div>
+        <div class="se-objetivo">
+          <span id="se-desc">Días de descanso</span>
+          <div class="se-dias" role="group" aria-labelledby="se-desc">
+            {['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d, i) => <button aria-pressed={datos.descanso.includes(i)} aria-label={['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'][i]}
+              onClick={() => { void guardarAjuste('descanso-dias', datos.descanso.includes(i) ? datos.descanso.filter(x => x !== i) : [...datos.descanso, i].sort()).then(recargarDatos); }}>{d}</button>)}
+          </div>
+        </div>
       </section>
       <EstadoSincronizacion />
     </div>

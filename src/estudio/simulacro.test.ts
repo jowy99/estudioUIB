@@ -77,4 +77,10 @@ describe('simulacro', () => {
   it('duracion: 2 cerradas + 1 abierta = 7', () => {
     expect(duracion([P(t('a')), P(v('b')), P(ab('c'))])).toBe(7);
   });
+  it('reglas de la asignatura: sin penalización y aprobado con 6', () => {
+    const c = calificar([P(t('a')), P(t('b')), P(t('c'))], ['sí', 'sí', 'no'], { aprobado: 6, penaliza: false });
+    expect(c.nota).toBeCloseTo(6.67, 2);
+    expect(c.aprobado).toBe(true);
+    expect(calificar([P(t('a')), P(t('b'))], ['sí', 'no'], { aprobado: 6, penaliza: false }).aprobado).toBe(false);
+  });
 });

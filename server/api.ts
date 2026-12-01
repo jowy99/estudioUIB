@@ -11,7 +11,7 @@ export const LIMITE_ESCRITURAS = 60;          // por minuto e IP
 const MAX_CUERPO = 2_000_000;                 // 2 MB por petición
 const MAX_EVENTOS = 2000;                     // por petición
 const DIAS_COPIA = 30;
-const AJUSTES = new Set(['examenes', 'objetivo-dias']);   // ajustes que viajan entre dispositivos
+const AJUSTES = new Set(['examenes', 'objetivo-dias', 'descanso-dias']);   // ajustes que viajan entre dispositivos
 const TIPOS = new Set(['apartado-leido', 'respuesta', 'subrayado', 'nota', 'marca', 'sesion']);
 
 export function abrir(ruta: string): DatabaseSync {
