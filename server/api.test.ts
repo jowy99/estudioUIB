@@ -7,7 +7,7 @@ import type { Server } from 'node:http';
 import { mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, leerRegistro, msHastaMedianoche, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS } from './api.ts';
+import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, leerRegistro, msHastaMedianoche, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS, CODIGO_MS } from './api.ts';
 import { BaseDatos, ajuste, guardarAjuste, idDispositivo, registrar, todosLosEventos } from '../src/datos/db.ts';
 import { bajar, crearCuenta as crearCuentaCliente, reiniciarTodo, subir } from '../src/datos/sincronizar.ts';
 
@@ -284,5 +284,40 @@ describe('API', () => {
     expect(copias.length).toBe(30);
     expect(copias).toContain('brot-2026-12-02.sqlite');
     expect(copias).not.toContain('brot-2026-11-01.sqlite');
+  });
+});
+
+describe('enlazar dispositivos', () => {
+  const montar = async (ahora: () => number) => {
+    const clave = 'clave-de-la-pareja-123';
+    const otro = crearServidor(espaciosPorClave([{ clave, db: abrir(':memory:') }]), { ahora });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api`;
+    const pedir = async () => (await (await fetch(`${url}/enlace`, { method: 'POST', headers: { 'x-brot-clave': clave } })).json() as { codigo: string }).codigo;
+    const canjear = (codigo: string) => fetch(`${url}/enlace/canjear`, { method: 'POST', body: JSON.stringify({ codigo }) });
+    return { otro, url, clave, pedir, canjear };
+  };
+
+  it('un código entrega la clave, sirve una sola vez y caduca a los 10 minutos', async () => {
+    let t = 1_000_000;
+    const { otro, url, clave, pedir, canjear } = await montar(() => t);
+    expect((await fetch(`${url}/enlace`, { method: 'POST' })).status).toBe(401);
+    const c1 = await pedir();
+    expect(c1).toMatch(/^[A-HJ-NP-Z2-9]{8}$/);
+    const r1 = await canjear(c1.toLowerCase());
+    expect(r1.status).toBe(200);
+    expect(await r1.json()).toEqual({ clave });
+    expect((await canjear(c1)).status).toBe(404);
+    const c2 = await pedir();
+    t += CODIGO_MS + 1;
+    expect((await canjear(c2)).status).toBe(404);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('probar códigos al azar bloquea la IP', async () => {
+    const { otro, canjear } = await montar(() => 1_000_000);
+    for (let i = 0; i < LIMITE_FALLOS; i++) expect((await canjear('AAAAAAAA')).status).toBe(404);
+    expect((await canjear('AAAAAAAA')).status).toBe(429);
+    await new Promise<void>(r => otro.close(() => r()));
   });
 });

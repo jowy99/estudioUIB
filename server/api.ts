@@ -8,7 +8,7 @@
 //  - un solo espacio: BROT_CLAVE, BROT_DB (./brot.sqlite) y BROT_COPIAS (opcional).
 // Las claves son cortas a propósito (CLAVE_MINIMA caracteres): para que compensar no dependa solo de su longitud,
 // tras varios fallos seguidos una misma IP queda bloqueada un rato, aparte del límite general de peticiones.
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -27,6 +27,8 @@ const NOMBRE_VALIDO = /^[a-z0-9-]{1,32}$/;
 const MAX_CUERPO = 2_000_000;                 // 2 MB por petición
 const MAX_EVENTOS = 2000;                     // por petición
 const DIAS_COPIA = 30;
+const ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const CODIGO_MS = 10 * 60_000;   // lo que vale un código para unir dispositivos
 const AJUSTES = new Set(['examenes', 'objetivo-dias', 'descanso-dias']);   // ajustes que viajan entre dispositivos
 const TIPOS = new Set(['apartado-leido', 'respuesta', 'subrayado', 'nota', 'marca', 'sesion']);
 
@@ -134,6 +136,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
   const ahora = opciones.ahora ?? Date.now;
   const escrituras = new Map<string, number[]>();
   const fallos = new Map<string, { n: number; hasta: number }>();   // intentos de clave incorrecta seguidos, por IP
+  const enlaces = new Map<string, { clave: string; hasta: number }>();   // códigos de un solo uso para unir dispositivos
   const elegir: Espacios = typeof espacio === 'function' ? espacio : (dada => claveValida(dada, opciones.clave) ? espacio : null);
   const sentencias = new Map<DatabaseSync, Sentencias>();
   const de = (db: DatabaseSync) => { let s = sentencias.get(db); if (!s) sentencias.set(db, s = preparar(db)); return s; };
@@ -177,6 +180,15 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         const cuenta = crearCuenta(nombre, clave, datos, cuentas, opciones.alta.copiasDe);
         return json(res, 200, { ok: true, nombre: cuenta.nombre });
       }
+      if (req.method === 'POST' && url.pathname === '/api/enlace/canjear') {
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        const b = await cuerpo(req) as { codigo?: unknown } | null;
+        const codigo = typeof b?.codigo === 'string' ? b.codigo.toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+        const e = enlaces.get(codigo);
+        if (!e || e.hasta <= ahora()) { fallar(); return json(res, 404, { error: 'código incorrecto o caducado' }); }
+        enlaces.delete(codigo);
+        return json(res, 200, { clave: e.clave });
+      }
       const db = elegir(req.headers['x-brot-clave']);
       if (!db) {
         fallar();
@@ -184,6 +196,15 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         return json(res, 401, { error: 'clave incorrecta' });
       }
       fallos.delete(ip);   // clave correcta: se olvidan los fallos anteriores de esta IP
+      if (req.method === 'POST' && url.pathname === '/api/enlace') {
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        const t = ahora();
+        for (const [k, v] of enlaces) if (v.hasta <= t) enlaces.delete(k);
+        let codigo = '';
+        do { codigo = Array.from({ length: 8 }, () => ALFABETO_CODIGO.charAt(randomInt(ALFABETO_CODIGO.length))).join(''); } while (enlaces.has(codigo));
+        enlaces.set(codigo, { clave: String(req.headers['x-brot-clave']), hasta: t + CODIGO_MS });
+        return json(res, 200, { codigo, caduca: new Date(t + CODIGO_MS).toISOString() });
+      }
       // Borra TODO lo de esta cuenta, en el servidor: la única excepción al «los eventos nunca se borran»,
       // y solo porque quien la pide ya demostró tener la clave (nadie más puede). Pensado para una cuenta
       // de pruebas, no para el uso normal: el cliente debe avisar bien antes de llamar a esto.
