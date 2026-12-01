@@ -83,23 +83,20 @@ export function otraVez(): void {
   navegar(u.pathname + u.search);
 }
 
-/** Cambia de pantalla con un fundido suave si el navegador lo soporta (y si el usuario no pidió
- * menos movimiento); si no, cambia de golpe como siempre. */
-function conFundido(actualizar: () => void): void {
-  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { actualizar(); return; }
-  document.startViewTransition(() => { actualizar(); });
-}
-
 /** Hook de Preact que devuelve la ruta actual y se actualiza al navegar. */
 export function useRuta(): Ruta {
   const [ruta, setRuta] = useState<Ruta>(analizar(location.pathname));
 
   useEffect(() => {
+    // Se probó un fundido con la View Transitions API (01-12-2026): daba un «glow» raro al
+    // cambiar de pestaña (fallaba igual tras dos intentos distintos de arreglarlo), así que se
+    // quitó. Cambio de pantalla de golpe, como siempre; el indicador deslizante del nav es aparte
+    // (CSS puro, sin relación con esto) y sigue funcionando.
     function onPopstate(): void {
-      conFundido(() => setRuta(analizar(location.pathname)));
+      setRuta(analizar(location.pathname));
     }
     function onNavegar(): void {
-      conFundido(() => setRuta(analizar(location.pathname)));
+      setRuta(analizar(location.pathname));
     }
     window.addEventListener('popstate', onPopstate);
     window.addEventListener('navegar', onNavegar);

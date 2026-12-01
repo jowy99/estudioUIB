@@ -61,40 +61,22 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;
   background:linear-gradient(to top,var(--bg) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,transparent)}
 /* Mancha de color, contenida en la forma de la propia píldora (no un rectángulo suelto por fuera):
-   mismo tamaño y posición que .tabs, con sus mismas esquinas redondeadas. Fija al cambiar de
-   pestaña: no participa en el fundido entre pantallas (view-transition-name más abajo), para que
-   no parezca que «algo se mueve sin que el color lo acompañe». Solo con barra inferior (móvil). */
+   mismo tamaño y posición que .tabs, con sus mismas esquinas redondeadas. Solo con barra inferior
+   (móvil). (Ya no lleva view-transition-name: se quitó el fundido entre pantallas, ver router.ts.) */
 @media (max-width:999px){
   body:has(.tabs)::before{content:"";position:fixed;left:10px;right:10px;bottom:calc(6px + env(safe-area-inset-bottom));
     height:60px;border-radius:999px;z-index:19;pointer-events:none;
     background:
       radial-gradient(70% 160% at 18% 100%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 70%),
-      radial-gradient(60% 140% at 88% 100%,color-mix(in srgb,var(--brand) 38%,transparent),transparent 70%);
-    view-transition-name:brot-halo-m}
+      radial-gradient(60% 140% at 88% 100%,color-mix(in srgb,var(--brand) 38%,transparent),transparent 70%)}
 }
 /* Misma idea para la píldora de escritorio: una mancha fija del tamaño de la cabecera (68px) */
 @media (min-width:1000px){
   body::before{content:"";position:fixed;left:0;right:0;top:0;height:68px;z-index:18;pointer-events:none;
     background:
       radial-gradient(45% 320% at 30% 0%,color-mix(in srgb,var(--accent) 32%,transparent) 0%,transparent 55%),
-      radial-gradient(40% 300% at 75% 0%,color-mix(in srgb,var(--brand) 28%,transparent) 0%,transparent 55%);
-    view-transition-name:brot-halo-d}
+      radial-gradient(40% 300% at 75% 0%,color-mix(in srgb,var(--brand) 28%,transparent) 0%,transparent 55%)}
 }
-/* El propio nav tampoco debe fundirse con su instante anterior al cambiar de pantalla: solo cambia
-   el icono activo, no toda la barra, así que se queda fijo mientras el contenido hace el fundido.
-   (Si router.ts no usa startViewTransition —sin soporte o menos movimiento—, esto no hace nada.) */
-.tabs{view-transition-name:brot-nav-m}
-.pill{view-transition-name:brot-nav-d}
-/* Un view-transition-name propio no basta: el navegador igualmente funde la imagen vieja con la
-   nueva por defecto, y como el vidrio no es pixel-idéntico de un fotograma a otro (el halo con
-   blur, la píldora deslizante), ese cruce se veía como un destello de brillo de más. Apagar del
-   todo la animación de estos grupos: que no hagan nada, ni fundido ni movimiento. */
-::view-transition-group(brot-nav-m),::view-transition-group(brot-nav-d),
-::view-transition-group(brot-halo-m),::view-transition-group(brot-halo-d){animation:none}
-::view-transition-old(brot-nav-m),::view-transition-old(brot-nav-d),
-::view-transition-old(brot-halo-m),::view-transition-old(brot-halo-d),
-::view-transition-new(brot-nav-m),::view-transition-new(brot-nav-d),
-::view-transition-new(brot-halo-m),::view-transition-new(brot-halo-d){animation:none;mix-blend-mode:normal}
 .tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1}
 .tabs a:active{transform:scale(.94)}
 .tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
