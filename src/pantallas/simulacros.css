@@ -1,12 +1,14 @@
 @scope (.p-simulacros) {
 :scope p{color:var(--muted);margin:0;line-height:1.5}
-.aj-sub{color:var(--muted);margin:0}
-.aj-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
-.aj-fila label{display:inline-flex;align-items:center;gap:10px;min-height:44px}
-.aj-repaso{display:flex;flex-direction:column;align-items:center;gap:2px}
-.aj-repaso small{color:var(--muted);font-size:12px;font-weight:600}
-.aj-fila input[type=number]{appearance:none;-webkit-appearance:none;width:64px;min-height:44px;padding:0 8px;border-radius:12px;border:1.5px solid transparent;background:var(--surface-2);color:var(--fg);font:600 16px var(--font);text-align:center}
-.aj-fila input[type=number]:focus-visible{outline:none;border-color:var(--accent)}
-.aj-botones{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.aj-botones .btn{flex:1 1 220px}
+.sim-grupo{display:grid;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line)}
+.sim-grupo h3{font:700 16px var(--display);margin:0}
+.sim-fila{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:48px}
+.sim-fila span{flex:1;min-width:0}
+.sim-repasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.sim-campo{display:grid;gap:4px}
+.sim-campo small{color:var(--muted);font-size:12px;font-weight:600;text-align:center}
+input[type=number]{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:0 8px;border-radius:12px;border:1.5px solid transparent;background:var(--surface-2);color:var(--fg);font:600 16px var(--font);text-align:center}
+.sim-fila input[type=number]{width:88px;flex:none}
+input[type=number]:focus-visible{outline:none;border-color:var(--accent)}
+.sim-restaurar{width:100%}
 }
