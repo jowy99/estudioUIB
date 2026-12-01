@@ -236,7 +236,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
         </div>
         <div class="jg-rejilla">
           {juegos.map(({ d, apartado }) => (
-            <a class="jg-tarjeta" href={`/teoria/${apartado}`} onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+            <a class="jg-tarjeta" href={`/jugar?tipo=parte&diagrama=${d.id}`} onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
               <span class="jg-mono"><Icono id="g-parte" /></span>
               <b>{d.titulo}</b>
               <small>{d.partes.length} {d.partes.length === 1 ? 'parte' : 'partes'}</small>

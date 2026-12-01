@@ -2,7 +2,7 @@
 // Cada grupo tiene su color; al acertar, la tarjeta toma el color del grupo. Estilos: juego.css + clasifica.css.
 import './juego.css';
 import './clasifica.css';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
@@ -24,8 +24,6 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
   const [i, setI] = useState(0);
   const [elegida, setElegida] = useState<string | null>(null);
   const [aciertos, setAciertos] = useState<boolean[]>([]);
-  const [arrastre, setArrastre] = useState<{ dx: number; dy: number; sobre: string | null } | null>(null);
-  const inicio = useRef<{ x: number; y: number } | null>(null);
   const volver = '/juegos/clasificar';
 
   const acabado = act ? aciertos.length === orden.length && elegida === null : false;
@@ -46,16 +44,10 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
 
   function elegir(id: string) {
     if (elegida !== null) return;
-    setElegida(id); setArrastre(null);
+    setElegida(id);
     setAciertos(a => [...a, id === el.categoria]);
   }
   function siguiente() { setElegida(null); setI(n => Math.min(n + 1, orden.length - 1)); }
-
-  // Arrastrar la tarjeta: se sigue al dedo y se suelta sobre un grupo
-  const grupoBajo = (x: number, y: number) => (document.elementsFromPoint(x, y).find(e => (e as HTMLElement).dataset?.grupo) as HTMLElement | undefined)?.dataset.grupo ?? null;
-  const abajo = (e: PointerEvent) => { if (elegida !== null) return; inicio.current = { x: e.clientX, y: e.clientY }; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); };
-  const mover = (e: PointerEvent) => { if (!inicio.current) return; setArrastre({ dx: e.clientX - inicio.current.x, dy: e.clientY - inicio.current.y, sobre: grupoBajo(e.clientX, e.clientY) }); };
-  const arriba = (e: PointerEvent) => { if (!inicio.current) return; inicio.current = null; const g = grupoBajo(e.clientX, e.clientY); if (g) elegir(g); else setArrastre(null); };
 
   const salir = () => navegar(volver);
   return (
@@ -67,17 +59,16 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
       </div>
       <p class="cl-enunciado"><Md md={act.enunciado} /></p>
       <div class="cl-zona">
-        <div class={`card cl-tarjeta${arrastre ? ' moviendo' : ''}${ok === true ? ' bien' : ok === false ? ' mal' : ''}`}
-          style={{ ...(arrastre ? { transform: `translate(${arrastre.dx}px, ${arrastre.dy}px) rotate(${arrastre.dx / 30}deg)` } : {}), ...(ok === true ? { '--g': color(el.categoria) } : {}) }}
-          onPointerDown={abajo} onPointerMove={mover} onPointerUp={arriba} onPointerCancel={() => { inicio.current = null; setArrastre(null); }}>
+        <div class={`cl-tarjeta${ok === true ? ' bien' : ok === false ? ' mal' : ''}`}
+          style={{ ...(ok === true ? { '--g': color(el.categoria) } : {}) }}>
           <Md md={el.texto} />
         </div>
-        {elegida === null && <p class="cl-ayuda">Arrastra la tarjeta a su grupo o toca el grupo.</p>}
+        {elegida === null && <p class="cl-ayuda">Toca el grupo al que pertenece.</p>}
       </div>
       <div class="cl-grupos" role="group" aria-label="Grupos">
         {act.categorias.map(c => (
           <button data-grupo={c.id} style={{ '--g': color(c.id) }}
-            class={`cl-grupo${arrastre?.sobre === c.id ? ' sobre' : ''}${elegida !== null && c.id === el.categoria ? ' correcto' : ''}${elegida === c.id && !ok ? ' fallo' : ''}`}
+            class={`cl-grupo${elegida !== null && c.id === el.categoria ? ' correcto' : ''}${elegida === c.id && !ok ? ' fallo' : ''}`}
             disabled={elegida !== null} onClick={() => elegir(c.id)}>{c.nombre}</button>
         ))}
       </div>

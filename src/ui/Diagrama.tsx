@@ -5,13 +5,13 @@ import './diagrama.css';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
 
-export function Diagrama({ d, md }: { d: DatosDiagrama; md: (texto: string) => preact.ComponentChild }): preact.JSX.Element {
+export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: string) => preact.ComponentChild; juego?: { alSalir: () => void } }): preact.JSX.Element {
   const [svg, setSvg] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [nombres, setNombres] = useState(() => {
     try { return localStorage.getItem('dg-nombres') === 'true'; } catch { return false; }
   });
-  const [jugando, setJugando] = useState(false);
+  const [jugando, setJugando] = useState(!!juego);
   const [retoIdx, setRetoIdx] = useState(0);
   const [retoLista, setRetoLista] = useState<readonly string[]>([]);
   const [feedback, setFeedback] = useState<'ok' | 'mal' | null>(null);
@@ -49,6 +49,11 @@ export function Diagrama({ d, md }: { d: DatosDiagrama; md: (texto: string) => p
 
     cargarSvg(d.archivo).then(setSvg).catch(() => setSvg(''));
   }, [d.archivo, d.partes]);
+
+  // Iniciar juego automáticamente al montar
+  useEffect(() => {
+    if (juego) iniciarJuego();
+  }, []);
 
   // Insertar SVG y añadir atributos ARIA
   useEffect(() => {
@@ -270,9 +275,9 @@ export function Diagrama({ d, md }: { d: DatosDiagrama; md: (texto: string) => p
             <input type="checkbox" role="switch" checked={nombres} onChange={e => setNombres((e.target as HTMLInputElement).checked)} />
             Nombres
           </label>
-          <button class="dg-btn" type="button" onClick={jugando ? salirJuego : iniciarJuego}>
+          {juego && <button class="dg-btn" type="button" onClick={jugando ? salirJuego : iniciarJuego}>
             {jugando ? 'Salir del juego' : 'Encuentra la parte'}
-          </button>
+          </button>}
         </div>
 
         {jugando && retoActual && (
@@ -327,7 +332,8 @@ export function Diagrama({ d, md }: { d: DatosDiagrama; md: (texto: string) => p
                 <h4>¡Hecho!</h4>
                 <p>{aPrimeraRef.current} de {d.partes.length} a la primera.</p>
                 <button class="dg-btn" type="button" onClick={iniciarJuego}>Otra vez</button>
-                <button class="dg-btn" type="button" onClick={salirJuego}>Salir</button>
+                {juego ? <button class="dg-btn" type="button" onClick={juego.alSalir}>Volver a los dibujos</button>
+                  : <button class="dg-btn" type="button" onClick={salirJuego}>Salir</button>}
               </>
             )}
           </div>

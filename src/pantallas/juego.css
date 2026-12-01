@@ -1,6 +1,7 @@
 /* Pantalla de juego. Fuente: prototipos/fase1/juego.html (líneas 195-301) */
 
-body:has(.p-juego) .top,body:has(.p-juego) .mhead,body:has(.p-juego) .tabs{display:none!important}
+body:has(.p-juego) .mhead,body:has(.p-juego) .tabs{display:none!important}
+@media (max-width:999px){body:has(.p-juego) .top{display:none!important}}
 body:has(.p-juego) main{max-width:760px;padding-top:var(--s3);padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
