@@ -137,6 +137,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
   const escrituras = new Map<string, number[]>();
   const fallos = new Map<string, { n: number; hasta: number }>();   // intentos de clave incorrecta seguidos, por IP
   const enlaces = new Map<string, { clave: string; hasta: number }>();   // códigos de un solo uso para unir dispositivos
+  const fallosEnlace = new Map<string, { n: number; hasta: number }>();   // intentos de código incorrecto por IP; una clave válida NO los borra
   const elegir: Espacios = typeof espacio === 'function' ? espacio : (dada => claveValida(dada, opciones.clave) ? espacio : null);
   const sentencias = new Map<DatabaseSync, Sentencias>();
   const de = (db: DatabaseSync) => { let s = sentencias.get(db); if (!s) sentencias.set(db, s = preparar(db)); return s; };
@@ -182,10 +183,12 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
       }
       if (req.method === 'POST' && url.pathname === '/api/enlace/canjear') {
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        const bl = fallosEnlace.get(ip);
+        if (bl && bl.hasta > ahora()) return json(res, 429, { error: 'demasiados intentos con código incorrecto, espera unos minutos' });
         const b = await cuerpo(req) as { codigo?: unknown } | null;
         const codigo = typeof b?.codigo === 'string' ? b.codigo.toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
         const e = enlaces.get(codigo);
-        if (!e || e.hasta <= ahora()) { fallar(); return json(res, 404, { error: 'código incorrecto o caducado' }); }
+        if (!e || e.hasta <= ahora()) { const n = (fallosEnlace.get(ip)?.n ?? 0) + 1; fallosEnlace.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0 }); return json(res, 404, { error: 'código incorrecto o caducado' }); }
         enlaces.delete(codigo);
         return json(res, 200, { clave: e.clave });
       }

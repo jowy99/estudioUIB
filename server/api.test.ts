@@ -320,4 +320,13 @@ describe('enlazar dispositivos', () => {
     expect((await canjear('AAAAAAAA')).status).toBe(429);
     await new Promise<void>(r => otro.close(() => r()));
   });
+
+  it('una petición con clave válida no borra los intentos fallidos de código', async () => {
+    const { otro, url, clave, canjear } = await montar(() => 1_000_000);
+    for (let i = 0; i < LIMITE_FALLOS - 1; i++) await canjear('AAAAAAAA');
+    await fetch(`${url}/eventos`, { headers: { 'x-brot-clave': clave } });
+    expect((await canjear('AAAAAAAA')).status).toBe(404);
+    expect((await canjear('AAAAAAAA')).status).toBe(429);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
 });

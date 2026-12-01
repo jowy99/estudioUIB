@@ -37,7 +37,7 @@ export function Enlazar(): preact.JSX.Element {
     try {
       await canjearCodigoEnlace(limpio);
       recargarDatos(); setUniendo(false); setEscrito('');
-      setAviso({ ok: true, texto: 'Listo: tu progreso se está uniendo en este dispositivo.' });
+      setAviso(estadoSync().estado === 'al-dia' ? { ok: true, texto: 'Listo: tu progreso ya está unido en este dispositivo.' } : { ok: true, texto: 'Código aceptado: tu progreso se unirá en cuanto haya conexión.' });
     } catch (x) { setAviso({ ok: false, texto: (x as Error).message }); }
     finally { setOcupado(false); }
   };

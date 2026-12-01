@@ -35,6 +35,7 @@ export async function altaAutomatica(pedir: Pedir = fetch, base = '/api'): Promi
     const r = await pedir(`${base}/cuentas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre: `brot-${azar(10)}`, clave }) });
     if (!r.ok || ((await r.json()) as { ok?: boolean }).ok !== true) return false;
   } catch { return false; }
+  if (localStorage.getItem(CLAVE_SYNC)) return false;   // mientras esperaba se unió con un código: esa clave manda
   localStorage.setItem(CLAVE_SYNC, clave);
   return true;
 }
@@ -52,8 +53,11 @@ export async function pedirCodigoEnlace(pedir: Pedir = fetch, base = '/api'): Pr
 export async function canjearCodigoEnlace(codigo: string, pedir: Pedir = fetch, base = '/api'): Promise<void> {
   const r = await pedir(`${base}/enlace/canjear`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codigo }) });
   if (!r.ok) throw new Error(r.status === 429 ? 'Demasiados intentos. Espera unos minutos.' : 'Código incorrecto o caducado.');
-  localStorage.setItem(CLAVE_SYNC, ((await r.json()) as { clave: string }).clave);
-  await sincronizar();
+  const nueva = ((await r.json().catch(() => null)) as { clave?: unknown } | null)?.clave;
+  if (typeof nueva !== 'string' || nueva.length < 8) throw new Error('Respuesta no válida del servidor.');
+  localStorage.setItem(CLAVE_SYNC, nueva);
+  await sincronizar();   // si ya había una en curso con la clave anterior, la segunda usa la nueva
+  if (estadoSync().estado !== 'al-dia') await sincronizar();
 }
 
 /** Borra TODO tu historial, aquí y en el servidor: sin marcha atrás. Solo quien tiene tu clave puede hacerlo
