@@ -1,12 +1,17 @@
-// API de sincronización de Brot: un único espacio de datos, sin cuentas (decisión de fase 0, §9).
+// API de sincronización de Brot, sin cuentas (decisión de fase 0, §9): cada clave abre su propio espacio de datos.
 // Solo Node (node:http + node:sqlite), sin dependencias. Los eventos son de solo añadir: nunca se borran.
-// Variables: PORT (8787), BROT_DB (./brot.sqlite), BROT_COPIAS (carpeta de copias diarias, opcional),
-// TURNSTILE_SECRET (si existe, las escrituras exigen la cabecera cf-turnstile-response válida).
+// Variables: PORT (8787), TURNSTILE_SECRET (si existe, las escrituras exigen la cabecera cf-turnstile-response válida) y
+//  - varias personas: BROT_CLAVES=«nombre:clave,nombre:clave» y BROT_DATOS (carpeta): cada nombre tiene
+//    BROT_DATOS/<nombre>/brot.sqlite y BROT_DATOS/<nombre>/copias, y su clave solo ve y escribe lo suyo;
+//  - un solo espacio: BROT_CLAVE, BROT_DB (./brot.sqlite) y BROT_COPIAS (opcional).
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+
+/** Devuelve la base de la clave dada, o null si la clave no vale. */
+export type Espacios = (clave: unknown) => DatabaseSync | null;
 
 export const LIMITE_ESCRITURAS = 60;          // por minuto e IP
 const MAX_CUERPO = 2_000_000;                 // 2 MB por petición
@@ -55,15 +60,45 @@ function claveValida(dada: unknown, esperada: string | undefined): boolean {
   return timingSafeEqual(a, b);
 }
 
-/** `clave`: si se da, toda petición (lectura y escritura) debe traer la cabecera `x-brot-clave` con ella. */
-export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; clave?: string; ahora?: () => number } = {}) {
+/** Lee BROT_CLAVES («nombre:clave,nombre:clave»). Nombres en minúsculas, claves de 16 caracteres o más y sin repetir. */
+export function leerClaves(texto: string): { nombre: string; clave: string }[] {
+  const lista = texto.split(',').map(t => t.trim()).filter(Boolean).map(t => {
+    const i = t.indexOf(':');
+    if (i < 1) throw new Error('BROT_CLAVES: cada entrada es nombre:clave');
+    return { nombre: t.slice(0, i), clave: t.slice(i + 1) };
+  });
+  if (!lista.length) throw new Error('BROT_CLAVES está vacía');
+  for (const { nombre, clave } of lista) {
+    if (!/^[a-z0-9-]{1,32}$/.test(nombre)) throw new Error(`BROT_CLAVES: nombre no válido «${nombre}» (minúsculas, números y guiones)`);
+    if (clave.length < 16) throw new Error(`BROT_CLAVES: la clave de «${nombre}» tiene menos de 16 caracteres`);
+  }
+  if (new Set(lista.map(e => e.nombre)).size !== lista.length || new Set(lista.map(e => e.clave)).size !== lista.length) throw new Error('BROT_CLAVES: nombres o claves repetidos');
+  return lista;
+}
+
+/** Cada clave, su base. Compara con todas en tiempo constante. */
+export function espaciosPorClave(lista: { clave: string; db: DatabaseSync }[]): Espacios {
+  return dada => { let elegida: DatabaseSync | null = null; for (const e of lista) if (claveValida(dada, e.clave)) elegida = e.db; return elegida; };
+}
+
+type Sentencias = ReturnType<typeof preparar>;
+function preparar(db: DatabaseSync) {
+  return {
+    insertar: db.prepare('INSERT OR IGNORE INTO eventos (id, tipo, fecha, dispositivo, datos, recibido) VALUES (?, ?, ?, ?, ?, ?)'),
+    leer: db.prepare('SELECT seq, id, tipo, fecha, dispositivo, datos FROM eventos WHERE seq > ? ORDER BY seq LIMIT ?'),
+    ajuste: db.prepare('INSERT INTO ajustes (clave, valor, fecha) VALUES (?, ?, ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor, fecha = excluded.fecha WHERE excluded.fecha > ajustes.fecha'),
+    ajustes: db.prepare('SELECT clave, valor, fecha FROM ajustes'),
+    maximo: db.prepare('SELECT COALESCE(MAX(seq), 0) AS m FROM eventos'),
+  };
+}
+
+/** `espacio`: una base (con `clave` opcional para todas las peticiones) o una función que elige la base por la cabecera `x-brot-clave`. */
+export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number } = {}) {
   const ahora = opciones.ahora ?? Date.now;
   const escrituras = new Map<string, number[]>();
-  const insertar = db.prepare('INSERT OR IGNORE INTO eventos (id, tipo, fecha, dispositivo, datos, recibido) VALUES (?, ?, ?, ?, ?, ?)');
-  const leer = db.prepare('SELECT seq, id, tipo, fecha, dispositivo, datos FROM eventos WHERE seq > ? ORDER BY seq LIMIT ?');
-  const ajuste = db.prepare('INSERT INTO ajustes (clave, valor, fecha) VALUES (?, ?, ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor, fecha = excluded.fecha WHERE excluded.fecha > ajustes.fecha');
-  const ajustes = db.prepare('SELECT clave, valor, fecha FROM ajustes');
-  const maximo = db.prepare('SELECT COALESCE(MAX(seq), 0) AS m FROM eventos');
+  const elegir: Espacios = typeof espacio === 'function' ? espacio : (dada => claveValida(dada, opciones.clave) ? espacio : null);
+  const sentencias = new Map<DatabaseSync, Sentencias>();
+  const de = (db: DatabaseSync) => { let s = sentencias.get(db); if (!s) sentencias.set(db, s = preparar(db)); return s; };
 
   const json = (res: ServerResponse, estado: number, datos: unknown) => {
     res.writeHead(estado, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
@@ -85,10 +120,12 @@ export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; 
     const url = new URL(req.url ?? '/', 'http://x');
     const ip = String(req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '');
     try {
-      if (!claveValida(req.headers['x-brot-clave'], opciones.clave)) {
+      const db = elegir(req.headers['x-brot-clave']);
+      if (!db) {
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });   // frena a quien prueba claves
         return json(res, 401, { error: 'clave incorrecta' });
       }
+      const { insertar, leer, ajuste, ajustes, maximo } = de(db);
       if (req.method === 'GET' && url.pathname === '/api/eventos') {
         const desde = Math.max(0, Number(url.searchParams.get('desde')) || 0);
         const filas = leer.all(desde, 1000) as { seq: number; id: string; tipo: string; fecha: string; dispositivo: string; datos: string }[];
@@ -125,11 +162,26 @@ export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; 
 
 // Arranque directo: node server/api.ts
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const db = abrir(process.env.BROT_DB ?? 'brot.sqlite');
   const puerto = Number(process.env.PORT ?? 8787);
-  const clave = process.env.BROT_CLAVE;
-  if (!clave || clave.length < 16) { console.error('Falta BROT_CLAVE (mínimo 16 caracteres): sin ella cualquiera podría leer tus datos.'); process.exit(1); }
-  crearServidor(db, { turnstile: process.env.TURNSTILE_SECRET, clave }).listen(puerto, '127.0.0.1', () => console.log(`Brot API en http://127.0.0.1:${puerto}`));
-  const carpeta = process.env.BROT_COPIAS;
-  if (carpeta) { const hacer = () => { try { console.log('copia', copiar(db, carpeta)); } catch (e) { console.error('copia fallida', e); } }; hacer(); setInterval(hacer, 6 * 3600_000); }
+  const copiasDe: { db: DatabaseSync; carpeta: string }[] = [];
+  let espacio: DatabaseSync | Espacios, clave: string | undefined;
+  if (process.env.BROT_CLAVES) {
+    const datos = process.env.BROT_DATOS ?? 'datos';
+    let lista: { nombre: string; clave: string }[];
+    try { lista = leerClaves(process.env.BROT_CLAVES); } catch (e) { console.error((e as Error).message); process.exit(1); }
+    const abiertos = lista.map(e => { mkdirSync(join(datos, e.nombre), { recursive: true }); return { ...e, db: abrir(join(datos, e.nombre, 'brot.sqlite')) }; });
+    for (const e of abiertos) copiasDe.push({ db: e.db, carpeta: join(datos, e.nombre, 'copias') });
+    espacio = espaciosPorClave(abiertos);
+    console.log(`Espacios: ${abiertos.map(e => e.nombre).join(', ')}`);
+  } else {
+    clave = process.env.BROT_CLAVE;
+    if (!clave || clave.length < 16) { console.error('Falta BROT_CLAVES o BROT_CLAVE (mínimo 16 caracteres): sin ella cualquiera podría leer tus datos.'); process.exit(1); }
+    espacio = abrir(process.env.BROT_DB ?? 'brot.sqlite');
+    if (process.env.BROT_COPIAS) copiasDe.push({ db: espacio, carpeta: process.env.BROT_COPIAS });
+  }
+  crearServidor(espacio, { turnstile: process.env.TURNSTILE_SECRET, clave }).listen(puerto, '127.0.0.1', () => console.log(`Brot API en http://127.0.0.1:${puerto}`));
+  if (copiasDe.length) {
+    const hacer = () => { for (const c of copiasDe) { try { console.log('copia', copiar(c.db, c.carpeta)); } catch (e) { console.error('copia fallida', e); } } };
+    hacer(); setInterval(hacer, 6 * 3600_000);
+  }
 }

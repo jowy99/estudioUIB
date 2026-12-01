@@ -5,6 +5,7 @@ Sigue las convenciones de `/srv/README.md` del servidor: contenedor Debian en Tr
 ## Piezas
 - **Web**: `pnpm build` → `dist/` estático servido por nginx (PWA).
 - **API**: `server/api.ts` (Node 24+, solo `node:http` y `node:sqlite`, sin dependencias). Escucha en `127.0.0.1:8788` (`PORT`; el 8787 lo usa otra app del servidor).
+  - **Una clave por persona**: `BROT_CLAVES=nombre:clave,nombre:clave` y `BROT_DATOS=/srv/datos/brot`. Cada nombre tiene `BROT_DATOS/<nombre>/brot.sqlite` y sus `copias/`, y cada clave solo ve y escribe lo suyo. Sin `BROT_CLAVES`, se usa el modo antiguo de un solo espacio (`BROT_CLAVE`, `BROT_DB`, `BROT_COPIAS`).
   - Eventos de solo añadir (`POST/GET /api/eventos`), ajustes `examenes` y `objetivo-dias` (gana el más reciente).
   - Límite de 60 escrituras por minuto e IP (`cf-connecting-ip`), cuerpo ≤ 2 MB, cabecera `x-robots-tag: noindex`.
   - Copia diaria con `VACUUM INTO` en `BROT_COPIAS`, rotación a 30 días.
@@ -17,7 +18,7 @@ Sigue las convenciones de `/srv/README.md` del servidor: contenedor Debian en Tr
 - `sudoers` del usuario del runner: solo `NOPASSWD: /usr/local/bin/deploy-web brot *`.
 
 ## Pasos en el servidor (los ejecutas tú con `sudo`)
-1. `/etc/apps/brot.env`: `BROT_CLAVE=<openssl rand -base64 32>` (obligatoria: sin ella la API no arranca), `PORT=8788`, `BROT_DB=/srv/datos/brot/brot.sqlite`, `BROT_COPIAS=/srv/datos/brot/copias`.
+1. `/etc/apps/brot.env`: `BROT_CLAVES=pareja:<openssl rand -base64 32>,jowy:<openssl rand -base64 32>` (obligatoria: sin ella la API no arranca), `PORT=8788`, `BROT_DATOS=/srv/datos/brot`.
 2. `web-brot.service` (systemd): `ExecStart=/usr/bin/node /srv/web/brot/server/api.ts`, `EnvironmentFile=/etc/apps/brot.env`, usuario sin privilegios, `Restart=on-failure`.
 3. `/etc/nginx/conf.d/brot.conf`: `root /srv/web/brot/dist;` `try_files $uri /index.html;` `location /api/ { proxy_pass http://127.0.0.1:8788; }` y `add_header X-Robots-Tag noindex;`. `robots.txt` con `Disallow: /`.
 4. Cloudflare Zero Trust, túnel `casa`: `brot.joelarnaud.com` → `http://localhost:80`.
