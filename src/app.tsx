@@ -31,6 +31,7 @@ import { Buscador } from './ui/Buscador.tsx';
 import { Examenes } from './pantallas/Examenes.tsx';
 import { Examen } from './pantallas/Examen.tsx';
 import { Esquema } from './pantallas/Esquema.tsx';
+import { Semana } from './pantallas/Semana.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 
 class Barrera extends Component<{ children: preact.ComponentChildren }, { fallo: boolean }> {
@@ -47,6 +48,7 @@ function seccion(r: Ruta): Seccion | null {
   if (r.nombre === 'asignatura' || r.nombre === 'teoria' || r.nombre === 'estudiar' || r.nombre === 'esquema') return 'estudiar';
   if (r.nombre === 'juegos' || r.nombre === 'juego' || r.nombre === 'jugar') return 'juegos';
   if (r.nombre === 'examen') return 'examenes';
+  if (r.nombre === 'semana') return 'inicio';
   if (r.nombre === 'inicio' || r.nombre === 'examenes' || r.nombre === 'errores' || r.nombre === 'apuntes') return r.nombre;
   return null;
 }
@@ -72,6 +74,7 @@ export function App() {
             : ruta.nombre === 'jugar' ? <Jugar datos={datos} />
             : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
             : ruta.nombre === 'examen' ? <Examen key={location.search} datos={datos} />
+            : ruta.nombre === 'semana' ? <Semana datos={datos} />
             : ruta.nombre === 'esquema' ? <Esquema datos={datos} tema={ruta.tema} />
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
             : ruta.nombre === 'repaso' ? <Partida key={location.pathname} datos={datos} minutos={ruta.minutos} />
