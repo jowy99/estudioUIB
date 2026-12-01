@@ -85,6 +85,16 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
    (Si router.ts no usa startViewTransition —sin soporte o menos movimiento—, esto no hace nada.) */
 .tabs{view-transition-name:brot-nav-m}
 .pill{view-transition-name:brot-nav-d}
+/* Un view-transition-name propio no basta: el navegador igualmente funde la imagen vieja con la
+   nueva por defecto, y como el vidrio no es pixel-idéntico de un fotograma a otro (el halo con
+   blur, la píldora deslizante), ese cruce se veía como un destello de brillo de más. Apagar del
+   todo la animación de estos grupos: que no hagan nada, ni fundido ni movimiento. */
+::view-transition-group(brot-nav-m),::view-transition-group(brot-nav-d),
+::view-transition-group(brot-halo-m),::view-transition-group(brot-halo-d){animation:none}
+::view-transition-old(brot-nav-m),::view-transition-old(brot-nav-d),
+::view-transition-old(brot-halo-m),::view-transition-old(brot-halo-d),
+::view-transition-new(brot-nav-m),::view-transition-new(brot-nav-d),
+::view-transition-new(brot-halo-m),::view-transition-new(brot-halo-d){animation:none;mix-blend-mode:normal}
 .tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1}
 .tabs a:active{transform:scale(.94)}
 .tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
