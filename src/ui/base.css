@@ -30,16 +30,11 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* ── Cabecera móvil ───────────────────────────────────── */
 .mhead{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4) 0}
 
-/* Vidrio del nav, compartido entre la barra inferior de móvil (.tabs) y la píldora de escritorio
-   (.pill): mismo aspecto en las dos, para que no haya «dos navs» distintos según el ancho.
-   El reflejo diagonal va fundido en el propio `background` (una capa de pintado menos que un
-   ::before aparte) y el desenfoque es más bajo que la primera versión: con blur(26px) iba lento
-   de verdad en iPhones potentes (lo confirmó el usuario en un iPhone 17 Pro), no solo en teoría. */
-.tabs,.pill{position:relative;overflow:hidden;
-  background:linear-gradient(115deg,rgb(255 255 255/.14) 0%,transparent 30%,transparent 70%,rgb(255 255 255/.07) 100%),rgb(255 255 255/.72);
-  -webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%)}
-[data-theme="dark"] .tabs,[data-theme="dark"] .pill{
-  background:linear-gradient(115deg,rgb(255 255 255/.06) 0%,transparent 30%,transparent 70%,transparent 100%),rgb(30 35 46/.68)}
+/* Nav compartido entre la barra inferior de móvil (.tabs) y la píldora de escritorio (.pill):
+   mismo aspecto en las dos. Se probó un vidrio translúcido (3 rondas: mucha luz, lento en
+   iPhone, feo e invisible en pantallas claras) y no cuajó; vuelta a un fondo sólido, como el
+   resto de tarjetas de la app, pero con el indicador deslizante (eso sí funcionaba bien). */
+.tabs,.pill{position:relative;background:var(--surface)}
 .tabs{left:10px;right:10px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:20;position:fixed;
   display:flex;justify-content:space-between;gap:4px;padding:6px;border-radius:999px;
   border:1px solid rgb(15 20 40/.08);
@@ -69,7 +64,6 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 .tabs a[aria-current="page"] svg.i{stroke-width:2.2}
 .tabs .badge{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;font-size:12.5px;background:var(--aviso);color:#fff}
 
-@media (prefers-reduced-transparency:reduce){.tabs,.pill{background:var(--surface)}}
 
 /* ── Componentes comunes ── */
 .card{background:var(--surface);border-radius:var(--r-lg);padding:var(--s4);box-shadow:var(--shadow);min-width:0;
