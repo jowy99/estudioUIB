@@ -45,6 +45,7 @@ export function erroresPendientes(eventos: Evento[]): string[] {
   for (const e of eventos) {
     if (e.tipo !== 'respuesta') continue;
     const act = e.datos.actividad as string;
+    if (act.startsWith('tarjeta:')) continue;   // las tarjetas de Apuntes tienen su propio repaso
     const prev = ultima.get(act);
     if (!prev || e.fecha > prev.fecha || (e.fecha === prev.fecha && e.id > prev.id)) ultima.set(act, e);
   }
