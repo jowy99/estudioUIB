@@ -42,7 +42,9 @@ export async function bajar(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/ap
   for (let mas = true; mas;) {
     const r = await pedir(`${base}/eventos?desde=${cursor}`);
     if (!r.ok) throw new Error(`bajar eventos: ${r.status}`);
-    const d = await r.json() as { eventos: Evento[]; cursor: number; mas: boolean };
+    const d = await r.json() as { eventos: Evento[]; cursor: number; mas: boolean; ultimo?: number };
+    // El servidor tiene menos de lo que ya leímos (se restauró una copia): se relee todo; los ids evitan duplicados
+    if (d.ultimo !== undefined && d.ultimo < cursor) { cursor = 0; mas = true; continue; }
     const nuevos = d.eventos.length ? (await b.eventos.bulkGet(d.eventos.map(e => e.id))).filter(x => !x).length : 0;
     if (d.eventos.length) await b.eventos.bulkPut(d.eventos);
     cambios += nuevos; cursor = d.cursor; mas = d.mas;

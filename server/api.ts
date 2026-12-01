@@ -53,6 +53,7 @@ export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; 
   const leer = db.prepare('SELECT seq, id, tipo, fecha, dispositivo, datos FROM eventos WHERE seq > ? ORDER BY seq LIMIT ?');
   const ajuste = db.prepare('INSERT INTO ajustes (clave, valor, fecha) VALUES (?, ?, ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor, fecha = excluded.fecha WHERE excluded.fecha > ajustes.fecha');
   const ajustes = db.prepare('SELECT clave, valor, fecha FROM ajustes');
+  const maximo = db.prepare('SELECT COALESCE(MAX(seq), 0) AS m FROM eventos');
 
   const json = (res: ServerResponse, estado: number, datos: unknown) => {
     res.writeHead(estado, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
@@ -77,7 +78,7 @@ export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; 
       if (req.method === 'GET' && url.pathname === '/api/eventos') {
         const desde = Math.max(0, Number(url.searchParams.get('desde')) || 0);
         const filas = leer.all(desde, 1000) as { seq: number; id: string; tipo: string; fecha: string; dispositivo: string; datos: string }[];
-        return json(res, 200, { eventos: filas.map(f => ({ id: f.id, tipo: f.tipo, fecha: f.fecha, dispositivo: f.dispositivo, datos: JSON.parse(f.datos) })), cursor: filas.at(-1)?.seq ?? desde, mas: filas.length === 1000 });
+        return json(res, 200, { eventos: filas.map(f => ({ id: f.id, tipo: f.tipo, fecha: f.fecha, dispositivo: f.dispositivo, datos: JSON.parse(f.datos) })), cursor: filas.at(-1)?.seq ?? desde, mas: filas.length === 1000, ultimo: (maximo.get() as { m: number }).m });   // ultimo: si el cliente va por delante (copia restaurada), debe volver a empezar
       }
       if (req.method === 'GET' && url.pathname === '/api/ajustes') {
         return json(res, 200, { ajustes: (ajustes.all() as { clave: string; valor: string; fecha: string }[]).map(a => ({ clave: a.clave, valor: JSON.parse(a.valor), fecha: a.fecha })) });

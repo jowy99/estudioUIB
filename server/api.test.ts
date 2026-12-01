@@ -51,6 +51,23 @@ describe('sincronización con dos dispositivos', () => {
   });
 });
 
+describe('copia restaurada en el servidor', () => {
+  it('un dispositivo que iba por delante vuelve a leer y no se pierde lo nuevo', async () => {
+    const otraDb = abrir(':memory:');
+    const srv = crearServidor(otraDb);
+    await new Promise<void>(r => srv.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(srv.address() as AddressInfo).port}/api`;
+    const b = new BaseDatos('restaurada');
+    await b.ajustes.put({ clave: 'sync-cursor', valor: 500 });   // iba por el 500 antes de restaurar
+    const otro = new BaseDatos('restaurada-otro');
+    await registrar('respuesta', { actividad: 'q9', conceptos: [], acierto: true }, otro);
+    await subir(otro, fetch, url);
+    await bajar(b, fetch, url);
+    expect((await todosLosEventos(b)).map(e => e.datos.actividad)).toContain('q9');
+    await new Promise<void>(r => srv.close(() => r()));
+  });
+});
+
 describe('API', () => {
   it('rechaza eventos mal formados y tipos desconocidos', async () => {
     const mal = (eventos: unknown) => fetch(`${base}/eventos`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ eventos }) });
