@@ -1,0 +1,85 @@
+// Sincronización con el servidor (un único espacio de datos, sin cuentas).
+// Sube los eventos y ajustes pendientes y baja lo nuevo de otros dispositivos. Se lanza al cambiar algo
+// (2 s después), cada 5 minutos, al recuperar la conexión y al volver a la pestaña.
+import type { Evento } from './eventos.ts';
+import { bd, type BaseDatos } from './db.ts';
+
+export type EstadoSync = { estado: 'nunca' | 'sincronizando' | 'al-dia' | 'sin-conexion' | 'error'; ultima?: string };
+let actual: EstadoSync = { estado: 'nunca' };
+export const estadoSync = () => actual;
+function fijar(e: EstadoSync) { actual = e; if (typeof dispatchEvent === 'function') dispatchEvent(new Event('brot-sync')); }
+
+type Pedir = (url: string, init?: RequestInit) => Promise<Response>;
+const LOTE = 500;
+
+/** Sube lo pendiente. Devuelve cuántos eventos se han subido. */
+export async function subir(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/api'): Promise<number> {
+  const pend = (await b.pendientes.toArray()).map(p => p.id);
+  const idsEv = pend.filter(id => !id.startsWith('ajuste:'));
+  let subidos = 0;
+  for (let i = 0; i < idsEv.length; i += LOTE) {
+    const ids = idsEv.slice(i, i + LOTE);
+    const eventos = (await b.eventos.bulkGet(ids)).filter((e): e is Evento => !!e);
+    const r = await pedir(`${base}/eventos`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ eventos }) });
+    if (!r.ok) throw new Error(`subir eventos: ${r.status}`);
+    await b.pendientes.bulkDelete(ids);
+    subidos += eventos.length;
+  }
+  const claves = pend.filter(id => id.startsWith('ajuste:')).map(id => id.slice(7));
+  if (claves.length) {
+    const ajustes = (await b.ajustes.bulkGet(claves)).filter(a => a && a.fecha).map(a => ({ clave: a!.clave, valor: a!.valor, fecha: a!.fecha }));
+    const r = await pedir(`${base}/ajustes`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ajustes }) });
+    if (!r.ok) throw new Error(`subir ajustes: ${r.status}`);
+    await b.pendientes.bulkDelete(claves.map(c => `ajuste:${c}`));
+  }
+  return subidos;
+}
+
+/** Baja lo nuevo desde el último cursor. Devuelve cuántas cosas han cambiado aquí. */
+export async function bajar(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/api'): Promise<number> {
+  let cambios = 0;
+  let cursor = Number((await b.ajustes.get('sync-cursor'))?.valor ?? 0);
+  for (let mas = true; mas;) {
+    const r = await pedir(`${base}/eventos?desde=${cursor}`);
+    if (!r.ok) throw new Error(`bajar eventos: ${r.status}`);
+    const d = await r.json() as { eventos: Evento[]; cursor: number; mas: boolean };
+    const nuevos = d.eventos.length ? (await b.eventos.bulkGet(d.eventos.map(e => e.id))).filter(x => !x).length : 0;
+    if (d.eventos.length) await b.eventos.bulkPut(d.eventos);
+    cambios += nuevos; cursor = d.cursor; mas = d.mas;
+    await b.ajustes.put({ clave: 'sync-cursor', valor: cursor });
+  }
+  const r = await pedir(`${base}/ajustes`);
+  if (!r.ok) throw new Error(`bajar ajustes: ${r.status}`);
+  for (const a of (await r.json() as { ajustes: { clave: string; valor: unknown; fecha: string }[] }).ajustes) {
+    const local = await b.ajustes.get(a.clave);
+    if (!local || !local.fecha || a.fecha > local.fecha) { await b.ajustes.put(a); cambios++; }
+  }
+  return cambios;
+}
+
+let enCurso: Promise<void> | null = null;
+/** Sube y baja. Si llega algo nuevo, avisa para repintar. Nunca lanza: deja el estado en estadoSync(). */
+export function sincronizar(alCambiar: () => void = () => {}): Promise<void> {
+  return enCurso ??= (async () => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { fijar({ ...actual, estado: 'sin-conexion' }); return; }
+    fijar({ ...actual, estado: 'sincronizando' });
+    try {
+      await subir();
+      if (await bajar()) alCambiar();
+      fijar({ estado: 'al-dia', ultima: new Date().toISOString() });
+    } catch (e) {
+      fijar({ ...actual, estado: e instanceof TypeError ? 'sin-conexion' : 'error' });   // TypeError: fetch sin red o sin servidor
+    }
+  })().finally(() => { enCurso = null; });
+}
+
+/** Arranca la sincronización automática (una vez, al iniciar la app). */
+export function iniciarSincronizacion(alCambiar: () => void) {
+  let espera: ReturnType<typeof setTimeout> | undefined;
+  const pronto = () => { clearTimeout(espera); espera = setTimeout(() => void sincronizar(alCambiar), 2000); };
+  addEventListener('brot-cambio', pronto);
+  addEventListener('online', () => void sincronizar(alCambiar));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void sincronizar(alCambiar); });
+  setInterval(() => void sincronizar(alCambiar), 5 * 60_000);
+  void sincronizar(alCambiar);
+}

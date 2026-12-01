@@ -4,6 +4,8 @@ import { render } from 'preact';
 import './ui/tokens.css';
 import './ui/base.css';
 import { App } from './app.tsx';
+import { iniciarSincronizacion } from './datos/sincronizar.ts';
+import { recargarDatos } from './datos/useDatos.ts';
 
 render(<App />, document.getElementById('app')!);
 
@@ -11,3 +13,6 @@ render(<App />, document.getElementById('app')!);
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   void import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true }));
 }
+
+// Sincronización con el servidor: sube lo pendiente y baja lo de otros dispositivos
+iniciarSincronizacion(recargarDatos);

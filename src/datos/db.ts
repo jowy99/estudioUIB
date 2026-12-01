@@ -4,18 +4,32 @@ import type { Paquete } from '../contenido/esquema.ts';
 import { crearEvento, type Evento, type TipoEvento } from './eventos.ts';
 
 export interface PaqueteGuardado { id: string; paquete: Paquete; importado: string }   // id = paquete.asignatura.id
-export interface Ajuste { clave: string; valor: unknown }
+/** fecha: última modificación (para sincronizar: gana la más reciente). */
+export interface Ajuste { clave: string; valor: unknown; fecha?: string }
+/** Lo que falta por subir al servidor: id de evento, o «ajuste:<clave>». */
+export interface Pendiente { id: string }
 
 export class BaseDatos extends Dexie {
   paquetes!: Table<PaqueteGuardado, string>;
   eventos!: Table<Evento, string>;
   ajustes!: Table<Ajuste, string>;
+  pendientes!: Table<Pendiente, string>;
   constructor(nombre = 'brot') {
     super(nombre);
     this.version(1).stores({ paquetes: 'id', eventos: 'id, tipo, fecha', ajustes: 'clave' });
+    // v2: cola de subida; lo que ya había se sube la primera vez
+    this.version(2).stores({ pendientes: 'id' }).upgrade(async tx => {
+      const ids = await tx.table('eventos').toCollection().primaryKeys();
+      await tx.table('pendientes').bulkPut(ids.map(id => ({ id: String(id) })));
+    });
   }
 }
 export const bd = new BaseDatos();
+
+/** Ajustes que viajan entre dispositivos (el resto, como el id del dispositivo, son locales). */
+export const SINCRONIZABLES = new Set(['examenes', 'objetivo-dias']);
+/** Avisa de que hay algo nuevo que subir (lo escucha la sincronización). */
+function avisarCambio() { if (typeof dispatchEvent === 'function') dispatchEvent(new Event('brot-cambio')); }
 
 // ── Funciones ──────────────────────────────────────────────
 
@@ -35,7 +49,8 @@ export async function registrar(
   b: BaseDatos = bd,
 ): Promise<Evento> {
   const e = crearEvento(tipo, datos, await idDispositivo(b));
-  await b.eventos.put(e);
+  await b.transaction('rw', b.eventos, b.pendientes, async () => { await b.eventos.put(e); await b.pendientes.put({ id: e.id }); });
+  avisarCambio();
   return e;
 }
 
@@ -74,5 +89,6 @@ export async function guardarAjuste(
   valor: unknown,
   b: BaseDatos = bd,
 ): Promise<void> {
-  await b.ajustes.put({ clave, valor });
+  await b.ajustes.put({ clave, valor, fecha: new Date().toISOString() });
+  if (SINCRONIZABLES.has(clave)) { await b.pendientes.put({ id: `ajuste:${clave}` }); avisarCambio(); }
 }
