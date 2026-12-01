@@ -136,7 +136,6 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const [seg, setSeg] = useState(25 * 60);
   const [pausado, setPausado] = useState(false);
   const [fase, setFase] = useState<'estudio' | 'descanso'>('estudio');
-  const intervalo = useRef<ReturnType<typeof setInterval> | null>(null);
   const [pistaSubrayar, setPistaSubrayar] = useState(() => {
     try { return !localStorage.getItem('brot-pista-subrayar'); } catch { return false; }
   });
@@ -227,53 +226,26 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     return () => { removeEventListener('keydown', k); removeEventListener('click', c); };
   }, [glosa, foco]);
 
-  // Modo concentración: bloque scroll y clase global
-  useEffect(() => {
-    if (conc) {
-      document.body.classList.add('concentrado');
-      document.body.style.overflow = 'hidden';
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
-      return () => {
-        const top = document.body.style.top;
-        document.body.classList.remove('concentrado');
-        document.body.style.overflow = '';
-        document.body.style.top = '';
-        document.body.style.position = '';
-        document.body.style.width = '';
-        if (top) scrollTo(0, parseInt(top, 10) * -1);
-      };
-    } else {
-      document.body.classList.remove('concentrado');
-      document.body.style.overflow = '';
-      document.body.style.top = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-    }
-  }, [conc]);
-
-  // Cuenta atrás
+  // Modo concentración: clase global (el scroll de la página sigue libre)
   useEffect(() => {
     if (!conc) return;
-    intervalo.current = setInterval(() => {
-      setSeg(s => {
-        if (s <= 1) {
-          if (fase === 'estudio') { setFase('descanso'); return 5 * 60; }
-          else { setFase('estudio'); return 25 * 60; }
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => { clearInterval(intervalo.current ?? undefined); intervalo.current = null; };
-  }, [conc, fase]);
+    document.body.classList.add('concentrado');
+    return () => document.body.classList.remove('concentrado');
+  }, [conc]);
 
-  const pausar = () => {
-    if (pausado) {
-      setPausado(false);
-      setSeg(fase === 'estudio' ? 25 * 60 : 5 * 60);
-    } else { setPausado(true); }
-  };
+  // Cuenta atrás: se detiene en pausa y, al llegar a 0, cambia de fase
+  useEffect(() => {
+    if (!conc || pausado) return;
+    const id = setInterval(() => setSeg(s => s - 1), 1000);
+    return () => clearInterval(id);
+  }, [conc, pausado]);
+  useEffect(() => {
+    if (!conc || seg > 0) return;
+    if (fase === 'estudio') { setFase('descanso'); setSeg(5 * 60); }
+    else { setFase('estudio'); setSeg(25 * 60); }
+  }, [conc, seg, fase]);
+
+  const pausar = () => setPausado(p => !p);
   const salir = () => { setConc(false); setFoco(false); setPausado(false); setSeg(25 * 60); setFase('estudio'); };
 
   if (!sitio) return <Estado tipo="404" titulo="Este apartado no existe" texto="Puede que haya cambiado de sitio al actualizar los apuntes." acciones={[{ texto: 'Ver asignaturas', href: '/estudiar', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />;
@@ -350,8 +322,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       )}
       <BarraSeleccion m={marcas} />
       <div class={`toast${aviso ? ' show' : ''}`} role="status" aria-live="polite">{aviso}</div>
-      <button class="iconbtn exit-focus" aria-label="Salir del modo concentración" onClick={salir}>✕</button>
-      {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={() => { setConc(false); setFoco(false); }} aria-label="Salir del modo concentración">✕</button></div>}
+      {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={salir} aria-label="Salir del modo concentración">✕</button></div>}
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
 
       <nav class="readbar" aria-label="Lectura">
