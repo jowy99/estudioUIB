@@ -44,6 +44,9 @@
 .ex-info small{color:var(--muted);font-size:13px}
 .ex-todos{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
 .ex-repasa{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--aviso-fg);font-weight:700;font-size:14px;text-decoration:none}
+.ex-hoy{display:grid;gap:2px;margin-top:var(--s2);padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--fg);text-decoration:none}
+.ex-hoy small{color:var(--accent);font-weight:700;font-size:12.5px}
+.ex-hoy b{font-size:14px}
 .date{flex:none;width:52px;border-radius:var(--r-md);background:color-mix(in srgb,var(--c) var(--tint),var(--surface));text-align:center;padding:6px 0;color:var(--cx)}
 .date b{display:block;font:700 22px/1 var(--display)}
 .date span{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}

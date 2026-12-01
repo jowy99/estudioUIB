@@ -7,12 +7,18 @@ import { guardarAjuste } from '../datos/db.ts';
 import { diasHasta, type FechaExamen, enlacePractica, URGENTE } from '../estudio/examenes.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
 import { disponibles } from '../estudio/juego.ts';
+import { apartadosLeidos } from '../datos/eventos.ts';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { ics } from '../estudio/semana.ts';
 import { sugerencias, type TemaLectura } from '../estudio/simulacros.ts';
+import { plan } from '../estudio/plan.ts';
 
 export function temasLectura(datos: Datos): TemaLectura[] {
   return datos.paquetes.flatMap(p => p.temas.map(t => ({ id: t.id, titulo: `${p.asignatura.nombreCorto} · Tema ${t.numero}`, apartados: t.subtemas.flatMap(s => s.apartados.map(a => a.id)) })));
+}
+export function nombreApartado(datos: Datos, id: string): string {
+  for (const p of datos.paquetes) for (const t of p.temas) for (const s of t.subtemas) for (const a of s.apartados) if (a.id === id) return `${a.numero} ${a.titulo}`;
+  return id;
 }
 export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -118,6 +124,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
                 day: 'numeric',
                 month: 'long',
               });
+              const diasPlan = plan(e, temasLectura(datos), apartadosLeidos(datos.eventos), new Date());
               return (
                 <li class="card ex-item">
                   <span class={`ex-cuenta${d >= 0 && d <= URGENTE ? ' urgente' : ''}`}>
@@ -127,6 +134,16 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
                     <b>{e.titulo}</b>
                     <small>{nombreCorto(e.asignatura)} · {fechaLarga}</small>
                     <small>{e.temas?.length ? `${e.temas.length} ${e.temas.length === 1 ? 'tema' : 'temas'}` : 'Toda la asignatura'}</small>
+                    {d > 0 && diasPlan.length > 0 && <details class="ex-plan"><summary>Ver plan · {diasPlan.length} días</summary>
+                      <ol>{diasPlan.map((di, i) => {
+                        const etiqueta = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : new Date(di.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
+                        let texto: string;
+                        if (di.apartados.length === 0 && !di.repaso) texto = 'Repasa y practica';
+                        else if (di.repaso) texto = 'Repaso: errores y simulacro de prueba';
+                        else texto = di.apartados.length > 0 ? <span class="ex-aps">{di.apartados.map(id => <a class="ex-ap" href={`/teoria/${id}`} onClick={alPulsarEnlace} title={nombreApartado(datos, id)}>{nombreApartado(datos, id).split(' ')[0]}</a>)}</span> : (() => { const prev = i > 0 ? diasPlan[i - 1] : null; return prev && prev.repaso ? null : 'Repasa y practica'; })();
+                        return <li class={i === 0 ? 'hoy' : ''}><b>{etiqueta}</b><span>{texto}</span></li>;
+                      })}</ol>
+                    </details>}
                   </span>
                   {d >= 0 && <a class="btn soft ex-prac-btn" href={enlacePractica(e, temasDe(e.asignatura))} onClick={alPulsarEnlace}>Practicar</a>}
                   <button class="iconbtn" aria-label={`Borrar ${e.titulo}`} onClick={() => borrar(e.id)}>✕</button>

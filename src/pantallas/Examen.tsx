@@ -12,6 +12,7 @@ import { calificar, duracion, prepararExamen, REGLAS, type PreguntaExamen, type 
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { informe } from '../estudio/informe.ts';
 
 const textoRespuesta = (a: Actividad, r: RespuestaExamen) => r === undefined ? 'En blanco' : a.tipo === 'vf' ? (r ? 'Verdadero' : 'Falso') : String(r);
 const correcta = (a: Actividad) => a.tipo === 'vf' ? (a.verdadera ? 'Verdadero' : 'Falso') : a.tipo === 'test' ? a.correcta : '';
@@ -70,10 +71,12 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
   });
 
   const volver = '/examenes';
+  const termino = (id: string) => datos.paquetes.flatMap(p => p.conceptos).find(c => c.id === id)?.termino ?? id;
   if (!total) return <Estado tipo="vacio" titulo="No hay preguntas para este examen" texto="Prueba con otros temas o con todo el contenido." acciones={[{ texto: 'Volver', href: volver, principal: true }]} />;
 
   if (entregado) {
     const c = calificar(preguntas, rs, reglas);
+    const inf = informe(preguntas, c.detalle.map(x => x === 'bien'), datos.paquetes);
     const revisar = preguntas.map((p, k) => ({ p, k })).filter(({ k }) => c.detalle[k] === 'mal' || c.detalle[k] === 'blanca');
     const abiertas = preguntas.map((p, k) => ({ p, k })).filter(({ k }) => c.detalle[k] === 'abierta');
     const marcar = (k: number, j: number) => setRs(xs => xs.map((x, n) => { if (n !== k) return x; const s = new Set(Array.isArray(x) ? x : []); if (s.has(j)) s.delete(j); else s.add(j); return [...s]; }));
@@ -99,8 +102,14 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
               {(p.actividad.tipo === 'test' || p.actividad.tipo === 'vf') && <p><Md md={p.actividad.explicacion} /></p>}
               <a class="linkish" href={`/teoria/${p.actividad.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></div></details>)}
           </div></div>}
+          <section class="inf" aria-labelledby="inf-t"><h2 id="inf-t">Por temas</h2>
+            {inf.temas.map(t => { const pct = Math.round(t.aciertos / t.total * 100); return (
+              <div class="inf-tema"><span>{t.titulo}</span><b>{t.aciertos}/{t.total}</b><div class="inf-bar"><i style={{ width: `${pct}%`, background: pct >= 60 ? 'var(--ok)' : 'var(--aviso)' }} /></div></div>); })}
+            {inf.flojos.length > 0 && <><h3>Conceptos a reforzar</h3><div class="inf-chips">{inf.flojos.map(id => <span class="inf-chip">{termino(id)}</span>)}</div></>}
+          </section>
           <div class="res-actions">
-            <button class="btn primary" onClick={otraVez}>Otro examen con preguntas nuevas</button>
+            {inf.falladas.length > 0 && <a class="btn primary" href={`/jugar?tipo=test&ids=${inf.falladas.join(',')}`} onClick={alPulsarEnlace}>Plan de refuerzo: repasar {inf.falladas.length} fallos</a>}
+            <button class="btn soft" onClick={otraVez}>Otro examen con preguntas nuevas</button>
             <a class="btn soft" href={volver} onClick={alPulsarEnlace}>Volver a Exámenes</a>
           </div>
         </section>

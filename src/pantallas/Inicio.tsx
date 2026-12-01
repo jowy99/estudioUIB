@@ -14,7 +14,8 @@ import { minutosSemana } from '../estudio/tiempo.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { sugerencias } from '../estudio/simulacros.ts';
-import { temasLectura } from './Examenes.tsx';
+import { temasLectura, nombreApartado } from './Examenes.tsx';
+import { plan } from '../estudio/plan.ts';
 
 const DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const DIAS_LARGOS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -101,6 +102,13 @@ export function Inicio({ datos }: { datos: Datos }) {
         <section class="card" id="examen" aria-labelledby="h-examen">
           {(() => {
             const proximos = datos.examenes.filter(e => diasHasta(e.fecha, ahora) >= 0).sort((a,b) => a.fecha.localeCompare(b.fecha));
+            const hoyPlan = (() => {
+              for (const e of proximos) {
+                const p = plan(e, temasLectura(datos), apartadosLeidos(eventos), ahora);
+                if (p.length > 0 && new Date(p[0]!.fecha + 'T12').toDateString() === ahora.toDateString()) return p[0];
+              }
+              return null;
+            })();
             return (
               <>
                 <div class="ex-cab">
@@ -116,6 +124,7 @@ export function Inicio({ datos }: { datos: Datos }) {
                       <li><span class={`ex-dias${d <= URGENTE ? ' urgente' : ''}`}><b>{d === 0 ? 'Hoy' : d}</b>{d > 0 && <small>{d === 1 ? 'día' : 'días'}</small>}</span>
                         <span class="ex-info"><b>{e.titulo}</b><small>{PLAN_3.find(a => a.id === e.asignatura)?.nombreCorto ?? ''}</small></span></li>); })}
                   </ul>
+                  {hoyPlan && (hoyPlan.apartados.length || hoyPlan.repaso) && <a class="ex-hoy" href={hoyPlan.apartados.length ? `/teoria/${hoyPlan.apartados[0]}` : '/repaso/10'} onClick={alPulsarEnlace}><small>Hoy toca</small><b>{hoyPlan.repaso ? 'Repaso para el simulacro' : hoyPlan.apartados.map(id => nombreApartado(datos, id).split(' ')[0]).join(', ')}</b></a>}
                   {proximos[0] && diasHasta(proximos[0]!.fecha, ahora) <= URGENTE && <a class="ex-repasa" href={enlacePractica(proximos[0]!, datos.paquetes.find(p => p.asignatura.id === proximos[0]!.asignatura)?.temas.map(t => t.id) ?? [])} onClick={alPulsarEnlace}>Practica hoy lo que entra<Icono id="i-arrow" /></a>}
                   {proximos.length > 2 && <a class="ex-todos" href="/examenes" onClick={alPulsarEnlace}>Ver los {proximos.length} exámenes</a>}
                 </>}
