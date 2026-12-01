@@ -27,7 +27,6 @@ const Examen = lazy(() => import('./pantallas/Examen.tsx').then(m => ({ default:
 const Esquema = lazy(() => import('./pantallas/Esquema.tsx').then(m => ({ default: m.Esquema })));
 const Semana = lazy(() => import('./pantallas/Semana.tsx').then(m => ({ default: m.Semana })));
 const Asignatura = lazy(() => import('./pantallas/Asignatura.tsx').then(m => ({ default: m.Asignatura })));
-const Ajustes = lazy(() => import('./pantallas/Ajustes.tsx').then(m => ({ default: m.Ajustes })));
 
 /** /jugar?tipo=…: cada juego con su pantalla (test, V/F y contrarreloj comparten Partida). */
 function Jugar({ datos }: { datos: Datos }) {
@@ -91,7 +90,6 @@ export function App() {
             : ruta.nombre === 'semana' ? <Semana datos={datos} />
             : ruta.nombre === 'esquema' ? <Esquema datos={datos} tema={ruta.tema} />
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
-            : ruta.nombre === 'ajustes' ? <Ajustes datos={datos} />
             : ruta.nombre === 'repaso' ? <Partida key={location.pathname + location.search} datos={datos} minutos={ruta.minutos} />
             : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
                 acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', onClick: () => dispatchEvent(new Event('abrir-buscador')) }]} />}

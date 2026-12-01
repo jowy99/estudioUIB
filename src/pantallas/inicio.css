@@ -106,7 +106,6 @@
 .empty em{font-style:normal;font-weight:700;color:var(--cx);white-space:nowrap}
 /* --cx: color de la asignatura en el tema activo */
 [style*="--c:"]{--cx:var(--c)}
-.aj-enlace{display:inline-flex;min-height:44px;align-items:center;margin-top:var(--s5);color:var(--muted);font-weight:600;font-size:14px}
 [data-theme="dark"] [style*="--c:"]{--cx:var(--cd)}
 
 

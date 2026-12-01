@@ -8,18 +8,7 @@ import { racha, resumenSemana } from '../estudio/semana.ts';
 import { minutosSemana } from '../estudio/tiempo.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
-import { useEffect, useState } from 'preact/hooks';
-import { estadoSync, sincronizar } from '../datos/sincronizar.ts';
-
-/** Estado de la sincronización con el resto de tus dispositivos (propuesta 38). */
-function EstadoSincronizacion() {
-  const [e, setE] = useState(estadoSync());
-  useEffect(() => { const f = () => setE(estadoSync()); addEventListener('brot-sync', f); return () => removeEventListener('brot-sync', f); }, []);
-  const hora = e.ultima ? new Date(e.ultima).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : null;
-  const texto = e.estado === 'sincronizando' ? 'Sincronizando…' : e.estado === 'al-dia' ? `Tus dispositivos están al día${hora ? ` (${hora})` : ''}.`
-    : e.estado === 'sin-conexion' ? 'Sin conexión: se guardará todo y se enviará al volver la conexión.' : e.estado === 'error' ? 'No se ha podido sincronizar. Lo reintentaremos solos.' : 'Aún no se ha sincronizado.';
-  return <p class="se-sync" role="status"><span class={`se-punto ${e.estado}`} aria-hidden="true" />{texto}{(e.estado === 'error' || e.estado === 'sin-conexion') && <button class="se-reintentar" onClick={() => void sincronizar(recargarDatos)}>Reintentar</button>}</p>;
-}
+import { Simulacros } from './Simulacros.tsx';
 
 export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
   const ahora = new Date();
@@ -96,7 +85,7 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
           </div>
         </div>
       </section>
-      <EstadoSincronizacion />
+      <Simulacros datos={datos} />
     </div>
   );
 }

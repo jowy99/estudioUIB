@@ -185,7 +185,6 @@ export function Inicio({ datos }: { datos: Datos }) {
         <h2>Mis asignaturas</h2>
         <p>3.º · 1.er semestre</p>
       </div>
-      <a class="aj-enlace" href="/ajustes" onClick={alPulsarEnlace}>Ajustes y copia de seguridad</a>
       <div class="subjects">
         {PLAN_3.filter(a => a.semestre === 1).map(a => {
           const p = paquetes.find(x => x.asignatura.id === a.id);
