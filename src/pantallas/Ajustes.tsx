@@ -7,7 +7,6 @@ import { guardarAjuste } from '../datos/db.ts';
 import { exportar, importar } from '../datos/copia.ts';
 import { CONFIG_SIMULACROS, type ConfigSimulacros } from '../estudio/simulacros.ts';
 import { CLAVE_SYNC, crearCuenta, estadoSync, reiniciarTodo, sincronizar } from '../datos/sincronizar.ts';
-import { anadirSesion, PRINCIPAL, quitarSesion, sesionActiva, sesiones, activarSesion } from '../datos/sesiones.ts';
 
 export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -16,9 +15,6 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [clave, setClave] = useState('');
   const [verClave, setVerClave] = useState(false);
   const [estado, setEstado] = useState(estadoSync);
-  const [nombreVer, setNombreVer] = useState('');
-  const [claveVer, setClaveVer] = useState('');
-  const [verClaveVer, setVerClaveVer] = useState(false);
   const [nombreAlta, setNombreAlta] = useState('');
   const [claveAlta, setClaveAlta] = useState('');
   const [errorAlta, setErrorAlta] = useState<string | null>(null);
@@ -26,7 +22,6 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [reiniciando, setReiniciando] = useState(false);
   const [errorReinicio, setErrorReinicio] = useState<string | null>(null);
   const cfg = datos.simulacros;
-  const viendo = sesionActiva();
 
   useEffect(() => {
     const handler = () => setEstado(estadoSync());
@@ -39,13 +34,6 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const etiqueta = () => { const e = estadoSync(); switch (e.estado) { case 'al-dia': return 'Sincronizado'; case 'sin-clave': return 'Falta la clave o no es correcta'; case 'sin-conexion': return 'Sin conexión'; case 'sincronizando': return 'Sincronizando…'; case 'error': return 'No se pudo sincronizar'; default: return ''; } };
   const hayClave = typeof localStorage !== 'undefined' && localStorage.getItem(CLAVE_SYNC);
   const pegarClave = async () => { try { setClave((await navigator.clipboard.readText()).trim()); } catch { /* el navegador puede negar el permiso de portapapeles */ } };
-  const pegarClaveVer = async () => { try { setClaveVer((await navigator.clipboard.readText()).trim()); } catch { /* el navegador puede negar el permiso de portapapeles */ } };
-
-  function anadirYVer() {
-    if (!nombreVer.trim() || claveVer.trim().length < 8) return;   // 8 = CLAVE_MINIMA del servidor (server/api.ts); solo evita un viaje de ida y vuelta en vano, el servidor manda
-    const s = anadirSesion(nombreVer.trim(), claveVer.trim());
-    activarSesion(s.id);
-  }
 
   /** Crea tu cuenta con el nombre y la clave que elijas (o una fácil generada aquí si la dejas en blanco);
    * solo si el servidor lo permite (BROT_ALTA). */
@@ -158,31 +146,6 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
           </div>
           {errorAlta && <p class="aj-err" role="alert">{errorAlta}</p>}
         </>}
-      </section>
-
-      <section class="card aj-card">
-        <h2>Ver el progreso de otra persona</h2>
-        <p>Para ayudar a alguien sin tocar tu propio progreso: pide su clave y añádela aquí. Verás su progreso en este dispositivo, pero de solo lectura — nunca se sube nada con su clave, así que no hay forma de estudiar «como ella» por error. Tu sesión sigue intacta y puedes volver cuando quieras.</p>
-        {sesiones().length > 0 && <ul class="aj-sesiones">
-          {sesiones().map(s => (
-            <li key={s.id} class="aj-fila">
-              <span>{s.nombre}{viendo?.id === s.id ? ' · viendo ahora' : ''}</span>
-              {viendo?.id !== s.id && <button class="btn soft" onClick={() => activarSesion(s.id)}>Ver</button>}
-              <button class="btn soft" onClick={() => quitarSesion(s.id)}>Quitar</button>
-            </li>
-          ))}
-        </ul>}
-        {viendo && <p class="aj-info">Ahora mismo estás viendo a <strong>{viendo.nombre}</strong>, de solo lectura.</p>}
-        {viendo && <button class="btn primary" onClick={() => activarSesion(PRINCIPAL)}>Volver a mi sesión</button>}
-        <div class="aj-fila">
-          <input type="text" placeholder="Nombre (p. ej. Pareja)" value={nombreVer} onInput={e => setNombreVer((e.target as HTMLInputElement).value)} />
-          {verClaveVer
-            ? <input type="text" autocomplete="off" placeholder="Su clave" value={claveVer} onInput={e => setClaveVer((e.target as HTMLInputElement).value)} />
-            : <input type="password" autocomplete="off" placeholder="Su clave" value={claveVer} onInput={e => setClaveVer((e.target as HTMLInputElement).value)} />}
-          <button class="btn soft" type="button" onClick={pegarClaveVer}>Pegar</button>
-          <button class="btn soft" type="button" onClick={() => setVerClaveVer(v => !v)}>{verClaveVer ? 'Ocultar' : 'Mostrar'}</button>
-          <button class="btn soft" onClick={anadirYVer}>Añadir y ver</button>
-        </div>
       </section>
 
       <section class="card aj-card">
