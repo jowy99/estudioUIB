@@ -1,23 +1,31 @@
 // Armazón de la app: iconos, navegación y pantalla según la ruta.
 import { Component } from 'preact';
+import { lazy, Suspense } from 'preact/compat';
 import { Sprite } from './ui/Iconos.tsx';
 import { Estado } from './ui/Estado.tsx';
 import { BarraSuperior, BarraInferior, CabeceraMovil, type Seccion } from './ui/Navegacion.tsx';
 import { useRuta, type Ruta } from './router.ts';
 import { useDatos } from './datos/useDatos.ts';
 import { Inicio } from './pantallas/Inicio.tsx';
-import { Asignatura } from './pantallas/Asignatura.tsx';
-import { Teoria } from './pantallas/Teoria.tsx';
 import { Estudiar, Errores } from './pantallas/Secciones.tsx';
 import { Juegos, JuegoInicio } from './pantallas/Juegos.tsx';
-import { Partida } from './pantallas/Partida.tsx';
-import { Relaciona } from './pantallas/Relaciona.tsx';
-import { Huecos } from './pantallas/Huecos.tsx';
-import { Clasifica } from './pantallas/Clasifica.tsx';
-import { Ordena } from './pantallas/Ordena.tsx';
-import { Mudo } from './pantallas/Mudo.tsx';
-import { Explica } from './pantallas/Explica.tsx';
 import type { Datos } from './datos/useDatos.ts';
+
+// Pantallas que se cargan al abrirlas (el arranque solo lleva Inicio, navegación y catálogos)
+const Teoria = lazy(() => import('./pantallas/Teoria.tsx').then(m => ({ default: m.Teoria })));
+const Partida = lazy(() => import('./pantallas/Partida.tsx').then(m => ({ default: m.Partida })));
+const Relaciona = lazy(() => import('./pantallas/Relaciona.tsx').then(m => ({ default: m.Relaciona })));
+const Huecos = lazy(() => import('./pantallas/Huecos.tsx').then(m => ({ default: m.Huecos })));
+const Clasifica = lazy(() => import('./pantallas/Clasifica.tsx').then(m => ({ default: m.Clasifica })));
+const Ordena = lazy(() => import('./pantallas/Ordena.tsx').then(m => ({ default: m.Ordena })));
+const Mudo = lazy(() => import('./pantallas/Mudo.tsx').then(m => ({ default: m.Mudo })));
+const Explica = lazy(() => import('./pantallas/Explica.tsx').then(m => ({ default: m.Explica })));
+const Apuntes = lazy(() => import('./pantallas/Apuntes.tsx').then(m => ({ default: m.Apuntes })));
+const Examenes = lazy(() => import('./pantallas/Examenes.tsx').then(m => ({ default: m.Examenes })));
+const Examen = lazy(() => import('./pantallas/Examen.tsx').then(m => ({ default: m.Examen })));
+const Esquema = lazy(() => import('./pantallas/Esquema.tsx').then(m => ({ default: m.Esquema })));
+const Semana = lazy(() => import('./pantallas/Semana.tsx').then(m => ({ default: m.Semana })));
+const Asignatura = lazy(() => import('./pantallas/Asignatura.tsx').then(m => ({ default: m.Asignatura })));
 
 /** /jugar?tipo=…: cada juego con su pantalla (test, V/F y contrarreloj comparten Partida). */
 function Jugar({ datos }: { datos: Datos }) {
@@ -26,12 +34,7 @@ function Jugar({ datos }: { datos: Datos }) {
     : tipo === 'clasificar' ? <Clasifica key={k} datos={datos} /> : tipo === 'ordenar' ? <Ordena key={k} datos={datos} />
     : tipo === 'mudo' ? <Mudo key={k} datos={datos} /> : tipo === 'explica' ? <Explica key={k} datos={datos} /> : <Partida key={k} datos={datos} />;
 }
-import { Apuntes } from './pantallas/Apuntes.tsx';
 import { Buscador } from './ui/Buscador.tsx';
-import { Examenes } from './pantallas/Examenes.tsx';
-import { Examen } from './pantallas/Examen.tsx';
-import { Esquema } from './pantallas/Esquema.tsx';
-import { Semana } from './pantallas/Semana.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 
 class Barrera extends Component<{ children: preact.ComponentChildren }, { fallo: boolean }> {
@@ -63,6 +66,7 @@ export function App() {
       <CabeceraMovil />
       <main>
         <Barrera key={location.pathname}>
+          <Suspense fallback={<p class="note" aria-live="polite">Cargando…</p>}>
           {!datos ? <p class="note" aria-live="polite">Cargando…</p>
             : ruta.nombre === 'inicio' ? <Inicio datos={datos} />
             : ruta.nombre === 'asignatura' ? <Asignatura key={ruta.id} datos={datos} id={ruta.id} />
@@ -80,6 +84,7 @@ export function App() {
             : ruta.nombre === 'repaso' ? <Partida key={location.pathname} datos={datos} minutos={ruta.minutos} />
             : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
                 acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', onClick: () => dispatchEvent(new Event('abrir-buscador')) }]} />}
+          </Suspense>
         </Barrera>
       </main>
       {datos && <Buscador datos={datos} />}

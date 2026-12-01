@@ -32,7 +32,8 @@
 .mu-lienzo{padding:var(--s3)}
 .mu-svg{position:relative;width:100%;max-height:62vh;margin:0 auto}
 .mu-dibujo,.mu-dibujo svg{width:100%;height:100%;display:block}
-.mu-num{position:absolute;translate:-50% -50%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--fg);font-weight:800;font-size:15px;box-shadow:0 2px 8px rgb(0 0 0/.25),inset 0 0 0 2px var(--cx)}
+.mu-num{position:absolute;translate:-50% -50%;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--fg);font-weight:800;font-size:15px;box-shadow:0 2px 8px rgb(0 0 0/.25),inset 0 0 0 2px var(--cx)}
+.mu-num::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 .mu-num.sel{background:var(--cx);color:var(--on-accent);transform:scale(1.15)}
 .mu-num.lleno{background:color-mix(in srgb,var(--cx) 30%,var(--surface))}
 .mu-num.bien{background:var(--ok);color:#fff;box-shadow:0 2px 8px rgb(0 0 0/.25)}
@@ -41,7 +42,7 @@
 .mu-nombre{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--surface-2);font-weight:600;font-size:15px}
 .mu-nombre.sel{background:var(--cx);color:var(--on-accent)}
 .mu-nombre.usado{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--cx) 50%,transparent)}
-.mu-chip{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--cx);color:var(--on-accent);font-size:12px;font-weight:800}
+.mu-chip{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--cx);color:var(--on-accent);font-size:12.5px;font-weight:800}
 .mu-total{margin-top:var(--s4);font-size:17px}
 .mu-solucion{display:grid;gap:6px;list-style:none;padding:0;margin:var(--s3) 0}
 .mu-solucion li{padding:10px 12px;border-radius:12px;background:var(--surface-2);line-height:1.4}

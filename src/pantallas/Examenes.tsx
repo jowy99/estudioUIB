@@ -128,7 +128,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
               </div>
               <div class="ex-campo">
                 <span class="ex-et">Preguntas</span>
-                <div class="ex-seg" role="group" aria-label="Número de preguntas">
+                <div class="segmentos" role="group" aria-label="Número de preguntas">
                   {[10, 20, 30].map(x => <button aria-pressed={n === x} onClick={() => setN(x)}>{x}</button>)}
                 </div>
               </div>

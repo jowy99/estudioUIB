@@ -41,9 +41,9 @@ export function Esquema({ datos, tema }: { datos: Datos; tema: string }): preact
 
   return (
     <div class="p-esquema" style={estilo}>
-      <a class="es-volver" href={`/asignatura/${p.asignatura.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" clase="es-izq" />{p.asignatura.nombreCorto}</a>
+      <a class="volver" href={`/asignatura/${p.asignatura.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{p.asignatura.nombreCorto}</a>
       <h1 class="es-h1">{ar.tema.numero}. {ar.tema.titulo}</h1>
-      <div class="es-pestanas" role="tablist" aria-label="Vista">
+      <div class="segmentos es-pestanas" role="tablist" aria-label="Vista">
         <button role="tab" aria-selected={vista === 'esquema'} onClick={() => cambiar('esquema')}>Esquema</button>
         <button role="tab" aria-selected={vista === 'mapa'} onClick={() => cambiar('mapa')}>Mapa conceptual</button>
       </div>

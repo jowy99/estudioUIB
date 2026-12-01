@@ -1,8 +1,6 @@
 /* «Tu semana» */
 @scope (.p-semana) {
 :scope{max-width:760px;margin:0 auto;display:grid;gap:var(--s4)}
-.se-volver{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--muted);font-weight:600;text-decoration:none}
-.se-izq{transform:scaleX(-1)}
 .se-h1{font:800 clamp(26px,6vw,36px)/1.1 var(--display)}
 .se-sub{color:var(--muted);font-size:17px;margin-top:calc(-1 * var(--s2))}
 .se-cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2)}
@@ -13,8 +11,8 @@
 .se-bloque{display:grid;gap:var(--s3);padding:var(--s5)}
 .se-bloque h2{font:700 18px var(--display)}
 .se-chips{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;padding:0;margin:0}
-.se-chips li{padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,var(--surface-2));font-weight:600;font-size:15px}
-.se-chips a{color:inherit;text-decoration:none}
+.se-chips li{border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,var(--surface-2));font-weight:600;font-size:15px}
+.se-chips li:not(:has(a)){padding:8px 14px}.se-chips a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:inherit;text-decoration:none}
 #se-rep ~ .se-chips li{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--line)}
 .se-nota{color:var(--muted);line-height:1.45}
 .se-btn{justify-self:start}
@@ -22,12 +20,9 @@
 .se-racha b{font:800 22px var(--display)}
 .se-objetivo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
 .se-objetivo > span{font-weight:700}
-.se-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2)}
-.se-seg button{min-width:44px;min-height:40px;border-radius:999px;font-weight:700;color:var(--muted)}
-.se-seg button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow);color:var(--fg)}
 .se-sync{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);color:var(--muted);font-size:14px}
 .se-punto{width:10px;height:10px;border-radius:50%;background:var(--muted)}
 .se-punto.al-dia{background:var(--ok)}
 .se-punto.sin-conexion,.se-punto.error{background:var(--warn)}
-.se-reintentar{min-height:36px;padding:0 12px;border-radius:999px;background:var(--surface-2);color:var(--fg);font-weight:700}
+.se-reintentar{min-height:44px;padding:0 16px;border-radius:999px;background:var(--surface-2);color:var(--fg);font-weight:700}
 }

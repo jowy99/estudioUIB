@@ -2,9 +2,6 @@
 
 @scope (.p-asignatura) {
 /* ── Pantalla de asignatura (v2: más visual) ─────────── */
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--muted);font-weight:600;font-size:14.5px}
-.back svg.i{width:18px;height:18px;transform:rotate(180deg)}
-.back:hover{color:var(--fg)}
 
 .hero{padding:var(--s5);background:color-mix(in srgb,var(--cx) var(--tint),var(--surface));display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr)}
 .hero-top{display:flex;gap:var(--s4);align-items:center;min-width:0}
@@ -71,7 +68,7 @@
 .tile.now .bar i{background:var(--cx)}
 .tile .seguir{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--cx)}
 .tile .seguir svg.i{width:16px;height:16px}
-.label-now{position:absolute;top:var(--s4);right:var(--s4);font-size:12px;font-weight:700;color:var(--cx);text-transform:uppercase;letter-spacing:.05em}
+.label-now{position:absolute;top:var(--s4);right:var(--s4);font-size:12.5px;font-weight:700;color:var(--cx);text-transform:uppercase;letter-spacing:.05em}
 
 /* Selección */
 .pick{display:none;position:absolute;top:6px;right:6px;width:44px;height:44px;place-items:center;cursor:pointer;z-index:1}
@@ -95,10 +92,10 @@
 .side h2{font:700 18px/1.2 var(--display)}
 .weak{list-style:none;margin:var(--s3) 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2)}
 .weak li{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--s3);border-radius:999px;background:var(--surface-2);font-size:14px;font-weight:600}
-.weak li small{font-size:12px;font-weight:700;color:var(--muted)}
+.weak li small{font-size:12.5px;font-weight:700;color:var(--muted)}
 .files{list-style:none;margin:var(--s3) 0 var(--s2);padding:0;display:grid;gap:var(--s2)}
 .files li{display:flex;align-items:center;gap:var(--s3);min-width:0}
-.ficon{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--muted)}
+.ficon{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--muted)}
 .files li span{min-width:0;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
 .files li small{display:block;font-size:12.5px;color:var(--muted)}
 

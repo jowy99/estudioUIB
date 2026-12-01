@@ -30,7 +30,7 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
 
   return (
     <div class="p-semana">
-      <a class="se-volver" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" clase="se-izq" />Inicio</a>
+      <a class="volver" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
       <h1 class="se-h1">Tu semana</h1>
       <p class="se-sub">{nada ? 'Esta semana aún no has estudiado. Cualquier rato cuenta.' : r.dias >= datos.objetivo ? '¡Objetivo de la semana cumplido!' : `Llevas ${r.dias} de ${datos.objetivo} días. Vas bien.`}</p>
 
@@ -62,7 +62,7 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
         <p class="se-nota">Si una semana no llegas, cada mes se perdona una sin romper la racha.</p>
         <div class="se-objetivo">
           <span id="se-obj">Días por semana</span>
-          <div class="se-seg" role="group" aria-labelledby="se-obj">
+          <div class="segmentos" role="group" aria-labelledby="se-obj">
             {[2, 3, 4, 5, 6].map(n => <button aria-pressed={datos.objetivo === n} onClick={() => cambiar(n)}>{n}</button>)}
           </div>
         </div>

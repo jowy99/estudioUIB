@@ -46,7 +46,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
 
   if (!p) return (
     <div class="p-asignatura" style={estilo}>
-      <a class="back" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
+      <a class="volver" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
       <section class="card hero" aria-labelledby="s-title">
         <div class="hero-top">
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>
@@ -111,7 +111,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
 
   return (
     <div class={`p-asignatura${eligiendo ? ' sel-mode' : ''}`} style={estilo}>
-      <a class="back" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
+      <a class="volver" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
       <section class="card hero" aria-labelledby="s-title">
         <div class="hero-top">
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>

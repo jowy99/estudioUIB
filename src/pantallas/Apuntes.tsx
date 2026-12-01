@@ -6,6 +6,8 @@ import { normalizar } from '../estudio/buscar.ts';
 import type { Concepto } from '../contenido/esquema.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import './apuntes.css';
+import { notas, subrayados } from '../estudio/marcas.ts';
+import { alPulsarEnlace } from '../router.ts';
 
 /** Limpia marcadores de negrita del texto Markdown. */
 function limpio(md: string): string {
@@ -15,6 +17,7 @@ function limpio(md: string): string {
 export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [filtro, setFiltro] = useState('');
   const [repasando, setRepasando] = useState(false);
+  const [vista, setVista] = useState<'glosario' | 'notas'>(() => location.hash === '#notas' ? 'notas' : 'glosario');
 
   const paquetes = useMemo(() =>
     datos.paquetes.filter(p => p.conceptos.length > 0),
@@ -58,9 +61,22 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   }, // eslint-disable-next-line react-hooks/exhaustive-deps
   [filtro, conceptosAsig]);
 
+  // Apartados con nota o subrayados, en el orden de los apuntes
+  const marcadas = useMemo(() => {
+    const ns = notas(datos.eventos), subs = subrayados(datos.eventos);
+    return datos.paquetes.flatMap(p => p.temas.flatMap(t => t.subtemas.flatMap(s => s.apartados.map(a => ({
+      a, asig: p.asignatura.nombreCorto, nota: ns.get(a.id) ?? '', subs: subs.filter(x => x.apartado === a.id),
+    }))))).filter(x => x.nota || x.subs.length);
+  }, [datos.eventos, datos.paquetes]);
+
   return (
     <div class="p-apuntes">
       <h1 class="ap-h1">Apuntes</h1>
+      <div class="segmentos ap-vistas" role="tablist" aria-label="Qué ver">
+        <button role="tab" aria-selected={vista === 'glosario'} onClick={() => { setVista('glosario'); history.replaceState(null, '', '/apuntes'); }}>Glosario</button>
+        <button role="tab" aria-selected={vista === 'notas'} onClick={() => { setVista('notas'); history.replaceState(null, '', '/apuntes#notas'); }}>Tus notas{marcadas.length ? ` · ${marcadas.length}` : ''}</button>
+      </div>
+      {vista === 'notas' ? <TusNotas apartados={marcadas} /> : <>
       <p class="ap-sub">Glosario · {nombreCorto} · {conceptosAsig.length} términos</p>
 
       {asignaturas.length > 1 && (
@@ -118,12 +134,30 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
         <p class="ap-vacio">Ningún término con «{filtro}».</p>
       )}
 
-      {paquetes.length === 0 && (
+      </>}
+      {paquetes.length === 0 && vista === 'glosario' && (
         <div class="card ap-vacio">
           <b>Sin apuntes todavía</b>
           <p>Cuando añadas apuntes de una asignatura, su glosario aparecerá aquí.</p>
         </div>
       )}
     </div>
+  );
+}
+
+type Marcada = { a: { id: string; numero: string; titulo: string }; asig: string; nota: string; subs: { id: string; texto: string }[] };
+/** Tus notas y subrayados de todos los apartados, con enlace a cada uno. */
+function TusNotas({ apartados }: { apartados: Marcada[] }) {
+  if (!apartados.length) return <div class="card ap-vacio"><b>Aún no tienes notas</b><p>En cualquier apartado de teoría, selecciona texto para subrayarlo o escribe en «Tus notas» al final. Lo verás todo aquí.</p></div>;
+  return (
+    <ul class="ap-notas">
+      {apartados.map(m => (
+        <li class="card ap-nota">
+          <a class="ap-nota-t" href={`/teoria/${m.a.id}`} onClick={alPulsarEnlace}><small>{m.asig}</small>{m.a.numero} {m.a.titulo}</a>
+          {m.nota && <p class="ap-nota-texto">{m.nota}</p>}
+          {m.subs.length > 0 && <ul class="ap-subs">{m.subs.map(x => <li>{x.texto}</li>)}</ul>}
+        </li>
+      ))}
+    </ul>
   );
 }

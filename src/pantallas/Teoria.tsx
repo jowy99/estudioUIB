@@ -218,6 +218,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       <ol>{s.apartados.map(x => (
         <li><a href={`/teoria/${x.id}`} onClick={alPulsarEnlace} aria-current={x.id === a.id ? 'true' : undefined}>
           <span class={`st${leidos.has(x.id) ? ' ok' : x.id === a.id ? ' now' : ''}`}>{leidos.has(x.id) && <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}</span>{etiqueta(x)}</a></li>))}</ol>
+      <p class="toc-vistas"><a href={`/esquema/${t.id}`} onClick={alPulsarEnlace}>Esquema del tema</a> · <a href={`/esquema/${t.id}?vista=mapa`} onClick={alPulsarEnlace}>Mapa conceptual</a></p>
     </nav>
   );
 

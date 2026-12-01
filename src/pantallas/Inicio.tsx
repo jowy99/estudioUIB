@@ -84,7 +84,7 @@ export function Inicio({ datos }: { datos: Datos }) {
           {repaso.pendientes.length
             ? <span class="big" style={{ display: 'block' }}>{repaso.pendientes.length} <small>{repaso.pendientes.length === 1 ? 'pregunta te toca' : 'preguntas te tocan'}</small></span>
             : <span class="note" style={{ display: 'block', marginTop: 8 }}>{repaso.nuevas.length ? 'Hoy no te toca nada. Puedes adelantar con preguntas nuevas.' : 'Aún no hay preguntas para repasar.'}</span>}
-          {errores.length > 0 && <a class="note" style={{ display: 'block' }} href="/errores" onClick={alPulsarEnlace}>y {errores.length} {errores.length === 1 ? 'error pendiente' : 'errores pendientes'}</a>}
+          {errores.length > 0 && <a class="note rep-err" href="/errores" onClick={alPulsarEnlace}>y {errores.length} {errores.length === 1 ? 'error pendiente' : 'errores pendientes'}</a>}
           {(repaso.pendientes.length > 0 || repaso.nuevas.length > 0) && <div class="rep-min" aria-label="Duración del repaso">
             {[5, 10, 15].map(m => <a class={m === 10 ? 'btn primary' : 'btn'} href={`/repaso/${m}`} onClick={alPulsarEnlace}>{m} min</a>)}
           </div>}
@@ -93,7 +93,7 @@ export function Inicio({ datos }: { datos: Datos }) {
         <section class="card" id="examen" aria-labelledby="h-examen">
           <span class="exam-txt">
             <h2 class="eyebrow" id="h-examen"><Icono id="i-flag" />Próximo examen</h2>
-            {ex ? <span><b>{ex.titulo}</b> · {asigEx} · {dex === 0 ? 'hoy' : dex === 1 ? 'mañana' : `en ${dex} días`}</span> : <a href="/examenes" onClick={alPulsarEnlace}>Añade tus fechas de examen</a>}
+            {ex ? <span><b>{ex.titulo}</b> · {asigEx} · {dex === 0 ? 'hoy' : dex === 1 ? 'mañana' : `en ${dex} días`}</span> : <a class="ex-anadir" href="/examenes" onClick={alPulsarEnlace}>Añade tus fechas de examen</a>}
           </span>
         </section>
 
@@ -118,7 +118,7 @@ export function Inicio({ datos }: { datos: Datos }) {
         )}
 
         <div class="resumen" id="resumen">
-          <div class="card mini"><b>{hechos}/{datos.objetivo}</b><small>días esta semana</small></div>
+          <a class="card mini" href="/semana" onClick={alPulsarEnlace}><b>{hechos}/{datos.objetivo}</b><small>días esta semana</small></a>
           <a class="card mini" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><small>{errores.length === 1 ? 'error' : 'errores'}</small></a>
           <a class="card mini" href="/examenes" onClick={alPulsarEnlace}><b>{dex ?? '—'}</b><small>{ex ? (dex === 1 ? 'día al examen' : 'días al examen') : 'sin examen'}</small></a>
         </div>

@@ -20,7 +20,10 @@ const APARTADOS: { seccion: Seccion; texto: string; href: string; icono: string 
 export function alternarTema(): void {
   const root = document.documentElement;
   const nuevo = root.dataset.theme === 'light' ? 'dark' : 'light';
+  // Sin transiciones durante el cambio: si no, las tarjetas pasan un instante por colores mezclados
+  root.classList.add('sin-transicion');
   root.dataset.theme = nuevo;
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('sin-transicion')));
   try {
     localStorage.setItem('tema', nuevo);
   } catch {

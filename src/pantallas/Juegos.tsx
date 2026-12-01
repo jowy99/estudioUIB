@@ -25,7 +25,7 @@ const JUEGOS = [
 
 /* ── Helpers ──────────────────────────────────────────────── */
 
-const unidad = (id: string) => id === 'relaciona' ? 'términos' : id === 'explica' ? 'conceptos' : id === 'huecos' ? 'frases' : id === 'clasificar' || id === 'ordenar' ? 'actividades' : 'preguntas';
+const unidad = (id: string, n = 2) => { const u = id === 'relaciona' ? 'término' : id === 'explica' ? 'concepto' : id === 'huecos' ? 'frase' : id === 'clasificar' || id === 'ordenar' ? 'actividad' : 'pregunta'; return n === 1 ? u : u === 'actividad' ? 'actividades' : u + 's'; };
 
 function primerApartadoConDiagrama(paquetes: Paquete[], d: Diagrama): string | null {
   for (const p of paquetes) {
@@ -78,8 +78,9 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
             <span class="jg-banner-ir"><Icono id="i-arrow" /></span>
           </button>
 
-          <div class="jg-rejilla">
-            {JUEGOS.map(({ id, nombre, frase, icono, c, t, usa }) => {
+          {(() => {
+            // Una tarjeta por juego, agrupadas por lo que se practica (los grupos vacíos no salen)
+            const tarjeta = ({ id, nombre, frase, icono, c, t, usa }: typeof JUEGOS[number]) => {
               const n = disp[usa];
               if (n === 0) return null;
               const prog = progresoJuego(datos.eventos, id);
@@ -96,13 +97,37 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
                   </span>
                   <span class="jg-barra" aria-hidden="true"><i style={{ width: `${prog ?? 0}%` }} /></span>
                   <span class="jg-pie">
-                    <span class="jg-n">{n} {unidad(id)}</span>
+                    <span class="jg-n">{n} {unidad(id, n)}</span>
                     <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
                   </span>
                 </a>
               );
-            })}
-
+            };
+            const grupo = (titulo: string, ids: string[], extra?: preact.ComponentChildren) => {
+              const hay = JUEGOS.filter(j => ids.includes(j.id)).map(tarjeta).filter(Boolean);
+              if (!hay.length && !extra) return null;
+              return <section class="jg-grupo" aria-label={titulo}><h2 class="jg-grupo-t">{titulo}</h2><div class="jg-rejilla">{hay}{extra}</div></section>;
+            };
+            return <>
+              {grupo('Preguntas', ['test', 'vf', 'contrarreloj'], <>
+            {errores > 0 && (
+              <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': '#c2571b', '--t': '#fbe9df' }}>
+                <svg class="jg-fondo" aria-hidden="true"><use href="#i-errors" /></svg>
+                <span class="jg-mono"><Icono id="i-errors" /></span>
+                <span class="jg-tt">
+                  <b>Repasa tus errores</b>
+                  <small>Las preguntas que fallaste</small>
+                </span>
+                <span class="jg-pie">
+                  <span class="jg-n">{errores} {errores === 1 ? "pendiente" : "pendientes"}</span>
+                  <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
+                </span>
+              </a>
+            )}
+              </>)}
+              {grupo('Palabras y conceptos', ['huecos', 'relaciona', 'explica'])}
+              {grupo('Organizar', ['clasificar', 'ordenar'])}
+              {paquetes.some(p => p.diagramas.length > 0) && grupo('Dibujos', [], <>
             {/* Encuentra la parte */}
             {(() => {
               const numDiagramas = paquetes.reduce((sum, p) => sum + p.diagramas.length, 0);
@@ -134,22 +159,9 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
                 </a></>
               );
             })()}
-
-            {errores > 0 && (
-              <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': '#c2571b', '--t': '#fbe9df' }}>
-                <svg class="jg-fondo" aria-hidden="true"><use href="#i-errors" /></svg>
-                <span class="jg-mono"><Icono id="i-errors" /></span>
-                <span class="jg-tt">
-                  <b>Repasa tus errores</b>
-                  <small>Las preguntas que fallaste</small>
-                </span>
-                <span class="jg-pie">
-                  <span class="jg-n">{errores} {errores === 1 ? "pendiente" : "pendientes"}</span>
-                  <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
-                </span>
-              </a>
-            )}
-          </div>
+              </>)}
+            </>;
+          })()}
         </div>
 
         <aside class="jg-der" aria-label="Tu actividad">
@@ -182,7 +194,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
     if (!ds.length) return <Estado tipo="vacio" titulo="Aún no hay dibujos" texto="Este juego usa los dibujos de tus apuntes." acciones={[{ texto: 'Ver juegos', href: '/juegos', principal: true }]} />;
     return (
       <div class="p-juegos" style={{ '--c': '#7a5c12', '--t': '#f6efdc' }}>
-        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
         <div class="jg-cab">
           <span class="jg-mono"><Icono id="g-mudo" /></span>
           <span><b>Dibujo mudo</b><small>Pon nombre a cada número del dibujo</small></span>
@@ -217,7 +229,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
 
     return (
       <div class="p-juegos" style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
-        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
         <div class="jg-cab">
           <span class="jg-mono"><Icono id="g-parte" /></span>
           <span><b>Encuentra la parte</b><small>Identifica las partes del diagrama</small></span>
@@ -290,7 +302,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
 
   return (
     <div class="p-juegos" style={{ '--c': juego.c, '--t': juego.t }}>
-      <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+      <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
       <div class="jg-cab">
         <span class="jg-mono"><Icono id={juego.icono} /></span>
         <span><b>{juego.nombre}</b><small>{juego.frase}</small></span>
@@ -312,7 +324,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
           >
             <span class="n">{t.numero}</span>
             <b>{t.titulo}</b>
-            <small>{n ? `${n} ${unidad(juego.id)}` : 'Aún sin preguntas'}</small>
+            <small>{n ? `${n} ${unidad(juego.id, n)}` : 'Aún sin preguntas'}</small>
           </button>
         ))}
       </div>

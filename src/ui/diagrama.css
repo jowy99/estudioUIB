@@ -108,7 +108,7 @@
   }
 
   /* Móvil: las etiquetas son números (la leyenda está en los chips) */
-  .dg-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 12px var(--font); }
+  .dg-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 12.5px var(--font); }
   .dg-chip .dg-n { margin-right: 6px; }
   .dg-etq .dg-n { display: none; }
   @media (max-width: 639px) {
