@@ -139,7 +139,7 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
         </dl>
       )}
 
-      <dialog class="sheet" ref={detalle} aria-label="Término" onClick={e => { if (e.target === e.currentTarget) detalle.current?.close(); }}>
+      <dialog class="ap-detalle" ref={detalle} aria-label="Término" onClick={e => { if (e.target === e.currentTarget) detalle.current?.close(); }}>
         {abierto && <>
           <div class="sheet-h"><h2>{abierto.termino}</h2>
             <button type="button" class="iconbtn" aria-label="Cerrar" onClick={() => detalle.current?.close()}>✕</button></div>
