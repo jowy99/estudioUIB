@@ -83,16 +83,23 @@ export function otraVez(): void {
   navegar(u.pathname + u.search);
 }
 
+/** Cambia de pantalla con un fundido suave si el navegador lo soporta (y si el usuario no pidió
+ * menos movimiento); si no, cambia de golpe como siempre. */
+function conFundido(actualizar: () => void): void {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { actualizar(); return; }
+  document.startViewTransition(() => { actualizar(); });
+}
+
 /** Hook de Preact que devuelve la ruta actual y se actualiza al navegar. */
 export function useRuta(): Ruta {
   const [ruta, setRuta] = useState<Ruta>(analizar(location.pathname));
 
   useEffect(() => {
     function onPopstate(): void {
-      setRuta(analizar(location.pathname));
+      conFundido(() => setRuta(analizar(location.pathname)));
     }
     function onNavegar(): void {
-      setRuta(analizar(location.pathname));
+      conFundido(() => setRuta(analizar(location.pathname)));
     }
     window.addEventListener('popstate', onPopstate);
     window.addEventListener('navegar', onNavegar);
