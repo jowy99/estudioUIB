@@ -66,7 +66,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   // Contrarreloj: cuenta atrás; al llegar a 0 se acaba
   useEffect(() => {
     if (!reloj || acabada) return;
-    const t = setInterval(() => setQuedan(s => { if (s <= 1) { clearInterval(t); setAcabada(true); return 0; } return s - 1; }), 1000);
+    const fin = Date.now() + quedan * 1000; const t = setInterval(() => { const q = Math.max(0, Math.round((fin - Date.now()) / 1000)); setQuedan(q); if (q === 0) { clearInterval(t); setAcabada(true); } }, 1000);
     return () => clearInterval(t);
   }, [reloj, acabada]);
   // Al acabar, se guarda la partida (para récords y «Últimas partidas») y se recargan los datos
