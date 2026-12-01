@@ -85,7 +85,10 @@ export function Inicio({ datos }: { datos: Datos }) {
         <section class="card" id="examen" aria-labelledby="h-examen">
           <span class="exam-txt">
             <h2 class="eyebrow" id="h-examen"><Icono id="i-flag" />Próximo examen</h2>
-            {ex ? <span><b>{ex.titulo}</b> · {asigEx} · {dex === 0 ? 'hoy' : dex === 1 ? 'mañana' : `en ${dex} días`}</span> : <a class="ex-anadir" href="/examenes" onClick={alPulsarEnlace}>Añade tus fechas de examen</a>}
+            {ex ? <span><b>{ex.titulo}</b> · {asigEx} · {dex === 0 ? 'hoy' : dex === 1 ? 'mañana' : `en ${dex} días`}</span> : <>
+                <p class="ex-vacio">Apunta la fecha y te avisaré de los días que quedan.</p>
+                <a class="btn primary ex-anadir" href="/examenes" onClick={alPulsarEnlace}>Añadir examen</a>
+              </>}
           </span>
         </section>
 
