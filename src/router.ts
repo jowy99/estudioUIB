@@ -74,6 +74,13 @@ export function navegar(ruta: string): void {
   dispatchEvent(new Event('navegar'));
 }
 
+/** Vuelve a empezar la pantalla actual (otra partida) sin recargar la app: cambia la URL y la pantalla se monta de nuevo. */
+export function otraVez(): void {
+  const u = new URL(location.href);
+  u.searchParams.set('r', String(Date.now()));
+  navegar(u.pathname + u.search);
+}
+
 /** Hook de Preact que devuelve la ruta actual y se actualiza al navegar. */
 export function useRuta(): Ruta {
   const [ruta, setRuta] = useState<Ruta>(analizar(location.pathname));

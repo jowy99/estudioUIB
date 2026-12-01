@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Actividad, Apartado, Bloque, Concepto, Paquete } from '../contenido/esquema.ts';
 import { trocear } from '../contenido/markdown.ts';
 import type { Datos } from '../datos/useDatos.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { BarraSeleccion, TusNotas, useMarcas } from './TeoriaMarcas.tsx';
 import { apartadosLeidos } from '../datos/eventos.ts';
@@ -137,7 +136,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   useEffect(() => {
     if (!sitio || leidos.has(apartado) || !fin.current) return;
     const io = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { io.disconnect(); void registrar('apartado-leido', { apartado }).then(recargarDatos); }
+      if (es.some(e => e.isIntersecting)) { io.disconnect(); void registrar('apartado-leido', { apartado }); }
     });
     io.observe(fin.current);
     return () => io.disconnect();

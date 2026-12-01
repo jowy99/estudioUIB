@@ -1,4 +1,5 @@
 // Pantallas de secciones: Estudiar, Errores, Juegos y Próximamente.
+import { localizar, textoPlano as limpio } from '../contenido/util.ts';
 import { alPulsarEnlace } from '../router.ts';
 import './secciones.css';
 import type { Paquete, Actividad } from '../contenido/esquema.ts';
@@ -10,15 +11,6 @@ import { Estado } from '../ui/Estado.tsx';
 
 const color = (c: { claro: string; oscuro: string }) => ({ '--c': c.claro, '--cd': c.oscuro }) as Record<string, string>;
 
-/** Busca un apartado y su contexto dentro de los paquetes. */
-function localizar(paquetes: Paquete[], id: string) {
-  for (const p of paquetes) for (const t of p.temas) for (const s of t.subtemas) {
-    const a = s.apartados.find(x => x.id === id);
-    if (a) return { p, t, s, a };
-  }
-  return null;
-}
-
 /** Busca una actividad por id dentro de los paquetes. Devuelve [actividad, paquete] o null. */
 function localizarActividad(paquetes: Paquete[], id: string): [Actividad, Paquete] | null {
   for (const p of paquetes) {
@@ -26,11 +18,6 @@ function localizarActividad(paquetes: Paquete[], id: string): [Actividad, Paquet
     if (a) return [a, p];
   }
   return null;
-}
-
-/** Quita los marcadores de negrita y cursiva del texto enriquecido. */
-function limpio(md: string): string {
-  return md.replace(/\*/g, '');
 }
 
 /* ── Estudiar ─────────────────────────────────────────────── */

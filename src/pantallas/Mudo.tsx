@@ -1,18 +1,17 @@
 // Juego «Dibujo mudo» (propuesta 18): el dibujo sale con números en lugar de nombres.
 // Tocas un número y luego su nombre (o al revés); al comprobar, cada número se marca bien o mal.
+import { cargarSvg } from '../ui/svgs.ts';
 import './juego.css';
 import './clasifica.css';
 import { useEffect, useState } from 'preact/hooks';
 import type { Diagrama } from '../contenido/esquema.ts';
 import type { Datos } from '../datos/useDatos.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { barajar } from '../estudio/juego.ts';
-import { alPulsarEnlace, navegar } from '../router.ts';
+import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 
-const SVGS = import.meta.glob('../../contenido/*/diagramas/*.svg', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 
 /** SVG sin textos (para que no chive los nombres) y su viewBox. */
 function mudo(svg: string): { html: string; w: number; h: number } {
@@ -38,8 +37,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
 
   useEffect(() => {
     if (!d) return;
-    const k = Object.keys(SVGS).find(x => x.endsWith('/' + d.archivo));
-    if (k) void SVGS[k]!().then(s => setSvg(mudo(s)));
+    void cargarSvg(d.archivo).then(s => { if (s) setSvg(mudo(s)); });
   }, [d?.archivo]);
 
   if (!d) return <Estado tipo="vacio" titulo="No encontramos ese dibujo" texto="Elige otro dibujo de la lista." acciones={[{ texto: 'Ver dibujos', href: volver, principal: true }]} />;
@@ -56,7 +54,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
   const tocarNombre = (nom: string) => { if (comprobado) return; if (marcado) unir(marcado, nom); else setNombreSel(n => n === nom ? null : nom); };
   function comprobar() {
     setComprobado(true);
-    void registrar('sesion', { juego: 'mudo', aciertos, total: d!.partes.length, diagrama: d!.id }).then(recargarDatos);
+    void registrar('sesion', { juego: 'mudo', aciertos, total: d!.partes.length, diagrama: d!.id });
   }
 
   return (
@@ -91,7 +89,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
         <p class="mu-total" aria-live="polite"><b>{aciertos} de {d.partes.length}</b> {aciertos === d.partes.length ? '¡Todas bien!' : 'bien. Repasa las marcadas.'}</p>
         <ol class="mu-solucion">{d.partes.map((p, k) => <li class={asignado[p.id] === p.id ? 'bien' : 'mal'}><b>{k + 1}</b> {p.nombre}{asignado[p.id] !== p.id && <small> · pusiste «{nombre(asignado[p.id] ?? '')}»</small>}</li>)}</ol>
         <div class="res-actions">
-          <button class="btn primary" onClick={() => location.reload()}>Jugar otra vez</button>
+          <button class="btn primary" onClick={otraVez}>Jugar otra vez</button>
           <a class="btn soft" href={volver} onClick={alPulsarEnlace}><Icono id="i-arrow" clase="ex-izq" />Otros dibujos</a>
         </div>
       </>}

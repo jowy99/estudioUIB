@@ -3,9 +3,8 @@ import './juego.css';
 import './clasifica.css';
 import { useEffect, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
-import { trocear } from '../contenido/markdown.ts';
+import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { actividades, barajar, corregir } from '../estudio/juego.ts';
 import { navegar } from '../router.ts';
@@ -13,9 +12,6 @@ import { Estado } from '../ui/Estado.tsx';
 import { Resultado } from '../ui/Resultado.tsx';
 
 type Ordenar = Extract<Actividad, { tipo: 'ordenar' }>;
-function Md({ md }: { md: string }) {
-  return <>{trocear(md).map(t => { let el: preact.ComponentChild = t.texto; if (t.cursiva) el = <em>{el}</em>; if (t.negrita) el = <strong>{el}</strong>; return el; })}</>;
-}
 
 export function Ordena({ datos }: { datos: Datos }): preact.JSX.Element {
   const q = new URLSearchParams(location.search);
@@ -30,7 +26,7 @@ export function Ordena({ datos }: { datos: Datos }): preact.JSX.Element {
   const acabado = lista.length > 0 && resultados.length === lista.length && !comprobado;
 
   useEffect(() => {
-    if (acabado) void registrar('sesion', { juego: 'ordenar', aciertos: resultados.filter(Boolean).length, total: resultados.length }).then(recargarDatos);
+    if (acabado) void registrar('sesion', { juego: 'ordenar', aciertos: resultados.filter(Boolean).length, total: resultados.length });
   }, [acabado]);
 
   if (!lista.length) return <Estado tipo="vacio" titulo="No hay procesos que ordenar aquí" texto="Este juego aparece en los temas con procesos o secuencias." acciones={[{ texto: 'Volver', href: volver, principal: true }]} />;

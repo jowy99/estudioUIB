@@ -75,4 +75,12 @@ describe('repaso', () => {
     const t2 = tarjetas([e2, e1]);
     expect(t1.get('act')!.due.getTime()).toBe(t2.get('act')!.due.getTime());
   });
+  it('al añadir respuestas nuevas, el cálculo incremental da lo mismo que recalcular todo', () => {
+    const a = [r('q1', DIA, false), r('q2', DIA, true), r('q1', '2026-12-02T10:00:00.000Z', true)];
+    tarjetas(a);
+    const b = [...a, r('q2', '2026-12-03T10:00:00.000Z', false), r('q3', '2026-12-03T11:00:00.000Z', true)];
+    const incremental = tarjetas(b);
+    const completo = tarjetas([...b].reverse());   // otra lista, no es prolongación: se recalcula entero
+    for (const id of ['q1', 'q2', 'q3']) expect(incremental.get(id)!.due.getTime()).toBe(completo.get(id)!.due.getTime());
+  });
 });

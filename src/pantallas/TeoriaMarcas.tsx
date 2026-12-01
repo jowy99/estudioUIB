@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { RefObject } from 'preact';
 import type { Evento } from '../datos/eventos.ts';
 import { registrar } from '../datos/db.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { limpiarSeleccion, nota, subrayados } from '../estudio/marcas.ts';
 import { pintar, resaltadoDisponible } from '../ui/subrayar.ts';
 
@@ -46,15 +45,15 @@ export function useMarcas(raiz: RefObject<HTMLElement | null>, apartado: string,
   // Guardar la nota un segundo después de dejar de escribir
   useEffect(() => {
     if (texto === guardado.current) return;
-    const t = setTimeout(() => { guardado.current = texto; void registrar('nota', { apartado, texto }).then(recargarDatos); }, 1000);
+    const t = setTimeout(() => { guardado.current = texto; void registrar('nota', { apartado, texto }); }, 1000);
     return () => clearTimeout(t);
   }, [texto]);
 
   const yaSubrayado = sel ? subs.find(s => s.texto.includes(sel.texto) || sel.texto.includes(s.texto)) : undefined;
   const limpiar = () => { getSelection()?.removeAllRanges(); setSel(null); };
   const acciones = {
-    subrayar: () => { if (sel) void registrar('subrayado', { apartado, texto: sel.texto }).then(recargarDatos); limpiar(); },
-    quitar: (id: string) => { void registrar('subrayado', { quita: id }).then(recargarDatos); limpiar(); },
+    subrayar: () => { if (sel) void registrar('subrayado', { apartado, texto: sel.texto }); limpiar(); },
+    quitar: (id: string) => { void registrar('subrayado', { quita: id }); limpiar(); },
     aNotas: () => { if (sel) setTexto(t => `${t ? t.replace(/\s+$/, '') + '\n\n' : ''}«${sel.texto}»\n`); limpiar(); },
   };
   return { subs, sel, yaSubrayado, texto, setTexto, acciones };

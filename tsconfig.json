@@ -8,11 +8,12 @@
     "jsxImportSource": "preact",
     "strict": true,
     "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src", "scripts", "server", "vite.config.ts"]
+  "include": ["src", "scripts", "server", "e2e", "vite.config.ts", "playwright.config.ts"]
 }

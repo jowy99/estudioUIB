@@ -97,25 +97,33 @@ export function marcadorPorConcepto(
   return marcadores;
 }
 
+/** Por concepto, los aciertos de sus últimas 5 respuestas (de la más antigua a la más reciente).
+ *  Se calcula una vez por lista de eventos: la lista cambia de identidad al registrar algo nuevo. */
+const indiceDominio = new WeakMap<Evento[], Map<string, boolean[]>>();
+function ultimasRespuestas(eventos: Evento[]): Map<string, boolean[]> {
+  let m = indiceDominio.get(eventos);
+  if (m) return m;
+  m = new Map();
+  for (const e of ordenar(eventos)) {
+    if (e.tipo !== 'respuesta' || !Array.isArray(e.datos.conceptos)) continue;
+    for (const c of e.datos.conceptos as string[]) {
+      const l = m.get(c) ?? [];
+      l.push(e.datos.acierto === true);
+      if (l.length > 5) l.shift();
+      m.set(c, l);
+    }
+  }
+  indiceDominio.set(eventos, m);
+  return m;
+}
+
 export function dominioConcepto(
   eventos: Evento[],
   concepto: string,
 ): number {
-  const respuestas = ordenar(eventos).filter(
-    (e) =>
-      e.tipo === 'respuesta' &&
-      Array.isArray(e.datos.conceptos) &&
-      (e.datos.conceptos as string[]).includes(concepto),
-  );
-
-  if (respuestas.length === 0) return 0;
-
-  const ultimas5 = respuestas.slice(-5);
-  const aciertos = ultimas5.filter(
-    (r) => (r.datos.acierto as boolean) === true,
-  ).length;
-
-  return Math.round((aciertos / ultimas5.length) * 100);
+  const ultimas5 = ultimasRespuestas(eventos).get(concepto);
+  if (!ultimas5 || ultimas5.length === 0) return 0;
+  return Math.round((ultimas5.filter(Boolean).length / ultimas5.length) * 100);
 }
 
 export function dominio(

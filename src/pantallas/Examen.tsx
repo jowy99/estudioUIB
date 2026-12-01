@@ -4,20 +4,15 @@ import './juego.css';
 import './examen.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
-import { trocear } from '../contenido/markdown.ts';
+import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades } from '../estudio/juego.ts';
+import { actividades, enunciado } from '../estudio/juego.ts';
 import { calificar, duracion, prepararExamen, type PreguntaExamen, type RespuestaExamen } from '../estudio/simulacro.ts';
-import { alPulsarEnlace, navegar } from '../router.ts';
+import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 
-function Md({ md }: { md: string }) {
-  return <>{trocear(md).map(t => { let el: preact.ComponentChild = t.texto; if (t.cursiva) el = <em>{el}</em>; if (t.negrita) el = <strong>{el}</strong>; return el; })}</>;
-}
-const enunciado = (a: Actividad) => a.tipo === 'vf' ? a.afirmacion : a.tipo === 'test' || a.tipo === 'abierta' ? a.pregunta : a.tipo === 'caso' ? `${a.situacion}\n\n${a.pregunta}` : a.enunciado;
 const textoRespuesta = (a: Actividad, r: RespuestaExamen) => r === undefined ? 'En blanco' : a.tipo === 'vf' ? (r ? 'Verdadero' : 'Falso') : String(r);
 const correcta = (a: Actividad) => a.tipo === 'vf' ? (a.verdadera ? 'Verdadero' : 'Falso') : a.tipo === 'test' ? a.correcta : '';
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -43,7 +38,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
     const c = calificar(preguntas, rsRef.current);
     // Las cerradas respondidas cuentan para errores y repaso, como en los juegos
     preguntas.forEach((p, k) => { const d = c.detalle[k]; if (d === 'bien' || d === 'mal') void registrar('respuesta', { actividad: p.actividad.id, conceptos: p.actividad.conceptos, acierto: d === 'bien' }); });
-    void registrar('sesion', { juego: simulacro ? 'simulacro' : 'examen', aciertos: c.aciertos, total, nota: c.nota, ...(temas ? { temas } : {}) }).then(recargarDatos);
+    void registrar('sesion', { juego: simulacro ? 'simulacro' : 'examen', aciertos: c.aciertos, total, nota: c.nota, ...(temas ? { temas } : {}) });
   }
 
   // Simulacro: cuenta atrás; al llegar a 0 se entrega solo
@@ -100,7 +95,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
               <a class="linkish" href={`/teoria/${p.actividad.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></div></details>)}
           </div></div>}
           <div class="res-actions">
-            <button class="btn primary" onClick={() => location.reload()}>Otro examen con preguntas nuevas</button>
+            <button class="btn primary" onClick={otraVez}>Otro examen con preguntas nuevas</button>
             <a class="btn soft" href={volver} onClick={alPulsarEnlace}>Volver a Exámenes</a>
           </div>
         </section>

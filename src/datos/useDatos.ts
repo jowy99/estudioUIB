@@ -26,6 +26,15 @@ let cache: Promise<Datos> | null = null;
 /** Vuelve a leer la base local (después de registrar eventos). */
 export function recargarDatos() { cache = null; dispatchEvent(new Event('datos')); }
 
+// Un evento nuevo se añade a lo que ya está en memoria (lista nueva, sin releer la base): los cálculos
+// guardan en caché por lista de eventos, así que la lista nunca se modifica, se sustituye.
+if (typeof addEventListener === 'function') addEventListener('brot-evento', e => {
+  const ev = (e as CustomEvent<Evento>).detail;
+  if (!cache) return;
+  cache = cache.then(d => d.eventos.some(x => x.id === ev.id) ? d : { ...d, eventos: [...d.eventos, ev] });
+  dispatchEvent(new Event('datos'));
+});
+
 export function useDatos(): Datos | null {
   const [datos, setDatos] = useState<Datos | null>(null);
   useEffect(() => {

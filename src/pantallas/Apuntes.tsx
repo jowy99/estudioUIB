@@ -1,18 +1,13 @@
 // Pantalla de apuntes: glosario por asignatura con buscador y repaso en tarjetas.
+import { textoPlano as limpio } from '../contenido/util.ts';
 import { useState, useMemo } from 'preact/hooks';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { normalizar } from '../estudio/buscar.ts';
-import type { Concepto } from '../contenido/esquema.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import './apuntes.css';
 import { notas, subrayados } from '../estudio/marcas.ts';
 import { alPulsarEnlace } from '../router.ts';
-
-/** Limpia marcadores de negrita del texto Markdown. */
-function limpio(md: string): string {
-  return md.replace(/\*\*/g, '');
-}
 
 export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [filtro, setFiltro] = useState('');
@@ -21,7 +16,6 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
 
   const paquetes = useMemo(() =>
     datos.paquetes.filter(p => p.conceptos.length > 0),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [datos.paquetes]
   );
 
@@ -31,7 +25,6 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
 
   const asignaturas = useMemo(() =>
     paquetes.map(p => p.asignatura),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [datos.paquetes]
   );
 
@@ -42,14 +35,14 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
     return p.conceptos.slice().sort((a, b) =>
       a.termino.localeCompare(b.termino, 'ca')
     );
-  }, // eslint-disable-next-line react-hooks/exhaustive-deps
+  },
   [asig, datos.paquetes]);
 
   const nombreCorto = useMemo(() => {
     if (!asig) return '';
     const p = datos.paquetes.find(p => p.asignatura.id === asig);
     return p?.asignatura.nombreCorto ?? '';
-  }, // eslint-disable-next-line react-hooks/exhaustive-deps
+  },
   [asig, datos.paquetes]);
 
   const filtrados = useMemo(() => {
@@ -58,7 +51,7 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
     return conceptosAsig.filter(c =>
       normalizar(c.termino).includes(q) || normalizar(c.definicion).includes(q)
     );
-  }, // eslint-disable-next-line react-hooks/exhaustive-deps
+  },
   [filtro, conceptosAsig]);
 
   // Apartados con nota o subrayados, en el orden de los apuntes

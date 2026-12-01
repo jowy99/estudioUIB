@@ -1,4 +1,5 @@
 // Pantalla de Inicio (diseño aprobado: prototipos/fase1/inicio-v2.html).
+import { localizar } from '../contenido/util.ts';
 import './inicio.css';
 import type { Paquete, Apartado } from '../contenido/esquema.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
@@ -18,14 +19,6 @@ const DIAS_LARGOS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sáb
 
 function saludo(h: number) { return h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
 
-/** Busca un apartado y su contexto dentro de los paquetes. */
-function localizar(paquetes: Paquete[], id: string) {
-  for (const p of paquetes) for (const t of p.temas) for (const s of t.subtemas) {
-    const a = s.apartados.find(x => x.id === id);
-    if (a) return { p, t, s, a };
-  }
-  return null;
-}
 const apartadosDe = (p: Paquete): Apartado[] => p.temas.flatMap(t => t.subtemas.flatMap(s => s.apartados));
 const pct = (n: number) => Math.round(n);
 const color = (c: { claro: string; oscuro: string }) => ({ '--c': c.claro, '--cd': c.oscuro }) as Record<string, string>;

@@ -3,11 +3,10 @@ import './juego.css';
 import './huecos.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { huecos, type Hueco } from '../estudio/huecos.ts';
 import { barajar } from '../estudio/juego.ts';
-import { alPulsarEnlace, navegar } from '../router.ts';
+import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 
@@ -31,7 +30,7 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
 
   useEffect(() => {
     if (!acabada) return;
-    void registrar('sesion', { juego: 'huecos', aciertos: resultados.filter(Boolean).length, total: resultados.length }).then(recargarDatos);
+    void registrar('sesion', { juego: 'huecos', aciertos: resultados.filter(Boolean).length, total: resultados.length });
   }, [acabada]);
 
   if (!preguntas.length) return <Estado tipo="vacio" titulo="No hay frases para completar" texto="Prueba con otros temas." acciones={[{ texto: 'Volver', href: '/juegos/huecos', principal: true }]} />;
@@ -70,7 +69,7 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
           <p>{aciertos} de {resultados.length} frases completadas bien.</p>
         </div>
         <div class="res-actions">
-          <button class="btn primary" onClick={() => location.reload()}>Jugar otra vez</button>
+          <button class="btn primary" onClick={otraVez}>Jugar otra vez</button>
           <a class="btn soft" href="/juegos/huecos" onClick={alPulsarEnlace}>Volver a Completa los huecos</a>
         </div></section>
       </div>

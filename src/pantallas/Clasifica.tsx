@@ -4,9 +4,8 @@ import './juego.css';
 import './clasifica.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
-import { trocear } from '../contenido/markdown.ts';
+import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { actividades, barajar } from '../estudio/juego.ts';
 import { navegar } from '../router.ts';
@@ -16,9 +15,6 @@ import { Resultado } from '../ui/Resultado.tsx';
 type Clasificar = Extract<Actividad, { tipo: 'clasificar' }>;
 export const COLORES_GRUPO = ['#5b63c7', '#c2571b', '#2e7d32', '#8e3d8a', '#a87a00', '#0b7a75', '#b03a48', '#3d6fb0'];
 
-function Md({ md }: { md: string }) {
-  return <>{trocear(md).map(t => { let el: preact.ComponentChild = t.texto; if (t.cursiva) el = <em>{el}</em>; if (t.negrita) el = <strong>{el}</strong>; return el; })}</>;
-}
 
 export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
   const q = new URLSearchParams(location.search);
@@ -37,7 +33,7 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
     if (!act || !acabado) return;
     const n = aciertos.filter(Boolean).length;
     void registrar('respuesta', { actividad: act.id, conceptos: act.conceptos, acierto: n === aciertos.length });
-    void registrar('sesion', { juego: 'clasificar', aciertos: n, total: aciertos.length }).then(recargarDatos);
+    void registrar('sesion', { juego: 'clasificar', aciertos: n, total: aciertos.length });
   }, [acabado]);
 
   if (!act) return <Estado tipo="vacio" titulo="No hay nada que clasificar aquí" texto="Prueba con otros temas o con todo el contenido." acciones={[{ texto: 'Volver', href: volver, principal: true }]} />;

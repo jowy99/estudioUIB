@@ -1,6 +1,6 @@
 // Pruebas de la lógica del buscador.
 import { describe, it, expect } from 'vitest';
-import { normalizar, buscar, type Resultado } from './buscar.ts';
+import { normalizar, buscar } from './buscar.ts';
 import type { Paquete } from '../contenido/esquema.ts';
 
 // ── Ayuda para pruebas ────────────────────────────────────────────────

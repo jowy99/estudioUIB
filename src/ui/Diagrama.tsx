@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, useCallback } from 'preact/hooks';
+import { cargarSvg } from './svgs.ts';
 import { createPortal } from 'preact/compat';
 import './diagrama.css';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
-const SVGS = import.meta.glob('../../contenido/*/diagramas/*.svg', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 
 export function Diagrama({ d, md }: { d: DatosDiagrama; md: (texto: string) => preact.ComponentChild }): preact.JSX.Element {
   const [svg, setSvg] = useState<string | null>(null);
@@ -47,9 +47,7 @@ export function Diagrama({ d, md }: { d: DatosDiagrama; md: (texto: string) => p
     manejadoresRef.current.forEach(fn => fn());
     manejadoresRef.current = [];
 
-    const clave = Object.keys(SVGS).find(k => k.endsWith('/' + d.archivo));
-    if (!clave) { setSvg(''); return; }
-    SVGS[clave]!().then(res => setSvg(res ?? '')).catch(() => setSvg(''));
+    cargarSvg(d.archivo).then(setSvg).catch(() => setSvg(''));
   }, [d.archivo, d.partes]);
 
   // Insertar SVG y añadir atributos ARIA

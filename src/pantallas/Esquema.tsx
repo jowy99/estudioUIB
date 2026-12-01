@@ -4,16 +4,13 @@
 import './esquema.css';
 import { useState } from 'preact/hooks';
 import type { Concepto } from '../contenido/esquema.ts';
-import { trocear } from '../contenido/markdown.ts';
+import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { arbol, circulo, type NodoApartado, type NodoSubtema } from '../estudio/estructura.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 
-function Md({ md }: { md: string }) {
-  return <>{trocear(md).map(t => { let el: preact.ComponentChild = t.texto; if (t.cursiva) el = <em>{el}</em>; if (t.negrita) el = <strong>{el}</strong>; return el; })}</>;
-}
 
 type Foco = { nivel: 'tema' } | { nivel: 'subtema'; s: NodoSubtema } | { nivel: 'apartado'; s: NodoSubtema; a: NodoApartado };
 

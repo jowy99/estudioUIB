@@ -1,15 +1,14 @@
 // Partida de un juego de preguntas (test, verdadero o falso, contrarreloj). Estilos: juego.css (prototipo aprobado).
 import './juego.css';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
-import { trocear } from '../contenido/markdown.ts';
+import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades, barajar, corregir, partida, type Pregunta } from '../estudio/juego.ts';
+import { actividades, barajar, corregir, enunciado, partida, type Pregunta } from '../estudio/juego.ts';
 import { sesionRepaso } from '../estudio/repaso.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
-import { alPulsarEnlace, navegar } from '../router.ts';
+import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 
@@ -17,10 +16,6 @@ const SEGUNDOS = 60;
 const COLOR: Record<string, [string, string]> = { repaso: ['#6d5dd3', '#c4bbff'], test: ['#5b63c7', '#a9b3ff'], vf: ['#c2571b', '#ffb48f'], contrarreloj: ['#8e3d8a', '#e3a6df'] };
 
 /** Texto con el Markdown permitido, sin enlaces de glosario (en juego no se abre la definición). */
-function Md({ md }: { md: string }) {
-  return <>{trocear(md).map(t => { let el: preact.ComponentChild = t.texto; if (t.cursiva) el = <em>{el}</em>; if (t.negrita) el = <strong>{el}</strong>; return el; })}</>;
-}
-const enunciado = (a: Actividad) => a.tipo === 'vf' ? a.afirmacion : a.tipo === 'test' ? a.pregunta : '';
 const explicacion = (a: Actividad) => a.tipo === 'vf' || a.tipo === 'test' ? a.explicacion : '';
 
 /** `minutos`: repaso espaciado (mezcla test y V/F: primero lo que toca hoy y luego preguntas nuevas). */
@@ -62,7 +57,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   useEffect(() => {
     if (!acabada) return;
     const temas = q.get('temas')?.split(',').filter(Boolean);
-    void registrar('sesion', { juego: tipo, aciertos: resultados.filter(Boolean).length, total: resultados.length, ...(temas ? { temas } : {}) }).then(recargarDatos);
+    void registrar('sesion', { juego: tipo, aciertos: resultados.filter(Boolean).length, total: resultados.length, ...(temas ? { temas } : {}) });
   }, [acabada]);
 
   const responder = (r: unknown) => {
@@ -117,7 +112,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
               <a class="linkish" href={`/teoria/${f.actividad.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></details>)}
           </div></div>}
           <div class="res-actions">
-            <button class="btn primary" onClick={() => { location.reload(); }}>Jugar otra vez</button>
+            <button class="btn primary" onClick={otraVez}>Jugar otra vez</button>
             <a class="btn soft" href={volver} onClick={alPulsarEnlace}>Volver a {nombre}</a>
           </div>
         </section>

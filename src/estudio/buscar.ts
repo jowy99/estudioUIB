@@ -1,5 +1,6 @@
 // Buscador: términos, apartados y preguntas de todos los paquetes, sin importar acentos.
-import type { Actividad, Bloque, Paquete } from '../contenido/esquema.ts';
+import { enunciado } from './juego.ts';
+import type { Bloque, Paquete } from '../contenido/esquema.ts';
 
 export interface Resultado {
   tipo: 'termino' | 'apartado' | 'pregunta';
@@ -45,7 +46,6 @@ function textoDeBloques(bloques: Bloque[]): string {
   }).join(' ');
 }
 
-const enunciado = (a: Actividad) => a.tipo === 'vf' ? a.afirmacion : a.tipo === 'clasificar' || a.tipo === 'ordenar' ? a.enunciado : a.pregunta;
 
 export function buscar(paquetes: Paquete[], consulta: string, max = 30): Resultado[] {
   const q = normalizar(consulta).trim();

@@ -59,10 +59,11 @@ function seccion(r: Ruta): Seccion | null {
 export function App() {
   const ruta = useRuta();
   const datos = useDatos();
+  const nErrores = datos ? erroresPendientes(datos.eventos).length : 0;   // una vez por pintado, para las dos barras
   return (
     <>
       <Sprite />
-      <BarraSuperior actual={seccion(ruta)} errores={datos ? erroresPendientes(datos.eventos).length : 0} />
+      <BarraSuperior actual={seccion(ruta)} errores={nErrores} />
       <CabeceraMovil />
       <main>
         <Barrera key={location.pathname}>
@@ -81,14 +82,14 @@ export function App() {
             : ruta.nombre === 'semana' ? <Semana datos={datos} />
             : ruta.nombre === 'esquema' ? <Esquema datos={datos} tema={ruta.tema} />
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
-            : ruta.nombre === 'repaso' ? <Partida key={location.pathname} datos={datos} minutos={ruta.minutos} />
+            : ruta.nombre === 'repaso' ? <Partida key={location.pathname + location.search} datos={datos} minutos={ruta.minutos} />
             : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
                 acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', onClick: () => dispatchEvent(new Event('abrir-buscador')) }]} />}
           </Suspense>
         </Barrera>
       </main>
       {datos && <Buscador datos={datos} />}
-      <BarraInferior actual={seccion(ruta)} errores={datos ? erroresPendientes(datos.eventos).length : 0} />
+      <BarraInferior actual={seccion(ruta)} errores={nErrores} />
     </>
   );
 }

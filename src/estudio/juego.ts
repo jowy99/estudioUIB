@@ -54,6 +54,16 @@ export function conSemilla(semilla: number): () => number {
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
+/** Texto que se pregunta en cada tipo de actividad (en «caso», la situación y la pregunta). */
+export function enunciado(a: Actividad): string {
+  switch (a.tipo) {
+    case 'vf': return a.afirmacion;
+    case 'test': case 'abierta': return a.pregunta;
+    case 'caso': return `${a.situacion}\n\n${a.pregunta}`;
+    default: return a.enunciado;
+  }
+}
+
 export interface Pregunta { actividad: Actividad; opciones?: string[] }   // opciones barajadas para «test»
 
 /** Prepara una partida: elige `n` actividades del tipo y baraja preguntas y opciones.

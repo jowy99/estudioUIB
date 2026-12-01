@@ -68,14 +68,6 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
     return PLAN_3.find(a => a.id === asigId)?.nombreCorto ?? asigId;
   }
 
-  function textoDias(fechaStr: string): string {
-    const d = diasHasta(fechaStr, new Date());
-    if (d === 0) return 'Hoy';
-    if (d === 1) return 'Mañana';
-    if (d > 1) return `En ${d} días`;
-    return 'Ya pasó';
-  }
-
   return (
     <div class="p-examenes">
       <header class="ex-top">

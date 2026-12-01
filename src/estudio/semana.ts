@@ -4,7 +4,21 @@ import type { Evento } from '../datos/eventos.ts';
 import { diasEstudiados, inicioSemana } from './resumen.ts';
 
 const SEMANA = 7 * 86400000;
-const hecha = (eventos: Evento[], lunes: Date, objetivo: number) => diasEstudiados(eventos, lunes).filter(Boolean).length >= objetivo;
+/** Días distintos estudiados en cada semana (clave: lunes a las 0:00), en una sola pasada por lista de eventos. */
+const indiceSemanas = new WeakMap<Evento[], Map<number, Set<number>>>();
+function diasPorSemana(eventos: Evento[]): Map<number, Set<number>> {
+  let m = indiceSemanas.get(eventos);
+  if (m) return m;
+  m = new Map();
+  for (const e of eventos) {
+    if (e.tipo !== 'respuesta' && e.tipo !== 'apartado-leido') continue;
+    const f = new Date(e.fecha), lunes = inicioSemana(f).getTime();
+    const s = m.get(lunes) ?? new Set<number>(); s.add(f.getDay()); m.set(lunes, s);
+  }
+  indiceSemanas.set(eventos, m);
+  return m;
+}
+const hecha = (eventos: Evento[], lunes: Date, objetivo: number) => (diasPorSemana(eventos).get(lunes.getTime())?.size ?? 0) >= objetivo;
 
 export interface Racha { semanas: number; protegidas: number; estaSemana: boolean }
 

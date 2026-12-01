@@ -13,16 +13,26 @@ export const POR_MINUTO = 3;
 /** Tipos que entran en el repaso: los que se corrigen solos y caben en la pantalla de partida. */
 const TIPOS = new Set<Actividad['tipo']>(['test', 'vf']);
 
-/** Tarjeta FSRS de cada actividad respondida, reproduciendo sus respuestas en orden. */
+/** Tarjeta FSRS de cada actividad respondida, reproduciendo sus respuestas en orden (una vez por lista de eventos). */
+const cache = new WeakMap<Evento[], Map<string, Card>>();
+/** Último cálculo: si la lista nueva es la anterior más eventos posteriores, solo se procesan los nuevos. */
+let ultimo: { lista: Evento[]; mapa: Map<string, Card>; fecha: string } | null = null;
 export function tarjetas(eventos: Evento[]): Map<string, Card> {
-  const r = new Map<string, Card>();
-  const resp = eventos.filter(e => e.tipo === 'respuesta' && typeof e.datos.actividad === 'string')
+  const hecho = cache.get(eventos);
+  if (hecho) return hecho;
+  const n = ultimo?.lista.length ?? 0;
+  const anade = ultimo && n > 0 && eventos.length >= n && eventos[n - 1] === ultimo.lista[n - 1] && eventos.slice(n).every(e => e.fecha >= ultimo!.fecha);
+  const r = anade ? new Map(ultimo!.mapa) : new Map<string, Card>();
+  const resp = (anade ? eventos.slice(n) : eventos).filter(e => e.tipo === 'respuesta' && typeof e.datos.actividad === 'string')
     .sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0);
   for (const e of resp) {
     const id = e.datos.actividad as string, cuando = new Date(e.fecha);
     const antes = r.get(id) ?? createEmptyCard(cuando);
     r.set(id, planificador.next(antes, cuando, e.datos.acierto === true ? Rating.Good : Rating.Again).card);
   }
+  cache.set(eventos, r);
+  const fecha = eventos.reduce((m, e) => e.fecha > m ? e.fecha : m, ultimo && anade ? ultimo.fecha : '');
+  ultimo = { lista: eventos, mapa: r, fecha };
   return r;
 }
 

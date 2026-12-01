@@ -3,10 +3,9 @@ import './juego.css';
 import './relaciona.css';
 import { useEffect, useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
-import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { barajar, conceptos } from '../estudio/juego.ts';
-import { alPulsarEnlace, navegar } from '../router.ts';
+import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 
 const POR_RONDA = 5;
@@ -38,7 +37,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
 
   useEffect(() => {
     if (!acabada) return;
-    void registrar('sesion', { juego: 'relaciona', aciertos, total }).then(recargarDatos);
+    void registrar('sesion', { juego: 'relaciona', aciertos, total });
   }, [acabada]);
 
   if (!rondas.length) return <Estado tipo="vacio" titulo="No hay términos para relacionar" texto="Prueba con otros temas." acciones={[{ texto: 'Volver', href: '/juegos/relaciona', principal: true }]} />;
@@ -75,7 +74,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
           <p>{aciertos} de {total} parejas a la primera.</p>
         </div>
         <div class="res-actions">
-          <button class="btn primary" onClick={() => location.reload()}>Jugar otra vez</button>
+          <button class="btn primary" onClick={otraVez}>Jugar otra vez</button>
           <a class="btn soft" href="/juegos/relaciona" onClick={alPulsarEnlace}>Volver a Relaciona</a>
         </div></section>
       </div>
