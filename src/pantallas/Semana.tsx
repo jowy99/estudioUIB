@@ -5,6 +5,7 @@ import type { Datos } from '../datos/useDatos.ts';
 import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
 import { racha, resumenSemana } from '../estudio/semana.ts';
+import { minutosSemana } from '../estudio/tiempo.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { useEffect, useState } from 'preact/hooks';
@@ -22,8 +23,12 @@ function EstadoSincronizacion() {
 
 export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
   const ahora = new Date();
+  const hoy = (ahora.getDay() + 6) % 7;
   const r = resumenSemana(datos.paquetes, datos.eventos, ahora);
   const ra = racha(datos.eventos, ahora, datos.objetivo);
+  const mins = minutosSemana(datos.eventos, ahora);
+  const total = mins.reduce((a, b) => a + b, 0);
+  const max = Math.max(...mins, 1);
   const pct = r.preguntas ? Math.round(r.aciertos / r.preguntas * 100) : null;
   const cambiar = (n: number) => { void guardarAjuste('objetivo-dias', n).then(recargarDatos); };
   const nada = r.dias === 0 && r.preguntas === 0;
@@ -33,6 +38,18 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
       <a class="volver" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
       <h1 class="se-h1">Tu semana</h1>
       <p class="se-sub">{nada ? 'Esta semana aún no has estudiado. Cualquier rato cuenta.' : r.dias >= datos.objetivo ? '¡Objetivo de la semana cumplido!' : `Llevas ${r.dias} de ${datos.objetivo} días. Vas bien.`}</p>
+
+      <section class="card se-bloque" aria-labelledby="se-tiempo">
+        <h2 id="se-tiempo">Tiempo de estudio</h2>
+        <p class="se-tiempo-total">{total >= 60 ? `${Math.floor(total / 60)} h ${total % 60}` : total} min</p>
+        <div class="se-barras" role="img" aria-label={`Minutos por día: lunes ${mins[0]}, martes ${mins[1]}, miércoles ${mins[2]}, jueves ${mins[3]}, viernes ${mins[4]}, sábado ${mins[5]}, domingo ${mins[6]}`}>
+          {mins.map((m, i) => (
+            <div class={`se-barra${i === hoy ? ' hoy' : ''}`} style={{ '--h': m > 0 ? Math.max(m / max * 100, 4) : 0 }}>
+              {m > 0 && <span class="se-barra-min">{m}</span>}
+            </div>
+          ))}
+        </div>
+      </section>
 
       <div class="se-cifras">
         <div class="card"><b>{r.dias}</b><small>{r.dias === 1 ? 'día' : 'días'} estudiando</small></div>

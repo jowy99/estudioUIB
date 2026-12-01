@@ -3,16 +3,18 @@ import { textoPlano as limpio } from '../contenido/util.ts';
 import { useState, useMemo } from 'preact/hooks';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Icono } from '../ui/Iconos.tsx';
+import { Estado } from '../ui/Estado.tsx';
+import type { TemaResumen } from '../estudio/resumen-propio.ts';
 import { normalizar } from '../estudio/buscar.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import './apuntes.css';
-import { notas, subrayados } from '../estudio/marcas.ts';
+import { miResumen } from '../estudio/resumen-propio.ts';
 import { alPulsarEnlace } from '../router.ts';
 
 export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [filtro, setFiltro] = useState('');
   const [repasando, setRepasando] = useState(false);
-  const [vista, setVista] = useState<'glosario' | 'notas'>(() => location.hash === '#notas' ? 'notas' : 'glosario');
+  const [vista, setVista] = useState<'glosario' | 'resumen'>(() => location.hash === '#resumen' || location.hash === '#notas' ? 'resumen' : 'glosario');
 
   const paquetes = useMemo(() =>
     datos.paquetes.filter(p => p.conceptos.length > 0),
@@ -54,22 +56,17 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   },
   [filtro, conceptosAsig]);
 
-  // Apartados con nota o subrayados, en el orden de los apuntes
-  const marcadas = useMemo(() => {
-    const ns = notas(datos.eventos), subs = subrayados(datos.eventos);
-    return datos.paquetes.flatMap(p => p.temas.flatMap(t => t.subtemas.flatMap(s => s.apartados.map(a => ({
-      a, asig: p.asignatura.nombreCorto, nota: ns.get(a.id) ?? '', subs: subs.filter(x => x.apartado === a.id),
-    }))))).filter(x => x.nota || x.subs.length);
-  }, [datos.eventos, datos.paquetes]);
-
   return (
     <div class="p-apuntes">
       <h1 class="ap-h1">Apuntes</h1>
       <div class="segmentos ap-vistas" role="tablist" aria-label="Qué ver">
         <button role="tab" aria-selected={vista === 'glosario'} onClick={() => { setVista('glosario'); history.replaceState(null, '', '/apuntes'); }}>Glosario</button>
-        <button role="tab" aria-selected={vista === 'notas'} onClick={() => { setVista('notas'); history.replaceState(null, '', '/apuntes#notas'); }}>Tus notas{marcadas.length ? ` · ${marcadas.length}` : ''}</button>
+        <button role="tab" aria-selected={vista === 'resumen'} onClick={() => { setVista('resumen'); history.replaceState(null, '', '/apuntes#resumen'); }}>Mi resumen</button>
       </div>
-      {vista === 'notas' ? <TusNotas apartados={marcadas} /> : <>
+      {vista === 'resumen' ? (() => { const r = miResumen(datos.paquetes, datos.eventos); return r.length === 0
+        ? <Estado tipo="vacio" titulo="Tu resumen está vacío" texto="Subraya frases en la teoría o escribe notas: aparecerán aquí ordenadas por tema." acciones={[{ texto: 'Ir a la teoría', href: `/asignatura/${datos.paquetes[0]?.asignatura.id}`, principal: true }]} />
+        : <MiResumen resumen={r} />
+      })() : <>
       <p class="ap-sub">Glosario · {nombreCorto} · {conceptosAsig.length} {conceptosAsig.length === 1 ? 'término' : 'términos'}</p>
 
       {asignaturas.length > 1 && (
@@ -139,19 +136,23 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   );
 }
 
-type Marcada = { a: { id: string; numero: string; titulo: string }; asig: string; nota: string; subs: { id: string; texto: string }[] };
-/** Tus notas y subrayados de todos los apartados, con enlace a cada uno. */
-function TusNotas({ apartados }: { apartados: Marcada[] }) {
-  if (!apartados.length) return <div class="card ap-vacio"><b>Aún no tienes notas</b><p>En cualquier apartado de teoría, selecciona texto para subrayarlo o escribe en «Tus notas» al final. Lo verás todo aquí.</p></div>;
+/** Componente «Mi resumen»: lista de temas con apartados, subrayados y notas. */
+function MiResumen({ resumen }: { resumen: TemaResumen[] }) {
   return (
-    <ul class="ap-notas">
-      {apartados.map(m => (
-        <li class="card ap-nota">
-          <a class="ap-nota-t" href={`/teoria/${m.a.id}`} onClick={alPulsarEnlace}><small>{m.asig}</small>{m.a.numero} {m.a.titulo}</a>
-          {m.nota && <p class="ap-nota-texto">{m.nota}</p>}
-          {m.subs.length > 0 && <ul class="ap-subs">{m.subs.map(x => <li>{x.texto}</li>)}</ul>}
-        </li>
+    <>
+      <button class="btn soft rs-imprimir" onClick={() => window.print()}>Imprimir o guardar en PDF</button>
+      {resumen.map(t => (
+        <section key={t.id}>
+          <h2 class="rs-tema">{t.titulo}<small>{t.asignatura}</small></h2>
+          {t.apartados.map(a => (
+            <article class="rs-ap" key={a.id}>
+              <h3><a href={`/teoria/${a.id}`} onClick={alPulsarEnlace}>{a.titulo}</a></h3>
+              <ul>{a.subrayados.map(s => <li key={s}><mark>{s}</mark></li>)}</ul>
+              {a.nota && <p class="rs-nota">{a.nota}</p>}
+            </article>
+          ))}
+        </section>
       ))}
-    </ul>
+    </>
   );
 }

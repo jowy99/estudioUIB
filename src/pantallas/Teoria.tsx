@@ -79,7 +79,7 @@ function barajar<T>(xs: T[], semilla: string): T[] {
   return xs.map((x, i) => ({ x, k: Math.sin(h + i) })).sort((a, b) => a.k - b.k).map(o => o.x);
 }
 
-function Comprobar({ a, g, rapida }: { a: Extract<Actividad, { tipo: 'test' }>; g: Abrir; rapida?: boolean }) {
+function Comprobar({ a, g }: { a: Extract<Actividad, { tipo: 'test' }>; g: Abrir }) {
   const [elegida, setElegida] = useState<string | null>(null);
   const opciones = barajar([a.correcta, ...a.distractores], a.id);
   const responder = (o: string) => {
@@ -89,7 +89,7 @@ function Comprobar({ a, g, rapida }: { a: Extract<Actividad, { tipo: 'test' }>; 
   };
   return (
     <section class="card check-q" aria-labelledby={`q-${a.id}`}>
-      <p class="eyebrow">{rapida ? 'Pregunta rápida' : 'Comprueba el apartado · 1 pregunta'}</p>
+      <p class="eyebrow">Comprueba el apartado · 1 pregunta</p>
       <h2 id={`q-${a.id}`}><Md md={a.pregunta} glosario={g} /></h2>
       <div class="opts">{opciones.map((o, i) => (
         <button class={`opt${elegida && o === a.correcta ? ' right' : elegida === o ? ' wrong' : ''}`} disabled={!!elegida && o !== elegida && o !== a.correcta} onClick={() => responder(o)}>
@@ -130,6 +130,15 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const fin = useRef<HTMLElement>(null);
   const indice = useRef<HTMLDialogElement>(null);
   const prosa = useRef<HTMLDivElement>(null);
+  const [conc, setConc] = useState(false);
+  const [seg, setSeg] = useState(25 * 60);
+  const [pausado, setPausado] = useState(false);
+  const [fase, setFase] = useState<'estudio' | 'descanso'>('estudio');
+  const intervalo = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [pistaSubrayar, setPistaSubrayar] = useState(() => {
+    try { return !localStorage.getItem('brot-pista-subrayar'); } catch { return false; }
+  });
+  const cerrarPista = () => { setPistaSubrayar(false); try { localStorage.setItem('brot-pista-subrayar', '1'); } catch { /* noop */ } };
   const marcas = useMarcas(prosa, apartado, datos.eventos, `${sencillo}${tam}`);
   const leidos = apartadosLeidos(datos.eventos);
 
@@ -188,6 +197,55 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     return () => { removeEventListener('keydown', k); removeEventListener('click', c); };
   }, [glosa, foco]);
 
+  // Modo concentración: bloque scroll y clase global
+  useEffect(() => {
+    if (conc) {
+      document.body.classList.add('concentrado');
+      document.body.style.overflow = 'hidden';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+      return () => {
+        const top = document.body.style.top;
+        document.body.classList.remove('concentrado');
+        document.body.style.overflow = '';
+        document.body.style.top = '';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        if (top) scrollTo(0, parseInt(top, 10) * -1);
+      };
+    } else {
+      document.body.classList.remove('concentrado');
+      document.body.style.overflow = '';
+      document.body.style.top = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+    }
+  }, [conc]);
+
+  // Cuenta atrás
+  useEffect(() => {
+    if (!conc) return;
+    intervalo.current = setInterval(() => {
+      setSeg(s => {
+        if (s <= 1) {
+          if (fase === 'estudio') { setFase('descanso'); return 5 * 60; }
+          else { setFase('estudio'); return 25 * 60; }
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => { clearInterval(intervalo.current ?? undefined); intervalo.current = null; };
+  }, [conc, fase]);
+
+  const pausar = () => {
+    if (pausado) {
+      setPausado(false);
+      setSeg(fase === 'estudio' ? 25 * 60 : 5 * 60);
+    } else { setPausado(true); }
+  };
+  const salir = () => { setConc(false); setPausado(false); setSeg(25 * 60); setFase('estudio'); };
+
   if (!sitio) return <Estado tipo="404" titulo="Este apartado no existe" texto="Puede que haya cambiado de sitio al actualizar los apuntes." acciones={[{ texto: 'Ver asignaturas', href: '/estudiar', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />;
   const { p, t, s, a, antes, despues } = sitio;
 
@@ -200,10 +258,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const tieneSencillo = a.bloques.some(b => b.tipo === 'texto' && b.sencillo);
   const preguntas = p.actividades.filter((x): x is Extract<Actividad, { tipo: 'test' }> => x.tipo === 'test' && x.apartado === a.id && x.estado === 'aprobado');
   const pregunta = preguntas[0];
-  // Con dos o más preguntas y bastante texto, una va a mitad del apartado
-  const intermedia = preguntas.length > 1 && a.bloques.length >= 4 ? preguntas[1] : undefined;
   const nPractica = p.actividades.filter(x => x.apartado === a.id && x.estado !== 'borrador' && x.tipo === 'test').length;
-  const mitad = Math.ceil(a.bloques.length / 2);
   // Lo esencial: los términos del vocabulario que aparecen enlazados en el apartado
   const ids = [...new Set([...JSON.stringify(a.bloques).matchAll(/\[\[([a-z0-9-]+)/g)].map(m => m[1]!))];
   const tarjetas = ids.map(id => p.conceptos.find(c => c.id === id)).filter(c => c !== undefined)
@@ -240,9 +295,9 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
           <div class="prose" ref={prosa}>
+            {pistaSubrayar && <p class="pista" role="note">Selecciona cualquier frase para subrayarla. <button onClick={cerrarPista}>Entendido</button></p>}
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <p><Md md={i} glosario={glosario} /></p>)}
-            <Bloques bloques={intermedia ? a.bloques.slice(0, mitad) : a.bloques} g={glosario} ds={p.diagramas} />
-            {intermedia && <><Comprobar key={intermedia.id} a={intermedia} g={glosario} rapida /><Bloques bloques={a.bloques.slice(mitad)} g={glosario} ds={p.diagramas} /></>}
+            <Bloques bloques={a.bloques} g={glosario} ds={p.diagramas} />
           </div>
           <Tarjetas key={a.id} tarjetas={tarjetas} md={t => <Md md={t} glosario={glosario} />} />
           {pregunta && <Comprobar key={pregunta.id} a={pregunta} g={glosario} />}
@@ -266,12 +321,14 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       <BarraSeleccion m={marcas} />
       <div class={`toast${aviso ? ' show' : ''}`} role="status" aria-live="polite">{aviso}</div>
       <button class="iconbtn exit-focus" aria-label="Salir del modo concentración" onClick={() => setFoco(false)}>✕</button>
+      {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={salir} aria-label="Salir del modo concentración">✕</button></div>}
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
 
       <nav class="readbar" aria-label="Lectura">
         {antes ? <a class="prev" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{antes.numero}</a> : <span />}
         <button class="mid" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>Índice</button>
         <button class="mid" aria-label="Tamaño de letra" onClick={cambiarTam}>Aa</button>
+        <button class="mid soft conc-btn" aria-pressed={conc} onClick={() => setConc(c => !c)}>Concentración</button>
         {despues ? <a class="nextb" href={`/teoria/${despues.id}`} onClick={alPulsarEnlace}>{despues.numero}<Icono id="i-arrow" /></a> : <span />}
       </nav>
       <dialog class="sheet" ref={indice} aria-label="Índice" onClick={e => { if (e.target === e.currentTarget) indice.current?.close(); }}>

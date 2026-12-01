@@ -5,6 +5,7 @@ import type { Evento } from '../datos/eventos.ts';
 import { registrar } from '../datos/db.ts';
 import { limpiarSeleccion, nota, subrayados } from '../estudio/marcas.ts';
 import { pintar, resaltadoDisponible } from '../ui/subrayar.ts';
+import { alPulsarEnlace } from '../router.ts';
 
 interface Seleccion { texto: string; x: number; y: number }
 
@@ -77,6 +78,8 @@ export function BarraSeleccion({ m }: { m: Marcas }) {
 
 /** Tarjeta al final del apartado con la nota y la lista de subrayados. */
 export function TusNotas({ m }: { m: Marcas }) {
+  const [abierta, setAbierta] = useState(false);
+  if (!m.texto && !abierta) return <button class="btn soft notas-abrir" onClick={() => setAbierta(true)}>Añadir nota</button>;
   return (
     <section class="card mis-notas" aria-labelledby="h-notas">
       <h2 id="h-notas">Tus notas</h2>
@@ -86,6 +89,7 @@ export function TusNotas({ m }: { m: Marcas }) {
         <h3>Subrayado</h3>
         <ul class="subs">{m.subs.map(s => <li><span>{s.texto}</span><button class="iconbtn" aria-label={`Quitar el subrayado «${s.texto}»`} onClick={() => m.acciones.quitar(s.id)}>✕</button></li>)}</ul>
       </>}
+      <a class="notas-donde" href="/apuntes#resumen" onClick={alPulsarEnlace}>Tus notas y subrayados están en Apuntes → Mi resumen</a>
     </section>
   );
 }

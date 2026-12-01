@@ -8,6 +8,11 @@
 .se-cifras .card{display:grid;gap:2px;padding:var(--s4);text-align:center}
 .se-cifras b{font:800 26px var(--display)}
 .se-cifras small{color:var(--muted);font-size:13.5px;line-height:1.3}
+.se-tiempo-total{font:800 clamp(28px,6vw,40px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 var(--s3)}
+.se-barras{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;height:120px;gap:8px;min-width:0}
+.se-barra{background:color-mix(in srgb,var(--accent) 40%,var(--surface-2));border-radius:4px;height:calc(var(--h, 0) * 1%)}
+.se-barra.hoy{background:var(--accent)}
+.se-barra-min{display:block;text-align:center;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .se-bloque{display:grid;gap:var(--s3);padding:var(--s5)}
 .se-bloque h2{font:700 18px var(--display)}
 .se-chips{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;padding:0;margin:0}

@@ -20,6 +20,10 @@
 .mis-notas .subs span{flex:1;line-height:1.4}
 [data-theme="dark"] .mis-notas .subs li{border-left-color:rgb(255 214 102/.55)}
 .mis-notas .subs .iconbtn{width:44px;height:44px;flex:none;box-shadow:none;background:transparent}
+.notas-abrir{margin:var(--s4) 0}
+.notas-donde{display:inline-block;margin-top:var(--s2);font-size:13px;color:var(--muted)}
+.pista{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:10px 14px;border-radius:14px;background:var(--accent-soft);color:var(--fg);font-size:14px}
+.pista button{all:unset;cursor:pointer;font-weight:700;color:var(--accent);min-height:36px}
 .toast.show{opacity:1}
 body:has(.p-teoria) .tabs{display:none}
 body:has(.p-teoria.focus) .top,body:has(.p-teoria.focus) .mhead{display:none!important}
@@ -198,3 +202,11 @@ dialog.sheet .toc{display:block}
 .arriba{position:fixed;right:16px;bottom:96px;z-index:35;width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);font:700 20px var(--font);cursor:pointer}
 @media (min-width:1000px){.arriba{bottom:32px}}
 }
+
+body.concentrado .top,body.concentrado .mhead,body.concentrado .tabs,body.concentrado::after{display:none!important}
+body.concentrado .p-teoria aside{display:none}
+.conc{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;background:var(--surface);box-shadow:0 8px 24px rgb(0 0 0/.16)}
+.conc b{font:700 18px var(--display);font-variant-numeric:tabular-nums}
+.conc span{color:var(--muted);font-size:13px}
+.conc button{all:unset;cursor:pointer;min-height:36px;padding:0 12px;border-radius:999px;background:var(--surface-2);font-weight:600;font-size:14px}
+.conc button:focus-visible{outline:3px solid var(--accent)}
