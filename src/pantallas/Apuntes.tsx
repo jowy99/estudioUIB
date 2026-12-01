@@ -173,7 +173,7 @@ function MiResumen({ resumen }: { resumen: TemaResumen[] }) {
           {t.apartados.map(a => (
             <article class="rs-ap" key={a.id}>
               <h3><a href={`/teoria/${a.id}`} onClick={alPulsarEnlace}>{a.titulo}</a></h3>
-              <ul>{a.subrayados.map(s => <li key={s}><mark>{s}</mark></li>)}</ul>
+              <ul class="ap-subs">{a.subrayados.map(s => <li key={s}><mark>{s}</mark></li>)}</ul>
               {a.nota && <p class="rs-nota">{a.nota}</p>}
             </article>
           ))}
