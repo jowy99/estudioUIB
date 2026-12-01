@@ -1,0 +1,17 @@
+// Pruebas de interfaz: la versión compilada servida con vite preview, en los cuatro anchos de referencia.
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: 'e2e',
+  timeout: 30_000,
+  fullyParallel: true,
+  reporter: [['list']],
+  use: { baseURL: 'http://127.0.0.1:4180', serviceWorkers: 'block', trace: 'off' },
+  webServer: { command: 'pnpm -s build && pnpm -s preview --port 4180 --strictPort --host 127.0.0.1 --bypass-lock', url: 'http://127.0.0.1:4180', reuseExistingServer: false, timeout: 120_000 },
+  projects: [
+    { name: '320', use: { viewport: { width: 320, height: 700 } } },
+    { name: '390', use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
+    { name: '1280', use: { viewport: { width: 1280, height: 800 } } },
+    { name: '1920', use: { viewport: { width: 1920, height: 1080 } } },
+  ],
+});
