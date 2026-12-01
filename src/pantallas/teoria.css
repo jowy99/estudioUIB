@@ -25,7 +25,6 @@
 .pista{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:10px 14px;border-radius:14px;background:var(--accent-soft);color:var(--fg);font-size:14px}
 .pista button{all:unset;cursor:pointer;font-weight:700;color:var(--accent);min-height:36px}
 .toast.show{opacity:1}
-body:has(.p-teoria) .tabs{display:none}
 body:has(.p-teoria.focus) .top,body:has(.p-teoria.focus) .mhead{display:none!important}
 body:has(.p-teoria.focus) main{padding-top:var(--s6)}
 @media (min-width:1000px){ .toast{bottom:32px} }
@@ -36,7 +35,7 @@ body:has(.p-teoria.focus) main{padding-top:var(--s6)}
 /* ── Teoría interactiva ───────────────────────────────── */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:transparent}
 .progress i{display:block;height:100%;width:0;background:var(--cx);transition:width .1s linear}
-.reader{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr)}
+.reader{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr);padding-bottom:var(--s7)}
 .toc{display:none}
 .toc h2{font:700 15px var(--display);color:var(--muted);margin:0 0 var(--s2)}
 .toc-vistas{display:grid;justify-items:start;gap:0;margin:var(--s3) 0 0;padding:0 10px;font-size:14.5px;color:var(--muted)}.toc .toc-vistas a{grid-template-columns:none;padding:0;display:inline-flex;white-space:nowrap;align-items:center;min-height:44px;color:var(--fg);font-weight:600}
@@ -157,7 +156,7 @@ details.more .body{padding-bottom:var(--s4);font-size:16.5px}
 .gloss .row{display:flex;gap:var(--s2);margin-top:var(--s3)}
 
 /* Barra de lectura en móvil */
-.readbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr auto auto 1fr;align-items:center;gap:var(--s2);padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line)}
+.readbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:1fr auto auto 1fr;align-items:center;gap:var(--s2);padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line)}
 .readbar a,.readbar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;font-weight:700;font-size:14px}
 .readbar .prev svg{transform:rotate(180deg)}
 .readbar .prev{justify-self:start;color:var(--muted)}
