@@ -35,7 +35,7 @@ body:has(.p-teoria.focus) main{padding-top:var(--s6)}
 .reader{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr)}
 .toc{display:none}
 .toc h2{font:700 15px var(--display);color:var(--muted);margin:0 0 var(--s2)}
-.toc-vistas{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:var(--s3) 0 0;padding:0 10px;font-size:14.5px;color:var(--muted)}.toc-vistas a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-weight:600}
+.toc-vistas{display:grid;justify-items:start;gap:0;margin:var(--s3) 0 0;padding:0 10px;font-size:14.5px;color:var(--muted)}.toc .toc-vistas a{grid-template-columns:none;padding:0;display:inline-flex;white-space:nowrap;align-items:center;min-height:44px;color:var(--fg);font-weight:600}
   .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .toc a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--s2);align-items:start;padding:8px 10px;border-radius:var(--r-sm);font-size:14.5px;line-height:1.35;color:var(--muted)}
 .toc a:hover{background:var(--surface-2);color:var(--fg)}

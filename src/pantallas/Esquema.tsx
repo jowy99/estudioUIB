@@ -28,8 +28,8 @@ export function Esquema({ datos, tema }: { datos: Datos; tema: string }): preact
   // ── Mapa: centro e hijos según el foco ──
   const centro = foco.nivel === 'tema' ? `${ar.tema.numero}. ${ar.tema.titulo}` : foco.nivel === 'subtema' ? `${foco.s.numero}. ${foco.s.titulo}` : `${foco.a.numero} ${foco.a.titulo}`;
   const hijos: { clave: string; texto: string; sub?: string; ir: () => void; concepto?: boolean }[] =
-    foco.nivel === 'tema' ? ar.subtemas.map(s => ({ clave: s.id, texto: `${s.numero}. ${s.titulo}`, sub: `${s.conceptos.length} conceptos`, ir: () => { setFoco({ nivel: 'subtema', s }); setDef(null); } }))
-    : foco.nivel === 'subtema' ? foco.s.apartados.map(a => ({ clave: a.id, texto: `${a.numero} ${a.titulo}`, sub: `${a.conceptos.length} conceptos`, ir: () => { setFoco({ nivel: 'apartado', s: foco.s, a }); setDef(null); } }))
+    foco.nivel === 'tema' ? ar.subtemas.map(s => ({ clave: s.id, texto: `${s.numero}. ${s.titulo}`, sub: `${s.conceptos.length} ${s.conceptos.length === 1 ? 'concepto' : 'conceptos'}`, ir: () => { setFoco({ nivel: 'subtema', s }); setDef(null); } }))
+    : foco.nivel === 'subtema' ? foco.s.apartados.map(a => ({ clave: a.id, texto: `${a.numero} ${a.titulo}`, sub: `${a.conceptos.length} ${a.conceptos.length === 1 ? 'concepto' : 'conceptos'}`, ir: () => { setFoco({ nivel: 'apartado', s: foco.s, a }); setDef(null); } }))
     : foco.a.conceptos.map(c => ({ clave: c.id, texto: c.termino, ir: () => { setDef(c); requestAnimationFrame(() => document.querySelector('.es-def')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })); }, concepto: true }));
   // Hasta 10 en un anillo; si hay más, dos anillos alternos
   const interior = circulo(hijos.length, 50, 50, 26), exterior = circulo(hijos.length, 50, 50, 41);
@@ -49,7 +49,7 @@ export function Esquema({ datos, tema }: { datos: Datos; tema: string }): preact
         <ol class="es-arbol">
           {ar.subtemas.map((s, k) => (
             <li><details class="card es-sub" open={k === 0}>
-              <summary><span class="es-n">{s.numero}</span><b>{s.titulo}</b><small>{s.apartados.length} apartados</small></summary>
+              <summary><span class="es-n">{s.numero}</span><b>{s.titulo}</b><small>{s.apartados.length} {s.apartados.length === 1 ? 'apartado' : 'apartados'}</small></summary>
               {s.ideas.map(i => <p class="es-idea"><Md md={i} /></p>)}
               <ol class="es-aps">
                 {s.apartados.map(a => (

@@ -70,7 +70,7 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
         <button role="tab" aria-selected={vista === 'notas'} onClick={() => { setVista('notas'); history.replaceState(null, '', '/apuntes#notas'); }}>Tus notas{marcadas.length ? ` · ${marcadas.length}` : ''}</button>
       </div>
       {vista === 'notas' ? <TusNotas apartados={marcadas} /> : <>
-      <p class="ap-sub">Glosario · {nombreCorto} · {conceptosAsig.length} términos</p>
+      <p class="ap-sub">Glosario · {nombreCorto} · {conceptosAsig.length} {conceptosAsig.length === 1 ? 'término' : 'términos'}</p>
 
       {asignaturas.length > 1 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--s2)', marginBottom: 'var(--s2)' }}>
