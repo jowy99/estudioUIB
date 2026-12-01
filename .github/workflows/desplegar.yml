@@ -1,0 +1,25 @@
+# Despliegue automático: cada cambio en main se construye y publica en el servidor propio.
+# Corre en el runner de GitHub instalado en el servidor (etiqueta «brot»), que solo sale hacia GitHub:
+# no abre puertos ni guarda claves del servidor en GitHub.
+# SEGURIDAD: solo se dispara con push a main (nunca con pull_request), para que el código de un fork
+# no pueda ejecutarse en el servidor.
+name: Desplegar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desplegar
+  cancel-in-progress: false
+jobs:
+  desplegar:
+    if: github.repository == 'jowy99/estudioUIB'
+    runs-on: [self-hosted, brot]
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm -s typecheck && pnpm -s test && pnpm -s build
+      # Copia web y API a su sitio y reinicia el servicio (script del servidor; ver docs/despliegue.md).
+      - run: sudo -n /usr/local/bin/deploy-web brot "$GITHUB_WORKSPACE"

@@ -1,0 +1,24 @@
+# Comprobaciones en cada subida y en cada pull request: tipos, pruebas y build.
+# Corre en máquinas de GitHub (nunca en el servidor propio: el repositorio es público).
+name: Comprobar
+on:
+  push:
+    branches: [desarrollo, main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -s typecheck
+      - run: pnpm -s test
+      - run: pnpm -s build
