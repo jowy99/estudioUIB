@@ -207,15 +207,18 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
         {cfg.activo && <>
           <p class="aj-sub">Repasar cada tema varias veces desde que lo acabas: primero a los días de la izquierda, luego a los de después, y así.</p>
           <div class="aj-fila">
-            <span>1.º repaso a los</span>
+            <span>Repasar a los:</span>
             {cfg.intervalos.map((v, i) => (
-              <input type="number" min={1} max={90} value={v}
-                aria-label={`Repaso número ${i + 1}, en días`}
-                onInput={e => {
-                  const val = Math.max(1, Math.min(90, Number((e.target as HTMLInputElement).value)) || v);
-                  const nuevos = [...cfg.intervalos]; nuevos[i] = val;
-                  cambiaIntervalos(nuevos);
-                }} />
+              <span class="aj-repaso" key={i}>
+                <small>{i === 0 ? '1.º repaso' : `${i + 1}.º`}</small>
+                <input type="number" min={1} max={90} value={v}
+                  aria-label={`Repaso número ${i + 1}, en días`}
+                  onInput={e => {
+                    const val = Math.max(1, Math.min(90, Number((e.target as HTMLInputElement).value)) || v);
+                    const nuevos = [...cfg.intervalos]; nuevos[i] = val;
+                    cambiaIntervalos(nuevos);
+                  }} />
+              </span>
             ))}
             <span>días</span>
           </div>
