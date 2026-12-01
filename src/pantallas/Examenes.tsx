@@ -8,6 +8,7 @@ import { diasHasta, type FechaExamen } from '../estudio/examenes.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
 import { disponibles } from '../estudio/juego.ts';
 import { navegar } from '../router.ts';
+import { ics } from '../estudio/semana.ts';
 
 export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -34,6 +35,14 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
     if (!aPasado && bPasado) return -1;
     return a.fecha.localeCompare(b.fecha);
   });
+
+  /** Descarga un .ics con las fechas: se abre con Google Calendar o Calendario de Apple. */
+  function descargarIcs(): void {
+    const nombre = (id: string) => PLAN_3.find(a => a.id === id)?.nombreCorto ?? '';
+    const url = URL.createObjectURL(new Blob([ics(datos.examenes, nombre)], { type: 'text/calendar' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'examenes-brot.ics'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   function guardar(e: SubmitEvent): void {
     e.preventDefault();
@@ -74,7 +83,10 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           <h1 class="ex-h1">Exámenes</h1>
           <p class="ex-sub">Tus fechas y exámenes de práctica con nota.</p>
         </div>
-        <button class="btn primary" onClick={() => dialogo.current?.showModal()}>+ Añadir examen</button>
+        <div class="ex-acciones">
+          {examenes.length > 0 && <button class="btn soft ex-ics" onClick={descargarIcs}>Pasar a mi calendario</button>}
+          <button class="btn primary" onClick={() => dialogo.current?.showModal()}>+ Añadir examen</button>
+        </div>
       </header>
 
       {examenes.length === 0

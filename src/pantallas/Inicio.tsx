@@ -8,10 +8,10 @@ import { diasEstudiados, erroresPendientes, misiones, ultimoApartado } from '../
 import { diasHasta, proximo } from '../estudio/examenes.ts';
 import { actividades } from '../estudio/juego.ts';
 import { estadoRepaso } from '../estudio/repaso.ts';
+import { racha } from '../estudio/semana.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 
-const OBJETIVO_DIAS = 4;           // pendiente de la configuración de planificación
 const DESCANSO = [5, 6];           // sábado y domingo, pendiente de configuración
 const DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const DIAS_LARGOS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -47,6 +47,7 @@ export function Inicio({ datos }: { datos: Datos }) {
   const leidos = apartadosLeidos(eventos);
   const errores = erroresPendientes(eventos);
   const repaso = estadoRepaso(actividades(paquetes), eventos, ahora);
+  const r = racha(eventos, ahora, datos.objetivo);
   const m = misiones(eventos, ahora);
   const ex = proximo(datos.examenes, ahora);
   const dex = ex ? diasHasta(ex.fecha, ahora) : null;
@@ -67,7 +68,7 @@ export function Inicio({ datos }: { datos: Datos }) {
       <div class="grid">
         <section class="card" id="semana" aria-labelledby="h-semana">
           <h2 class="eyebrow" id="h-semana"><Icono id="i-cal" />Esta semana</h2>
-          <p class="big">{hechos} de {OBJETIVO_DIAS} <small>días</small></p>
+          <p class="big">{hechos} de {datos.objetivo} <small>días</small></p>
           <ol class="days" aria-label="Días de la semana">
             {DIAS.map((d, i) => {
               const clase = semana[i] ? 'done' : DESCANSO.includes(i) ? 'rest' : i === hoy ? 'today' : '';
@@ -75,6 +76,7 @@ export function Inicio({ datos }: { datos: Datos }) {
               return <li class={clase}><span aria-hidden="true">{d}</span><span class="sr">{DIAS_LARGOS[i]}, {estado}</span></li>;
             })}
           </ol>
+          <a class="racha" href="/semana" onClick={alPulsarEnlace}>{r.semanas > 1 ? `${r.semanas} semanas seguidas cumpliendo` : 'Tu resumen de la semana'}<Icono id="i-arrow" /></a>
         </section>
 
         <section class="card" id="errores" aria-labelledby="h-rep">
@@ -116,7 +118,7 @@ export function Inicio({ datos }: { datos: Datos }) {
         )}
 
         <div class="resumen" id="resumen">
-          <div class="card mini"><b>{hechos}/{OBJETIVO_DIAS}</b><small>días esta semana</small></div>
+          <div class="card mini"><b>{hechos}/{datos.objetivo}</b><small>días esta semana</small></div>
           <a class="card mini" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><small>{errores.length === 1 ? 'error' : 'errores'}</small></a>
           <a class="card mini" href="/examenes" onClick={alPulsarEnlace}><b>{dex ?? '—'}</b><small>{ex ? (dex === 1 ? 'día al examen' : 'días al examen') : 'sin examen'}</small></a>
         </div>
