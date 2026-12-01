@@ -13,13 +13,13 @@
 .resumen{display:none}
 .big{font:700 26px/1.15 var(--display);letter-spacing:-.01em;margin-top:var(--s2)}
 .big small{font:600 15px var(--font);color:var(--muted)}
-.days{display:flex;gap:4px;margin-top:var(--s3);list-style:none;padding:0}
+.days{display:flex;gap:6px;margin-top:var(--s3);list-style:none;padding:0}
 .racha{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:var(--s2);color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
 .rep-err{display:flex;align-items:center;min-height:44px}
 </parameter>
 <parameter=replace_all>
 False
-.days li{flex:1;max-width:30px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.days li{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
 .days li.done{background:var(--accent);color:var(--on-accent);box-shadow:none}
 .days li.rest{box-shadow:none;border:1.5px dashed var(--line)}
 .days li.today{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
@@ -31,7 +31,7 @@ False
 .ex-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
 .ex-mas{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 20px/1 var(--font);text-decoration:none}
 .ex-vacio{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.ex-anadir{background:var(--accent-soft);color:var(--accent);align-self:flex-start;margin-top:auto;min-height:44px;padding:0 18px}
+.ex-anadir{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 18px}
 .ex-prox{list-style:none;margin:var(--s1) 0 0;padding:0;display:grid;gap:var(--s2)}
 .ex-prox li{display:flex;align-items:center;gap:var(--s3);min-width:0}
 .ex-dias{flex:none;display:grid;place-items:center;align-content:center;width:54px;height:54px;border-radius:14px;background:var(--accent-soft);color:var(--accent);line-height:1}

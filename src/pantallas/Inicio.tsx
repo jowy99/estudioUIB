@@ -92,7 +92,7 @@ export function Inicio({ datos }: { datos: Datos }) {
                 </div>
                 {proximos.length === 0 ? <>
                   <p class="ex-vacio">Apunta la fecha y te avisaré de los días que quedan.</p>
-                  <a class="btn soft ex-anadir" href="/examenes?nuevo=1" onClick={alPulsarEnlace}>Añadir examen</a>
+                  <a class="btn primary ex-anadir" href="/examenes?nuevo=1" onClick={alPulsarEnlace}>Añadir examen</a>
                 </> : <>
                   <ul class="ex-prox">
                     {proximos.slice(0, 2).map(e => { const d = diasHasta(e.fecha, ahora); return (
