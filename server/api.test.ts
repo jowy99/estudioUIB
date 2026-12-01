@@ -7,7 +7,7 @@ import type { Server } from 'node:http';
 import { mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, leerRegistro, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS } from './api.ts';
+import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, leerRegistro, msHastaMedianoche, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS } from './api.ts';
 import { BaseDatos, ajuste, guardarAjuste, idDispositivo, registrar, todosLosEventos } from '../src/datos/db.ts';
 import { bajar, crearCuenta as crearCuentaCliente, reiniciarTodo, subir } from '../src/datos/sincronizar.ts';
 
@@ -268,6 +268,12 @@ describe('API', () => {
     expect((await crear('Con Espacios', 'una-clave-valida')).status).toBe(400);
     expect((await crear('valido', 'corta')).status).toBe(400);
     await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('msHastaMedianoche da justo lo que falta hasta las 00:00 del día siguiente', () => {
+    expect(msHastaMedianoche(new Date(2026, 11, 1, 0, 0, 0, 0))).toBe(24 * 3600_000);
+    expect(msHastaMedianoche(new Date(2026, 11, 1, 23, 59, 59, 500))).toBe(500);
+    expect(msHastaMedianoche(new Date(2026, 11, 1, 12, 0, 0, 0))).toBe(12 * 3600_000);
   });
 
   it('la copia diaria se crea una vez por día y rota a 30', () => {

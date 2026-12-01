@@ -20,6 +20,7 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [claveVer, setClaveVer] = useState('');
   const [verClaveVer, setVerClaveVer] = useState(false);
   const [nombreAlta, setNombreAlta] = useState('');
+  const [claveAlta, setClaveAlta] = useState('');
   const [errorAlta, setErrorAlta] = useState<string | null>(null);
   const [confirmarReinicio, setConfirmarReinicio] = useState(false);
   const [reiniciando, setReiniciando] = useState(false);
@@ -46,11 +47,13 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
     activarSesion(s.id);
   }
 
-  /** Crea tu cuenta sola, con una clave fácil generada aquí mismo; solo si el servidor lo permite (BROT_ALTA). */
+  /** Crea tu cuenta con el nombre y la clave que elijas (o una fácil generada aquí si la dejas en blanco);
+   * solo si el servidor lo permite (BROT_ALTA). */
   async function crearMiClave() {
     setErrorAlta(null);
     if (!nombreAlta.trim()) return;
-    const nueva = crypto.randomUUID().replace(/-/g, '').slice(0, 10);
+    const nueva = claveAlta.trim() || crypto.randomUUID().replace(/-/g, '').slice(0, 10);
+    if (nueva.length < 8) { setErrorAlta('La clave necesita al menos 8 caracteres.'); return; }
     try {
       await crearCuenta(nombreAlta.trim(), nueva);
       localStorage.setItem(CLAVE_SYNC, nueva);
@@ -147,9 +150,10 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
         {estado.estado !== 'nunca' && <p class={estado.estado === 'al-dia' ? 'aj-ok' : estado.estado === 'sin-clave' || estado.estado === 'error' ? 'aj-err' : 'aj-info'}>{etiqueta()}</p>}
         {hayClave && <button class="btn soft" onClick={olvidarClave}>Olvidar clave</button>}
         {!hayClave && <>
-          <p class="aj-sub">¿No tienes clave todavía? Pon tu nombre y te creamos una.</p>
+          <p class="aj-sub">¿No tienes clave todavía? Pon tu nombre y, si quieres elegir tú la clave, escríbela (si la dejas en blanco, te creamos una fácil).</p>
           <div class="aj-fila">
             <input type="text" placeholder="Tu nombre (p. ej. Ana)" value={nombreAlta} onInput={e => setNombreAlta((e.target as HTMLInputElement).value)} />
+            <input type="text" placeholder="Tu clave (opcional)" value={claveAlta} onInput={e => setClaveAlta((e.target as HTMLInputElement).value)} />
             <button class="btn soft" type="button" onClick={crearMiClave}>Crear mi clave</button>
           </div>
           {errorAlta && <p class="aj-err" role="alert">{errorAlta}</p>}

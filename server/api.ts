@@ -45,6 +45,12 @@ const esEvento = (e: unknown): e is EventoIn => {
     && typeof x.dispositivo === 'string' && x.dispositivo.length <= 64 && !!x.datos && typeof x.datos === 'object' && !Array.isArray(x.datos);
 };
 
+/** Milisegundos hasta la próxima medianoche (hora del propio servidor), para programar la copia justo a esa hora. */
+export function msHastaMedianoche(ahora = new Date()): number {
+  const manana = new Date(ahora); manana.setHours(24, 0, 0, 0);
+  return manana.getTime() - ahora.getTime();
+}
+
 /** Copia diaria con VACUUM INTO y rotación (se queda con las de los últimos 30 días). */
 export function copiar(db: DatabaseSync, carpeta: string, hoy = new Date()): string {
   mkdirSync(carpeta, { recursive: true });
@@ -255,6 +261,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // empiece vacío, o una cuenta dada de alta después de este arranque no tendría copia hasta reiniciar.
   if (copiasDe.length || alta) {
     const hacer = () => { for (const c of copiasDe) { try { console.log('copia', copiar(c.db, c.carpeta)); } catch (e) { console.error('copia fallida', e); } } };
-    hacer(); setInterval(hacer, 6 * 3600_000);
+    hacer();   // por si el servidor llevaba tiempo parado, no esperar hasta la medianoche para la primera
+    setTimeout(() => { hacer(); setInterval(hacer, 24 * 3600_000); }, msHastaMedianoche());
   }
 }
