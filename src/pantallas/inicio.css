@@ -16,9 +16,10 @@
 .days{display:flex;gap:6px;margin-top:var(--s3);list-style:none;padding:0}
 .racha{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:var(--s2);color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
 .rep-err{display:flex;align-items:center;min-height:44px}
-</parameter>
-<parameter=replace_all>
-False
+#semana,#errores{display:flex;flex-direction:column}
+#semana .racha,.rep-min,.rep-adelantar{margin-top:auto}
+#semana .days{margin-bottom:var(--s3)}
+.rep-adelantar{align-self:flex-start;min-height:44px;padding:0 18px}
 .days li{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
 .days li.done{background:var(--accent);color:var(--on-accent);box-shadow:none}
 .days li.rest{box-shadow:none;border:1.5px dashed var(--line)}
@@ -57,7 +58,7 @@ False
 .bar i{display:block;height:100%;border-radius:inherit;background:var(--cx,var(--accent))}
 .prog span{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-top:var(--s5)}
-.rep-min{display:flex;gap:var(--s2);margin-top:var(--s4)}
+.rep-min{display:flex;gap:var(--s2);padding-top:var(--s4)}
 .rep-min .btn{flex:1;justify-content:center;padding-inline:0}
 .btn{min-height:48px;padding:0 var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
 .btn.primary{background:var(--accent);color:var(--on-accent)}
@@ -68,14 +69,14 @@ False
 .chip:hover{background:var(--accent-soft);color:var(--accent)}
 
 /* Misiones */
-#misiones h2,.section-h h2{font:700 19px/1.2 var(--display)}
+.section-h h2{font:700 19px/1.2 var(--display)}
 .missions{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s3)}
 .missions li{display:grid;grid-template-columns:1fr auto;gap:4px var(--s3);align-items:center;font-size:15px}
 .missions .bar{grid-column:1/-1;height:6px}
 .missions .count{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .missions .done-m{color:var(--muted)}
 .missions .done-m .count{color:var(--ok)}
-.tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:var(--s2)}
+.tag{display:block;font-size:13px;font-weight:700;color:var(--fg);margin-top:var(--s3)}
 
 /* Asignaturas */
 .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);margin:var(--s6) 0 var(--s3)}

@@ -46,7 +46,16 @@ export function Inicio({ datos }: { datos: Datos }) {
 
   // Continuar: último apartado leído, o el primero del primer paquete
   const ultimo = ultimoApartado(eventos);
-  const sitio = (ultimo && localizar(paquetes, ultimo)) || (paquetes[0] && localizar(paquetes, apartadosDe(paquetes[0])[0]?.id ?? ''));
+  const base = (ultimo && localizar(paquetes, ultimo)) || (paquetes[0] && localizar(paquetes, apartadosDe(paquetes[0])[0]?.id ?? ''));
+  let sitio = base;
+  let modo: 'continuar' | 'siguiente' | 'empezar' | 'hecho' = ultimo ? 'continuar' : 'empezar';
+  if (base && ultimo && base.s.apartados.every(a => leidos.has(a.id))) {
+    const lista = apartadosDe(base.p);
+    const i = lista.findIndex(a => a.id === base.a.id);
+    const sig = lista.slice(i + 1).find(a => !leidos.has(a.id)) ?? lista.find(a => !leidos.has(a.id));
+    const otro = sig && localizar(paquetes, sig.id);
+    if (otro) { sitio = otro; modo = 'siguiente'; } else modo = 'hecho';
+  }
   const progresoSubtema = sitio ? pct(sitio.s.apartados.filter(a => leidos.has(a.id)).length / sitio.s.apartados.length * 100) : 0;
 
   return (
@@ -74,11 +83,11 @@ export function Inicio({ datos }: { datos: Datos }) {
           <h2 class="eyebrow" id="h-rep"><Icono id="i-errors" />Repaso de hoy</h2>
           {repaso.pendientes.length
             ? <span class="big" style={{ display: 'block' }}>{repaso.pendientes.length} <small>{repaso.pendientes.length === 1 ? 'pregunta te toca' : 'preguntas te tocan'}</small></span>
-            : <span class="note" style={{ display: 'block', marginTop: 8 }}>{repaso.nuevas.length ? 'Hoy no te toca nada. Puedes adelantar con preguntas nuevas.' : 'Aún no hay preguntas para repasar.'}</span>}
+            : <span class="note" style={{ display: 'block', marginTop: 8 }}>{repaso.nuevas.length ? 'Hoy no te toca repasar nada.' : 'Aún no hay preguntas para repasar.'}</span>}
           {errores.length > 0 && <a class="note rep-err" href="/errores" onClick={alPulsarEnlace}>y {errores.length} {errores.length === 1 ? 'error pendiente' : 'errores pendientes'}</a>}
-          {(repaso.pendientes.length > 0 || repaso.nuevas.length > 0) && <div class="rep-min" aria-label="Duración del repaso">
-            {[5, 10, 15].map(m => <a class={m === 10 ? 'btn primary' : 'btn'} href={`/repaso/${m}`} onClick={alPulsarEnlace}>{m} min</a>)}
-          </div>}
+          {repaso.pendientes.length > 0
+            ? <div class="rep-min" aria-label="Duración del repaso">{[5, 10, 15].map(m => <a class={m === 10 ? 'btn primary' : 'btn soft'} href={`/repaso/${m}`} onClick={alPulsarEnlace}>{m} min</a>)}</div>
+            : repaso.nuevas.length > 0 && <a class="btn soft rep-adelantar" href="/repaso/10" onClick={alPulsarEnlace}>Adelantar 10 min</a>}
         </section>
 
         <section class="card" id="examen" aria-labelledby="h-examen">
@@ -108,7 +117,7 @@ export function Inicio({ datos }: { datos: Datos }) {
 
         {sitio && (
           <section class="card" id="continuar" style={color(sitio.p.asignatura.color)} aria-labelledby="h-cont">
-            <p class="eyebrow">{ultimo ? 'Continuar donde lo dejaste' : 'Empieza por aquí'}</p>
+            <p class="eyebrow">{modo === 'continuar' ? 'Continuar donde lo dejaste' : modo === 'siguiente' ? 'Siguiente apartado' : modo === 'hecho' ? 'Lo has leído todo' : 'Empieza por aquí'}</p>
             <div class="cont-head">
               <span class="mono" aria-hidden="true"><Icono id={PLAN_3.find(x => x.id === sitio.p.asignatura.id)?.icono ?? 's-ce'} /></span>
               <div>
@@ -121,7 +130,7 @@ export function Inicio({ datos }: { datos: Datos }) {
               <span>{progresoSubtema} %</span>
             </div>
             <div class="actions">
-              <a class="btn primary" href={`/teoria/${sitio.a.id}`} onClick={alPulsarEnlace}>{ultimo ? 'Continuar el tema' : 'Empezar'}<Icono id="i-arrow" /></a>
+              <a class="btn primary" href={modo === 'hecho' ? '/juegos' : `/teoria/${sitio.a.id}`} onClick={alPulsarEnlace}>{modo === 'hecho' ? 'Practicar con juegos' : modo === 'continuar' ? 'Continuar el tema' : modo === 'siguiente' ? 'Empezar el apartado' : 'Empezar'}<Icono id="i-arrow" /></a>
             </div>
           </section>
         )}
@@ -133,17 +142,17 @@ export function Inicio({ datos }: { datos: Datos }) {
         </div>
 
         <section class="card" id="misiones" aria-labelledby="h-mis">
-          <h2 id="h-mis">Misiones</h2>
+          <h2 class="eyebrow" id="h-mis"><Icono id="i-sprout" />Misiones</h2>
           <span class="tag">Hoy</span>
           <ul class="missions">
             <li class={m.respondidasHoy >= 20 ? 'done-m' : ''}><span>Responde 20 preguntas</span><span class="count">{m.respondidasHoy >= 20 ? 'Hecha ✓' : `${m.respondidasHoy}/20`}</span>
-              {m.respondidasHoy < 20 && <div class="bar" role="progressbar" aria-label="Responde 20 preguntas" aria-valuenow={m.respondidasHoy} aria-valuemin={0} aria-valuemax={20}><i style={{ width: `${m.respondidasHoy / 20 * 100}%` }} /></div>}</li>
+              {m.respondidasHoy > 0 && m.respondidasHoy < 20 && <div class="bar" role="progressbar" aria-label="Responde 20 preguntas" aria-valuenow={m.respondidasHoy} aria-valuemin={0} aria-valuemax={20}><i style={{ width: `${m.respondidasHoy / 20 * 100}%` }} /></div>}</li>
             <li class={m.leidoHoy ? 'done-m' : ''}><span>Lee un apartado nuevo</span><span class="count">{m.leidoHoy ? 'Hecha ✓' : '0/1'}</span></li>
           </ul>
           <span class="tag">Esta semana</span>
           <ul class="missions">
             <li class={m.asignaturasSemana >= 3 ? 'done-m' : ''}><span>Estudia 3 asignaturas distintas</span><span class="count">{Math.min(m.asignaturasSemana, 3)}/3</span>
-              <div class="bar" role="progressbar" aria-label="Estudia 3 asignaturas distintas" aria-valuenow={m.asignaturasSemana} aria-valuemin={0} aria-valuemax={3}><i style={{ width: `${Math.min(m.asignaturasSemana, 3) / 3 * 100}%` }} /></div></li>
+              {m.asignaturasSemana > 0 && m.asignaturasSemana < 3 && <div class="bar" role="progressbar" aria-label="Estudia 3 asignaturas distintas" aria-valuenow={m.asignaturasSemana} aria-valuemin={0} aria-valuemax={3}><i style={{ width: `${Math.min(m.asignaturasSemana, 3) / 3 * 100}%` }} /></div>}</li>
           </ul>
         </section>
       </div>
@@ -157,7 +166,7 @@ export function Inicio({ datos }: { datos: Datos }) {
           const p = paquetes.find(x => x.asignatura.id === a.id);
           if (!p) return (
             <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
-              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
+              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3 title={a.nombre}>{a.nombreCorto}</h3></span>
               <span class="empty">Sin apuntes todavía</span>
             </a>
           );
@@ -166,7 +175,7 @@ export function Inicio({ datos }: { datos: Datos }) {
           const conceptos = [...new Set(p.actividades.flatMap(x => x.conceptos))];
           return (
             <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
-              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
+              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3 title={a.nombre}>{a.nombreCorto}</h3></span>
               <span class="meters"><Medidor etiqueta="Progreso" valor={prog} /><Medidor etiqueta="Dominio" valor={dominio(eventos, conceptos)} /></span>
             </a>
           );
