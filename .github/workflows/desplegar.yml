@@ -19,7 +19,9 @@ jobs:
     runs-on: [self-hosted, brot]
     steps:
       - uses: actions/checkout@v4
-      - run: corepack enable && pnpm install --frozen-lockfile
+      # pnpm en la carpeta del runner: el usuario del runner no puede escribir en /usr/local/bin.
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
       - run: pnpm -s typecheck && pnpm -s test && pnpm -s build
       # Copia web y API a su sitio y reinicia el servicio (script del servidor; ver docs/despliegue.md).
       - run: sudo -n /usr/local/bin/deploy-web brot "$GITHUB_WORKSPACE"
