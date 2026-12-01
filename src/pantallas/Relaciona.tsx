@@ -10,7 +10,6 @@ import { Estado } from '../ui/Estado.tsx';
 
 const POR_RONDA = 5;
 const sinMarcas = (s: string) => s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*+/g, '');
-const recortar = (s: string, n = 90) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
 
 interface Par { id: string; termino: string; definicion: string }
 
@@ -20,7 +19,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const n = Number(q.get('n') ?? 10) || 10;
     const elegidos = barajar(conceptos(datos.paquetes, temas ? { temas } : {}).filter(c => c.definicion))
-      .slice(0, n).map(c => ({ id: c.id, termino: c.termino, definicion: recortar(sinMarcas(c.definicion)) }));
+      .slice(0, n).map(c => ({ id: c.id, termino: c.termino, definicion: sinMarcas(c.definicion) }));
     const r: Par[][] = [];
     for (let k = 0; k < elegidos.length; k += POR_RONDA) r.push(elegidos.slice(k, k + POR_RONDA));
     return r.filter(x => x.length >= 2);
@@ -33,6 +32,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
   const [fallados, setFallados] = useState<Set<string>>(new Set());
   const [aciertos, setAciertos] = useState(0);
   const [acabada, setAcabada] = useState(false);
+  const [saliendo, setSaliendo] = useState(false);
   const total = rondas.reduce((s, r) => s + r.length, 0);
 
   useEffect(() => {
@@ -58,10 +58,14 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
     if (!fallados.has(termino)) setAciertos(a => a + 1);
     const nuevos = new Set(hechos).add(termino);
     setHechos(nuevos);
-    if (nuevos.size === pares.length) setTimeout(() => {
-      if (ronda + 1 >= rondas.length) { setAcabada(true); return; }
-      setRonda(ronda + 1); setHechos(new Set()); setOrden({ t: barajar(rondas[ronda + 1]!), d: barajar(rondas[ronda + 1]!) });
-    }, 700);
+    if (nuevos.size === pares.length) {
+      setTimeout(() => setSaliendo(true), 650);
+      setTimeout(() => {
+        setSaliendo(false);
+        if (ronda + 1 >= rondas.length) { setAcabada(true); return; }
+        setRonda(ronda + 1); setHechos(new Set()); setOrden({ t: barajar(rondas[ronda + 1]!), d: barajar(rondas[ronda + 1]!) });
+      }, 1000);
+    }
   };
 
   if (acabada) {
@@ -81,8 +85,9 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
     );
   }
 
-  const clase = (lado: 't' | 'd', id: string, k: number) =>
-    `rl-op ${lado === 't' ? `op${(k % 6) + 1}` : 'neutro'}${hechos.has(id) ? ' hecho' : ''}${sel?.lado === lado && sel.id === id ? ' sel' : ''}${mal.includes(`${lado}:${id}`) ? ' mal' : ''}`;
+  const colorDe = (id: string) => `op${(orden.t.findIndex(p => p.id === id) % 6) + 1}`;
+  const clase = (lado: 't' | 'd', id: string) =>
+    `rl-op ${lado === 't' || hechos.has(id) ? colorDe(id) : 'neutro'}${hechos.has(id) ? ' hecho' : ''}${sel?.lado === lado && sel.id === id ? ' sel' : ''}${mal.includes(`${lado}:${id}`) ? ' mal' : ''}${saliendo ? ' sale' : ''}`;
   return (
     <div class="p-juego p-relaciona" style={{ '--c': '#2e7d32', '--cd': '#86cc90' }}>
       <div class="ghead">
@@ -93,10 +98,10 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
       <p class="rl-ayuda">Toca un término y después su definición.</p>
       <div class="rl-cols">
         <div class="rl-col" role="group" aria-label="Términos">
-          {orden.t.map((p, k) => <button class={clase('t', p.id, k)} disabled={hechos.has(p.id)} aria-pressed={sel?.lado === 't' && sel.id === p.id} onClick={() => tocar('t', p.id)}>{p.termino}</button>)}
+          {orden.t.map((p, k) => <button key={`${ronda}-${p.id}`} class={clase('t', p.id)} style={{ '--i': k }} disabled={hechos.has(p.id)} aria-pressed={sel?.lado === 't' && sel.id === p.id} onClick={() => tocar('t', p.id)}>{p.termino}</button>)}
         </div>
         <div class="rl-col" role="group" aria-label="Definiciones">
-          {orden.d.map((p, k) => <button class={clase('d', p.id, k + 3)} disabled={hechos.has(p.id)} aria-pressed={sel?.lado === 'd' && sel.id === p.id} onClick={() => tocar('d', p.id)}>{p.definicion}</button>)}
+          {orden.d.map((p, k) => <button key={`${ronda}-${p.id}`} class={clase('d', p.id)} style={{ '--i': k }} disabled={hechos.has(p.id)} aria-pressed={sel?.lado === 'd' && sel.id === p.id} onClick={() => tocar('d', p.id)}>{p.definicion}</button>)}
         </div>
       </div>
       <p class="rl-cuenta" aria-live="polite">{hechos.size} de {pares.length} parejas</p>
