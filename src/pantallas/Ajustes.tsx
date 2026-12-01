@@ -38,7 +38,7 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const pegarClaveVer = async () => { try { setClaveVer((await navigator.clipboard.readText()).trim()); } catch { /* el navegador puede negar el permiso de portapapeles */ } };
 
   function anadirYVer() {
-    if (!nombreVer.trim() || claveVer.trim().length < 8) return;
+    if (!nombreVer.trim() || claveVer.trim().length < 8) return;   // 8 = CLAVE_MINIMA del servidor (server/api.ts); solo evita un viaje de ida y vuelta en vano, el servidor manda
     const s = anadirSesion(nombreVer.trim(), claveVer.trim());
     activarSesion(s.id);
   }

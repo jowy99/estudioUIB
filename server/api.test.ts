@@ -175,6 +175,34 @@ describe('API', () => {
     await new Promise<void>(r => otro.close(() => r()));
   });
 
+  it('alta: una cuenta creada en caliente entra en copiasDe, para recibir copia diaria sin reiniciar', async () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-alta-'));
+    const cuentas: { nombre: string; clave: string; db: ReturnType<typeof abrir> }[] = [];
+    const copiasDe: { db: ReturnType<typeof abrir>; carpeta: string }[] = [];
+    const otro = crearServidor(espaciosPorClave(cuentas), { alta: { cuentas, datos, copiasDe } });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api/cuentas`;
+    expect(copiasDe).toHaveLength(0);
+    await fetch(url, { method: 'POST', body: JSON.stringify({ nombre: 'ana', clave: 'clave-de-ana-12' }) });
+    expect(copiasDe).toHaveLength(1);
+    expect(copiasDe[0]!.carpeta.endsWith(join('ana', 'copias'))).toBe(true);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('alta: no deja usar el propio alta para probar nombres/claves sin activar el bloqueo', async () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-alta-'));
+    const cuentas: { nombre: string; clave: string; db: ReturnType<typeof abrir> }[] = [{ nombre: 'jowy', clave: 'clave-de-jowy-12', db: abrir(':memory:') }];
+    const otro = crearServidor(espaciosPorClave(cuentas), { alta: { cuentas, datos, copiasDe: [] } });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api/cuentas`;
+    let ultimo = 0;
+    for (let i = 0; i < LIMITE_FALLOS; i++) ultimo = (await fetch(url, { method: 'POST', body: JSON.stringify({ nombre: 'jowy', clave: 'otra-clave-cualquiera' }) })).status;
+    expect(ultimo).toBe(409);
+    const r1 = await fetch(url, { method: 'POST', body: JSON.stringify({ nombre: 'otra-persona', clave: 'una-clave-valida-99' }) });
+    expect(r1.status).toBe(429);   // bloqueado aunque este intento en sí fuera válido
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
   it('el cliente crea la cuenta y, con ella, ya se puede sincronizar', async () => {
     const datos = mkdtempSync(join(tmpdir(), 'brot-alta-'));
     const cuentas: { nombre: string; clave: string; db: ReturnType<typeof abrir> }[] = [];

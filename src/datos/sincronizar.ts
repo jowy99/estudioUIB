@@ -12,7 +12,8 @@ function fijar(e: EstadoSync) { actual = e; if (typeof dispatchEvent === 'functi
 
 type Pedir = (url: string, init?: RequestInit) => Promise<Response>;
 const LOTE = 500;
-/** localStorage: clave del servidor de sincronización (BROT_CLAVE). */
+/** localStorage: tu clave de sincronización (la del servidor con un único espacio, una de BROT_CLAVES,
+ * o la que te creaste tú mismo con crearCuenta más abajo: para este archivo da igual cuál sea). */
 export const CLAVE_SYNC = 'brot-clave-sync';
 
 /** Crea tu propia cuenta en el servidor (nombre + clave que eliges tú). Lanza con el mensaje del servidor si falla
