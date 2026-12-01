@@ -76,7 +76,7 @@ export function Inicio({ datos }: { datos: Datos }) {
               return <li class={clase}><span aria-hidden="true">{d}</span><span class="sr">{DIAS_LARGOS[i]}, {estado}</span></li>;
             })}
           </ol>
-          <a class="racha" href="/semana" onClick={alPulsarEnlace}>{r.semanas > 1 ? `${r.semanas} semanas seguidas cumpliendo` : 'Tu resumen de la semana'}<Icono id="i-arrow" /></a>
+          <a class="racha" href="/semana" onClick={alPulsarEnlace}>{r.semanas > 1 ? `${r.semanas} semanas seguidas cumpliendo` : hechos >= datos.objetivo ? 'Objetivo de la semana cumplido' : `Te ${datos.objetivo - hechos === 1 ? 'falta 1 día' : `faltan ${datos.objetivo - hechos} días`} para tu objetivo`}<Icono id="i-arrow" /></a>
         </section>
 
         <section class="card" id="errores" aria-labelledby="h-rep">
@@ -125,10 +125,12 @@ export function Inicio({ datos }: { datos: Datos }) {
                 <p>{sitio.p.asignatura.nombreCorto} · {sitio.a.numero}. {sitio.a.titulo}</p>
               </div>
             </div>
-            <div class="prog">
-              <div class="bar" role="progressbar" aria-label="Progreso del subtema" aria-valuenow={progresoSubtema} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${progresoSubtema}%` }} /></div>
-              <span>{progresoSubtema} %</span>
-            </div>
+            {progresoSubtema > 0
+              ? <div class="prog">
+                  <div class="bar" role="progressbar" aria-label="Progreso del subtema" aria-valuenow={progresoSubtema} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${progresoSubtema}%` }} /></div>
+                  <span>{progresoSubtema} %</span>
+                </div>
+              : <p class="cont-meta">{sitio.s.apartados.length} {sitio.s.apartados.length === 1 ? 'apartado' : 'apartados'} en este subtema</p>}
             <div class="actions">
               <a class="btn primary" href={modo === 'hecho' ? '/juegos' : `/teoria/${sitio.a.id}`} onClick={alPulsarEnlace}>{modo === 'hecho' ? 'Practicar con juegos' : modo === 'continuar' ? 'Continuar el tema' : modo === 'siguiente' ? 'Empezar el apartado' : 'Empezar'}<Icono id="i-arrow" /></a>
             </div>
@@ -149,6 +151,7 @@ export function Inicio({ datos }: { datos: Datos }) {
               {m.respondidasHoy > 0 && m.respondidasHoy < 20 && <div class="bar" role="progressbar" aria-label="Responde 20 preguntas" aria-valuenow={m.respondidasHoy} aria-valuemin={0} aria-valuemax={20}><i style={{ width: `${m.respondidasHoy / 20 * 100}%` }} /></div>}</li>
             <li class={m.leidoHoy ? 'done-m' : ''}><span>Lee un apartado nuevo</span><span class="count">{m.leidoHoy ? 'Hecha ✓' : '0/1'}</span></li>
           </ul>
+          {m.respondidasHoy >= 20 && m.leidoHoy && <p class="mis-ok">Misiones de hoy cumplidas</p>}
           <span class="tag">Esta semana</span>
           <ul class="missions">
             <li class={m.asignaturasSemana >= 3 ? 'done-m' : ''}><span>Estudia 3 asignaturas distintas</span><span class="count">{Math.min(m.asignaturasSemana, 3)}/3</span>

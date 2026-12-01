@@ -44,6 +44,8 @@
 .date{flex:none;width:52px;border-radius:var(--r-md);background:color-mix(in srgb,var(--c) var(--tint),var(--surface));text-align:center;padding:6px 0;color:var(--cx)}
 .date b{display:block;font:700 22px/1 var(--display)}
 .date span{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.cont-meta{margin:var(--s3) 0 0;color:var(--muted);font-size:14px}
+
 /* Continuar */
 #continuar{padding:var(--s5);position:relative;overflow:hidden}
 #continuar::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--cx)}
@@ -77,6 +79,8 @@
 .missions .done-m{color:var(--muted)}
 .missions .done-m .count{color:var(--ok)}
 .tag{display:block;font-size:13px;font-weight:700;color:var(--fg);margin-top:var(--s3)}
+
+.mis-ok{margin:var(--s2) 0 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ok) 14%,var(--surface));color:var(--ok);font-size:14px;font-weight:700}
 
 /* Asignaturas */
 .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);margin:var(--s6) 0 var(--s3)}
