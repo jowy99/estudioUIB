@@ -9,7 +9,11 @@ import { PLAN_3 } from '../contenido/plan.ts';
 import { disponibles } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { ics } from '../estudio/semana.ts';
+import { sugerencias, type TemaLectura } from '../estudio/simulacros.ts';
 
+export function temasLectura(datos: Datos): TemaLectura[] {
+  return datos.paquetes.flatMap(p => p.temas.map(t => ({ id: t.id, titulo: `${p.asignatura.nombreCorto} · Tema ${t.numero}`, apartados: t.subtemas.flatMap(s => s.apartados.map(a => a.id)) })));
+}
 export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   const dialogo = useRef<HTMLDialogElement>(null);
   const [asig, setAsig] = useState<string>(PLAN_3[0]!.id);
@@ -55,7 +59,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
     const nueva: FechaExamen = {
       id: crypto.randomUUID(),
       asignatura: asig,
-      titulo: titulo.trim() || 'Examen',
+      titulo: titulo.trim() || 'Simulacro',
       fecha,
       ...(temasF.length ? { temas: temasF } : {}),
     };
@@ -76,21 +80,36 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   }
   const temasDe = (id: string) => datos.paquetes.find(p => p.asignatura.id === id)?.temas.map(t => t.id) ?? [];
 
+  const sug = sugerencias(datos.eventos, temasLectura(datos), datos.examenes, new Date(), datos.simulacros);
+
+  function anadir(s: { temas: string[]; fecha: string; motivo: string }): void {
+    const primeraAsig = datos.paquetes.find(p => p.temas.some(t => s.temas.includes(t.id)))?.asignatura.id ?? datos.paquetes[0]?.asignatura.id ?? '';
+    const nuevo: FechaExamen = {
+      id: crypto.randomUUID(),
+      asignatura: primeraAsig,
+      titulo: s.temas.length > 1 ? 'Simulacro general' : 'Simulacro',
+      fecha: s.fecha,
+      temas: s.temas,
+    };
+    void guardarAjuste('examenes', [...datos.examenes, nuevo]);
+    recargarDatos();
+  }
+
   return (
     <div class="p-examenes">
       <header class="ex-top">
         <div>
           <h1 class="ex-h1">Exámenes</h1>
-          <p class="ex-sub">Tus fechas y exámenes de práctica con nota.</p>
+          <p class="ex-sub">Tus simulacros y exámenes de práctica con nota.</p>
         </div>
         <div class="ex-acciones">
           {examenes.length > 0 && <button class="btn soft ex-ics" onClick={descargarIcs}>Pasar a mi calendario</button>}
-          {examenes.length > 0 && <button class="btn primary" onClick={() => dialogo.current?.showModal()}>+ Añadir examen</button>}
+          {examenes.length > 0 && <button class="btn primary" onClick={() => dialogo.current?.showModal()}>+ Añadir simulacro</button>}
         </div>
       </header>
 
       {examenes.length === 0
-        ? <div class="card ex-vacio"><b>Aún no tienes exámenes</b><p>Añade la fecha de cada parcial: Brot te avisará en Inicio con la cuenta atrás.</p><button class="btn primary" onClick={() => dialogo.current?.showModal()}>Añadir el primero</button></div>
+        ? <div class="card ex-vacio"><b>Aún no tienes simulacros</b><p>Ponte simulacros con fecha: Brot te avisará en Inicio y te sugerirá cuándo repasar.</p><button class="btn primary" onClick={() => dialogo.current?.showModal()}>Añadir el primero</button></div>
         : <ul class="ex-lista">
             {examenes.map(e => {
               const d = diasHasta(e.fecha, new Date());
@@ -118,7 +137,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
       }
 
       <section class="ex-modos" aria-labelledby="ex-prac">
-        <h2 class="ex-h2" id="ex-prac">Practicar para el examen</h2>
+        <h2 class="ex-h2" id="ex-prac">Practicar para el simulacro</h2>
         {temas.length === 0
           ? <div class="card ex-vacio"><b>Aún no hay preguntas</b><p>Cuando tus apuntes tengan preguntas de test o de verdadero o falso podrás hacer exámenes de práctica.</p></div>
           : <div class="card ex-prac">
@@ -135,7 +154,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
                 </div>
               </div>
               <div class="ex-botones">
-                <button class="btn primary" onClick={() => empezar(false)}>Examen por temas</button>
+                <button class="btn primary" onClick={() => empezar(false)}>Simulacro por temas</button>
                 <button class="btn soft" onClick={() => empezar(true)}>Simulacro de {n} min</button>
               </div>
               <p class="ex-regla">Nota sobre 10. Cada fallo resta un tercio en test y uno en verdadero o falso; en blanco no resta. El simulacro se entrega solo al acabar el tiempo.</p>
@@ -144,7 +163,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
 
       <dialog class="ex-dialogo" ref={dialogo} aria-labelledby="ex-dt">
         <form method="dialog" class="ex-form" onSubmit={guardar}>
-          <div class="ex-fcab"><h2 id="ex-dt">Nuevo examen</h2><button type="button" class="ex-cerrar" aria-label="Cerrar" onClick={() => dialogo.current?.close()}>✕</button></div>
+          <div class="ex-fcab"><h2 id="ex-dt">Nuevo simulacro</h2><button type="button" class="ex-cerrar" aria-label="Cerrar" onClick={() => dialogo.current?.close()}>✕</button></div>
           <label>Asignatura
             <select value={asig} onInput={e => setAsig((e.target as HTMLSelectElement).value)}>
               {PLAN_3.map(a => (
@@ -158,17 +177,31 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
               onClick={() => setTemasF(temasF.includes(t.id) ? temasF.filter(x => x !== t.id) : [...temasF, t.id])}>{t.numero}. {t.titulo}</button>)}
           </fieldset>}
           <label>Nombre
-            <input value={titulo} placeholder="Parcial 1, final…" onInput={e => setTitulo((e.target as HTMLInputElement).value)} />
+            <input value={titulo} placeholder="Simulacro tema 2…" onInput={e => setTitulo((e.target as HTMLInputElement).value)} />
           </label>
           <label>Fecha
             <input type="date" required value={fecha} onInput={e => setFecha((e.target as HTMLInputElement).value)} />
           </label>
           <div class="ex-acc">
             <button type="button" class="btn soft" onClick={() => dialogo.current?.close()}>Cancelar</button>
-            <button class="btn primary" disabled={!fecha}>Guardar examen</button>
+            <button class="btn primary" disabled={!fecha}>Guardar simulacro</button>
           </div>
         </form>
       </dialog>
+
+      {sug.length > 0 && (
+        <section class="ex-sug" aria-labelledby="ex-sug-t">
+          <h2 class="ex-h2" id="ex-sug-t">Te sugiero</h2>
+          <ul>
+            {sug.map(s => (
+              <li class="card ex-sug-i">
+                <span><b>{s.motivo}</b><small>{s.atrasada ? 'Ya toca' : new Date(s.fecha + 'T12').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</small></span>
+                <button class="btn soft" onClick={() => anadir(s)}>Añadir</button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

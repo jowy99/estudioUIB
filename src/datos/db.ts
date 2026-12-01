@@ -27,7 +27,7 @@ export class BaseDatos extends Dexie {
 export const bd = new BaseDatos();
 
 /** Ajustes que viajan entre dispositivos (el resto, como el id del dispositivo, son locales). */
-export const SINCRONIZABLES = new Set(['examenes', 'objetivo-dias', 'descanso-dias']);
+export const SINCRONIZABLES = new Set(['examenes', 'simulacros', 'objetivo-dias', 'descanso-dias']);
 /** Avisa de que hay algo nuevo que subir (lo escucha la sincronización). */
 function avisarCambio() { if (typeof dispatchEvent === 'function') dispatchEvent(new Event('brot-cambio')); }
 /** Avisa del evento recién guardado: la app lo añade a lo que tiene en memoria sin releer la base. */

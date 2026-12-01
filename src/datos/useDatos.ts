@@ -5,10 +5,12 @@ import type { Paquete } from '../contenido/esquema.ts';
 import { ajuste, bd, guardarPaquete, paquetes as paquetesGuardados, todosLosEventos } from './db.ts';
 import type { Evento } from './eventos.ts';
 import type { FechaExamen } from '../estudio/examenes.ts';
+import type { ConfigSimulacros } from '../estudio/simulacros.ts';
+import { CONFIG_SIMULACROS } from '../estudio/simulacros.ts';
 
 /** objetivo: días de estudio por semana para la racha (ajuste «objetivo-dias», 4 por defecto). */
 /** descanso: días de descanso (0 = lunes … 6 = domingo; ajuste «descanso-dias», sábado y domingo por defecto). */
-export interface Datos { paquetes: Paquete[]; eventos: Evento[]; examenes: FechaExamen[]; objetivo: number; descanso: number[] }
+export interface Datos { paquetes: Paquete[]; eventos: Evento[]; examenes: FechaExamen[]; simulacros: ConfigSimulacros; objetivo: number; descanso: number[] }
 
 // Paquetes que vienen con la web (cada uno en su propio fragmento, se carga bajo demanda)
 const INCLUIDOS = [() => import('../../contenido/22123-ciencies-experimentals-1/paquete.json')];
@@ -20,7 +22,7 @@ async function cargar(): Promise<Datos> {
     const guardado = await bd.paquetes.get(paquete.asignatura.id);
     if (!guardado || JSON.stringify(guardado.paquete) !== JSON.stringify(paquete)) await guardarPaquete(paquete);
   }
-  return { paquetes: await paquetesGuardados(), eventos: await todosLosEventos(), examenes: await ajuste<FechaExamen[]>('examenes', []), objetivo: await ajuste<number>('objetivo-dias', 4), descanso: await ajuste<number[]>('descanso-dias', [5, 6]) };
+  return { paquetes: await paquetesGuardados(), eventos: await todosLosEventos(), examenes: await ajuste<FechaExamen[]>('examenes', []), simulacros: await ajuste('simulacros', CONFIG_SIMULACROS), objetivo: await ajuste<number>('objetivo-dias', 4), descanso: await ajuste<number[]>('descanso-dias', [5, 6]) };
 }
 
 let cache: Promise<Datos> | null = null;

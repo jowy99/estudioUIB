@@ -10,11 +10,16 @@ import { diasHasta, proximo, enlacePractica, URGENTE } from '../estudio/examenes
 import { actividades } from '../estudio/juego.ts';
 import { estadoRepaso } from '../estudio/repaso.ts';
 import { racha } from '../estudio/semana.ts';
+import { minutosSemana } from '../estudio/tiempo.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
+import { sugerencias } from '../estudio/simulacros.ts';
+import { temasLectura } from './Examenes.tsx';
 
 const DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const DIAS_LARGOS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+const fmt = (m: number) => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
 
 function saludo(h: number) { return h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
 
@@ -36,6 +41,7 @@ export function Inicio({ datos }: { datos: Datos }) {
   const hoy = (ahora.getDay() + 6) % 7;
   const semana = diasEstudiados(eventos, ahora);
   const hechos = semana.filter(Boolean).length;
+  const total = minutosSemana(eventos, ahora).reduce((a, b) => a + b, 0);
   const leidos = apartadosLeidos(eventos);
   const errores = erroresPendientes(eventos);
   const repaso = estadoRepaso(actividades(paquetes), eventos, ahora);
@@ -43,6 +49,7 @@ export function Inicio({ datos }: { datos: Datos }) {
   const m = misiones(eventos, ahora);
   const ex = proximo(datos.examenes, ahora);
   const dex = ex ? diasHasta(ex.fecha, ahora) : null;
+  const sug = sugerencias(datos.eventos, temasLectura(datos), datos.examenes, ahora, datos.simulacros);
 
   // Continuar: último apartado leído, o el primero del primer paquete
   const ultimo = ultimoApartado(eventos);
@@ -69,6 +76,7 @@ export function Inicio({ datos }: { datos: Datos }) {
         <section class="card" id="semana" aria-labelledby="h-semana">
           <h2 class="eyebrow" id="h-semana"><Icono id="i-cal" />Esta semana</h2>
           <p class="big">{hechos} de {datos.objetivo} <small>días</small></p>
+          <p class="tiempo">{fmt(total)} esta semana</p>
           <ol class="days" aria-label="Días de la semana">
             {DIAS.map((d, i) => {
               const clase = semana[i] ? 'done' : datos.descanso.includes(i) ? 'rest' : i === hoy ? 'today' : '';
@@ -96,13 +104,13 @@ export function Inicio({ datos }: { datos: Datos }) {
             return (
               <>
                 <div class="ex-cab">
-                  <h2 class="eyebrow" id="h-examen"><Icono id="i-flag" />{proximos.length > 1 ? 'Próximos exámenes' : 'Próximo examen'}</h2>
-                  {proximos.length > 0 && <a class="ex-mas" href="/examenes?nuevo=1" onClick={alPulsarEnlace} aria-label="Añadir examen">+</a>}
+                  <h2 class="eyebrow" id="h-examen"><Icono id="i-flag" />{proximos.length > 1 ? 'Próximos simulacros' : 'Próximo simulacro'}</h2>
+                  {proximos.length > 0 && <a class="ex-mas" href="/examenes?nuevo=1" onClick={alPulsarEnlace} aria-label="Añadir simulacro">+</a>}
                 </div>
-                {proximos.length === 0 ? <>
-                  <p class="ex-vacio">Apunta la fecha y te avisaré de los días que quedan.</p>
-                  <a class="btn primary ex-anadir" href="/examenes?nuevo=1" onClick={alPulsarEnlace}>Añadir examen</a>
-                </> : <>
+                {proximos.length === 0 ? sug.length > 0
+                  ? <p class="ex-vacio">Te sugiero: <b>{sug[0]!.motivo}</b> · {sug[0]!.atrasada ? 'ya toca' : new Date(sug[0]!.fecha + 'T12').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}</p>
+                  : <p class="ex-vacio">Apunta la fecha y te avisaré de los días que quedan.</p>
+                : <>
                   <ul class="ex-prox">
                     {proximos.slice(0, 2).map(e => { const d = diasHasta(e.fecha, ahora); return (
                       <li><span class={`ex-dias${d <= URGENTE ? ' urgente' : ''}`}><b>{d === 0 ? 'Hoy' : d}</b>{d > 0 && <small>{d === 1 ? 'día' : 'días'}</small>}</span>
@@ -111,6 +119,7 @@ export function Inicio({ datos }: { datos: Datos }) {
                   {proximos[0] && diasHasta(proximos[0]!.fecha, ahora) <= URGENTE && <a class="ex-repasa" href={enlacePractica(proximos[0]!, datos.paquetes.find(p => p.asignatura.id === proximos[0]!.asignatura)?.temas.map(t => t.id) ?? [])} onClick={alPulsarEnlace}>Practica hoy lo que entra<Icono id="i-arrow" /></a>}
                   {proximos.length > 2 && <a class="ex-todos" href="/examenes" onClick={alPulsarEnlace}>Ver los {proximos.length} exámenes</a>}
                 </>}
+                {proximos.length === 0 && <a class="btn primary ex-anadir" href="/examenes" onClick={alPulsarEnlace}>Ver sugerencias</a>}
               </>
             );
           })()}
@@ -141,7 +150,7 @@ export function Inicio({ datos }: { datos: Datos }) {
         <div class="resumen" id="resumen">
           <a class="card mini" href="/semana" onClick={alPulsarEnlace}><b>{hechos}/{datos.objetivo}</b><small>días esta semana</small></a>
           <a class="card mini" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><small>{errores.length === 1 ? 'error' : 'errores'}</small></a>
-          <a class="card mini" href="/examenes" onClick={alPulsarEnlace}><b>{dex ?? '—'}</b><small>{ex ? (dex === 1 ? 'día al examen' : 'días al examen') : 'sin examen'}</small></a>
+          <a class="card mini" href="/examenes" onClick={alPulsarEnlace}><b>{dex ?? '—'}</b><small>{ex ? (dex === 1 ? 'día al simulacro' : 'días al simulacro') : 'sin simulacro'}</small></a>
         </div>
 
         <section class="card" id="misiones" aria-labelledby="h-mis">
@@ -165,6 +174,7 @@ export function Inicio({ datos }: { datos: Datos }) {
         <h2>Mis asignaturas</h2>
         <p>3.º · 1.er semestre</p>
       </div>
+      <a class="aj-enlace" href="/ajustes" onClick={alPulsarEnlace}>Ajustes y copia de seguridad</a>
       <div class="subjects">
         {PLAN_3.filter(a => a.semestre === 1).map(a => {
           const p = paquetes.find(x => x.asignatura.id === a.id);

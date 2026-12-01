@@ -13,6 +13,7 @@
 .resumen{display:none}
 .big{font:700 26px/1.15 var(--display);letter-spacing:-.01em;margin-top:var(--s2)}
 .big small{font:600 15px var(--font);color:var(--muted)}
+.tiempo{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
 .days{display:flex;gap:6px;margin-top:var(--s3);list-style:none;padding:0}
 .racha{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:var(--s2);color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
 .rep-err{display:flex;align-items:center;min-height:44px}
@@ -102,6 +103,7 @@
 .empty em{font-style:normal;font-weight:700;color:var(--cx);white-space:nowrap}
 /* --cx: color de la asignatura en el tema activo */
 [style*="--c:"]{--cx:var(--c)}
+.aj-enlace{display:inline-flex;min-height:44px;align-items:center;margin-top:var(--s5);color:var(--muted);font-weight:600;font-size:14px}
 [data-theme="dark"] [style*="--c:"]{--cx:var(--cd)}
 
 

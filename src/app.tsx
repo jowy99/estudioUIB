@@ -20,19 +20,21 @@ const Clasifica = lazy(() => import('./pantallas/Clasifica.tsx').then(m => ({ de
 const Ordena = lazy(() => import('./pantallas/Ordena.tsx').then(m => ({ default: m.Ordena })));
 const Mudo = lazy(() => import('./pantallas/Mudo.tsx').then(m => ({ default: m.Mudo })));
 const Explica = lazy(() => import('./pantallas/Explica.tsx').then(m => ({ default: m.Explica })));
+const Parte = lazy(() => import('./pantallas/Parte.tsx').then(m => ({ default: m.Parte })));
 const Apuntes = lazy(() => import('./pantallas/Apuntes.tsx').then(m => ({ default: m.Apuntes })));
 const Examenes = lazy(() => import('./pantallas/Examenes.tsx').then(m => ({ default: m.Examenes })));
 const Examen = lazy(() => import('./pantallas/Examen.tsx').then(m => ({ default: m.Examen })));
 const Esquema = lazy(() => import('./pantallas/Esquema.tsx').then(m => ({ default: m.Esquema })));
 const Semana = lazy(() => import('./pantallas/Semana.tsx').then(m => ({ default: m.Semana })));
 const Asignatura = lazy(() => import('./pantallas/Asignatura.tsx').then(m => ({ default: m.Asignatura })));
+const Ajustes = lazy(() => import('./pantallas/Ajustes.tsx').then(m => ({ default: m.Ajustes })));
 
 /** /jugar?tipo=…: cada juego con su pantalla (test, V/F y contrarreloj comparten Partida). */
 function Jugar({ datos }: { datos: Datos }) {
   const tipo = new URLSearchParams(location.search).get('tipo'), k = location.search;
   return tipo === 'relaciona' ? <Relaciona key={k} datos={datos} /> : tipo === 'huecos' ? <Huecos key={k} datos={datos} />
     : tipo === 'clasificar' ? <Clasifica key={k} datos={datos} /> : tipo === 'ordenar' ? <Ordena key={k} datos={datos} />
-    : tipo === 'mudo' ? <Mudo key={k} datos={datos} /> : tipo === 'explica' ? <Explica key={k} datos={datos} /> : <Partida key={k} datos={datos} />;
+    : tipo === 'mudo' ? <Mudo key={k} datos={datos} /> : tipo === 'explica' ? <Explica key={k} datos={datos} /> : tipo === 'parte' ? <Parte key={location.search} datos={datos} /> : <Partida key={k} datos={datos} />;
 }
 import { Buscador } from './ui/Buscador.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
@@ -89,6 +91,7 @@ export function App() {
             : ruta.nombre === 'semana' ? <Semana datos={datos} />
             : ruta.nombre === 'esquema' ? <Esquema datos={datos} tema={ruta.tema} />
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
+            : ruta.nombre === 'ajustes' ? <Ajustes datos={datos} />
             : ruta.nombre === 'repaso' ? <Partida key={location.pathname + location.search} datos={datos} minutos={ruta.minutos} />
             : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
                 acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', onClick: () => dispatchEvent(new Event('abrir-buscador')) }]} />}
