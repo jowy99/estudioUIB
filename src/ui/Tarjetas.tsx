@@ -1,7 +1,9 @@
 import { useState } from 'preact/hooks';
 import './tarjetas.css';
+import { registrar } from '../datos/db.ts';
+import { idTarjeta } from '../estudio/mazo.ts';
 
-export interface Tarjeta { id: string; frente: string; dorso: string }
+export interface Tarjeta { id: string; frente: string; dorso: string; estado?: string }
 
 export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (t: string) => preact.ComponentChild; valorar?: boolean }): preact.JSX.Element | null {
   const [girados, setGirados] = useState<Set<string>>(new Set());
@@ -27,7 +29,8 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
 
     const restantes = orden.filter(id => !sabidas.has(id));
 
-    const sabido = (id: string) => {
+    const sabido = async (id: string) => {
+      await registrar('respuesta', { actividad: idTarjeta(id), conceptos: [id], acierto: true });
       setSabidas(prev => {
         const siguiente = new Set(prev);
         siguiente.add(id);
@@ -35,7 +38,8 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
       });
     };
 
-    const repasar = (id: string) => {
+    const repasar = async (id: string) => {
+      await registrar('respuesta', { actividad: idTarjeta(id), conceptos: [id], acierto: false });
       setGirados(prev => {
         const siguiente = new Set(prev);
         siguiente.delete(id);
@@ -52,6 +56,11 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
       setOrden(ids);
     };
 
+    const [pagina, setPagina] = useState(12);
+
+    const visibles = restantes.slice(0, pagina);
+    const mas = restantes.length - pagina;
+
     return (
       <section class="tarjetas" aria-labelledby="tj-h">
         <div class="tj-cab">
@@ -65,39 +74,47 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
             <button class="btn soft" onClick={reiniciar}>Empezar de nuevo</button>
           </>
         ) : (
-          <ul class="tj-lista">
-            {restantes.map(id => {
-              const t = tarjetas.find(c => c.id === id)!;
-              const girada = girados.has(id);
-              return (
-                <li key={t.id}>
-                  <button
-                    type="button"
-                    class="tj"
-                    aria-pressed={girada ? 'true' : 'false'}
-                    aria-label={girada ? `${t.frente}: volver` : `${t.frente}: ver definición`}
-                    onClick={() => alternar(id)}
-                  >
-                    <span class="tj-cara tj-frente">
-                      <b>{t.frente}</b>
-                      <small>Toca para girar</small>
-                    </span>
-                    <span class="tj-cara tj-dorso">{md(t.dorso)}</span>
-                  </button>
-                  {girada && (
-                    <div class="tj-botones">
-                      <button class="btn soft" onClick={() => repasar(id)}>Repasar</button>
-                      <button class="btn primary" onClick={() => sabido(id)}>Lo sé</button>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <>
+            <ul class="tj-lista">
+              {visibles.map(id => {
+                const t = tarjetas.find(c => c.id === id)!;
+                const girada = girados.has(id);
+                return (
+                  <li key={t.id}>
+                    <button
+                      type="button"
+                      class="tj"
+                      aria-pressed={girada ? 'true' : 'false'}
+                      aria-label={girada ? `${t.frente}: volver` : `${t.frente}: ver definición`}
+                      onClick={() => alternar(id)}
+                    >
+                      <span class="tj-cara tj-frente">
+                        <b>{t.frente}</b>
+                        {t.estado === 'toca' && <span class="tj-toca">Toca hoy</span>}
+                        <small>Toca para girar</small>
+                      </span>
+                      <span class="tj-cara tj-dorso">{md(t.dorso)}</span>
+                    </button>
+                    {girada && (
+                      <div class="tj-botones">
+                        <button class="btn soft" onClick={() => repasar(id)}>Repasar</button>
+                        <button class="btn primary" onClick={() => sabido(id)}>Lo sé</button>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            {mas > 0 && <button class="btn soft" onClick={() => setPagina(p => p + 12)}>Ver {mas} más</button>}
+          </>
         )}
       </section>
     );
   }
+
+  const [pagina, setPagina] = useState(12);
+  const visibles = tarjetas.slice(0, pagina);
+  const mas = tarjetas.length - pagina;
 
   return (
     <section class="tarjetas" aria-labelledby="tj-h">
@@ -107,7 +124,7 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
       </div>
       <p class="tj-ayuda">Piensa la definición y toca la tarjeta para comprobarla.</p>
       <ul class="tj-lista">
-        {tarjetas.map(t => {
+        {visibles.map(t => {
           const girada = girados.has(t.id);
           return (
             <li key={t.id}>
@@ -120,6 +137,7 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
               >
                 <span class="tj-cara tj-frente">
                   <b>{t.frente}</b>
+                  {t.estado === 'toca' && <span class="tj-toca">Toca hoy</span>}
                   <small>Toca para girar</small>
                 </span>
                 <span class="tj-cara tj-dorso">{md(t.dorso)}</span>
@@ -128,6 +146,7 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
           );
         })}
       </ul>
+      {mas > 0 && <button class="btn soft" onClick={() => setPagina(p => p + 12)}>Ver {mas} más</button>}
     </section>
   );
 }

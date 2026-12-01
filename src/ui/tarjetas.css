@@ -90,6 +90,17 @@
     font-size: 13px;
   }
 
+  .tj-toca {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-bottom: 2px;
+  }
+
   .tj-dorso {
     background: var(--accent-soft);
     transform: rotateY(180deg);

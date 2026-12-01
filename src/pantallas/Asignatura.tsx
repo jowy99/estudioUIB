@@ -7,6 +7,7 @@ import { PLAN_3 } from '../contenido/plan.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { apartadosLeidos, dominio, marcadorPorConcepto } from '../datos/eventos.ts';
 import { ultimoApartado } from '../estudio/resumen.ts';
+import { dominioConceptos, dominioDe } from '../estudio/dominio.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 
@@ -185,6 +186,61 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           </section>}
         </aside>
       </div>
+
+      <section aria-labelledby="h-dm">
+        <h2>Lo que dominas</h2>
+        <div class="dm-leyenda">
+          <span><i style={{ background: 'var(--ok)' }} aria-hidden="true"></i>Dominas</span>
+          <span><i style={{ background: '#e0a100' }} aria-hidden="true"></i>A medias</span>
+          <span><i style={{ background: 'var(--aviso)' }} aria-hidden="true"></i>Flojo</span>
+          <span><i style={{ border: '1.5px solid var(--line)', background: 'transparent' }} aria-hidden="true"></i>Sin practicar</span>
+        </div>
+        {p.temas.map(t => {
+          const map = dominioConceptos(eventos);
+          const porSubtema = new Map<string, typeof fichas>();
+          const fichas: { id: string; termino: string; d: ReturnType<typeof dominioDe> }[] = [];
+          for (const s of t.subtemas) for (const a of s.apartados) for (const c of conceptosDe(p, new Set([a.id]))) {
+            const info = p.conceptos.find(k => k.id === c);
+            if (info) {
+              const d = dominioDe(map, c);
+              fichas.push({ id: c, termino: info.termino, d });
+              porSubtema.set(c, s);
+            }
+          }
+          const agrupadas = new Map<string, typeof fichas>();
+          for (const f of fichas) {
+            const s = porSubtema.get(f.id);
+            const key = s?.id ?? 'sin-subtema';
+            if (!agrupadas.has(key)) agrupadas.set(key, []);
+            agrupadas.get(key)!.push(f);
+          }
+          const flojos = fichas.filter(f => f.d.estado === 'flojo');
+          return (
+            <div class="dm-tema" key={t.id}>
+              <strong>{t.titulo}</strong>
+              {[...agrupadas.entries()].map(([sid, f], i) => {
+                const s = t.subtemas.find(sub => sub.id === sid);
+                const nDomina = f.filter(fc => fc.d.estado === 'domina').length;
+                return (
+                  <details class="dm-sub" open={i === 0}>
+                    <summary><b>{s?.numero}. {s?.titulo}</b><small>{nDomina}/{f.length} dominadas</small></summary>
+                    <div class="dm-rejilla">
+                      {f.map(fc => (
+                        <a class={`dm-ficha ${fc.d.estado}`} href={`/jugar?tipo=test&concepto=${fc.id}`} onClick={alPulsarEnlace} title={`${fc.termino} · ${fc.d.aciertos} de ${fc.d.total} aciertos`} key={fc.id}>
+                          {fc.termino}
+                        </a>
+                      ))}
+                    </div>
+                  </details>
+                );
+              })}
+              {flojos.length > 0 && (
+                <a class="btn primary" href={`/jugar?tipo=relaciona&temas=${t.id}`}>Practicar los flojos ({flojos.length})</a>
+              )}
+            </div>
+          );
+        })}
+      </section>
 
       <div class="card selbar" role="region" aria-label="Selección">
         <output aria-live="polite">{nElegidos} {nElegidos === 1 ? 'apartado' : 'apartados'}</output>

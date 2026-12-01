@@ -10,6 +10,7 @@ import type { Datos } from '../datos/useDatos.ts';
 import './apuntes.css';
 import { miResumen } from '../estudio/resumen-propio.ts';
 import { alPulsarEnlace } from '../router.ts';
+import { mazo } from '../estudio/mazo.ts';
 
 export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [filtro, setFiltro] = useState('');
@@ -100,17 +101,28 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
         </button>
       </div>
 
-      {repasando ? (
-        <Tarjetas
-          tarjetas={filtrados.slice(0, 24).map(c => ({
-            id: c.id,
-            frente: c.termino,
-            dorso: `**${c.termino}:** ${c.definicion}`,
-          }))}
-          md={t => limpio(t)}
-          valorar
-        />
-      ) : (
+      {repasando ? (() => {
+        const ordenados = mazo(filtrados.map(c => c.id), datos.eventos);
+        const nToca = ordenados.filter(c => c.estado === 'toca').length;
+        const nNuevas = ordenados.filter(c => c.estado === 'nueva').length;
+        const nAprendidas = ordenados.filter(c => c.estado === 'aprendida').length;
+        return (
+          <>
+            <h2>Tus tarjetas</h2>
+            <p class="ap-sub">{nToca} para hoy · {nNuevas} nuevas · {nAprendidas} aprendidas</p>
+            <Tarjetas
+              tarjetas={ordenados.map(c => ({
+                id: c.id,
+                frente: filtrados.find(f => f.id === c.id)!.termino,
+                dorso: `**${filtrados.find(f => f.id === c.id)!.termino}:** ${filtrados.find(f => f.id === c.id)!.definicion}`,
+                estado: c.estado,
+              }))}
+              md={t => limpio(t)}
+              valorar
+            />
+          </>
+        );
+      })() : (
         <dl class="ap-lista">
           {filtrados.map(c => (
             <div class="card ap-item" key={c.id}>
