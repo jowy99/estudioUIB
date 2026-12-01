@@ -14,14 +14,27 @@
     font: 700 20px var(--display);
   }
 
-  .tj-cuenta,
-  .tj-ayuda {
+  .tj-cuenta {
     color: var(--muted);
     font-size: 14px;
+    margin: 0 0 var(--s3);
   }
 
   .tj-ayuda {
+    color: var(--muted);
+    font-size: 14px;
     margin: 4px 0 var(--s3);
+  }
+
+  .tj-fin {
+    font: 700 18px var(--display);
+    margin: var(--s4) 0 var(--s2);
+  }
+
+  .tj-botones {
+    display: flex;
+    gap: var(--s2);
+    margin-top: var(--s2);
   }
 
   .tj-lista {

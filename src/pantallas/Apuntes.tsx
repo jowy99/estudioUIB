@@ -111,6 +111,7 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
             dorso: `**${c.termino}:** ${c.definicion}`,
           }))}
           md={t => limpio(t)}
+          valorar
         />
       ) : (
         <dl class="ap-lista">

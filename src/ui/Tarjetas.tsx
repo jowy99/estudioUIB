@@ -3,7 +3,7 @@ import './tarjetas.css';
 
 export interface Tarjeta { id: string; frente: string; dorso: string }
 
-export function Tarjetas({ tarjetas, md }: { tarjetas: Tarjeta[]; md: (t: string) => preact.ComponentChild }): preact.JSX.Element | null {
+export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (t: string) => preact.ComponentChild; valorar?: boolean }): preact.JSX.Element | null {
   const [girados, setGirados] = useState<Set<string>>(new Set());
 
   if (tarjetas.length === 0) return null;
@@ -19,6 +19,85 @@ export function Tarjetas({ tarjetas, md }: { tarjetas: Tarjeta[]; md: (t: string
       return siguiente;
     });
   };
+
+  if (valorar) {
+    const ids = tarjetas.map(t => t.id);
+    const [sabidas, setSabidas] = useState<Set<string>>(new Set());
+    const [orden, setOrden] = useState<string[]>(ids);
+
+    const restantes = orden.filter(id => !sabidas.has(id));
+
+    const sabido = (id: string) => {
+      setSabidas(prev => {
+        const siguiente = new Set(prev);
+        siguiente.add(id);
+        return siguiente;
+      });
+    };
+
+    const repasar = (id: string) => {
+      setGirados(prev => {
+        const siguiente = new Set(prev);
+        siguiente.delete(id);
+        return siguiente;
+      });
+      setOrden(prev => {
+        const siguiente = prev.filter(i => i !== id);
+        return [...siguiente, id];
+      });
+    };
+
+    const reiniciar = () => {
+      setSabidas(new Set());
+      setOrden(ids);
+    };
+
+    return (
+      <section class="tarjetas" aria-labelledby="tj-h">
+        <div class="tj-cab">
+          <h3 id="tj-h">Lo esencial</h3>
+          <p class="tj-cuenta">Te quedan {restantes.length} · sabes {sabidas.size}</p>
+        </div>
+        <p class="tj-ayuda">Piensa la definición y toca la tarjeta para comprobarla.</p>
+        {restantes.length === 0 ? (
+          <>
+            <p class="tj-fin">¡Las sabes todas!</p>
+            <button class="btn soft" onClick={reiniciar}>Empezar de nuevo</button>
+          </>
+        ) : (
+          <ul class="tj-lista">
+            {restantes.map(id => {
+              const t = tarjetas.find(c => c.id === id)!;
+              const girada = girados.has(id);
+              return (
+                <li key={t.id}>
+                  <button
+                    type="button"
+                    class="tj"
+                    aria-pressed={girada ? 'true' : 'false'}
+                    aria-label={girada ? `${t.frente}: volver` : `${t.frente}: ver definición`}
+                    onClick={() => alternar(id)}
+                  >
+                    <span class="tj-cara tj-frente">
+                      <b>{t.frente}</b>
+                      <small>Toca para girar</small>
+                    </span>
+                    <span class="tj-cara tj-dorso">{md(t.dorso)}</span>
+                  </button>
+                  {girada && (
+                    <div class="tj-botones">
+                      <button class="btn soft" onClick={() => repasar(id)}>Repasar</button>
+                      <button class="btn primary" onClick={() => sabido(id)}>Lo sé</button>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+    );
+  }
 
   return (
     <section class="tarjetas" aria-labelledby="tj-h">
