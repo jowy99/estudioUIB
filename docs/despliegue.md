@@ -6,6 +6,9 @@ Sigue las convenciones de `/srv/README.md` del servidor: contenedor Debian en Tr
 - **Web**: `pnpm build` → `dist/` estático servido por nginx (PWA).
 - **API**: `server/api.ts` (Node 24+, solo `node:http` y `node:sqlite`, sin dependencias). Escucha en `127.0.0.1:8788` (`PORT`; el 8787 lo usa otra app del servidor).
   - **Una clave por persona**: `BROT_CLAVES=nombre:clave,nombre:clave` y `BROT_DATOS=/srv/datos/brot`. Cada nombre tiene `BROT_DATOS/<nombre>/brot.sqlite` y sus `copias/`, y cada clave solo ve y escribe lo suyo. Sin `BROT_CLAVES`, se usa el modo antiguo de un solo espacio (`BROT_CLAVE`, `BROT_DB`, `BROT_COPIAS`).
+  - Claves de 8 caracteres o más (antes 16): compensado con un bloqueo de 15 min por IP tras 10 fallos seguidos.
+  - `BROT_ALTA=1` (opcional, desactivado por defecto): activa `POST /api/cuentas` para que cualquier dispositivo nuevo se cree su propio nombre+clave, sin que el admin la genere a mano. Se guardan en `BROT_DATOS/cuentas.json`. Pensado para un grupo cerrado (p. ej. compañeros de clase con el enlace); no lo actives en un despliegue realmente público sin pensarlo.
+  - Cualquiera con su propia clave puede borrar TODO su historial (servidor y su dispositivo) con `POST /api/reiniciar`, desde Ajustes → «Borrar todo mi historial». Es la única excepción a que los eventos nunca se borran, y solo afecta a su propia cuenta.
   - Eventos de solo añadir (`POST/GET /api/eventos`), ajustes `examenes` y `objetivo-dias` (gana el más reciente).
   - Límite de 60 escrituras por minuto e IP (`cf-connecting-ip`), cuerpo ≤ 2 MB, cabecera `x-robots-tag: noindex`.
   - Copia diaria con `VACUUM INTO` en `BROT_COPIAS`, rotación a 30 días.
