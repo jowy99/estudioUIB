@@ -8,8 +8,8 @@
         "id": "membrana",
         "nombre": "Membrana plasmàtica",
         "info": "Bicapa lipídica amb proteïnes que delimita la cèl·lula, regula l'intercanvi de substàncies i participa en la comunicació. En procariotes és un lloc clau per generar gradients i, en molts, per a la respiració. *(Totes les cèl·lules.)*",
-        "x": 345,
-        "y": 55
+        "x": 404,
+        "y": 150
       },
       {
         "id": "citoplasma",
@@ -22,71 +22,71 @@
         "id": "nucli",
         "nombre": "Nucli",
         "info": "Allotja i organitza el genoma nuclear; està envoltat per un embolcall nuclear. Matís: algunes cèl·lules especialitzades, com els glòbuls vermells madurs dels mamífers, no en tenen. *(Cèl·lules eucariotes.)*",
-        "x": 200,
-        "y": 182
+        "x": 150,
+        "y": 119
       },
       {
         "id": "nucleol",
         "nombre": "Nuclèol",
         "info": "Participa en la síntesi d'ARN ribosòmic i el muntatge de les subunitats dels ribosomes. És una regió del nucli, no un orgànul delimitat per membrana. *(Dins el nucli de les eucariotes.)*",
-        "x": 212,
-        "y": 112
+        "x": 200,
+        "y": 142
       },
       {
         "id": "mitocondri",
         "nombre": "Mitocondri",
         "info": "Fa gran part de la respiració aeròbica: obté energia (ATP) de la matèria orgànica. Prové d'un bacteri incorporat per endosimbiosi i té ADN propi. *(La majoria de cèl·lules eucariotes (animals, vegetals, fongs).)*",
-        "x": 120,
-        "y": 78
+        "x": 117,
+        "y": 99
       },
       {
         "id": "rer",
         "nombre": "Reticle endoplasmàtic rugós",
         "info": "Sintetitza proteïnes destinades a la secreció, a les membranes i a altres compartiments. Té ribosomes associats (per això és «rugós»). *(Cèl·lules eucariotes.)*",
-        "x": 280,
-        "y": 88
+        "x": 262,
+        "y": 128
       },
       {
         "id": "rel",
         "nombre": "Reticle endoplasmàtic llis",
         "info": "Sintetitza lípids, participa en la detoxificació i emmagatzema calci. La funció varia segons la cèl·lula. *(Cèl·lules eucariotes.)*",
-        "x": 140,
-        "y": 192
+        "x": 130,
+        "y": 199
       },
       {
         "id": "golgi",
         "nombre": "Aparell de Golgi",
         "info": "Modifica, classifica i distribueix substàncies. Forma part de la via secretora. *(Cèl·lules eucariotes.)*",
-        "x": 325,
-        "y": 270
+        "x": 318,
+        "y": 232
       },
       {
         "id": "lisosoma",
         "nombre": "Lisosoma",
         "info": "Degrada i recicla materials. En plantes i fongs, els vacúols poden assumir aquestes funcions degradatives. *(Sobretot cèl·lules animals.)*",
-        "x": 330,
-        "y": 112
+        "x": 327,
+        "y": 126
       },
       {
         "id": "vacuol",
         "nombre": "Vacúols",
         "info": "Emmagatzematge, digestió i balanç osmòtic. *(Cèl·lules eucariotes (petits i variables en les animals).)*",
-        "x": 90,
-        "y": 140
+        "x": 85,
+        "y": 157
       },
       {
         "id": "citoesquelet",
         "nombre": "Citoesquelet",
         "info": "Xarxa de microtúbuls i filaments de proteïnes que dona forma, permet el transport intern, la divisió i el moviment. *(Cèl·lules eucariotes.)*",
-        "x": 362,
-        "y": 145
+        "x": 335,
+        "y": 209
       },
       {
         "id": "ribosomes",
         "nombre": "Ribosomes",
         "info": "Complexos d'ARN ribosòmic i proteïnes que fabriquen proteïnes. Els citoplasmàtics dels procariotes solen ser 70S; els citosòlics dels eucariotes, 80S. *(Totes les cèl·lules.)*",
-        "x": 168,
-        "y": 50
+        "x": 150,
+        "y": 62
       }
     ]
   },
@@ -128,49 +128,49 @@
         "nombre": "Cloroplast",
         "info": "Fa la fotosíntesi oxigènica: la fase lluminosa als tilacoides i el cicle de Calvin a l'estroma. Conté clorofil·les a i b. Prové d'un cianobacteri (endosimbiosi). *(Plantes i moltes algues (no animals ni fongs).)*",
         "x": 112,
-        "y": 226
+        "y": 251
       },
       {
         "id": "nucli",
         "nombre": "Nucli",
         "info": "Allotja i organitza el genoma nuclear; està envoltat per un embolcall nuclear. Matís: algunes cèl·lules especialitzades, com els glòbuls vermells madurs dels mamífers, no en tenen. *(Cèl·lules eucariotes.)*",
-        "x": 320,
-        "y": 46
+        "x": 302,
+        "y": 99
       },
       {
         "id": "nucleol",
         "nombre": "Nuclèol",
         "info": "Participa en la síntesi d'ARN ribosòmic i el muntatge de les subunitats dels ribosomes. És una regió del nucli, no un orgànul delimitat per membrana. *(Dins el nucli de les eucariotes.)*",
-        "x": 330,
-        "y": 114
+        "x": 332,
+        "y": 83
       },
       {
         "id": "mitocondri",
         "nombre": "Mitocondri",
         "info": "Fa gran part de la respiració aeròbica: obté energia (ATP) de la matèria orgànica. Prové d'un bacteri incorporat per endosimbiosi i té ADN propi. *(La majoria de cèl·lules eucariotes (animals, vegetals, fongs).)*",
-        "x": 200,
-        "y": 238
+        "x": 196,
+        "y": 256
       },
       {
         "id": "golgi",
         "nombre": "Aparell de Golgi",
         "info": "Modifica, classifica i distribueix substàncies. Forma part de la via secretora. *(Cèl·lules eucariotes.)*",
-        "x": 307,
-        "y": 181
+        "x": 309,
+        "y": 149
       },
       {
         "id": "rer",
         "nombre": "Reticle endoplasmàtic rugós",
         "info": "Sintetitza proteïnes destinades a la secreció, a les membranes i a altres compartiments. Té ribosomes associats (per això és «rugós»). *(Cèl·lules eucariotes.)*",
-        "x": 240,
-        "y": 40
+        "x": 259,
+        "y": 79
       },
       {
         "id": "plasmodesmes",
         "nombre": "Plasmodesmes",
         "info": "Canals que travessen les parets i connecten el citoplasma de cèl·lules veïnes, facilitant la comunicació. *(Cèl·lules vegetals.)*",
-        "x": 78,
-        "y": 118
+        "x": 10,
+        "y": 109
       }
     ]
   },
@@ -190,22 +190,22 @@
         "id": "paretb",
         "nombre": "Paret bacteriana (peptidoglicà)",
         "info": "Manté la forma i protegeix dels canvis osmòtics. En molts bacteris és de peptidoglicà (gruixuda en grampositius, prima en gramnegatius). No és universal: els micoplasmes no en tenen. Els arqueus no tenen peptidoglicà. *(Molts bacteris.)*",
-        "x": 200,
-        "y": 88
+        "x": 59,
+        "y": 154
       },
       {
         "id": "membrana",
         "nombre": "Membrana plasmàtica",
         "info": "Bicapa lipídica amb proteïnes que delimita la cèl·lula, regula l'intercanvi de substàncies i participa en la comunicació. En procariotes és un lloc clau per generar gradients i, en molts, per a la respiració. *(Totes les cèl·lules.)*",
-        "x": 200,
-        "y": 106
+        "x": 197,
+        "y": 211
       },
       {
         "id": "citoplasma",
         "nombre": "Citoplasma",
         "info": "Contingut cel·lular dins la membrana, format pel citosol i diverses estructures. Hi tenen lloc molts processos metabòlics. *(Totes les cèl·lules.)*",
-        "x": 205,
-        "y": 198
+        "x": 147,
+        "y": 174
       },
       {
         "id": "nucleoide",
@@ -218,8 +218,8 @@
         "id": "plasmidi",
         "nombre": "Plàsmid",
         "info": "Molècula d'ADN extracromosòmica que pot contenir gens útils, per exemple de resistència a alguns antibiòtics. *(Molts procariotes (no tots).)*",
-        "x": 110,
-        "y": 152
+        "x": 112,
+        "y": 133
       },
       {
         "id": "ribosomes",
@@ -239,8 +239,8 @@
         "id": "pili",
         "nombre": "Pili o fímbries",
         "info": "Apèndixs curts per adherir-se a superfícies i, en alguns casos, transferir ADN (conjugació). *(Alguns procariotes.)*",
-        "x": 130,
-        "y": 44
+        "x": 105,
+        "y": 62
       }
     ]
   }
