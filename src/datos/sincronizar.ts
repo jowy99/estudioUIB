@@ -15,6 +15,13 @@ const LOTE = 500;
 /** localStorage: clave del servidor de sincronización (BROT_CLAVE). */
 export const CLAVE_SYNC = 'brot-clave-sync';
 
+/** Crea tu propia cuenta en el servidor (nombre + clave que eliges tú). Lanza con el mensaje del servidor si falla
+ * (nombre o clave ya usados, clave corta, o el servidor no tiene esto activado). No guarda nada aquí: eso lo hace quien llama. */
+export async function crearCuenta(nombre: string, clave: string, pedir: Pedir = fetch, base = '/api'): Promise<void> {
+  const r = await pedir(`${base}/cuentas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre, clave }) });
+  if (!r.ok) throw new Error((await r.json().catch(() => null) as { error?: string } | null)?.error ?? 'no se pudo crear la cuenta');
+}
+
 /** Sube lo pendiente. Devuelve cuántos eventos se han subido. */
 export async function subir(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/api'): Promise<number> {
   const pend = (await b.pendientes.toArray()).map(p => p.id);

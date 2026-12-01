@@ -6,7 +6,7 @@ import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
 import { exportar, importar } from '../datos/copia.ts';
 import { CONFIG_SIMULACROS, type ConfigSimulacros } from '../estudio/simulacros.ts';
-import { CLAVE_SYNC, estadoSync, sincronizar } from '../datos/sincronizar.ts';
+import { CLAVE_SYNC, crearCuenta, estadoSync, sincronizar } from '../datos/sincronizar.ts';
 import { anadirSesion, PRINCIPAL, quitarSesion, sesionActiva, sesiones, activarSesion } from '../datos/sesiones.ts';
 
 export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
@@ -19,6 +19,8 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [nombreVer, setNombreVer] = useState('');
   const [claveVer, setClaveVer] = useState('');
   const [verClaveVer, setVerClaveVer] = useState(false);
+  const [nombreAlta, setNombreAlta] = useState('');
+  const [errorAlta, setErrorAlta] = useState<string | null>(null);
   const cfg = datos.simulacros;
   const viendo = sesionActiva();
 
@@ -36,9 +38,22 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const pegarClaveVer = async () => { try { setClaveVer((await navigator.clipboard.readText()).trim()); } catch { /* el navegador puede negar el permiso de portapapeles */ } };
 
   function anadirYVer() {
-    if (!nombreVer.trim() || claveVer.trim().length < 16) return;
+    if (!nombreVer.trim() || claveVer.trim().length < 8) return;
     const s = anadirSesion(nombreVer.trim(), claveVer.trim());
     activarSesion(s.id);
+  }
+
+  /** Crea tu cuenta sola, con una clave fácil generada aquí mismo; solo si el servidor lo permite (BROT_ALTA). */
+  async function crearMiClave() {
+    setErrorAlta(null);
+    if (!nombreAlta.trim()) return;
+    const nueva = crypto.randomUUID().replace(/-/g, '').slice(0, 10);
+    try {
+      await crearCuenta(nombreAlta.trim(), nueva);
+      localStorage.setItem(CLAVE_SYNC, nueva);
+      setClave(nueva);
+      void sincronizar();
+    } catch (e) { setErrorAlta(e instanceof Error ? e.message : 'no se pudo crear la cuenta'); }
   }
 
   async function descargar() {
@@ -120,6 +135,14 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
         </div>
         {estado.estado !== 'nunca' && <p class={estado.estado === 'al-dia' ? 'aj-ok' : estado.estado === 'sin-clave' || estado.estado === 'error' ? 'aj-err' : 'aj-info'}>{etiqueta()}</p>}
         {hayClave && <button class="btn soft" onClick={olvidarClave}>Olvidar clave</button>}
+        {!hayClave && <>
+          <p class="aj-sub">¿No tienes clave todavía? Pon tu nombre y te creamos una.</p>
+          <div class="aj-fila">
+            <input type="text" placeholder="Tu nombre (p. ej. Ana)" value={nombreAlta} onInput={e => setNombreAlta((e.target as HTMLInputElement).value)} />
+            <button class="btn soft" type="button" onClick={crearMiClave}>Crear mi clave</button>
+          </div>
+          {errorAlta && <p class="aj-err" role="alert">{errorAlta}</p>}
+        </>}
       </section>
 
       <section class="card aj-card">
@@ -162,6 +185,7 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
 
       <section class="card aj-card">
         <h2>Simulacros sugeridos</h2>
+        <p>Brot te avisa cuándo conviene repasar un tema o hacerte un simulacro de examen, según estos tiempos.</p>
         <div class="aj-fila">
           <label>
             <input type="checkbox" role="switch" checked={cfg.activo}
@@ -170,10 +194,12 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
           </label>
         </div>
         {cfg.activo && <>
+          <p class="aj-sub">Repasar cada tema varias veces desde que lo acabas: primero a los días de la izquierda, luego a los de después, y así.</p>
           <div class="aj-fila">
-            <span>Repasar cada tema a los</span>
+            <span>1.º repaso a los</span>
             {cfg.intervalos.map((v, i) => (
               <input type="number" min={1} max={90} value={v}
+                aria-label={`Repaso número ${i + 1}, en días`}
                 onInput={e => {
                   const val = Math.max(1, Math.min(90, Number((e.target as HTMLInputElement).value)) || v);
                   const nuevos = [...cfg.intervalos]; nuevos[i] = val;
@@ -182,17 +208,19 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
             ))}
             <span>días</span>
           </div>
+          <p class="aj-sub">Además de esos repasos, un simulacro con todo el temario de vez en cuando:</p>
           <div class="aj-fila">
             <span>Simulacro general cada</span>
             <input type="number" min={1} max={90} value={cfg.general}
               onInput={e => cambiaGeneral(Math.max(1, Math.min(90, Number((e.target as HTMLInputElement).value)) || cfg.general))} />
             <span>días</span>
           </div>
+          <p class="aj-sub">Si un simulacro te sale mal, Brot te lo vuelve a sugerir antes:</p>
           <div class="aj-fila">
             <span>Si saco menos de</span>
             <input type="number" min={1} max={10} step={0.5} value={cfg.aprobado}
               onInput={e => cambiaAprobado(Number((e.target as HTMLInputElement).value))} />
-            <span>, repetir a los</span>
+            <span>sobre 10, repetir a los</span>
             <input type="number" min={1} max={90} value={cfg.repetir}
               onInput={e => cambiaRepetir(Math.max(1, Math.min(90, Number((e.target as HTMLInputElement).value)) || cfg.repetir))} />
             <span>días</span>

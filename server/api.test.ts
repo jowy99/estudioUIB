@@ -7,9 +7,9 @@ import type { Server } from 'node:http';
 import { mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, LIMITE_ESCRITURAS } from './api.ts';
+import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, leerRegistro, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS } from './api.ts';
 import { BaseDatos, ajuste, guardarAjuste, registrar, todosLosEventos } from '../src/datos/db.ts';
-import { bajar, subir } from '../src/datos/sincronizar.ts';
+import { bajar, crearCuenta as crearCuentaCliente, subir } from '../src/datos/sincronizar.ts';
 
 let servidor: Server, base = '';
 const db = abrir(':memory:');
@@ -124,6 +124,84 @@ describe('API', () => {
     expect(() => leerClaves('a:corta')).toThrow();
     expect(() => leerClaves('sin-dos-puntos-0123456789')).toThrow();
     expect(() => leerClaves('a:0123456789abcdefg,b:0123456789abcdefg')).toThrow();
+  });
+
+  it('bloquea una IP tras varios fallos seguidos, aunque luego mande la clave correcta, y libera pasado el tiempo', async () => {
+    let t = 0;
+    const otro = crearServidor(abrir(':memory:'), { clave: 'una-clave-de-prueba-ok', ahora: () => t });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api/eventos`;
+    for (let i = 0; i < LIMITE_FALLOS; i++) { t = (i + 1) * 100; expect((await fetch(url, { headers: { 'x-brot-clave': 'mala' } })).status).toBe(401); }
+    const bloqueadaDesde = t;   // el último fallo puso hasta = bloqueadaDesde + BLOQUEO_MS
+    t = bloqueadaDesde + 1;
+    expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-de-prueba-ok' } })).status).toBe(429);
+    t = bloqueadaDesde + BLOQUEO_MS - 1;
+    expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-de-prueba-ok' } })).status).toBe(429);
+    t = bloqueadaDesde + BLOQUEO_MS + 1;
+    expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-de-prueba-ok' } })).status).toBe(200);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('un acierto olvida los fallos anteriores de esa IP (no hace falta reiniciar el servidor)', async () => {
+    const otro = crearServidor(abrir(':memory:'), { clave: 'una-clave-de-prueba-ok' });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api/eventos`;
+    for (let i = 0; i < LIMITE_FALLOS - 1; i++) expect((await fetch(url, { headers: { 'x-brot-clave': 'mala' } })).status).toBe(401);
+    expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-de-prueba-ok' } })).status).toBe(200);
+    for (let i = 0; i < LIMITE_FALLOS - 1; i++) expect((await fetch(url, { headers: { 'x-brot-clave': 'mala' } })).status).toBe(401);
+    expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-de-prueba-ok' } })).status).toBe(200);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('sin BROT_ALTA, darse de alta no existe (404)', async () => {
+    const otro = crearServidor(abrir(':memory:'));
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api/cuentas`;
+    expect((await fetch(url, { method: 'POST', body: JSON.stringify({ nombre: 'ana', clave: 'una-clave-cualquiera' }) })).status).toBe(404);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('con BROT_ALTA, crea una cuenta y la deja lista para sincronizar al momento, sin reiniciar, y queda en disco', async () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-alta-'));
+    const cuentas: { nombre: string; clave: string; db: ReturnType<typeof abrir> }[] = [];
+    const otro = crearServidor(espaciosPorClave(cuentas), { alta: { cuentas, datos } });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api`;
+    const r1 = await fetch(`${url}/cuentas`, { method: 'POST', body: JSON.stringify({ nombre: 'Ana', clave: 'claveochoc' }) });
+    expect(r1.status).toBe(200);
+    expect(await r1.json()).toEqual({ ok: true, nombre: 'ana' });
+    expect((await fetch(`${url}/eventos`, { headers: { 'x-brot-clave': 'claveochoc' } })).status).toBe(200);
+    expect(leerRegistro(datos)).toEqual([{ nombre: 'ana', clave: 'claveochoc' }]);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('el cliente crea la cuenta y, con ella, ya se puede sincronizar', async () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-alta-'));
+    const cuentas: { nombre: string; clave: string; db: ReturnType<typeof abrir> }[] = [];
+    const otro = crearServidor(espaciosPorClave(cuentas), { alta: { cuentas, datos } });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const otraBase = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api`;
+    await crearCuentaCliente('ana', 'clave-de-ana-12', fetch, otraBase);
+    await expect(crearCuentaCliente('ana', 'otra-clave-valida', fetch, otraBase)).rejects.toThrow(/en uso/);
+    const movilAna = new BaseDatos('movil-ana');
+    await registrar('nota', { texto: 'hola' }, movilAna);
+    const pedir = async (url: string, init: RequestInit = {}) => fetch(url, { ...init, headers: { ...(init.headers as Record<string, string> | undefined), 'x-brot-clave': 'clave-de-ana-12' } });
+    expect(await subir(movilAna, pedir, otraBase)).toBe(1);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('alta: rechaza nombre repetido, clave repetida, nombre raro y clave corta', async () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-alta-'));
+    const cuentas: { nombre: string; clave: string; db: ReturnType<typeof abrir> }[] = [{ nombre: 'jowy', clave: 'clave-de-jowy-12', db: abrir(':memory:') }];
+    const otro = crearServidor(espaciosPorClave(cuentas), { alta: { cuentas, datos } });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api/cuentas`;
+    const crear = (nombre: string, clave: string) => fetch(url, { method: 'POST', body: JSON.stringify({ nombre, clave }) });
+    expect((await crear('jowy', 'otra-clave-valida')).status).toBe(409);
+    expect((await crear('otra', 'clave-de-jowy-12')).status).toBe(409);
+    expect((await crear('Con Espacios', 'una-clave-valida')).status).toBe(400);
+    expect((await crear('valido', 'corta')).status).toBe(400);
+    await new Promise<void>(r => otro.close(() => r()));
   });
 
   it('la copia diaria se crea una vez por día y rota a 30', () => {
