@@ -27,3 +27,11 @@ describe('plan', () => {
   });
   it('vacío si el simulacro ya pasó', () => { expect(plan({ id: 's', asignatura: 'x', titulo: 's', fecha: '2026-11-01' }, temas, new Set(), new Date(2026, 11, 1))).toEqual([]); });
 });
+
+import { confusiones } from './confusiones.ts';
+describe('confusiones', () => {
+  it('cuenta pares repetidos en cualquier orden', () => {
+    const f = (a: string, b: string, i: number): Evento => ({ id: `c${i}`, tipo: 'respuesta', fecha: `2026-12-0${i}T10:00:00Z`, dispositivo: 'x', datos: { conceptos: [a], confundido: b, acierto: false } });
+    expect(confusiones([f('hifa', 'miceli', 1), f('miceli', 'hifa', 2), f('quitina', 'llavor', 3)])).toEqual([{ a: 'hifa', b: 'miceli', veces: 2 }]);
+  });
+});
