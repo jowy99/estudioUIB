@@ -23,7 +23,7 @@
 .notas-abrir{margin:var(--s4) 0}
 .notas-donde{display:inline-block;margin-top:var(--s2);font-size:13px;color:var(--muted)}
 .pista{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:10px 14px;border-radius:14px;background:var(--accent-soft);color:var(--fg);font-size:14px}
-.pista button{all:unset;cursor:pointer;font-weight:700;color:var(--accent);min-height:36px}
+.pista button{all:unset;cursor:pointer;font-weight:700;color:var(--accent);min-height:44px}
 .toast.show{opacity:1}
 body:has(.p-teoria.focus) .top,body:has(.p-teoria.focus) .mhead{display:none!important}
 body:has(.p-teoria.focus) main{padding-top:80px}
