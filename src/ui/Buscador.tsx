@@ -2,7 +2,7 @@
 import './buscador.css';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
-import { buscar, type Resultado } from '../estudio/buscar.ts';
+import { buscar, normalizar, type Resultado } from '../estudio/buscar.ts';
 import { paraRepasar } from '../estudio/actividad.ts';
 import { ultimoApartado } from '../estudio/resumen.ts';
 import { navegar } from '../router.ts';
@@ -283,6 +283,8 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
   }
 
   // Si no hay resultados
+  const raiz = normalizar(q).slice(0, 3);
+  const parecidos = raiz.length < 3 ? [] : [...new Set(datos.paquetes.flatMap(p => p.conceptos.map(c => c.termino)))].filter(t => normalizar(t).includes(raiz)).slice(0, 5);
   if (res.length === 0) {
     return (
       <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
@@ -292,7 +294,8 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
           <button class="bx-cancelar" type="button" onClick={cerrar}>Cancelar</button>
         </div>
         <div class="bx-cuerpo" role="listbox" aria-label="Resultados">
-          <p class="bx-vacio">Nada con «{q}». Prueba con otra palabra.</p>
+          <p class="bx-vacio">Nada con «{q}».{parecidos.length ? ' ¿Quizá buscabas…?' : ' Prueba con otra palabra.'}</p>
+          {parecidos.length > 0 && <div class="bx-parecidos">{parecidos.map(t => <button type="button" class="bx-chip" onClick={() => setQ(t)}>{t}</button>)}</div>}
         </div>
         <div class="bx-pie">↑↓ moverse · ↵ abrir · Esc cerrar</div>
       </dialog>

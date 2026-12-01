@@ -202,6 +202,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const pregunta = preguntas[0];
   // Con dos o más preguntas y bastante texto, una va a mitad del apartado
   const intermedia = preguntas.length > 1 && a.bloques.length >= 4 ? preguntas[1] : undefined;
+  const nPractica = p.actividades.filter(x => x.apartado === a.id && x.estado !== 'borrador' && x.tipo === 'test').length;
   const mitad = Math.ceil(a.bloques.length / 2);
   // Lo esencial: los términos del vocabulario que aparecen enlazados en el apartado
   const ids = [...new Set([...JSON.stringify(a.bloques).matchAll(/\[\[([a-z0-9-]+)/g)].map(m => m[1]!))];
@@ -246,6 +247,8 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <Tarjetas key={a.id} tarjetas={tarjetas} md={t => <Md md={t} glosario={glosario} />} />
           {pregunta && <Comprobar key={pregunta.id} a={pregunta} g={glosario} />}
           <TusNotas m={marcas} />
+          {nPractica > 0 && <a class="practica-ap" href={`/jugar?tipo=test&apartado=${a.id}`} onClick={alPulsarEnlace}>
+            <span><b>Practica este apartado</b><small>{nPractica} {nPractica === 1 ? 'pregunta' : 'preguntas'}</small></span><Icono id="i-arrow" /></a>}
           <nav class="next-prev" aria-label="Apartados" ref={fin}>
             {antes ? <a class="np" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><small>← Anterior</small><span>{etiqueta(antes)}</span></a> : <span />}
             {despues ? <a class="np next" href={`/teoria/${despues.id}`} onClick={alPulsarEnlace}><small>Siguiente →</small><span>{etiqueta(despues)}</span></a>

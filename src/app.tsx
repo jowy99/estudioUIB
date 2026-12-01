@@ -36,6 +36,13 @@ function Jugar({ datos }: { datos: Datos }) {
 }
 import { Buscador } from './ui/Buscador.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
+import { useState, useEffect } from 'preact/hooks';
+
+function SinRed() {
+  const [on, setOn] = useState(navigator.onLine);
+  useEffect(() => { const a = () => setOn(true), b = () => setOn(false); addEventListener('online', a); addEventListener('offline', b); return () => { removeEventListener('online', a); removeEventListener('offline', b); }; }, []);
+  return on ? null : <div class="sin-red" role="status">Sin conexión · lo que hagas se guarda y se sincroniza al volver</div>;
+}
 
 class Barrera extends Component<{ children: preact.ComponentChildren }, { fallo: boolean }> {
   state = { fallo: false };
@@ -89,6 +96,7 @@ export function App() {
         </Barrera>
       </main>
       {datos && <Buscador datos={datos} />}
+      <SinRed />
       <BarraInferior actual={seccion(ruta)} errores={nErrores} />
     </>
   );

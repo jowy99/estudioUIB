@@ -37,6 +37,10 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     if (q.get('solo') === 'errores') acts = acts.filter(a => errores.includes(a.id));
     const concepto = q.get('concepto');
     if (concepto) acts = acts.filter(a => a.conceptos.includes(concepto));
+    const ids = q.get('ids')?.split(',').filter(Boolean);
+    if (ids) acts = acts.filter(a => ids.includes(a.id));
+    const apartado = q.get('apartado');
+    if (apartado) acts = acts.filter(a => a.apartado === apartado);
     const n = reloj ? 200 : Number(q.get('n') ?? 10) || 10;
     return partida(acts, reloj ? 'vf' : tipo === 'vf' ? 'vf' : 'test', n, q.get('errores') ? errores : []);
   });
@@ -115,7 +119,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
               <a class="linkish" href={`/teoria/${f.actividad.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></details>)}
           </div></div>}
           <div class="res-actions">
-            <button class="btn primary" onClick={otraVez}>Jugar otra vez</button>
+            {falladas.length > 0 && <a class="btn primary" href={`/jugar?tipo=${reloj || tipo === 'vf' ? 'vf' : 'test'}&ids=${falladas.map(f => f.actividad.id).join(',')}`} onClick={alPulsarEnlace}>Repasar {falladas.length === 1 ? 'el fallo' : `los ${falladas.length} fallos`}</a>}
+            <button class={falladas.length ? 'btn soft' : 'btn primary'} onClick={otraVez}>Jugar otra vez</button>
             <a class="btn soft" href={volver} onClick={alPulsarEnlace}>Volver a {nombre}</a>
           </div>
         </section>

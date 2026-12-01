@@ -141,6 +141,10 @@
     padding: 16px 12px;
   }
 
+  .bx-parecidos{display:flex;flex-wrap:wrap;gap:var(--s2);padding:0 var(--s4) var(--s4)}
+  .bx-chip{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px}
+  .bx-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
   .bx-pie {
     padding: 8px 16px;
     border-top: 1px solid var(--line);

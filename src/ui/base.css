@@ -90,3 +90,4 @@ main{max-width:1120px;margin:0 auto;padding:var(--s4) var(--s4) calc(96px + env(
 .segmentos button{min-width:44px;min-height:40px;padding:0 var(--s4);border-radius:999px;font-weight:700;color:var(--muted)}
 .segmentos button[aria-pressed="true"],.segmentos button[aria-selected="true"]{background:var(--surface);box-shadow:var(--shadow);color:var(--fg)}
 .sin-transicion,.sin-transicion *{transition:none!important}
+.sin-red{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:70;max-width:calc(100vw - 24px);padding:8px 14px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:13px;font-weight:600;box-shadow:0 8px 20px rgb(0 0 0/.18);text-align:center}
