@@ -48,7 +48,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
     if (!sel || sel.lado === lado) { setSel({ lado, id }); return; }
     const termino = lado === 't' ? id : sel.id, definicion = lado === 'd' ? id : sel.id;
     const ok = termino === definicion;
-    void registrar('respuesta', { actividad: `relaciona:${termino}`, conceptos: [termino], acierto: ok });
+    void registrar('respuesta', { actividad: `relaciona:${termino}`, conceptos: [termino], acierto: ok, ...(ok ? {} : { confundido: definicion }) });
     setSel(null);
     if (!ok) {
       setFallados(f => new Set(f).add(termino));

@@ -6,6 +6,7 @@ import type { Paquete, Actividad } from '../contenido/esquema.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
+import { confusiones } from '../estudio/confusiones.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 
@@ -65,6 +66,11 @@ export function Errores({ datos }: { datos: Datos }): preact.JSX.Element {
     <div class="p-secciones">
       <h1 class="sec-h1">Errores</h1>
       <p class="sec-sub">Preguntas que fallaste y aún no has acertado</p>
+      {confusiones(datos.eventos).length ? <section class="card cf" aria-labelledby="cf-t"><h2 id="cf-t">Sueles confundir</h2>
+        {confusiones(datos.eventos).slice(0, 3).map(({ a, b, veces }) => { const concepto = (id: string) => datos.paquetes.flatMap(p => p.conceptos).find(c => c.id === id); const A = concepto(a), B = concepto(b); return A && B && (
+          <div class="cf-par"><div class="cf-col"><b>{A.termino}</b><p>{A.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '')}</p></div><span class="cf-vs" aria-hidden="true">≠</span><div class="cf-col"><b>{B.termino}</b><p>{B.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '')}</p></div>
+            <a class="btn soft cf-btn" href={`/jugar?tipo=test&conceptos=${a},${b}`} onClick={alPulsarEnlace}>Practicar este par · {veces} veces</a></div>); })}
+      </section> : null}
       {items.length === 0
         ? <div class="card sec-vacio"><b>Sin errores pendientes</b><p>Cuando falles una pregunta aparecerá aquí para repasarla.</p></div>
         : <div class="sec-lista">

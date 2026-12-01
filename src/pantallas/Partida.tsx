@@ -22,6 +22,11 @@ const explicacion = (a: Actividad) => a.tipo === 'vf' || a.tipo === 'test' ? a.e
 
 /** `minutos`: repaso espaciado (mezcla test y V/F: primero lo que toca hoy y luego preguntas nuevas). */
 export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }): preact.JSX.Element {
+  /** «¿Por qué?»: al apartado donde se explica el concepto, con su término resaltado. */
+  const porQue = (a: { apartado: string; conceptos: string[] }) => {
+    const c = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === a.conceptos[0]);
+    return `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}` : ''}`;
+  };
   const q = new URLSearchParams(location.search);
   const tipo = minutos ? 'repaso' : q.get('tipo') ?? 'test';
   const reloj = tipo === 'contrarreloj';
@@ -37,6 +42,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     if (q.get('solo') === 'errores') acts = acts.filter(a => errores.includes(a.id));
     const concepto = q.get('concepto');
     if (concepto) acts = acts.filter(a => a.conceptos.includes(concepto));
+    const lista = q.get('conceptos')?.split(',');
+    if (lista) acts = acts.filter(a => a.conceptos.some(c => lista.includes(c)));
     const ids = q.get('ids')?.split(',').filter(Boolean);
     if (ids) acts = acts.filter(a => ids.includes(a.id));
     const apartado = q.get('apartado');
@@ -51,6 +58,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   const [acabada, setAcabada] = useState(false);
   const [quedan, setQuedan] = useState(SEGUNDOS);
   const [copiada, setCopiada] = useState(false);
+  const [defs, setDefs] = useState(() => { try { return localStorage.getItem('brot-ver-definiciones') === '1'; } catch { return false; } });
+  const toggleDefs = () => setDefs(d => { const n = !d; try { localStorage.setItem('brot-ver-definiciones', n ? '1' : '0'); } catch {} return n; });
   const inicio = useRef(Date.now());
   const actual = preguntas[i];
 
@@ -72,7 +81,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     const ok = corregir(actual.actividad, r);
     setElegida(r);
     setResultados(rs => [...rs, ok]);
-    void registrar('respuesta', { actividad: actual.actividad.id, conceptos: actual.actividad.conceptos, acierto: ok });
+    const conf = !ok && actual.actividad.tipo === 'test' ? datos.paquetes.flatMap(p => p.conceptos).find(c => c.termino.toLowerCase() === String(r).toLowerCase())?.id : undefined;
+    void registrar('respuesta', { actividad: actual.actividad.id, conceptos: actual.actividad.conceptos, acierto: ok, ...(conf ? { confundido: conf } : {}) });
     if (reloj) setTimeout(siguiente, ok ? 350 : 700);   // en contrarreloj no hay hoja de corrección
   };
   function siguiente() {
@@ -116,7 +126,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
           </div>
           {falladas.length > 0 && <div class="res-sec"><h2>Preguntas falladas</h2><div class="missed">
             {falladas.map(f => <details class="card"><summary><Md md={enunciado(f.actividad)} /></summary><p><Md md={explicacion(f.actividad)} /></p>
-              <a class="linkish" href={`/teoria/${f.actividad.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></details>)}
+              <a class="linkish" href={porQue(f.actividad)} onClick={alPulsarEnlace}><Icono id="i-study" />¿Por qué? Ver en la teoría</a></details>)}
           </div></div>}
           <div class="res-actions">
             {falladas.length > 0 && <a class="btn primary" href={`/jugar?tipo=${reloj || tipo === 'vf' ? 'vf' : 'test'}&ids=${falladas.map(f => f.actividad.id).join(',')}`} onClick={alPulsarEnlace}>Repasar {falladas.length === 1 ? 'el fallo' : `los ${falladas.length} fallos`}</a>}
@@ -135,6 +145,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     <div class="p-juego" style={estilo}>
       <div class="ghead">
         <button class="iconbtn" aria-label="Salir del juego" onClick={salir}>✕</button>
+        <label class="g-def"><input type="checkbox" role="switch" checked={defs} onChange={toggleDefs} />Definiciones</label>
         {reloj ? <span class="count" aria-live="polite"><b>{quedan}s</b> · {aciertos} aciertos</span>
           : <div class="segs" aria-hidden="true">{preguntas.map((_, k) => <i class={k < resultados.length ? (resultados[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>}
         {!reloj && <span class="count" aria-live="polite">{i + 1}/{preguntas.length}</span>}
@@ -150,6 +161,9 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
           </div>
           {!reloj && <p class="kbd">Atajos: <kbd>1</kbd>–<kbd>{a.tipo === 'vf' ? 2 : actual!.opciones!.length}</kbd> responder · <kbd>Intro</kbd> siguiente</p>}
         </div>
+        {defs && (
+          <div class="g-defs">{a.conceptos.map(id => { const c = datos.paquetes.flatMap(p => p.conceptos).find(x => x.id === id); if (!c) return null; const def = c.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p><b>{c.termino}</b> {def}</p>; })}</div>
+        )}
       </section>
       {!reloj && (
         <div class={`fb${elegida !== null ? ' show' : ''}${ok === true ? ' ok' : ok === false ? ' bad' : ''}`} role="region" aria-label="Corrección">
@@ -158,7 +172,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
             <p><Md md={explicacion(a)} /></p>
             <div class="fb-actions">
               <span class="fb-links">
-                <a class="linkish" href={`/teoria/${a.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a>
+                <a class="linkish" href={porQue(a)} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a>
                 <button class="linkish" onClick={() => {
                   const l = localizar(datos.paquetes, a.apartado);
                   void copiar(preguntaActividad(a, l?.p.asignatura.nombre ?? '', l ? `${l.a.numero} ${l.a.titulo}` : '', l?.p.asignatura.idioma ?? 'es', elegida === null ? undefined : typeof elegida === 'boolean' ? (elegida ? 'Verdadero' : 'Falso') : String(elegida))).then(ok => { setCopiada(ok); setTimeout(() => setCopiada(false), 2500); });

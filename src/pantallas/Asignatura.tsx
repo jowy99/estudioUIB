@@ -187,8 +187,8 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
         </aside>
       </div>
 
-      <section aria-labelledby="h-dm">
-        <h2>Lo que dominas</h2>
+      <section class="card dm" aria-labelledby="h-dm">
+        <h2 id="h-dm">Lo que dominas</h2>
         <div class="dm-leyenda">
           <span><i style={{ background: 'var(--ok)' }} aria-hidden="true"></i>Dominas</span>
           <span><i style={{ background: '#e0a100' }} aria-hidden="true"></i>A medias</span>
@@ -218,7 +218,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           return (
             <div class="dm-tema" key={t.id}>
               <strong>{t.titulo}</strong>
-              {[...agrupadas.entries()].map(([sid, f], i) => {
+              {[...agrupadas.entries()].sort(([x], [y]) => t.subtemas.findIndex(s => s.id === x) - t.subtemas.findIndex(s => s.id === y)).map(([sid, f], i) => {
                 const s = t.subtemas.find(sub => sub.id === sid);
                 const nDomina = f.filter(fc => fc.d.estado === 'domina').length;
                 return (
@@ -235,7 +235,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
                 );
               })}
               {flojos.length > 0 && (
-                <a class="btn primary" href={`/jugar?tipo=relaciona&temas=${t.id}`}>Practicar los flojos ({flojos.length})</a>
+                <a class="btn primary dm-flojos" href={`/jugar?tipo=relaciona&temas=${t.id}`} onClick={alPulsarEnlace}>Practicar los flojos ({flojos.length})</a>
               )}
             </div>
           );

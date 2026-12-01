@@ -131,6 +131,7 @@
   @media (prefers-reduced-motion:reduce){.deco{transition:none}}
 
   /* Mapa de lo que dominas */
+  .dm{margin-top:var(--s6);padding:var(--s5)}.dm>h2{font:700 22px var(--display);margin:0 0 var(--s2)}.dm-leyenda{margin-bottom:var(--s4)}.dm-tema>h3,.dm-tema>b{display:block;margin:var(--s4) 0 var(--s2)}
   .dm-leyenda{display:flex;flex-wrap:wrap;gap:var(--s3);font-size:13px;color:var(--muted)}
   .dm-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
   .dm-tema{display:grid;gap:var(--s2);margin-top:var(--s4)}
@@ -138,4 +139,5 @@
   .dm-ficha{--e:var(--line);display:flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:12px;border-left:4px solid var(--e);background:color-mix(in srgb,var(--e) 18%,var(--surface));color:var(--fg);font-size:14px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
   .dm-ficha.domina{--e:var(--ok)}.dm-ficha.medias{--e:#e0a100}.dm-ficha.flojo{--e:var(--aviso)}.dm-ficha.nuevo{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
   .dm-sub{border-top:1px solid var(--line);padding:var(--s2) 0}.dm-sub summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}.dm-sub summary small{color:var(--muted);font-size:13px}.dm-sub .dm-rejilla{margin-top:var(--s2)}
+  .dm-flojos{justify-self:start;align-self:start;width:auto;margin-top:var(--s3)}
 }

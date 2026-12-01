@@ -114,6 +114,8 @@ const palabras = (bs: Bloque[]) => JSON.stringify(bs).split(/\s+/).length;
 const ORIGEN = { original: 'De tus apuntes', ampliacion: 'Ampliación', editado: 'Editado' } as const;
 
 export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) {
+  const q = new URLSearchParams(location.search);
+  const resaltar = q.get('resaltar') ?? '';
   const sitio = localizar(datos.paquetes, apartado);
   const [sencillo, setSencillo] = useState(false);
   const [foco, setFoco] = useState(false);
@@ -177,6 +179,34 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     addEventListener('scroll', handler, { passive: true });
     return () => removeEventListener('scroll', handler);
   }, [apartado, retomar]);
+
+  // Resaltar término desde URL
+  useEffect(() => {
+    if (!resaltar || !prosa.current) return;
+    const t = setTimeout(() => {
+      const node = prosa.current;
+      if (!node) return;
+      const needle = resaltar.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      let el: Text | null = null;
+      while (el = walker.nextNode() as Text) {
+        if (el.textContent?.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(needle)) {
+          const idx = el.textContent.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().indexOf(needle);
+          if (idx >= 0) {
+            const range = document.createRange();
+            range.setStart(el, idx);
+            range.setEnd(el, idx + resaltar.length);
+            const mark = document.createElement('mark');
+            mark.className = 'resaltado';
+            range.surroundContents(mark);
+            mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+          break;
+        }
+      }
+    }, 50);
+    return () => clearTimeout(t);
+  }, [apartado, resaltar]);
 
   useEffect(() => {
     scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });

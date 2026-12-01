@@ -1,17 +1,31 @@
 // Pantalla de ajustes: copia de seguridad y simulacros sugeridos.
 import './ajustes.css';
-import { useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
 import { exportar, importar } from '../datos/copia.ts';
 import { CONFIG_SIMULACROS, type ConfigSimulacros } from '../estudio/simulacros.ts';
+import { CLAVE_SYNC, estadoSync, sincronizar } from '../datos/sincronizar.ts';
 
 export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
   const fileRef = useRef<HTMLInputElement>(null);
   const [ok, setOk] = useState<string | null>(null);
   const [err, setErr] = useState<Error | null>(null);
+  const [clave, setClave] = useState('');
+  const [estado, setEstado] = useState(estadoSync);
   const cfg = datos.simulacros;
+
+  useEffect(() => {
+    const handler = () => setEstado(estadoSync());
+    addEventListener('brot-sync', handler);
+    return () => removeEventListener('brot-sync', handler);
+  }, []);
+
+  const guardarClave = () => { localStorage.setItem(CLAVE_SYNC, clave.trim()); void sincronizar(); };
+  const olvidarClave = () => { localStorage.removeItem(CLAVE_SYNC); void sincronizar(); };
+  const etiqueta = () => { const e = estadoSync(); switch (e.estado) { case 'al-dia': return 'Sincronizado'; case 'sin-clave': return 'Falta la clave o no es correcta'; case 'sin-conexion': return 'Sin conexión'; case 'sincronizando': return 'Sincronizando…'; case 'error': return 'No se pudo sincronizar'; default: return ''; } };
+  const hayClave = typeof localStorage !== 'undefined' && localStorage.getItem(CLAVE_SYNC);
 
   async function descargar() {
     setOk(null); setErr(null);
@@ -78,6 +92,17 @@ export function Ajustes({ datos }: { datos: Datos }): preact.JSX.Element {
     <div class="p-ajustes">
       <h1 class="aj-h1">Ajustes</h1>
       <p class="aj-sub">Tus datos y cómo te ayuda Brot.</p>
+
+      <section class="card aj-card">
+        <h2>Sincronización</h2>
+        <p>Para que tus dispositivos compartan progreso, escribe la clave de tu servidor. Se guarda solo en este dispositivo.</p>
+        <div class="aj-fila">
+          <input type="password" autocomplete="off" placeholder="Clave del servidor" value={clave} onInput={e => setClave((e.target as HTMLInputElement).value)} />
+          <button class="btn primary" onClick={guardarClave}>Guardar clave</button>
+        </div>
+        {estado.estado !== 'nunca' && <p class={`aj-ok${estado.estado === 'error' || estado.estado === 'sin-clave' ? '' : ''}`} style={{ color: estado.estado === 'al-dia' ? 'var(--ok)' : estado.estado === 'sin-clave' ? 'var(--aviso)' : 'inherit' }}>{etiqueta()}</p>}
+        {hayClave && <button class="btn soft" onClick={olvidarClave}>Olvidar clave</button>}
+      </section>
 
       <section class="card aj-card">
         <h2>Copia de seguridad</h2>
