@@ -51,7 +51,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
   const s = semana(datos.eventos, new Date());
   const rep = paraRepasar(datos.paquetes, datos.eventos);
   const ult = partidas(datos.eventos).slice(0, 4);
-  const NOMBRE: Record<string, string> = { test: 'Test', vf: 'Verdadero o falso', contrarreloj: 'Contrarreloj', relaciona: 'Relaciona', huecos: 'Completa los huecos' };
+  const NOMBRE: Record<string, string> = { repaso: 'Repaso', test: 'Test', vf: 'Verdadero o falso', contrarreloj: 'Contrarreloj', relaciona: 'Relaciona', huecos: 'Completa los huecos' };
   const { frase: fraseCrono, ...resto } = JUEGOS.find(j => j.id === 'contrarreloj') ?? {};
   const rec = resto ? record(datos.eventos, 'contrarreloj') : null;
 

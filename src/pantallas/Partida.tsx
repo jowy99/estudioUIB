@@ -6,14 +6,15 @@ import { trocear } from '../contenido/markdown.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades, corregir, partida, type Pregunta } from '../estudio/juego.ts';
+import { actividades, barajar, corregir, partida, type Pregunta } from '../estudio/juego.ts';
+import { sesionRepaso } from '../estudio/repaso.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 
 const SEGUNDOS = 60;
-const COLOR: Record<string, [string, string]> = { test: ['#5b63c7', '#a9b3ff'], vf: ['#c2571b', '#ffb48f'], contrarreloj: ['#8e3d8a', '#e3a6df'] };
+const COLOR: Record<string, [string, string]> = { repaso: ['#6d5dd3', '#c4bbff'], test: ['#5b63c7', '#a9b3ff'], vf: ['#c2571b', '#ffb48f'], contrarreloj: ['#8e3d8a', '#e3a6df'] };
 
 /** Texto con el Markdown permitido, sin enlaces de glosario (en juego no se abre la definición). */
 function Md({ md }: { md: string }) {
@@ -22,14 +23,17 @@ function Md({ md }: { md: string }) {
 const enunciado = (a: Actividad) => a.tipo === 'vf' ? a.afirmacion : a.tipo === 'test' ? a.pregunta : '';
 const explicacion = (a: Actividad) => a.tipo === 'vf' || a.tipo === 'test' ? a.explicacion : '';
 
-export function Partida({ datos }: { datos: Datos }): preact.JSX.Element {
+/** `minutos`: repaso espaciado (mezcla test y V/F: primero lo que toca hoy y luego preguntas nuevas). */
+export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }): preact.JSX.Element {
   const q = new URLSearchParams(location.search);
-  const tipo = q.get('tipo') ?? 'test';
+  const tipo = minutos ? 'repaso' : q.get('tipo') ?? 'test';
   const reloj = tipo === 'contrarreloj';
   const [c, cd] = COLOR[tipo] ?? COLOR.test!;
 
   // La partida se prepara una sola vez (aunque los datos se recarguen al registrar respuestas)
   const [preguntas] = useState<Pregunta[]>(() => {
+    if (minutos) return sesionRepaso(actividades(datos.paquetes), datos.eventos, minutos)
+      .map(a => a.tipo === 'test' ? { actividad: a, opciones: barajar([a.correcta, ...a.distractores]) } : { actividad: a });
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const errores = erroresPendientes(datos.eventos);
     let acts = actividades(datos.paquetes, temas ? { temas } : {});
@@ -85,12 +89,14 @@ export function Partida({ datos }: { datos: Datos }): preact.JSX.Element {
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   });
 
-  const salir = () => navegar(`/juegos/${tipo}`);
+  const volver = minutos ? '/' : `/juegos/${tipo}`;
+  const nombre = minutos ? 'Inicio' : reloj ? 'Contrarreloj' : tipo === 'vf' ? 'Verdadero o falso' : 'Test';
+  const salir = () => navegar(volver);
   const aciertos = resultados.filter(Boolean).length;
   const estilo = { '--c': c, '--cd': cd } as Record<string, string>;
 
   if (!preguntas.length) return (
-    <Estado tipo="vacio" titulo="No hay preguntas para esta partida" texto="Prueba con otros temas o juega con todo el contenido." acciones={[{ texto: 'Volver', href: `/juegos/${tipo}`, principal: true }]} />
+    <Estado tipo="vacio" titulo="No hay preguntas para esta partida" texto="Prueba con otros temas o juega con todo el contenido." acciones={[{ texto: 'Volver', href: volver, principal: true }]} />
   );
 
   if (acabada) {
@@ -112,7 +118,7 @@ export function Partida({ datos }: { datos: Datos }): preact.JSX.Element {
           </div></div>}
           <div class="res-actions">
             <button class="btn primary" onClick={() => { location.reload(); }}>Jugar otra vez</button>
-            <a class="btn soft" href={`/juegos/${tipo}`} onClick={alPulsarEnlace}>Volver a {reloj ? 'Contrarreloj' : tipo === 'vf' ? 'Verdadero o falso' : 'Test'}</a>
+            <a class="btn soft" href={volver} onClick={alPulsarEnlace}>Volver a {nombre}</a>
           </div>
         </section>
       </div>
@@ -132,7 +138,7 @@ export function Partida({ datos }: { datos: Datos }): preact.JSX.Element {
       </div>
       <section class="screen on" aria-live="polite">
         <div class="card qcard">
-          <div class="qmeta"><span>{a.tipo === 'vf' ? '¿Verdadero o falso?' : 'Elige la respuesta correcta'}</span><span>{reloj ? 'Contrarreloj' : 'Sin límite de tiempo'}</span></div>
+          <div class="qmeta"><span>{a.tipo === 'vf' ? '¿Verdadero o falso?' : 'Elige la respuesta correcta'}</span><span>{reloj ? 'Contrarreloj' : minutos ? `Repaso de ${minutos} min` : 'Sin límite de tiempo'}</span></div>
           <h1 class="qtext"><Md md={enunciado(a)} /></h1>
           <div class="opts">
             {a.tipo === 'vf'
