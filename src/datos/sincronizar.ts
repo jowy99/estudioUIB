@@ -4,13 +4,15 @@
 import type { Evento } from './eventos.ts';
 import { bd, type BaseDatos } from './db.ts';
 
-export type EstadoSync = { estado: 'nunca' | 'sincronizando' | 'al-dia' | 'sin-conexion' | 'error'; ultima?: string };
+export type EstadoSync = { estado: 'nunca' | 'sincronizando' | 'al-dia' | 'sin-conexion' | 'sin-clave' | 'error'; ultima?: string };
 let actual: EstadoSync = { estado: 'nunca' };
 export const estadoSync = () => actual;
 function fijar(e: EstadoSync) { actual = e; if (typeof dispatchEvent === 'function') dispatchEvent(new Event('brot-sync')); }
 
 type Pedir = (url: string, init?: RequestInit) => Promise<Response>;
 const LOTE = 500;
+/** localStorage: clave del servidor de sincronización (BROT_CLAVE). */
+export const CLAVE_SYNC = 'brot-clave-sync';
 
 /** Sube lo pendiente. Devuelve cuántos eventos se han subido. */
 export async function subir(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/api'): Promise<number> {
@@ -64,13 +66,22 @@ let enCurso: Promise<void> | null = null;
 export function sincronizar(alCambiar: () => void = () => {}): Promise<void> {
   return enCurso ??= (async () => {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) { fijar({ ...actual, estado: 'sin-conexion' }); return; }
+    // Clave del servidor: se guarda solo en este dispositivo (no viaja en la sincronización)
+    const clave = typeof localStorage !== 'undefined' ? localStorage.getItem(CLAVE_SYNC) : null;
+    if (!clave) { fijar({ ...actual, estado: 'sin-clave' }); return; }
+    let rechazada = false;
+    const pedir: Pedir = async (url, init = {}) => {
+      const r = await fetch(url, { ...init, headers: { ...(init.headers as Record<string, string> | undefined), 'x-brot-clave': clave } });
+      if (r.status === 401) rechazada = true;
+      return r;
+    };
     fijar({ ...actual, estado: 'sincronizando' });
     try {
-      await subir();
-      if (await bajar()) alCambiar();
+      await subir(bd, pedir);
+      if (await bajar(bd, pedir)) alCambiar();
       fijar({ estado: 'al-dia', ultima: new Date().toISOString() });
     } catch (e) {
-      fijar({ ...actual, estado: e instanceof TypeError ? 'sin-conexion' : 'error' });   // TypeError: fetch sin red o sin servidor
+      fijar({ ...actual, estado: rechazada ? 'sin-clave' : e instanceof TypeError ? 'sin-conexion' : 'error' });   // TypeError: fetch sin red o sin servidor
     }
   })().finally(() => { enCurso = null; });
 }

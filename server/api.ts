@@ -2,6 +2,7 @@
 // Solo Node (node:http + node:sqlite), sin dependencias. Los eventos son de solo añadir: nunca se borran.
 // Variables: PORT (8787), BROT_DB (./brot.sqlite), BROT_COPIAS (carpeta de copias diarias, opcional),
 // TURNSTILE_SECRET (si existe, las escrituras exigen la cabecera cf-turnstile-response válida).
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readdirSync, rmSync } from 'node:fs';
@@ -46,7 +47,16 @@ async function cuerpo(req: IncomingMessage): Promise<unknown> {
   return JSON.parse(Buffer.concat(trozos).toString('utf8') || 'null');
 }
 
-export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; ahora?: () => number } = {}) {
+/** Compara la clave en tiempo constante (sin filtrar su longitud por el tiempo de respuesta). */
+function claveValida(dada: unknown, esperada: string | undefined): boolean {
+  if (!esperada) return true;
+  if (typeof dada !== 'string') return false;
+  const a = createHash('sha256').update(dada).digest(), b = createHash('sha256').update(esperada).digest();
+  return timingSafeEqual(a, b);
+}
+
+/** `clave`: si se da, toda petición (lectura y escritura) debe traer la cabecera `x-brot-clave` con ella. */
+export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; clave?: string; ahora?: () => number } = {}) {
   const ahora = opciones.ahora ?? Date.now;
   const escrituras = new Map<string, number[]>();
   const insertar = db.prepare('INSERT OR IGNORE INTO eventos (id, tipo, fecha, dispositivo, datos, recibido) VALUES (?, ?, ?, ?, ?, ?)');
@@ -75,6 +85,10 @@ export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; 
     const url = new URL(req.url ?? '/', 'http://x');
     const ip = String(req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '');
     try {
+      if (!claveValida(req.headers['x-brot-clave'], opciones.clave)) {
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });   // frena a quien prueba claves
+        return json(res, 401, { error: 'clave incorrecta' });
+      }
       if (req.method === 'GET' && url.pathname === '/api/eventos') {
         const desde = Math.max(0, Number(url.searchParams.get('desde')) || 0);
         const filas = leer.all(desde, 1000) as { seq: number; id: string; tipo: string; fecha: string; dispositivo: string; datos: string }[];
@@ -113,7 +127,9 @@ export function crearServidor(db: DatabaseSync, opciones: { turnstile?: string; 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const db = abrir(process.env.BROT_DB ?? 'brot.sqlite');
   const puerto = Number(process.env.PORT ?? 8787);
-  crearServidor(db, { turnstile: process.env.TURNSTILE_SECRET }).listen(puerto, '127.0.0.1', () => console.log(`Brot API en http://127.0.0.1:${puerto}`));
+  const clave = process.env.BROT_CLAVE;
+  if (!clave || clave.length < 16) { console.error('Falta BROT_CLAVE (mínimo 16 caracteres): sin ella cualquiera podría leer tus datos.'); process.exit(1); }
+  crearServidor(db, { turnstile: process.env.TURNSTILE_SECRET, clave }).listen(puerto, '127.0.0.1', () => console.log(`Brot API en http://127.0.0.1:${puerto}`));
   const carpeta = process.env.BROT_COPIAS;
   if (carpeta) { const hacer = () => { try { console.log('copia', copiar(db, carpeta)); } catch (e) { console.error('copia fallida', e); } }; hacer(); setInterval(hacer, 6 * 3600_000); }
 }

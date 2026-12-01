@@ -90,6 +90,17 @@ describe('API', () => {
     await new Promise<void>(r => otro.close(() => r()));
   });
 
+  it('con clave, sin la cabecera correcta no deja leer ni escribir', async () => {
+    const otro = crearServidor(abrir(':memory:'), { clave: 'una-clave-larga-de-prueba' });
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api/eventos`;
+    expect((await fetch(url)).status).toBe(401);
+    expect((await fetch(url, { headers: { 'x-brot-clave': 'otra' } })).status).toBe(401);
+    expect((await fetch(url, { method: 'POST', body: JSON.stringify({ eventos: [] }) })).status).toBe(401);
+    expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-larga-de-prueba' } })).status).toBe(200);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
   it('la copia diaria se crea una vez por día y rota a 30', () => {
     const carpeta = mkdtempSync(join(tmpdir(), 'brot-copias-'));
     for (let d = 1; d <= 32; d++) copiar(db, carpeta, new Date(Date.UTC(2026, 10, d)));
