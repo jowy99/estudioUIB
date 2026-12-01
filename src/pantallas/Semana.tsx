@@ -9,6 +9,7 @@ import { minutosSemana } from '../estudio/tiempo.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Simulacros } from './Simulacros.tsx';
+import { Enlazar } from './Enlazar.tsx';
 
 export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
   const ahora = new Date();
@@ -86,6 +87,7 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
         </div>
       </section>
       <Simulacros datos={datos} />
+      <Enlazar />
     </div>
   );
 }
