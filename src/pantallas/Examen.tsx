@@ -1,0 +1,153 @@
+// Examen de práctica (por temas) y simulacro con tiempo. Reutiliza los estilos de juego.css; lo propio, en examen.css.
+// Se responde sin corrección, se puede ir adelante y atrás, y al entregar se ve la nota y la revisión.
+import './juego.css';
+import './examen.css';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Actividad } from '../contenido/esquema.ts';
+import { trocear } from '../contenido/markdown.ts';
+import type { Datos } from '../datos/useDatos.ts';
+import { recargarDatos } from '../datos/useDatos.ts';
+import { registrar } from '../datos/db.ts';
+import { actividades } from '../estudio/juego.ts';
+import { calificar, duracion, prepararExamen, type PreguntaExamen, type RespuestaExamen } from '../estudio/simulacro.ts';
+import { alPulsarEnlace, navegar } from '../router.ts';
+import { Icono } from '../ui/Iconos.tsx';
+import { Estado } from '../ui/Estado.tsx';
+
+function Md({ md }: { md: string }) {
+  return <>{trocear(md).map(t => { let el: preact.ComponentChild = t.texto; if (t.cursiva) el = <em>{el}</em>; if (t.negrita) el = <strong>{el}</strong>; return el; })}</>;
+}
+const enunciado = (a: Actividad) => a.tipo === 'vf' ? a.afirmacion : a.tipo === 'test' || a.tipo === 'abierta' ? a.pregunta : a.tipo === 'caso' ? `${a.situacion}\n\n${a.pregunta}` : a.enunciado;
+const textoRespuesta = (a: Actividad, r: RespuestaExamen) => r === undefined ? 'En blanco' : a.tipo === 'vf' ? (r ? 'Verdadero' : 'Falso') : String(r);
+const correcta = (a: Actividad) => a.tipo === 'vf' ? (a.verdadera ? 'Verdadero' : 'Falso') : a.tipo === 'test' ? a.correcta : '';
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
+  const q = new URLSearchParams(location.search);
+  const simulacro = q.get('modo') === 'simulacro';
+  const temas = q.get('temas')?.split(',').filter(Boolean);
+  const [preguntas] = useState<PreguntaExamen[]>(() => prepararExamen(actividades(datos.paquetes, temas ? { temas } : {}), Number(q.get('n')) || 20, simulacro));
+  const [i, setI] = useState(0);
+  const [rs, setRs] = useState<RespuestaExamen[]>(() => preguntas.map(() => undefined));
+  const [confirmar, setConfirmar] = useState(false);
+  const [entregado, setEntregado] = useState(false);
+  const [quedan, setQuedan] = useState(() => duracion(preguntas) * 60);
+  const rsRef = useRef(rs); rsRef.current = rs;
+
+  const total = preguntas.length;
+  const blancas = rs.filter((r, k) => r === undefined && (preguntas[k]!.actividad.tipo === 'test' || preguntas[k]!.actividad.tipo === 'vf')).length;
+
+  function entregar() {
+    if (entregado) return;
+    setConfirmar(false); setEntregado(true); scrollTo(0, 0);
+    const c = calificar(preguntas, rsRef.current);
+    // Las cerradas respondidas cuentan para errores y repaso, como en los juegos
+    preguntas.forEach((p, k) => { const d = c.detalle[k]; if (d === 'bien' || d === 'mal') void registrar('respuesta', { actividad: p.actividad.id, conceptos: p.actividad.conceptos, acierto: d === 'bien' }); });
+    void registrar('sesion', { juego: simulacro ? 'simulacro' : 'examen', aciertos: c.aciertos, total, nota: c.nota, ...(temas ? { temas } : {}) }).then(recargarDatos);
+  }
+
+  // Simulacro: cuenta atrás; al llegar a 0 se entrega solo
+  useEffect(() => {
+    if (!simulacro || entregado) return;
+    const t = setInterval(() => setQuedan(s => { if (s <= 1) { clearInterval(t); entregar(); return 0; } return s - 1; }), 1000);
+    return () => clearInterval(t);
+  }, [simulacro, entregado]);
+
+  const responder = (r: RespuestaExamen) => setRs(xs => xs.map((x, k) => k === i ? (x === r ? undefined : r) : x));   // tocar otra vez deja en blanco
+  const ir = (k: number) => { setI(Math.max(0, Math.min(total - 1, k))); setConfirmar(false); };
+
+  // Teclado: 1-4 (o V/F) para responder, ← → para moverse
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (entregado || (e.target as HTMLElement).tagName === 'TEXTAREA') return;
+      const p = preguntas[i]; if (!p) return;
+      if (e.key === 'ArrowLeft') { ir(i - 1); return; }
+      if (e.key === 'ArrowRight') { ir(i + 1); return; }
+      if (p.actividad.tipo === 'vf') { if (/^[v1]$/i.test(e.key)) responder(true); if (/^[f2]$/i.test(e.key)) responder(false); return; }
+      const n = Number(e.key); if (p.opciones && n >= 1 && n <= p.opciones.length) responder(p.opciones[n - 1]!);
+    };
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k);
+  });
+
+  const volver = '/examenes';
+  if (!total) return <Estado tipo="vacio" titulo="No hay preguntas para este examen" texto="Prueba con otros temas o con todo el contenido." acciones={[{ texto: 'Volver', href: volver, principal: true }]} />;
+
+  if (entregado) {
+    const c = calificar(preguntas, rs);
+    const revisar = preguntas.map((p, k) => ({ p, k })).filter(({ k }) => c.detalle[k] === 'mal' || c.detalle[k] === 'blanca');
+    const abiertas = preguntas.map((p, k) => ({ p, k })).filter(({ k }) => c.detalle[k] === 'abierta');
+    const marcar = (k: number, j: number) => setRs(xs => xs.map((x, n) => { if (n !== k) return x; const s = new Set(Array.isArray(x) ? x : []); if (s.has(j)) s.delete(j); else s.add(j); return [...s]; }));
+    return (
+      <div class="p-juego p-examen" style={{ '--c': '#6d5dd3', '--cd': '#c4bbff' }}>
+        <section class="screen on" aria-labelledby="r-h">
+          <div class="card res-top">
+            <div class="bigring" style={{ '--v': Math.round(c.nota * 10) }}><b>{c.nota.toLocaleString('es-ES', { maximumFractionDigits: 2 })}<small>sobre 10</small></b></div>
+            <h1 id="r-h">{c.aprobado ? 'Aprobado' : 'Aún no llega al 5'}</h1>
+            <p>{c.aprobado ? 'Repasa las que fallaste para afianzarlo.' : 'Mira las que fallaste: ahí está lo que más te conviene repasar.'}</p>
+            <div class="stats"><div><b>{c.aciertos}</b><span>Bien</span></div><div><b>{c.fallos}</b><span>Mal</span></div><div><b>{c.blancas}</b><span>En blanco</span></div></div>
+            <p class="ex-regla">Cada fallo resta 1/(opciones − 1): un tercio en test de 4 opciones y uno entero en verdadero o falso. En blanco no resta.</p>
+          </div>
+          {abiertas.length > 0 && <div class="res-sec"><h2>Autoevalúa las preguntas abiertas</h2><p class="ex-ayuda">Compara con la respuesta modelo y marca lo que incluiste. La nota se actualiza al marcar.</p>
+            {abiertas.map(({ p, k }) => { const a = p.actividad; if (a.tipo !== 'abierta' && a.tipo !== 'caso') return null; const r = rs[k]; return (
+              <div class="card ex-abierta"><b><Md md={enunciado(a)} /></b><p class="ex-modelo"><Md md={a.respuestaModelo} /></p>
+                <ul class="ex-rub">{a.rubrica.map((item, j) => <li><label><input type="checkbox" checked={Array.isArray(r) && r.includes(j)} onChange={() => marcar(k, j)} />{item}</label></li>)}</ul></div>); })}
+          </div>}
+          {revisar.length > 0 && <div class="res-sec"><h2>Para revisar</h2><div class="missed">
+            {revisar.map(({ p, k }) => <details class="card"><summary><Md md={enunciado(p.actividad)} /></summary><div class="body">
+              <p class="yours">Tu respuesta: <Md md={textoRespuesta(p.actividad, rs[k])} /></p>
+              <p class="good">Correcta: <Md md={correcta(p.actividad)} /></p>
+              {(p.actividad.tipo === 'test' || p.actividad.tipo === 'vf') && <p><Md md={p.actividad.explicacion} /></p>}
+              <a class="linkish" href={`/teoria/${p.actividad.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></div></details>)}
+          </div></div>}
+          <div class="res-actions">
+            <button class="btn primary" onClick={() => location.reload()}>Otro examen con preguntas nuevas</button>
+            <a class="btn soft" href={volver} onClick={alPulsarEnlace}>Volver a Exámenes</a>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  const p = preguntas[i]!, a = p.actividad, r = rs[i];
+  const respondida = (k: number) => rs[k] !== undefined && !(Array.isArray(rs[k]) && !(rs[k] as number[]).length);
+  return (
+    <div class="p-juego p-examen" style={{ '--c': '#6d5dd3', '--cd': '#c4bbff' }}>
+      <div class="ghead">
+        <button class="iconbtn" aria-label="Salir del examen" onClick={() => navegar(volver)}>✕</button>
+        <div class="segs" aria-hidden="true">{preguntas.map((_, k) => <i class={k === i ? 'cur' : respondida(k) ? 'resp' : ''} />)}</div>
+        <span class="count" aria-live="polite">{simulacro ? <b>{mmss(quedan)}</b> : `${i + 1}/${total}`}</span>
+        <button class="btn soft ex-entregar" onClick={() => blancas ? setConfirmar(true) : entregar()}>Entregar</button>
+      </div>
+      <section class="screen on" key={i}>
+        <div class="card qcard">
+          <div class="qmeta"><span>Pregunta {i + 1} de {total}</span><span>{simulacro ? 'Simulacro con tiempo' : 'Examen por temas'}</span></div>
+          <h1 class="qtext"><Md md={enunciado(a)} /></h1>
+          {a.tipo === 'abierta' || a.tipo === 'caso'
+            ? <textarea class="ex-texto" rows={6} placeholder="Escribe tu respuesta. Al entregar la compararás con la respuesta modelo." aria-label="Tu respuesta" />
+            : <div class="opts">
+                {a.tipo === 'vf'
+                  ? [true, false].map((v, k) => <button class={r === v ? 'opt sel' : 'opt'} aria-pressed={r === v} onClick={() => responder(v)}><span class="k">{k ? 'F' : 'V'}</span>{v ? 'Verdadero' : 'Falso'}</button>)
+                  : p.opciones!.map((o, k) => <button class={r === o ? 'opt sel' : 'opt'} aria-pressed={r === o} onClick={() => responder(o)}><span class="k">{k + 1}</span><Md md={o} /></button>)}
+              </div>}
+          <p class="kbd">Toca otra vez para dejarla en blanco · <kbd>←</kbd> <kbd>→</kbd> moverse</p>
+        </div>
+      </section>
+      <nav class="ex-nav" aria-label="Preguntas">
+        <button class="btn soft" disabled={i === 0} onClick={() => ir(i - 1)}><Icono id="i-arrow" clase="ex-izq" />Anterior</button>
+        {i + 1 < total
+          ? <button class="btn primary" onClick={() => ir(i + 1)}>Siguiente<Icono id="i-arrow" /></button>
+          : <button class="btn primary" onClick={() => blancas ? setConfirmar(true) : entregar()}>Entregar</button>}
+      </nav>
+      <div class={`fb${confirmar ? ' show' : ''}`} role="dialog" aria-label="Entregar el examen" aria-hidden={!confirmar}>
+        <div class="fb-in">
+          <h2>Te {blancas === 1 ? 'queda 1 pregunta' : `quedan ${blancas} preguntas`} sin responder</h2>
+          <p>Las que dejes en blanco no restan.</p>
+          <div class="fb-actions">
+            <button class="btn soft" onClick={() => { setConfirmar(false); ir(rs.findIndex((x, k) => x === undefined && preguntas[k]!.actividad.tipo !== 'abierta' && preguntas[k]!.actividad.tipo !== 'caso')); }}>Ir a la primera sin responder</button>
+            <button class="btn primary" onClick={entregar}>Entregar igualmente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

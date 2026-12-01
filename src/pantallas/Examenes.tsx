@@ -6,12 +6,24 @@ import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
 import { diasHasta, type FechaExamen } from '../estudio/examenes.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
+import { disponibles } from '../estudio/juego.ts';
+import { navegar } from '../router.ts';
 
 export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   const dialogo = useRef<HTMLDialogElement>(null);
   const [asig, setAsig] = useState<string>(PLAN_3[0]!.id);
   const [titulo, setTitulo] = useState<string>('Parcial');
   const [fecha, setFecha] = useState<string>('');
+  const [temasEx, setTemasEx] = useState<Set<string>>(new Set());
+  const [n, setN] = useState(20);
+  // Temas con preguntas de test o V/F
+  const temas = datos.paquetes.flatMap(p => p.temas.map(t => {
+    const d = disponibles([p], { asignatura: p.asignatura.id, temas: [t.id] });
+    return { t, asig: p.asignatura.nombreCorto, n: d.test + d.vf };
+  })).filter(x => x.n > 0);
+  const variasAsig = new Set(temas.map(x => x.asig)).size > 1;
+  const alternar = (id: string) => setTemasEx(prev => { const s = new Set(prev); if (s.has(id)) s.delete(id); else s.add(id); return s; });
+  const empezar = (simulacro: boolean) => navegar(`/examen?n=${n}${temasEx.size ? `&temas=${[...temasEx].join(',')}` : ''}${simulacro ? '&modo=simulacro' : ''}`);
 
   const examenes = [...datos.examenes].sort((a, b) => {
     const da = diasHasta(a.fecha, new Date());
@@ -60,7 +72,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
       <header class="ex-top">
         <div>
           <h1 class="ex-h1">Exámenes</h1>
-          <p class="ex-sub">Tus fechas y, pronto, simulacros con nota.</p>
+          <p class="ex-sub">Tus fechas y exámenes de práctica con nota.</p>
         </div>
         <button class="btn primary" onClick={() => dialogo.current?.showModal()}>+ Añadir examen</button>
       </header>
@@ -91,10 +103,29 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           </ul>
       }
 
-      <section class="ex-modos">
-        <h2 class="ex-h2">Practicar para el examen</h2>
-        <div class="card ex-modo"><b>Examen por temas</b><small>Nota sobre 10 con penalización · muy pronto</small></div>
-        <div class="card ex-modo"><b>Simulacro con tiempo</b><small>Preguntas abiertas y cronómetro · muy pronto</small></div>
+      <section class="ex-modos" aria-labelledby="ex-prac">
+        <h2 class="ex-h2" id="ex-prac">Practicar para el examen</h2>
+        {temas.length === 0
+          ? <div class="card ex-vacio"><b>Aún no hay preguntas</b><p>Cuando tus apuntes tengan preguntas de test o de verdadero o falso podrás hacer exámenes de práctica.</p></div>
+          : <div class="card ex-prac">
+              <div class="ex-campo">
+                <span class="ex-et">Temas <small>{temasEx.size ? `${temasEx.size} marcados` : 'Sin marcar: todos'}</small></span>
+                <div class="ex-chips">
+                  {temas.map(({ t, asig }) => <button class="ex-chip" aria-pressed={temasEx.has(t.id)} onClick={() => alternar(t.id)}>{variasAsig ? `${asig} · ` : ''}{t.numero}. {t.titulo}</button>)}
+                </div>
+              </div>
+              <div class="ex-campo">
+                <span class="ex-et">Preguntas</span>
+                <div class="ex-seg" role="group" aria-label="Número de preguntas">
+                  {[10, 20, 30].map(x => <button aria-pressed={n === x} onClick={() => setN(x)}>{x}</button>)}
+                </div>
+              </div>
+              <div class="ex-botones">
+                <button class="btn primary" onClick={() => empezar(false)}>Examen por temas</button>
+                <button class="btn soft" onClick={() => empezar(true)}>Simulacro de {n} min</button>
+              </div>
+              <p class="ex-regla">Nota sobre 10. Cada fallo resta un tercio en test y uno en verdadero o falso; en blanco no resta. El simulacro se entrega solo al acabar el tiempo.</p>
+            </div>}
       </section>
 
       <dialog class="ex-dialogo" ref={dialogo} aria-labelledby="ex-dt">

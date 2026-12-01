@@ -11,6 +11,7 @@ export type Ruta =
   | { nombre: 'juego'; tipo: string }
   | { nombre: 'jugar' }
   | { nombre: 'examenes' }
+  | { nombre: 'examen' }
   | { nombre: 'errores' }
   | { nombre: 'apuntes' }
   | { nombre: 'repaso'; minutos: number }
@@ -44,6 +45,7 @@ export function analizar(ruta: string): Ruta {
   if (limpio === '/jugar') return { nombre: 'jugar' };
 
   if (limpio === '/examenes') return { nombre: 'examenes' };
+  if (limpio === '/examen') return { nombre: 'examen' };
   if (limpio === '/errores') return { nombre: 'errores' };
   if (limpio === '/apuntes') return { nombre: 'apuntes' };
 

@@ -16,6 +16,7 @@ import { Huecos } from './pantallas/Huecos.tsx';
 import { Apuntes } from './pantallas/Apuntes.tsx';
 import { Buscador } from './ui/Buscador.tsx';
 import { Examenes } from './pantallas/Examenes.tsx';
+import { Examen } from './pantallas/Examen.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 
 class Barrera extends Component<{ children: preact.ComponentChildren }, { fallo: boolean }> {
@@ -31,6 +32,7 @@ class Barrera extends Component<{ children: preact.ComponentChildren }, { fallo:
 function seccion(r: Ruta): Seccion | null {
   if (r.nombre === 'asignatura' || r.nombre === 'teoria' || r.nombre === 'estudiar') return 'estudiar';
   if (r.nombre === 'juegos' || r.nombre === 'juego' || r.nombre === 'jugar') return 'juegos';
+  if (r.nombre === 'examen') return 'examenes';
   if (r.nombre === 'inicio' || r.nombre === 'examenes' || r.nombre === 'errores' || r.nombre === 'apuntes') return r.nombre;
   return null;
 }
@@ -55,6 +57,7 @@ export function App() {
             : ruta.nombre === 'juego' ? <JuegoInicio datos={datos} tipo={ruta.tipo} />
             : ruta.nombre === 'jugar' ? (new URLSearchParams(location.search).get('tipo') === 'relaciona' ? <Relaciona key={location.search} datos={datos} /> : new URLSearchParams(location.search).get('tipo') === 'huecos' ? <Huecos key={location.search} datos={datos} /> : <Partida key={location.search} datos={datos} />)
             : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
+            : ruta.nombre === 'examen' ? <Examen key={location.search} datos={datos} />
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
             : ruta.nombre === 'repaso' ? <Partida key={location.pathname} datos={datos} minutos={ruta.minutos} />
             : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
