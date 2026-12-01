@@ -18,9 +18,14 @@ const JUEGOS = [
   { id: 'contrarreloj',nombre: 'Contrarreloj',             frase: 'Verdadero o falso en 60 segundos',   icono: 'g-crono', c: '#8e3d8a', t: '#f5e6f4', usa: 'vf' },
   { id: 'huecos',      nombre: 'Completa los huecos',      frase: 'Arrastra la palabra que falta',      icono: 'g-huecos', c: '#a87a00', t: '#fdf3d7', usa: 'huecos' },
   { id: 'relaciona',   nombre: 'Relaciona',                frase: 'Une cada término con su definición', icono: 'g-rel',   c: '#2e7d32', t: '#e6f2e6', usa: 'relaciona' },
+  { id: 'clasificar',  nombre: 'Clasifica',                frase: 'Lleva cada tarjeta a su grupo',      icono: 'g-clas',  c: '#0b7a75', t: '#e3f0ef', usa: 'clasificar' },
+  { id: 'ordenar',     nombre: 'Ordena',                   frase: 'Pon los pasos en orden',             icono: 'g-orden', c: '#3d6fb0', t: '#e4edf8', usa: 'ordenar' },
+  { id: 'explica',     nombre: 'Explícalo a un niño',      frase: 'Cuéntalo con tus palabras',          icono: 'g-explica', c: '#b03a48', t: '#f8e5e8', usa: 'relaciona' },
 ] as const;
 
 /* ── Helpers ──────────────────────────────────────────────── */
+
+const unidad = (id: string) => id === 'relaciona' ? 'términos' : id === 'explica' ? 'conceptos' : id === 'huecos' ? 'frases' : id === 'clasificar' || id === 'ordenar' ? 'actividades' : 'preguntas';
 
 function primerApartadoConDiagrama(paquetes: Paquete[], d: Diagrama): string | null {
   for (const p of paquetes) {
@@ -51,7 +56,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
   const s = semana(datos.eventos, new Date());
   const rep = paraRepasar(datos.paquetes, datos.eventos);
   const ult = partidas(datos.eventos).slice(0, 4);
-  const NOMBRE: Record<string, string> = { repaso: 'Repaso', test: 'Test', vf: 'Verdadero o falso', contrarreloj: 'Contrarreloj', relaciona: 'Relaciona', huecos: 'Completa los huecos' };
+  const NOMBRE: Record<string, string> = { clasificar: 'Clasifica', ordenar: 'Ordena', explica: 'Explícalo a un niño', mudo: 'Dibujo mudo', examen: 'Examen', simulacro: 'Simulacro', repaso: 'Repaso', test: 'Test', vf: 'Verdadero o falso', contrarreloj: 'Contrarreloj', relaciona: 'Relaciona', huecos: 'Completa los huecos' };
   const { frase: fraseCrono, ...resto } = JUEGOS.find(j => j.id === 'contrarreloj') ?? {};
   const rec = resto ? record(datos.eventos, 'contrarreloj') : null;
 
@@ -91,7 +96,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
                   </span>
                   <span class="jg-barra" aria-hidden="true"><i style={{ width: `${prog ?? 0}%` }} /></span>
                   <span class="jg-pie">
-                    <span class="jg-n">{n} {id === 'relaciona' ? 'términos' : id === 'huecos' ? 'frases' : 'preguntas'}</span>
+                    <span class="jg-n">{n} {unidad(id)}</span>
                     <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
                   </span>
                 </a>
@@ -102,7 +107,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
             {(() => {
               const numDiagramas = paquetes.reduce((sum, p) => sum + p.diagramas.length, 0);
               if (numDiagramas === 0) return null;
-              return (
+              return (<>
                 <a class="jg-tarjeta" href="/juegos/parte" onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
                   <svg class="jg-fondo" aria-hidden="true"><use href="#g-parte" /></svg>
                   <span class="jg-mono"><Icono id="g-parte" /></span>
@@ -115,6 +120,18 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
                     <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
                   </span>
                 </a>
+                <a class="jg-tarjeta" href="/juegos/mudo" onClick={alPulsarEnlace} style={{ '--c': '#7a5c12', '--t': '#f6efdc' }}>
+                  <svg class="jg-fondo" aria-hidden="true"><use href="#g-mudo" /></svg>
+                  <span class="jg-mono"><Icono id="g-mudo" /></span>
+                  <span class="jg-tt">
+                    <b>Dibujo mudo</b>
+                    <small>Pon nombre a cada número</small>
+                  </span>
+                  <span class="jg-pie">
+                    <span class="jg-n">{numDiagramas} {numDiagramas === 1 ? 'dibujo' : 'dibujos'}</span>
+                    <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
+                  </span>
+                </a></>
               );
             })()}
 
@@ -158,6 +175,30 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
 
 export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): preact.JSX.Element {
   const { paquetes } = datos;
+
+  // «Dibujo mudo»: elegir el dibujo
+  if (tipo === 'mudo') {
+    const ds = paquetes.flatMap(p => p.diagramas);
+    if (!ds.length) return <Estado tipo="vacio" titulo="Aún no hay dibujos" texto="Este juego usa los dibujos de tus apuntes." acciones={[{ texto: 'Ver juegos', href: '/juegos', principal: true }]} />;
+    return (
+      <div class="p-juegos" style={{ '--c': '#7a5c12', '--t': '#f6efdc' }}>
+        <a class="jg-volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <div class="jg-cab">
+          <span class="jg-mono"><Icono id="g-mudo" /></span>
+          <span><b>Dibujo mudo</b><small>Pon nombre a cada número del dibujo</small></span>
+        </div>
+        <div class="jg-rejilla">
+          {ds.map(d => (
+            <a class="jg-tarjeta" href={`/jugar?tipo=mudo&diagrama=${d.id}`} onClick={alPulsarEnlace} style={{ '--c': '#7a5c12', '--t': '#f6efdc' }}>
+              <span class="jg-mono"><Icono id="g-mudo" /></span>
+              <b>{d.titulo}</b>
+              <small>{d.partes.length} partes</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   // Modo «Encuentra la parte»
   if (tipo === 'parte') {
@@ -271,7 +312,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
           >
             <span class="n">{t.numero}</span>
             <b>{t.titulo}</b>
-            <small>{n ? `${n} ${juego.id === 'relaciona' ? 'términos' : juego.id === 'huecos' ? 'frases' : 'preguntas'}` : 'Aún sin preguntas'}</small>
+            <small>{n ? `${n} ${unidad(juego.id)}` : 'Aún sin preguntas'}</small>
           </button>
         ))}
       </div>
@@ -280,7 +321,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
           Empezar con {elegidos.size} {elegidos.size === 1 ? 'tema' : 'temas'}
         </button>
       )}
-      {errores > 0 && (
+      {errores > 0 && (juego.id === 'test' || juego.id === 'vf' || juego.id === 'contrarreloj') && (
         <button class="jg-errores" onClick={() => jugar(`tipo=${juego.id}&solo=errores&n=${errores}`)}>
           <Icono id="i-errors" />Solo mis errores<span>{errores}</span>
         </button>

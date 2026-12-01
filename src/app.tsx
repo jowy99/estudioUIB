@@ -13,6 +13,19 @@ import { Juegos, JuegoInicio } from './pantallas/Juegos.tsx';
 import { Partida } from './pantallas/Partida.tsx';
 import { Relaciona } from './pantallas/Relaciona.tsx';
 import { Huecos } from './pantallas/Huecos.tsx';
+import { Clasifica } from './pantallas/Clasifica.tsx';
+import { Ordena } from './pantallas/Ordena.tsx';
+import { Mudo } from './pantallas/Mudo.tsx';
+import { Explica } from './pantallas/Explica.tsx';
+import type { Datos } from './datos/useDatos.ts';
+
+/** /jugar?tipo=…: cada juego con su pantalla (test, V/F y contrarreloj comparten Partida). */
+function Jugar({ datos }: { datos: Datos }) {
+  const tipo = new URLSearchParams(location.search).get('tipo'), k = location.search;
+  return tipo === 'relaciona' ? <Relaciona key={k} datos={datos} /> : tipo === 'huecos' ? <Huecos key={k} datos={datos} />
+    : tipo === 'clasificar' ? <Clasifica key={k} datos={datos} /> : tipo === 'ordenar' ? <Ordena key={k} datos={datos} />
+    : tipo === 'mudo' ? <Mudo key={k} datos={datos} /> : tipo === 'explica' ? <Explica key={k} datos={datos} /> : <Partida key={k} datos={datos} />;
+}
 import { Apuntes } from './pantallas/Apuntes.tsx';
 import { Buscador } from './ui/Buscador.tsx';
 import { Examenes } from './pantallas/Examenes.tsx';
@@ -55,7 +68,7 @@ export function App() {
             : ruta.nombre === 'errores' ? <Errores datos={datos} />
             : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
             : ruta.nombre === 'juego' ? <JuegoInicio datos={datos} tipo={ruta.tipo} />
-            : ruta.nombre === 'jugar' ? (new URLSearchParams(location.search).get('tipo') === 'relaciona' ? <Relaciona key={location.search} datos={datos} /> : new URLSearchParams(location.search).get('tipo') === 'huecos' ? <Huecos key={location.search} datos={datos} /> : <Partida key={location.search} datos={datos} />)
+            : ruta.nombre === 'jugar' ? <Jugar datos={datos} />
             : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
             : ruta.nombre === 'examen' ? <Examen key={location.search} datos={datos} />
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
