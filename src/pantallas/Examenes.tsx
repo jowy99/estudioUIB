@@ -4,10 +4,10 @@ import { useRef, useState, useEffect } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
-import { diasHasta, type FechaExamen } from '../estudio/examenes.ts';
+import { diasHasta, type FechaExamen, enlacePractica, URGENTE } from '../estudio/examenes.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
 import { disponibles } from '../estudio/juego.ts';
-import { navegar } from '../router.ts';
+import { alPulsarEnlace, navegar } from '../router.ts';
 import { ics } from '../estudio/semana.ts';
 
 export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
@@ -17,6 +17,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [fecha, setFecha] = useState<string>('');
   const [temasEx, setTemasEx] = useState<Set<string>>(new Set());
   const [n, setN] = useState(20);
+  const [temasF, setTemasF] = useState<string[]>([]);
   // Temas con preguntas de test o V/F
   const temas = datos.paquetes.flatMap(p => p.temas.map(t => {
     const d = disponibles([p], { asignatura: p.asignatura.id, temas: [t.id] });
@@ -25,8 +26,10 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   const variasAsig = new Set(temas.map(x => x.asig)).size > 1;
   const alternar = (id: string) => setTemasEx(prev => { const s = new Set(prev); if (s.has(id)) s.delete(id); else s.add(id); return s; });
   const empezar = (simulacro: boolean) => navegar(`/examen?n=${n}${temasEx.size ? `&temas=${[...temasEx].join(',')}` : ''}${simulacro ? '&modo=simulacro' : ''}`);
+  const temasAsig = datos.paquetes.find(p => p.asignatura.id === asig)?.temas ?? [];
 
   useEffect(() => { if (new URLSearchParams(location.search).get('nuevo')) dialogo.current?.showModal(); }, []);
+  useEffect(() => { setTemasF([]); }, [asig]);
 
   const examenes = [...datos.examenes].sort((a, b) => {
     const da = diasHasta(a.fecha, new Date());
@@ -54,11 +57,13 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
       asignatura: asig,
       titulo: titulo.trim() || 'Examen',
       fecha,
+      ...(temasF.length ? { temas: temasF } : {}),
     };
     void guardarAjuste('examenes', [...datos.examenes, nueva]);
     recargarDatos();
     dialogo.current?.close();
     setFecha('');
+    setTemasF([]);
   }
 
   async function borrar(id: string) {
@@ -69,6 +74,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   function nombreCorto(asigId: string): string {
     return PLAN_3.find(a => a.id === asigId)?.nombreCorto ?? asigId;
   }
+  const temasDe = (id: string) => datos.paquetes.find(p => p.asignatura.id === id)?.temas.map(t => t.id) ?? [];
 
   return (
     <div class="p-examenes">
@@ -95,13 +101,15 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
               });
               return (
                 <li class="card ex-item">
-                  <span class="ex-cuenta">
+                  <span class={`ex-cuenta${d >= 0 && d <= URGENTE ? ' urgente' : ''}`}>
                     {d === 0 ? <b>Hoy</b> : d < 0 ? <>✓<small>pasado</small></> : <><b>{d}</b><small>{d === 1 ? 'día' : 'días'}</small></>}
                   </span>
                   <span class="ex-t">
                     <b>{e.titulo}</b>
                     <small>{nombreCorto(e.asignatura)} · {fechaLarga}</small>
+                    <small>{e.temas?.length ? `${e.temas.length} ${e.temas.length === 1 ? 'tema' : 'temas'}` : 'Toda la asignatura'}</small>
                   </span>
+                  {d >= 0 && <a class="btn soft ex-prac-btn" href={enlacePractica(e, temasDe(e.asignatura))} onClick={alPulsarEnlace}>Practicar</a>}
                   <button class="iconbtn" aria-label={`Borrar ${e.titulo}`} onClick={() => borrar(e.id)}>✕</button>
                 </li>
               );
@@ -144,6 +152,11 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
               ))}
             </select>
           </label>
+          {temasAsig.length > 0 && <fieldset class="ex-temas"><legend>Qué entra</legend>
+            <button type="button" class="ex-chip" aria-pressed={temasF.length === 0} onClick={() => setTemasF([])}>Toda la asignatura</button>
+            {temasAsig.map(t => <button type="button" class="ex-chip" aria-pressed={temasF.includes(t.id)}
+              onClick={() => setTemasF(temasF.includes(t.id) ? temasF.filter(x => x !== t.id) : [...temasF, t.id])}>{t.numero}. {t.titulo}</button>)}
+          </fieldset>}
           <label>Nombre
             <input value={titulo} placeholder="Parcial 1, final…" onInput={e => setTitulo((e.target as HTMLInputElement).value)} />
           </label>

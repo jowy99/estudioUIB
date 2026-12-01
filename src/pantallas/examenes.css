@@ -6,7 +6,8 @@
 .ex-lista{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
 @media (min-width:760px){.ex-lista{grid-template-columns:1fr 1fr}}
 .ex-item{display:flex;align-items:center;gap:var(--s4);padding:var(--s4)}
-.ex-cuenta{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--aviso-soft);color:var(--aviso-fg);text-align:center;line-height:1}
+.ex-cuenta{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.ex-cuenta.urgente{background:var(--aviso-soft);color:var(--aviso-fg)}
 .ex-cuenta b{font:800 28px var(--display)}.ex-cuenta small{font-size:12.5px;font-weight:600}
 .ex-t{flex:1;min-width:0;display:grid;gap:4px}.ex-t b{font:700 17px var(--display)}.ex-t small{color:var(--muted)}
 .ex-modos{margin-top:var(--s6)}.ex-h2{font:700 18px var(--display);margin-bottom:var(--s3)}
@@ -34,6 +35,9 @@
 .ex-fcab h2{margin:0;font:700 20px var(--display)}
 .ex-cerrar{all:unset;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;cursor:pointer;color:var(--muted)}
 .ex-cerrar:hover{background:var(--surface-2)}
+.ex-temas{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.ex-temas legend{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px;padding:0}
+.ex-prac-btn{min-height:40px;padding:0 14px;font-size:14px}
 .ex-form label{font-size:13px;color:var(--muted);font-weight:600}
 .ex-form select,.ex-form input{background:var(--surface-2);border-color:transparent;color:var(--fg)}
 .ex-form select:focus-visible,.ex-form input:focus-visible{outline:none;border-color:var(--accent);background:var(--surface)}

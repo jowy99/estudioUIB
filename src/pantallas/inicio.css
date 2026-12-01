@@ -36,11 +36,13 @@
 .ex-prox{list-style:none;margin:var(--s1) 0 0;padding:0;display:grid;gap:var(--s2)}
 .ex-prox li{display:flex;align-items:center;gap:var(--s3);min-width:0}
 .ex-dias{flex:none;display:grid;place-items:center;align-content:center;width:54px;height:54px;border-radius:14px;background:var(--accent-soft);color:var(--accent);line-height:1}
+.ex-dias.urgente{background:var(--aviso-soft);color:var(--aviso-fg)}
 .ex-dias b{font:800 20px var(--display)} .ex-dias small{font-size:11px;font-weight:600}
 .ex-info{display:grid;min-width:0}
 .ex-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ex-info small{color:var(--muted);font-size:13px}
 .ex-todos{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
+.ex-repasa{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--aviso-fg);font-weight:700;font-size:14px;text-decoration:none}
 .date{flex:none;width:52px;border-radius:var(--r-md);background:color-mix(in srgb,var(--c) var(--tint),var(--surface));text-align:center;padding:6px 0;color:var(--cx)}
 .date b{display:block;font:700 22px/1 var(--display)}
 .date span{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}

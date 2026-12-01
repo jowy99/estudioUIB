@@ -6,7 +6,7 @@ import { PLAN_3 } from '../contenido/plan.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { apartadosLeidos, dominio } from '../datos/eventos.ts';
 import { diasEstudiados, erroresPendientes, misiones, ultimoApartado } from '../estudio/resumen.ts';
-import { diasHasta, proximo } from '../estudio/examenes.ts';
+import { diasHasta, proximo, enlacePractica, URGENTE } from '../estudio/examenes.ts';
 import { actividades } from '../estudio/juego.ts';
 import { estadoRepaso } from '../estudio/repaso.ts';
 import { racha } from '../estudio/semana.ts';
@@ -105,9 +105,10 @@ export function Inicio({ datos }: { datos: Datos }) {
                 </> : <>
                   <ul class="ex-prox">
                     {proximos.slice(0, 2).map(e => { const d = diasHasta(e.fecha, ahora); return (
-                      <li><span class="ex-dias"><b>{d === 0 ? 'Hoy' : d}</b>{d > 0 && <small>{d === 1 ? 'día' : 'días'}</small>}</span>
+                      <li><span class={`ex-dias${d <= URGENTE ? ' urgente' : ''}`}><b>{d === 0 ? 'Hoy' : d}</b>{d > 0 && <small>{d === 1 ? 'día' : 'días'}</small>}</span>
                         <span class="ex-info"><b>{e.titulo}</b><small>{PLAN_3.find(a => a.id === e.asignatura)?.nombreCorto ?? ''}</small></span></li>); })}
                   </ul>
+                  {proximos[0] && diasHasta(proximos[0]!.fecha, ahora) <= URGENTE && <a class="ex-repasa" href={enlacePractica(proximos[0]!, datos.paquetes.find(p => p.asignatura.id === proximos[0]!.asignatura)?.temas.map(t => t.id) ?? [])} onClick={alPulsarEnlace}>Practica hoy lo que entra<Icono id="i-arrow" /></a>}
                   {proximos.length > 2 && <a class="ex-todos" href="/examenes" onClick={alPulsarEnlace}>Ver los {proximos.length} exámenes</a>}
                 </>}
               </>
