@@ -7,7 +7,7 @@ import type { Server } from 'node:http';
 import { mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { abrir, copiar, crearServidor, LIMITE_ESCRITURAS } from './api.ts';
+import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, LIMITE_ESCRITURAS } from './api.ts';
 import { BaseDatos, ajuste, guardarAjuste, registrar, todosLosEventos } from '../src/datos/db.ts';
 import { bajar, subir } from '../src/datos/sincronizar.ts';
 
@@ -99,6 +99,31 @@ describe('API', () => {
     expect((await fetch(url, { method: 'POST', body: JSON.stringify({ eventos: [] }) })).status).toBe(401);
     expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-larga-de-prueba' } })).status).toBe(200);
     await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('cada clave tiene su propio espacio: una persona no ve ni toca lo de otra', async () => {
+    const a = 'clave-de-la-pareja-123', b = 'clave-de-pruebas-4567';
+    const otro = crearServidor(espaciosPorClave([{ clave: a, db: abrir(':memory:') }, { clave: b, db: abrir(':memory:') }]));
+    await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api`;
+    const evento = { id: 'e-1', tipo: 'respuesta', fecha: '2026-12-01T10:00:00Z', dispositivo: 'd1', datos: { ok: true } };
+    expect((await fetch(`${url}/eventos`, { method: 'POST', headers: { 'x-brot-clave': a }, body: JSON.stringify({ eventos: [evento] }) })).status).toBe(200);
+    const ver = async (clave: string) => (await (await fetch(`${url}/eventos`, { headers: { 'x-brot-clave': clave } })).json() as { eventos: unknown[] }).eventos.length;
+    expect(await ver(a)).toBe(1);
+    expect(await ver(b)).toBe(0);
+    expect((await fetch(`${url}/eventos`, { headers: { 'x-brot-clave': 'clave-que-no-existe-00' } })).status).toBe(401);
+    expect((await fetch(`${url}/eventos`)).status).toBe(401);
+    await new Promise<void>(r => otro.close(() => r()));
+  });
+
+  it('BROT_CLAVES: lee nombre:clave y rechaza nombres raros, claves cortas o repetidas', () => {
+    expect(leerClaves('pareja:Ab+/cd==0123456789xyz, jowy:Zz9+/==abcdefghijklm')).toEqual([{ nombre: 'pareja', clave: 'Ab+/cd==0123456789xyz' }, { nombre: 'jowy', clave: 'Zz9+/==abcdefghijklm' }]);
+    expect(() => leerClaves('')).toThrow();
+    expect(() => leerClaves('Pareja:0123456789abcdefg')).toThrow();
+    expect(() => leerClaves('../x:0123456789abcdefg')).toThrow();
+    expect(() => leerClaves('a:corta')).toThrow();
+    expect(() => leerClaves('sin-dos-puntos-0123456789')).toThrow();
+    expect(() => leerClaves('a:0123456789abcdefg,b:0123456789abcdefg')).toThrow();
   });
 
   it('la copia diaria se crea una vez por día y rota a 30', () => {

@@ -39,6 +39,13 @@ function Jugar({ datos }: { datos: Datos }) {
 import { Buscador } from './ui/Buscador.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 import { useState, useEffect } from 'preact/hooks';
+import { activarSesion, PRINCIPAL, sesionActiva } from './datos/sesiones.ts';
+
+function AvisoSesionAjena() {
+  const viendo = sesionActiva();
+  if (!viendo) return null;
+  return <div class="sin-red" role="status">Viendo a {viendo.nombre} · solo lectura <button class="btn soft" onClick={() => activarSesion(PRINCIPAL)}>Volver a mi sesión</button></div>;
+}
 
 function SinRed() {
   const [on, setOn] = useState(navigator.onLine);
@@ -73,6 +80,7 @@ export function App() {
     <>
       <Sprite />
       <BarraSuperior actual={seccion(ruta)} errores={nErrores} />
+      <AvisoSesionAjena />
       <CabeceraMovil />
       <main>
         <Barrera key={location.pathname}>
