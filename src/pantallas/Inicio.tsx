@@ -43,7 +43,6 @@ export function Inicio({ datos }: { datos: Datos }) {
   const m = misiones(eventos, ahora);
   const ex = proximo(datos.examenes, ahora);
   const dex = ex ? diasHasta(ex.fecha, ahora) : null;
-  const asigEx = ex ? (PLAN_3.find(a => a.id === ex.asignatura)?.nombreCorto ?? '') : '';
 
   // Continuar: último apartado leído, o el primero del primer paquete
   const ultimo = ultimoApartado(eventos);
@@ -83,13 +82,28 @@ export function Inicio({ datos }: { datos: Datos }) {
         </section>
 
         <section class="card" id="examen" aria-labelledby="h-examen">
-          <span class="exam-txt">
-            <h2 class="eyebrow" id="h-examen"><Icono id="i-flag" />Próximo examen</h2>
-            {ex ? <span><b>{ex.titulo}</b> · {asigEx} · {dex === 0 ? 'hoy' : dex === 1 ? 'mañana' : `en ${dex} días`}</span> : <>
-                <p class="ex-vacio">Apunta la fecha y te avisaré de los días que quedan.</p>
-                <a class="btn primary ex-anadir" href="/examenes" onClick={alPulsarEnlace}>Añadir examen</a>
-              </>}
-          </span>
+          {(() => {
+            const proximos = datos.examenes.filter(e => diasHasta(e.fecha, ahora) >= 0).sort((a,b) => a.fecha.localeCompare(b.fecha));
+            return (
+              <>
+                <div class="ex-cab">
+                  <h2 class="eyebrow" id="h-examen"><Icono id="i-flag" />{proximos.length > 1 ? 'Próximos exámenes' : 'Próximo examen'}</h2>
+                  {proximos.length > 0 && <a class="ex-mas" href="/examenes?nuevo=1" onClick={alPulsarEnlace} aria-label="Añadir examen">+</a>}
+                </div>
+                {proximos.length === 0 ? <>
+                  <p class="ex-vacio">Apunta la fecha y te avisaré de los días que quedan.</p>
+                  <a class="btn soft ex-anadir" href="/examenes?nuevo=1" onClick={alPulsarEnlace}>Añadir examen</a>
+                </> : <>
+                  <ul class="ex-prox">
+                    {proximos.slice(0, 2).map(e => { const d = diasHasta(e.fecha, ahora); return (
+                      <li><span class="ex-dias"><b>{d === 0 ? 'Hoy' : d}</b>{d > 0 && <small>{d === 1 ? 'día' : 'días'}</small>}</span>
+                        <span class="ex-info"><b>{e.titulo}</b><small>{PLAN_3.find(a => a.id === e.asignatura)?.nombreCorto ?? ''}</small></span></li>); })}
+                  </ul>
+                  {proximos.length > 2 && <a class="ex-todos" href="/examenes" onClick={alPulsarEnlace}>Ver los {proximos.length} exámenes</a>}
+                </>}
+              </>
+            );
+          })()}
         </section>
 
         {sitio && (
