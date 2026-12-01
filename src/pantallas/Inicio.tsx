@@ -6,6 +6,8 @@ import type { Datos } from '../datos/useDatos.ts';
 import { apartadosLeidos, dominio } from '../datos/eventos.ts';
 import { diasEstudiados, erroresPendientes, misiones, ultimoApartado } from '../estudio/resumen.ts';
 import { diasHasta, proximo } from '../estudio/examenes.ts';
+import { actividades } from '../estudio/juego.ts';
+import { estadoRepaso } from '../estudio/repaso.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 
@@ -44,10 +46,7 @@ export function Inicio({ datos }: { datos: Datos }) {
   const hechos = semana.filter(Boolean).length;
   const leidos = apartadosLeidos(eventos);
   const errores = erroresPendientes(eventos);
-  const temasConErrores = new Set(errores.map(id => {
-    for (const p of paquetes) { const a = p.actividades.find(x => x.id === id); if (a) return localizar(paquetes, a.apartado)?.s.id; }
-    return undefined;
-  }).filter(Boolean)).size;
+  const repaso = estadoRepaso(actividades(paquetes), eventos, ahora);
   const m = misiones(eventos, ahora);
   const ex = proximo(datos.examenes, ahora);
   const dex = ex ? diasHasta(ex.fecha, ahora) : null;
@@ -78,16 +77,16 @@ export function Inicio({ datos }: { datos: Datos }) {
           </ol>
         </section>
 
-        <a class="card widget-link" id="errores" href="/errores" onClick={alPulsarEnlace}>
-          <span>
-            <span class="eyebrow"><Icono id="i-errors" />Repaso de errores</span>
-            {errores.length
-              ? <><span class="big" style={{ display: 'block' }}>{errores.length} <small>{errores.length === 1 ? 'pregunta' : 'preguntas'}</small></span>
-                  <span class="note" style={{ display: 'block' }}>en {temasConErrores} {temasConErrores === 1 ? 'tema' : 'temas'}</span></>
-              : <span class="note" style={{ display: 'block', marginTop: 8 }}>Sin errores pendientes. Los que tengas al jugar aparecerán aquí.</span>}
-          </span>
-          {errores.length > 0 && <span class="go">Repasarlas<Icono id="i-arrow" /></span>}
-        </a>
+        <section class="card" id="errores" aria-labelledby="h-rep">
+          <h2 class="eyebrow" id="h-rep"><Icono id="i-errors" />Repaso de hoy</h2>
+          {repaso.pendientes.length
+            ? <span class="big" style={{ display: 'block' }}>{repaso.pendientes.length} <small>{repaso.pendientes.length === 1 ? 'pregunta te toca' : 'preguntas te tocan'}</small></span>
+            : <span class="note" style={{ display: 'block', marginTop: 8 }}>{repaso.nuevas.length ? 'Hoy no te toca nada. Puedes adelantar con preguntas nuevas.' : 'Aún no hay preguntas para repasar.'}</span>}
+          {errores.length > 0 && <a class="note" style={{ display: 'block' }} href="/errores" onClick={alPulsarEnlace}>y {errores.length} {errores.length === 1 ? 'error pendiente' : 'errores pendientes'}</a>}
+          {(repaso.pendientes.length > 0 || repaso.nuevas.length > 0) && <div class="rep-min" aria-label="Duración del repaso">
+            {[5, 10, 15].map(m => <a class={m === 10 ? 'btn primary' : 'btn'} href={`/repaso/${m}`} onClick={alPulsarEnlace}>{m} min</a>)}
+          </div>}
+        </section>
 
         <section class="card" id="examen" aria-labelledby="h-examen">
           <span class="exam-txt">
