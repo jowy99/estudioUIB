@@ -4,6 +4,23 @@
 [data-theme="dark"]{--warn:#f0b65a;--warn-soft:#2a2213;--hl-y:#5a4b12;--hl-g:#1f4426;--hl-p:#4f2338}
 .toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;padding:10px 16px;border-radius:999px;background:#1d1e29;color:#fff;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 [data-theme="dark"] .toast{background:#f2f2f6;color:#1d1e29}
+::highlight(brot-sub){background-color:var(--hl-y);color:#1d1e29}
+[data-theme="dark"] ::highlight(brot-sub){background-color:rgb(255 214 102/.32);color:inherit}
+.sel-barra{position:fixed;z-index:70;translate:-50% 0;display:flex;gap:4px;padding:4px;border-radius:999px;background:#1d1e29;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+[data-theme="dark"] .sel-barra{background:#f2f2f6}
+.sel-barra button{min-height:40px;padding:0 14px;border-radius:999px;color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap}
+[data-theme="dark"] .sel-barra button{color:#1d1e29}
+.sel-barra button:hover,.sel-barra button:focus-visible{background:rgb(255 255 255/.14)}
+[data-theme="dark"] .sel-barra button:hover,[data-theme="dark"] .sel-barra button:focus-visible{background:rgb(0 0 0/.08)}
+.mis-notas{display:grid;gap:var(--s3);margin-top:var(--s6);padding:var(--s5)}
+.mis-notas h2{font:700 18px var(--display)}
+.mis-notas h3{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mis-notas textarea{width:100%;min-height:88px;padding:var(--s3);border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:500 16px/1.5 var(--font);resize:vertical}
+.mis-notas .subs{display:grid;gap:var(--s2);list-style:none;padding:0;margin:0}
+.mis-notas .subs li{display:flex;align-items:center;gap:var(--s2);padding:6px 6px 6px 12px;border-radius:var(--r-md);background:var(--surface-2);border-left:4px solid var(--hl-y)}
+.mis-notas .subs span{flex:1;line-height:1.4}
+[data-theme="dark"] .mis-notas .subs li{border-left-color:rgb(255 214 102/.55)}
+.mis-notas .subs .iconbtn{width:36px;height:36px;flex:none;box-shadow:none;background:transparent}
 .toast.show{opacity:1}
 body:has(.p-teoria) .tabs{display:none}
 body:has(.p-teoria.focus) .top,body:has(.p-teoria.focus) .mhead{display:none!important}

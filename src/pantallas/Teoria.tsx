@@ -6,6 +6,7 @@ import { trocear } from '../contenido/markdown.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { recargarDatos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
+import { BarraSeleccion, TusNotas, useMarcas } from './TeoriaMarcas.tsx';
 import { apartadosLeidos } from '../datos/eventos.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
@@ -128,6 +129,8 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const [glosa, setGlosa] = useState<{ c: Concepto; x: number; y: number } | null>(null);
   const fin = useRef<HTMLElement>(null);
   const indice = useRef<HTMLDialogElement>(null);
+  const prosa = useRef<HTMLDivElement>(null);
+  const marcas = useMarcas(prosa, apartado, datos.eventos, `${sencillo}${tam}`);
   const leidos = apartadosLeidos(datos.eventos);
 
   // Marca el apartado como leído al llegar al final
@@ -233,13 +236,14 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
             <button class="tool" onClick={() => setFoco(true)}><Icono id="i-sun" />Concentración</button>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
-          <div class="prose">
+          <div class="prose" ref={prosa}>
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <p><Md md={i} glosario={glosario} /></p>)}
             <Bloques bloques={intermedia ? a.bloques.slice(0, mitad) : a.bloques} g={glosario} ds={p.diagramas} />
             {intermedia && <><Comprobar key={intermedia.id} a={intermedia} g={glosario} rapida /><Bloques bloques={a.bloques.slice(mitad)} g={glosario} ds={p.diagramas} /></>}
           </div>
           <Tarjetas key={a.id} tarjetas={tarjetas} md={t => <Md md={t} glosario={glosario} />} />
           {pregunta && <Comprobar key={pregunta.id} a={pregunta} g={glosario} />}
+          <TusNotas m={marcas} />
           <nav class="next-prev" aria-label="Apartados" ref={fin}>
             {antes ? <a class="np" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><small>← Anterior</small><span>{etiqueta(antes)}</span></a> : <span />}
             {despues ? <a class="np next" href={`/teoria/${despues.id}`} onClick={alPulsarEnlace}><small>Siguiente →</small><span>{etiqueta(despues)}</span></a>
@@ -254,6 +258,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <div class="row"><button class="small-btn" onClick={() => setGlosa(null)}>Cerrar</button></div>
         </div>
       )}
+      <BarraSeleccion m={marcas} />
       <div class={`toast${aviso ? ' show' : ''}`} role="status" aria-live="polite">{aviso}</div>
       <button class="iconbtn exit-focus" aria-label="Salir del modo concentración" onClick={() => setFoco(false)}>✕</button>
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
