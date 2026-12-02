@@ -6,7 +6,7 @@
 .sim-fila span{flex:1;min-width:0}
 .sim-repasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
 .sim-campo{display:grid;gap:4px}
-.sim-campo small{color:var(--muted);font-size:12px;font-weight:600;text-align:center}
+.sim-campo small{color:var(--muted);font-size:12.5px;font-weight:600;text-align:center}
 input[type=number]{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:0 8px;border-radius:12px;border:1.5px solid transparent;background:var(--surface-2);color:var(--fg);font:600 16px var(--font);text-align:center}
 .sim-fila input[type=number]{width:88px;flex:none}
 input[type=number]:focus-visible{outline:none;border-color:var(--accent)}
