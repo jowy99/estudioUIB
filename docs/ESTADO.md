@@ -28,3 +28,9 @@ Capturar la app real (navbar, /apuntes con búsqueda, diálogo cerrado) en WebKi
 - Mudo guiado (un número cada vez), dominio sin fichas repetidas ni enlaces a partidas vacías, sin mancha lila tras las barras, capturas de comprobación borradas.
 - Barrido visual (WebKit 390 y Chromium 1280, claro y oscuro) de 24 rutas: sin solapes; e2e 328 verdes (320/390/768/1280) incluida axe.
 - Pendiente: push (sin pedir aún), navbar/theme-color en iPhone real, pruebas con varias asignaturas (lorem ipsum).
+
+## Repaso general (puntos 12 y 13 de ISSUES-UI) · 2-12-2026
+- Espaciado: 65 px→token exactos en 17 CSS, dibujo idéntico (80/80 huellas). Quedan 138 valores fuera de escala (6/10/14/18px…) que se dejan a propósito.
+- Comportamiento: Escape + clic en el fondo + 320px verificados en Buscador, Apuntes, Índice, Examen y Simulacro; arreglados buscador (reabrir), aviso del examen (Escape) y Nuevo simulacro a 320px.
+- Pendiente de decisión: controles táctiles de 40–42px (segmentos Esquema/Mapa, 10/20/30, Glosario/Resumen, «Entregar», chips de diagrama, días de /semana, herramientas de teoría, summaries) → subir a 44px.
+- Pendiente: PWA en iPhone real; pruebas con varias asignaturas (lorem ipsum); diálogo Nuevo simulacro no cierra al pulsar fuera (formulario: se deja para no perder lo escrito).
