@@ -20,6 +20,8 @@ Sigue las convenciones del servidor propio (contenedor Debian con nginx y un tú
 - El runner solo se usa con `push` a `main`: el repositorio es público y un pull request de un fork nunca debe ejecutarse en el servidor. En GitHub → Settings → Actions → «Fork pull request workflows», exigir aprobación para todos los colaboradores externos.
 - `sudoers` del usuario del runner: solo `NOPASSWD: /usr/local/bin/deploy-web brot *`.
 
+- La web ya no lleva scripts inline (el tema se fija desde `/tema.js`), así que la CSP de nginx es `script-src 'self'` sin hash. Si el servidor aún tiene el hash antiguo en `brot-seguridad.conf`, conviene quitarlo.
+
 ## Pasos en el servidor (los ejecutas tú con `sudo`)
 1. `/etc/apps/brot.env`: `BROT_CLAVES=persona1:<openssl rand -base64 32>,persona2:<openssl rand -base64 32>` (obligatoria: sin ella la API no arranca), `PORT=8788`, `BROT_DATOS=/srv/datos/brot`.
 2. `web-brot.service` (systemd): `ExecStart=/usr/bin/node /srv/web/brot/server/api.ts`, `EnvironmentFile=/etc/apps/brot.env`, usuario sin privilegios, `Restart=on-failure`.
