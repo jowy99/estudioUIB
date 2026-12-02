@@ -30,8 +30,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
   const [svg, setSvg] = useState<{ html: string; w: number; h: number } | null>(null);
   const [nombres] = useState(() => d ? barajar(d.partes.map(p => p.id)) : []);
   const [asignado, setAsignado] = useState<Record<string, string>>({});   // número (id de parte) → nombre elegido (id)
-  const [marcado, setMarcado] = useState<string | null>(null);            // número seleccionado
-  const [nombreSel, setNombreSel] = useState<string | null>(null);        // nombre seleccionado
+  const [paso, setPaso] = useState(0);            // índice del número actual
   const [comprobado, setComprobado] = useState(false);
   const volver = '/juegos/mudo';
 
@@ -46,12 +45,16 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
 
   const nombre = (pid: string) => d.partes.find(p => p.id === pid)?.nombre ?? '';
   const usados = new Set(Object.values(asignado));
-  function unir(num: string, nom: string) {
-    setAsignado(a => { const r = { ...a }; for (const k of Object.keys(r)) if (r[k] === nom) delete r[k]; r[num] = nom; return r; });
-    setMarcado(null); setNombreSel(null);
+  function elegir(nom: string) {
+    if (comprobado) return;
+    const num = d!.partes[paso]!.id;
+    const nuevo = { ...asignado };
+    for (const k of Object.keys(nuevo)) if (nuevo[k] === nom) delete nuevo[k];
+    nuevo[num] = nom;
+    setAsignado(nuevo);
+    const n = d!.partes.length;
+    for (let j = 1; j <= n; j++) { const sig = (paso + j) % n; if (!nuevo[d!.partes[sig]!.id]) { setPaso(sig); return; } }
   }
-  const tocarNumero = (num: string) => { if (comprobado) return; if (nombreSel) unir(num, nombreSel); else setMarcado(m => m === num ? null : num); };
-  const tocarNombre = (nom: string) => { if (comprobado) return; if (marcado) unir(marcado, nom); else setNombreSel(n => n === nom ? null : nom); };
   function comprobar() {
     setComprobado(true);
     void registrar('sesion', { juego: 'mudo', aciertos, total: d!.partes.length, diagrama: d!.id });
@@ -68,19 +71,24 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
         {svg ? <div class="mu-svg" style={{ aspectRatio: `${svg.w} / ${svg.h}` }}>
           <div class="mu-dibujo" dangerouslySetInnerHTML={{ __html: svg.html }} />
           {d.partes.map((p, k) => {
-            const elegido = asignado[p.id];
-            const estado = comprobado ? (elegido === p.id ? ' bien' : ' mal') : marcado === p.id ? ' sel' : elegido ? ' lleno' : '';
-            return <button class={`mu-num${estado}`} style={{ left: `${p.x / svg.w * 100}%`, top: `${p.y / svg.h * 100}%` }}
-              aria-label={`Número ${k + 1}${elegido ? `: ${nombre(elegido)}` : ''}`} aria-pressed={marcado === p.id} onClick={() => tocarNumero(p.id)}>{k + 1}</button>;
+            const pos = { left: `${p.x / svg.w * 100}%`, top: `${p.y / svg.h * 100}%` };
+            if (comprobado) return <span class={`mu-num mu-fijo ${asignado[p.id] === p.id ? 'bien' : 'mal'}`} style={pos} aria-hidden="true">{k + 1}</span>;
+            if (k !== paso) return null;
+            return <span class="mu-num mu-actual" style={pos} aria-hidden="true">{k + 1}</span>;
           })}
         </div> : <p class="note">Cargando el dibujo…</p>}
       </div>
       {!comprobado ? <>
-        <p class="cl-ayuda">Toca un número y después su nombre.</p>
+        <div class="mu-paso">
+          <button class="iconbtn" aria-label="Número anterior" onClick={() => setPaso((paso + d.partes.length - 1) % d.partes.length)}>‹</button>
+          <p class="cl-ayuda" aria-live="polite">¿Qué parte es el número {paso + 1}? <small>{paso + 1} de {d.partes.length}</small></p>
+          <button class="iconbtn" aria-label="Número siguiente" onClick={() => setPaso((paso + 1) % d.partes.length)}>›</button>
+        </div>
         <div class="mu-nombres" role="group" aria-label="Nombres">
           {nombres.map(n => {
+            const actual = asignado[d.partes[paso]!.id];
             const num = Object.keys(asignado).find(k => asignado[k] === n);
-            return <button class={`mu-nombre${nombreSel === n ? ' sel' : ''}${usados.has(n) ? ' usado' : ''}`} aria-pressed={nombreSel === n} onClick={() => tocarNombre(n)}>
+            return <button class={`mu-nombre${actual === n ? ' sel' : ''}${usados.has(n) ? ' usado' : ''}`} aria-pressed={actual === n} onClick={() => elegir(n)}>
               {num && <span class="mu-chip">{d.partes.findIndex(p => p.id === num) + 1}</span>}{nombre(n)}</button>;
           })}
         </div>

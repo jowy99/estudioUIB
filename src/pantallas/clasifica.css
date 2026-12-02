@@ -35,6 +35,12 @@
 .mu-num.sel{background:var(--cx);color:var(--on-accent);transform:scale(1.15)}
 .mu-num.lleno{background:color-mix(in srgb,var(--cx) 30%,var(--surface))}
 @media (max-width:640px){.mu-num{width:28px;height:28px;font-size:13px}.mu-num::after{inset:-8px}}
+.mu-num.mu-actual{width:30px;height:30px;font-size:15px;background:var(--cx);color:var(--on-accent);outline:3px solid var(--cx);outline-offset:3px;pointer-events:none}
+.mu-num.mu-fijo{width:22px;height:22px;font-size:12px;pointer-events:none}
+.mu-num.mu-fijo::after{content:none}
+.mu-paso{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:var(--s2);margin:var(--s3) 0 var(--s2)}
+.mu-paso .cl-ayuda{margin:0;font:700 16px var(--display);color:var(--fg)}
+.mu-paso .cl-ayuda small{display:block;margin-top:var(--s1);font:500 13px var(--font);color:var(--muted)}
 .mu-num.bien{background:var(--ok);color:#fff;box-shadow:0 2px 8px rgb(0 0 0/.25)}
 .mu-num.mal{background:var(--warn);color:#fff;box-shadow:0 2px 8px rgb(0 0 0/.25)}
 .mu-nombres{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
