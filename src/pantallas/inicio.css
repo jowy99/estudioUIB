@@ -25,7 +25,6 @@
 .days li.rest{box-shadow:none;border:1.5px dashed var(--line)}
 .days li.today{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
 .note{font-size:13px;color:var(--muted);margin-top:var(--s2)}
-.widget-link{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s2);transition:transform var(--t)}
 .go{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14.5px;color:var(--accent);margin-top:var(--s2)}
 .go svg.i{width:16px;height:16px}
 #examen{display:flex;flex-direction:column;align-items:stretch;gap:var(--s2)}
@@ -70,8 +69,6 @@
 .btn{min-height:48px;padding:0 var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
 .btn.primary{background:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{transform:translateY(-1px)}
-.quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.quick > span{font-size:14px;color:var(--muted);margin-right:2px}
 .chip{min-height:44px;padding:0 var(--s4);border-radius:999px;background:var(--surface-2);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;transition:background var(--t),color var(--t)}
 .chip:hover{background:var(--accent-soft);color:var(--accent)}
 
@@ -108,12 +105,8 @@
 [data-theme="dark"] [style*="--c:"]{--cx:var(--cd)}
 
 
-@media (max-width:639px){
-}
 @media (max-width:399px){
   .actions{flex-direction:column;align-items:stretch}
-  .quick{display:grid;grid-template-columns:repeat(3,1fr)}
-  .quick > span{grid-column:1/-1}
   .chip{justify-content:center}
 }
 /* ── Tableta ──────────────────────────────────────────── */
@@ -127,4 +120,3 @@
   .grid{gap:var(--s4);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"continuar continuar errores" "semana examen misiones"}
   .subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
 }
-@media (hover:hover){ .widget-link:hover{transform:translateY(-2px)} }
