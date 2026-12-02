@@ -330,3 +330,52 @@ describe('enlazar dispositivos', () => {
     await new Promise<void>(r => otro.close(() => r()));
   });
 });
+
+describe('límites de tamaño, de respuesta y de cuentas', () => {
+  const levantar = async (...args: Parameters<typeof crearServidor>) => {
+    const s = crearServidor(...args);
+    await new Promise<void>(r => s.listen(0, '127.0.0.1', r));
+    return { s, url: `http://127.0.0.1:${(s.address() as AddressInfo).port}/api`, cerrar: () => new Promise<void>(r => s.close(() => r())) };
+  };
+  const ev = (id: string, datos: Record<string, unknown>) => ({ id, tipo: 'nota', fecha: new Date().toISOString(), dispositivo: 'd1', datos });
+  const enviar = (url: string, eventos: unknown[]) => fetch(`${url}/eventos`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ eventos }) });
+
+  it('rechaza un evento con datos enormes y acepta uno normal', async () => {
+    const { url, cerrar } = await levantar(abrir(':memory:'));
+    expect((await enviar(url, [ev('ok1', { texto: 'hola' })])).status).toBe(200);
+    expect((await enviar(url, [ev('gr1', { texto: 'x'.repeat(40_000) })])).status).toBe(400);
+    await cerrar();
+  });
+
+  it('GET /api/eventos corta la respuesta por bytes y marca mas, sin perder ni repetir eventos', async () => {
+    const { url, cerrar } = await levantar(abrir(':memory:'));
+    const lote = Array.from({ length: 40 }, (_, i) => ev(`g${i}`, { texto: 'y'.repeat(30_000) }));
+    expect((await enviar(url, lote)).status).toBe(200);
+    const r1 = await (await fetch(`${url}/eventos?desde=0`)).json() as { eventos: unknown[]; cursor: number; mas: boolean };
+    expect(r1.mas).toBe(true);
+    expect(r1.eventos.length).toBeGreaterThan(0);
+    expect(r1.eventos.length).toBeLessThan(40);
+    const r2 = await (await fetch(`${url}/eventos?desde=${r1.cursor}`)).json() as { eventos: unknown[]; mas: boolean };
+    expect(r1.eventos.length + r2.eventos.length).toBe(40);
+    expect(r2.mas).toBe(false);
+    await cerrar();
+  });
+
+  it('las respuestas llevan cabeceras de seguridad', async () => {
+    const { url, cerrar } = await levantar(abrir(':memory:'));
+    const r = await fetch(`${url}/eventos?desde=0`);
+    expect(r.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(r.headers.get('referrer-policy')).toBe('no-referrer');
+    expect(r.headers.get('cache-control')).toBe('no-store');
+    await cerrar();
+  });
+
+  it('no admite más altas al llegar al tope de cuentas', async () => {
+    const compartida = abrir(':memory:');
+    const cuentas = Array.from({ length: 2000 }, (_, i) => ({ nombre: `n${i}`, clave: `clave-${i}-xxxxxx`, db: compartida }));
+    const { url, cerrar } = await levantar(espaciosPorClave(cuentas), { alta: { cuentas, datos: mkdtempSync(join(tmpdir(), 'brot-tope-')) } });
+    const r = await fetch(`${url}/cuentas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre: 'nueva', clave: 'clave-nueva-123' }) });
+    expect(r.status).toBe(503);
+    await cerrar();
+  });
+});

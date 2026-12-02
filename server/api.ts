@@ -25,7 +25,11 @@ export const LIMITE_FALLOS = 10;              // intentos de clave incorrecta se
 export const BLOQUEO_MS = 15 * 60_000;        // cuánto queda bloqueada esa IP al llegar al límite
 const NOMBRE_VALIDO = /^[a-z0-9-]{1,32}$/;
 const MAX_CUERPO = 2_000_000;                 // 2 MB por petición
-const MAX_EVENTOS = 2000;                     // por petición
+const MAX_DATOS_EVENTO = 32_000;              // caracteres del JSON de `datos` de un evento
+const MAX_VALOR_AJUSTE = 16_000;              // caracteres del JSON del valor de un ajuste
+const MAX_BYTES_LECTURA = 1_000_000;          // lo máximo que devuelve de una vez GET /api/eventos (el resto, en la vuelta siguiente)
+const MAX_CUENTAS = 2000;                     // altas en total (cada una deja una base abierta)
+const MAX_EVENTOS = 2000;
 const DIAS_COPIA = 30;
 const ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const CODIGO_MS = 10 * 60_000;   // lo que vale un código para unir dispositivos
@@ -44,7 +48,7 @@ interface EventoIn { id: string; tipo: string; fecha: string; dispositivo: strin
 const esEvento = (e: unknown): e is EventoIn => {
   const x = e as EventoIn;
   return !!x && typeof x.id === 'string' && x.id.length <= 64 && TIPOS.has(x.tipo) && typeof x.fecha === 'string' && !Number.isNaN(Date.parse(x.fecha))
-    && typeof x.dispositivo === 'string' && x.dispositivo.length <= 64 && !!x.datos && typeof x.datos === 'object' && !Array.isArray(x.datos);
+    && typeof x.dispositivo === 'string' && x.dispositivo.length <= 64 && !!x.datos && typeof x.datos === 'object' && !Array.isArray(x.datos) && JSON.stringify(x.datos).length <= MAX_DATOS_EVENTO;
 };
 
 /** Milisegundos hasta la próxima medianoche (hora del propio servidor), para programar la copia justo a esa hora. */
@@ -143,7 +147,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
   const de = (db: DatabaseSync) => { let s = sentencias.get(db); if (!s) sentencias.set(db, s = preparar(db)); return s; };
 
   const json = (res: ServerResponse, estado: number, datos: unknown) => {
-    res.writeHead(estado, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+    res.writeHead(estado, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; frame-ancestors 'none'" });
     res.end(JSON.stringify(datos));
   };
   const limitar = (ip: string) => {
@@ -154,8 +158,10 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
   async function turnstileValido(token: string | undefined, ip: string): Promise<boolean> {
     if (!opciones.turnstile) return true;
     if (!token) return false;
-    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: opciones.turnstile, response: token, remoteip: ip }) });
-    return ((await r.json()) as { success?: boolean }).success === true;
+    try {
+      const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: opciones.turnstile, response: token, remoteip: ip }), signal: AbortSignal.timeout(5000) });
+      return ((await r.json()) as { success?: boolean }).success === true;
+    } catch { return false; }   // sin respuesta a tiempo: se rechaza (403) en vez de dejar la petición colgada
   }
 
   return createServer(async (req, res) => {
@@ -176,6 +182,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         if (!NOMBRE_VALIDO.test(nombre)) return json(res, 400, { error: 'nombre no válido: minúsculas, números y guiones, hasta 32 caracteres' });
         if (clave.length < CLAVE_MINIMA) return json(res, 400, { error: `la clave necesita al menos ${CLAVE_MINIMA} caracteres` });
         const { cuentas, datos } = opciones.alta;
+        if (cuentas.length >= MAX_CUENTAS) return json(res, 503, { error: 'no se admiten más espacios por ahora' });
         if (cuentas.some(c => c.nombre === nombre)) { fallar(); return json(res, 409, { error: 'ese nombre ya está en uso, prueba con otro' }); }
         if (cuentas.some(c => claveValida(clave, c.clave))) { fallar(); return json(res, 409, { error: 'esa clave ya está en uso, prueba con otra' }); }
         const cuenta = crearCuenta(nombre, clave, datos, cuentas, opciones.alta.copiasDe);
@@ -221,8 +228,11 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
       const { insertar, leer, ajuste, ajustes, maximo } = de(db);
       if (req.method === 'GET' && url.pathname === '/api/eventos') {
         const desde = Math.max(0, Number(url.searchParams.get('desde')) || 0);
-        const filas = leer.all(desde, 1000) as { seq: number; id: string; tipo: string; fecha: string; dispositivo: string; datos: string }[];
-        return json(res, 200, { eventos: filas.map(f => ({ id: f.id, tipo: f.tipo, fecha: f.fecha, dispositivo: f.dispositivo, datos: JSON.parse(f.datos) })), cursor: filas.at(-1)?.seq ?? desde, mas: filas.length === 1000, ultimo: (maximo.get() as { m: number }).m });   // ultimo: si el cliente va por delante (copia restaurada), debe volver a empezar
+        const todas = leer.all(desde, 1000) as { seq: number; id: string; tipo: string; fecha: string; dispositivo: string; datos: string }[];
+        let bytes = 0, corte = todas.length;   // tope de bytes por respuesta: lo que sobre se baja en la vuelta siguiente (mas: true)
+        for (let i = 0; i < todas.length; i++) { bytes += todas[i]!.datos.length + 200; if (bytes > MAX_BYTES_LECTURA && i > 0) { corte = i; break; } }
+        const filas = todas.slice(0, corte);
+        return json(res, 200, { eventos: filas.map(f => ({ id: f.id, tipo: f.tipo, fecha: f.fecha, dispositivo: f.dispositivo, datos: JSON.parse(f.datos) })), cursor: filas.at(-1)?.seq ?? desde, mas: corte < todas.length || filas.length === 1000, ultimo: (maximo.get() as { m: number }).m });   // ultimo: si el cliente va por delante (copia restaurada), debe volver a empezar
       }
       if (req.method === 'GET' && url.pathname === '/api/ajustes') {
         return json(res, 200, { ajustes: (ajustes.all() as { clave: string; valor: string; fecha: string }[]).map(a => ({ clave: a.clave, valor: JSON.parse(a.valor), fecha: a.fecha })) });
@@ -242,7 +252,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
           return json(res, 200, { ok: true, nuevos });
         }
         const lista = Array.isArray(b?.ajustes) ? b!.ajustes as { clave?: unknown; valor?: unknown; fecha?: unknown }[] : null;
-        if (!lista || !lista.every(a => typeof a.clave === 'string' && AJUSTES.has(a.clave) && typeof a.fecha === 'string' && !Number.isNaN(Date.parse(a.fecha)) && a.valor !== undefined)) return json(res, 400, { error: 'ajustes no válidos' });
+        if (!lista || !lista.every(a => typeof a.clave === 'string' && AJUSTES.has(a.clave) && typeof a.fecha === 'string' && !Number.isNaN(Date.parse(a.fecha)) && a.valor !== undefined && JSON.stringify(a.valor).length <= MAX_VALOR_AJUSTE)) return json(res, 400, { error: 'ajustes no válidos' });
         for (const a of lista) ajuste.run(a.clave as string, JSON.stringify(a.valor), a.fecha as string);
         return json(res, 200, { ok: true });
       }
