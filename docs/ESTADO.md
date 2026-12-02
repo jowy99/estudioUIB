@@ -34,3 +34,7 @@ Capturar la app real (navbar, /apuntes con búsqueda, diálogo cerrado) en WebKi
 - Comportamiento: Escape + clic en el fondo + 320px verificados en Buscador, Apuntes, Índice, Examen y Simulacro; arreglados buscador (reabrir), aviso del examen (Escape) y Nuevo simulacro a 320px.
 - Pendiente de decisión: controles táctiles de 40–42px (segmentos Esquema/Mapa, 10/20/30, Glosario/Resumen, «Entregar», chips de diagrama, días de /semana, herramientas de teoría, summaries) → subir a 44px.
 - Pendiente: PWA en iPhone real; pruebas con varias asignaturas (lorem ipsum); diálogo Nuevo simulacro no cierra al pulsar fuera (formulario: se deja para no perder lo escrito).
+
+## Modo oscuro y @scope · 2-12-2026
+- Las reglas `[data-theme="dark"]` escritas dentro de un `@scope` no se aplicaban (el selector se busca dentro del ámbito, no en `<html>`). 9 movidas al final de asignatura.css, juego.css y teoria.css (examenes.css ya lo hizo). Regla: las reglas oscuras van FUERA del `@scope`; lo vigila `src/ui/css-oscuro.test.ts`.
+- Visible: en oscuro, adornos de las losetas más visibles (0,18/0,26 en vez de 0,11), números de tema en #111, sombra reforzada de la barra de selección.
