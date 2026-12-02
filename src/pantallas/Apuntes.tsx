@@ -104,13 +104,12 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
             onInput={e => setFiltro((e.target as HTMLInputElement).value)}
             aria-label="Buscar en el glosario"
           />
-          {filtro && <button type="button" class="ap-limpiar" aria-label="Borrar la búsqueda" onClick={() => setFiltro('')}>✕</button>}
+          {filtro && <button type="button" class="ap-cancelar" onClick={() => setFiltro('')}>Cancelar</button>}
         </label>
         <button class="btn primary" onClick={() => setRepasando(!repasando)}>
           {repasando ? 'Ver la lista' : 'Repasar en tarjetas'}
         </button>
       </div>
-
       {repasando ? (() => {
         const ordenados = mazo(filtrados.map(c => c.id), datos.eventos);
         const nToca = ordenados.filter(c => c.estado === 'toca').length;
@@ -133,16 +132,18 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
           </>
         );
       })() : (
-        <dl class="ap-lista" style={colorAsig}>
+        <ul class="ap-lista" role="list" style={colorAsig}>
           {filtrados.map(c => (
-            <div class="card ap-item" key={c.id} role="button" tabIndex={0}
-              onClick={() => abrirTermino(c)}
-              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirTermino(c); } }}>
-              <dt>{c.termino}</dt>
-              <dd>{limpio(c.definicion)}</dd>
-            </div>
+            <li key={c.id}>
+              <div class="card ap-item" role="button" tabIndex={0}
+                onClick={() => abrirTermino(c)}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirTermino(c); } }}>
+                <b class="ap-t">{c.termino}</b>
+                <span class="ap-d">{limpio(c.definicion)}</span>
+              </div>
+            </li>
           ))}
-        </dl>
+        </ul>
       )}
 
       <dialog class="ap-detalle" ref={detalle} aria-label="Término" onClick={e => { if (e.target === e.currentTarget) detalle.current?.close(); }}>

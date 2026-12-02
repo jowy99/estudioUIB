@@ -27,3 +27,4 @@
 [data-theme="dark"] .p-relaciona .op3{--ob:#f0915a}[data-theme="dark"] .p-relaciona .op4{--ob:#d58bd0}
 [data-theme="dark"] .p-relaciona .op5{--ob:#6fa8e8}[data-theme="dark"] .p-relaciona .op6{--ob:#e0b54a}
 [data-theme="dark"] .p-relaciona .neutro{--ob:#8a93a6}
+[data-theme="dark"] .p-relaciona :is(.op1,.op2,.op3,.op4,.op5,.op6){--oc:color-mix(in srgb,var(--ob) 22%,var(--surface))}
