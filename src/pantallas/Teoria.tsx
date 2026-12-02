@@ -232,11 +232,10 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   }, [glosa, foco]);
 
   // Modo concentración: clase global (el scroll de la página sigue libre)
-  useEffect(() => {
-    if (!conc) return;
-    document.body.classList.add('concentrado');
-    return () => document.body.classList.remove('concentrado');
-  }, [conc]);
+  useEffect(() => { document.body.classList.toggle('concentrado', conc); }, [conc]);
+  useEffect(() => () => {
+    if (!location.pathname.startsWith('/teoria/')) document.body.classList.remove('concentrado');
+  }, []);
 
   // Copia el estado del modo concentración al módulo; al salir de Teoría por completo, se borra
   useEffect(() => { sesion.conc = conc; sesion.foco = foco; sesion.seg = seg; sesion.pausado = pausado; sesion.fase = fase; }, [conc, foco, seg, pausado, fase]);

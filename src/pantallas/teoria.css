@@ -199,7 +199,6 @@ dialog.sheet .toc{display:block}
 .practica-ap span{display:grid;gap:2px}.practica-ap small{color:var(--muted);font-size:13px}
 .retomar{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 var(--s4);border:0;border-radius:var(--r-md);background:var(--accent-soft);color:var(--fg);font:600 15px var(--font);cursor:pointer}
 .arriba{position:fixed;right:16px;bottom:96px;z-index:35;width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);font:700 20px var(--font);cursor:pointer}
-@media (min-width:1000px){.arriba{bottom:32px}}
 }
 
 body.concentrado .top,body.concentrado .mhead,body.concentrado .tabs,body.concentrado::after{display:none!important}
@@ -218,4 +217,7 @@ button.tool.tool-tam{display:none}
 @media (min-width:1000px){button.tool.tool-tam{display:inline-flex}}
 body.concentrado .readbar{bottom:0;background:var(--surface)}
 body.concentrado .arriba{bottom:calc(76px + env(safe-area-inset-bottom))}
-@media (min-width:1000px){body.concentrado .arriba{bottom:32px}}
+@media (min-width:1000px){body.concentrado .readbar{display:grid;left:50%;right:auto;width:min(640px,100%);transform:translateX(-50%);border-radius:var(--r-lg) var(--r-lg) 0 0}}
+body.concentrado button.tool.tool-tam{display:none}
+body.concentrado .p-teoria{padding-bottom:96px}
+@media (min-width:1000px){.arriba{bottom:32px}}
