@@ -1,0 +1,17 @@
+.rs-portada{display:none}
+@page{size:A4;margin:18mm 16mm;@bottom-center{content:"Brot · " counter(page);font-size:9pt;color:#666}}
+@media print{
+  body:has(.p-apuntes) .top,body:has(.p-apuntes) .mhead,body:has(.p-apuntes) .tabs,body:has(.p-apuntes)::after{display:none!important}
+  body:has(.p-apuntes){background:#fff!important;color:#111!important}
+  body:has(.p-apuntes) main{max-width:none!important;padding:0!important}
+  .p-apuntes .ap-h1,.p-apuntes .ap-vistas,.p-apuntes .rs-imprimir{display:none!important}
+  .p-apuntes .rs-portada{display:grid;align-content:center;gap:8mm;min-height:235mm;break-after:page;border-left:3mm solid #111;padding-left:10mm}
+  .p-apuntes .rs-marca{margin:0;font:700 11pt var(--display);letter-spacing:.25em;text-transform:uppercase;color:#444}
+  .p-apuntes .rs-portada h1{margin:0;font:800 34pt/1.1 var(--display);color:#111}
+  .p-apuntes .rs-sub{margin:0;font-size:16pt;color:#222}
+  .p-apuntes .rs-meta{margin:0;font-size:10pt;color:#555}
+  .p-apuntes section + section{break-before:page}
+  .p-apuntes .rs-tema{color:#111;margin-top:0}
+  .p-apuntes .rs-ap{background:#fff;box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+  .p-apuntes mark{background:#ffe680!important;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

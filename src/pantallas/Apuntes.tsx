@@ -8,6 +8,7 @@ import type { TemaResumen } from '../estudio/resumen-propio.ts';
 import { normalizar } from '../estudio/buscar.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import './apuntes.css';
+import './imprimir.css';
 import { miResumen } from '../estudio/resumen-propio.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { mazo } from '../estudio/mazo.ts';
@@ -167,11 +168,29 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   );
 }
 
-/** Componente «Mi resumen»: lista de temas con apartados, subrayados y notas. */
+/** Portada de la hoja impresa (solo se ve al imprimir). */
+function Portada({ resumen }: { resumen: TemaResumen[] }) {
+  const asignaturas = [...new Set(resumen.map(t => t.asignatura))];
+  const unaAsignatura = asignaturas.length === 1;
+  const titulo = unaAsignatura ? asignaturas[0]! : 'Mis apuntes';
+  const subtitulo = resumen.length === 1 ? resumen[0]!.titulo : unaAsignatura ? `${resumen.length} temas` : `${asignaturas.length} asignaturas`;
+  const fecha = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  return (
+    <header class="rs-portada">
+      <p class="rs-marca">Brot</p>
+      <h1>{titulo}</h1>
+      <p class="rs-sub">{subtitulo}</p>
+      <p class="rs-meta">Subrayados y notas · {fecha}</p>
+    </header>
+  );
+}
+
+
 function MiResumen({ resumen }: { resumen: TemaResumen[] }) {
   return (
     <>
       <button class="btn soft rs-imprimir" onClick={() => window.print()}>Imprimir o guardar en PDF</button>
+      <Portada resumen={resumen} />
       {resumen.map(t => (
         <section key={t.id}>
           <h2 class="rs-tema">{t.titulo}<small>{t.asignatura}</small></h2>
