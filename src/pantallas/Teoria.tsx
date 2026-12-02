@@ -116,6 +116,8 @@ const ORIGEN = { original: 'De tus apuntes', ampliacion: 'Ampliación', editado:
 export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) {
   const q = new URLSearchParams(location.search);
   const resaltar = q.get('resaltar') ?? '';
+  const volver = q.get('volver');
+  const urlVolver = volver && volver.startsWith('/') && !volver.startsWith('//') ? volver : null;
   const sitio = localizar(datos.paquetes, apartado);
   const [sencillo, setSencillo] = useState(false);
   const [foco, setFoco] = useState(false);
@@ -323,6 +325,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       <BarraSeleccion m={marcas} />
       <div class={`toast${aviso ? ' show' : ''}`} role="status" aria-live="polite">{aviso}</div>
       {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={salir} aria-label="Salir del modo concentración">✕</button></div>}
+      {urlVolver && <a class="volver-juego" href={urlVolver} onClick={alPulsarEnlace}><Icono id="i-arrow" />Volver a tu partida</a>}
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
 
       <nav class="readbar" aria-label="Lectura">
