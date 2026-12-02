@@ -39,11 +39,7 @@ input[type="checkbox"][role="switch"]:focus-visible{outline:none}
 .mhead{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4) 0}
 
 /* Nav compartido entre la barra inferior de móvil (.tabs) y la píldora de escritorio (.pill).
-   El vidrio (backdrop-filter) solo se nota si hay algo variado detrás que desenfocar; sobre el
-   fondo casi plano de Brot no se veía (3 rondas fallidas: mucha luz, lento en iPhone, invisible
-   en pantallas claras). Por eso hay una mancha de color fija justo detrás de cada nav
-   (body:has(.tabs)::after y body:has(.pill)::before, más abajo): ahora el cristal sí tiene algo
-   que distorsionar, en cualquier pantalla y tema. */
+   Sin mancha de color detrás: el fondo queda liso. */
 .tabs,.pill{position:relative;overflow:hidden;
   background:color-mix(in srgb,var(--surface) 52%,transparent);
   -webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%)}
@@ -68,23 +64,6 @@ input[type="checkbox"][role="switch"]:focus-visible{outline:none}
 /* Fundido bajo la barra: el contenido se apaga al pasar por debajo (solo donde hay barra inferior). */
 body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;
   background:linear-gradient(to top,var(--bg) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,transparent)}
-/* Mancha de color, contenida en la forma de la propia píldora (no un rectángulo suelto por fuera):
-   mismo tamaño y posición que .tabs, con sus mismas esquinas redondeadas. Solo con barra inferior
-   (móvil). (Ya no lleva view-transition-name: se quitó el fundido entre pantallas, ver router.ts.) */
-@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){
-  body:has(.tabs)::before{content:"";position:fixed;left:10px;right:10px;bottom:var(--tabs-bottom);
-    height:60px;border-radius:999px;z-index:19;pointer-events:none;
-    background:
-      radial-gradient(70% 160% at 18% 100%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 70%),
-      radial-gradient(60% 140% at 88% 100%,color-mix(in srgb,var(--brand) 38%,transparent),transparent 70%)}
-}
-/* Misma idea para la píldora de escritorio: una mancha fija del tamaño de la cabecera (68px) */
-@media (min-width:1000px) and (hover:hover) and (pointer:fine){
-  body::before{content:"";position:fixed;left:0;right:0;top:0;height:68px;z-index:18;pointer-events:none;
-    background:
-      radial-gradient(45% 320% at 30% 0%,color-mix(in srgb,var(--accent) 32%,transparent) 0%,transparent 55%),
-      radial-gradient(40% 300% at 75% 0%,color-mix(in srgb,var(--brand) 28%,transparent) 0%,transparent 55%)}
-}
 .tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1}
 .tabs a:active{transform:scale(.94)}
 .tabs a:focus-visible{outline:none}
@@ -92,7 +71,6 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .tabs{bottom:var(--tabs-bottom);padding:4px}
   .tabs a{height:40px}
-  body:has(.tabs)::before{bottom:var(--tabs-bottom);height:48px}
   body:has(.tabs)::after{height:calc(72px + env(safe-area-inset-bottom))}
 }
 .tabs a[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);anchor-name:--tab-m}
