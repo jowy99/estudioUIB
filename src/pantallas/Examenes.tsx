@@ -8,6 +8,8 @@ import { diasHasta, type FechaExamen, enlacePractica, URGENTE } from '../estudio
 import { PLAN_3 } from '../contenido/plan.ts';
 import { disponibles } from '../estudio/juego.ts';
 import { apartadosLeidos } from '../datos/eventos.ts';
+import type { Evento } from '../datos/eventos.ts';
+import { RevisionExamen } from '../ui/RevisionExamen.tsx';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { ics } from '../estudio/semana.ts';
 import { sugerencias, type TemaLectura } from '../estudio/simulacros.ts';
@@ -28,6 +30,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [temasEx, setTemasEx] = useState<Set<string>>(new Set());
   const [n, setN] = useState(20);
   const [temasF, setTemasF] = useState<string[]>([]);
+  const [revisando, setRevisando] = useState<Evento | null>(null);
   // Temas con preguntas de test o V/F
   const temas = datos.paquetes.flatMap(p => p.temas.map(t => {
     const d = disponibles([p], { asignatura: p.asignatura.id, temas: [t.id] });
@@ -88,6 +91,8 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
 
   const sug = sugerencias(datos.eventos, temasLectura(datos), datos.examenes, new Date(), datos.simulacros);
 
+  const examenesCompletados = datos.eventos.filter(e => e.tipo === 'sesion' && (e.datos.juego === 'examen' || e.datos.juego === 'simulacro') && typeof e.datos.nota === 'number').sort((a, b) => b.fecha.localeCompare(a.fecha));
+
   function anadir(s: { temas: string[]; fecha: string; motivo: string }): void {
     const primeraAsig = datos.paquetes.find(p => p.temas.some(t => s.temas.includes(t.id)))?.asignatura.id ?? datos.paquetes[0]?.asignatura.id ?? '';
     const nuevo: FechaExamen = {
@@ -140,7 +145,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
                         let texto: preact.ComponentChild;
                         if (di.apartados.length === 0 && !di.repaso) texto = 'Repasa y practica';
                         else if (di.repaso && i > 0 && diasPlan[i - 1]!.repaso) texto = 'Repasa y practica';
-                        else if (di.repaso) texto = 'Repaso: errores y simulacro de prueba';
+                        else if (di.repaso) texto = 'Repaso: refuerzo y simulacro de prueba';
                         else texto = di.apartados.length > 0 ? <span class="ex-aps">{di.apartados.map(id => <a class="ex-ap" href={`/teoria/${id}`} onClick={alPulsarEnlace} title={nombreApartado(datos, id)}>{nombreApartado(datos, id).split(' ')[0]}</a>)}</span> : (() => { const prev = i > 0 ? diasPlan[i - 1] : null; return prev && prev.repaso ? null : 'Repasa y practica'; })();
                         return <li class={i === 0 ? 'hoy' : ''}><b>{etiqueta}</b><span>{texto}</span></li>;
                       })}</ol>
@@ -153,6 +158,37 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
             })}
           </ul>
       }
+
+      {/* Historial de exámenes */}
+      {examenesCompletados.length > 0 && (
+        <section aria-labelledby="ex-hist">
+          <h2 class="ex-h2" id="ex-hist">Últimos exámenes</h2>
+          <ul class="ex-lista">
+            {examenesCompletados.slice(0, 5).map(e => {
+              const nota = Number(e.datos.nota);
+              const aciertos = Number(e.datos.aciertos);
+              const total = Number(e.datos.total);
+              const fecha = new Date(e.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+              const isSimulacro = e.datos.juego === 'simulacro';
+              const temas = Array.isArray(e.datos.temas) ? e.datos.temas.map(String) : [];
+              const temasTexto = temas.length ? `${temas.length} ${temas.length === 1 ? 'tema' : 'temas'}` : 'General';
+              return (
+                <li class="card ex-item ex-historial">
+                  <button type="button" class="ex-hist-b" onClick={() => setRevisando(e)}>
+                    <span class={`ex-cuenta${nota >= 5 ? '' : ' urgente'}`} style={nota >= 7 ? '--c:var(--ok)' : undefined}>
+                      <b>{nota.toLocaleString('es-ES', { maximumFractionDigits: 1 })}</b><small>/10</small>
+                    </span>
+                    <span class="ex-t">
+                      <b>{isSimulacro ? 'Simulacro' : 'Examen'} · {temasTexto}</b>
+                      <small>{fecha} · {aciertos} de {total} correctas · Revisar</small>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       <section class="ex-modos" aria-labelledby="ex-prac">
         <h2 class="ex-h2" id="ex-prac">Practicar para el simulacro</h2>
@@ -220,6 +256,8 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           </ul>
         </section>
       )}
+
+      {revisando && <RevisionExamen evento={revisando} datos={datos} alCerrar={() => setRevisando(null)} />}
     </div>
   );
 }

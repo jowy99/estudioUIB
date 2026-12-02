@@ -44,7 +44,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
     const c = calificar(preguntas, rsRef.current, reglas);
     // Las cerradas respondidas cuentan para errores y repaso, como en los juegos
     preguntas.forEach((p, k) => { const d = c.detalle[k]; if (d === 'bien' || d === 'mal') void registrar('respuesta', { actividad: p.actividad.id, conceptos: p.actividad.conceptos, acierto: d === 'bien' }); });
-    void registrar('sesion', { juego: simulacro ? 'simulacro' : 'examen', aciertos: c.aciertos, total, nota: c.nota, ...(temas ? { temas } : {}) });
+    void registrar('sesion', { juego: simulacro ? 'simulacro' : 'examen', aciertos: c.aciertos, total, nota: c.nota, fallos: preguntas.filter((_, k) => c.detalle[k] === 'mal').map(p => p.actividad.id), ...(temas ? { temas } : {}) });
   }
 
   const entregarRef = useRef(entregar); entregarRef.current = entregar;
@@ -148,7 +148,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
           ? <button class="btn primary" onClick={() => ir(i + 1)}>Siguiente<Icono id="i-arrow" /></button>
           : <button class="btn primary" onClick={() => blancas ? setConfirmar(true) : entregar()}>Entregar</button>}
       </nav>
-      <div class={`fb${confirmar ? ' show' : ''}`} role="dialog" aria-label="Entregar el examen" aria-hidden={!confirmar}>
+      <div class={`fb${confirmar ? ' show' : ''}`} role="dialog" aria-label="Entregar el examen" aria-hidden={!confirmar} onClick={e => { if (e.target === e.currentTarget) setConfirmar(false); }}>
         <div class="fb-in">
           <h2>Te {blancas === 1 ? 'queda 1 pregunta' : `quedan ${blancas} preguntas`} sin responder</h2>
           <p>Las que dejes en blanco no restan.</p>
