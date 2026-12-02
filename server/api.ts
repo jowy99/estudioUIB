@@ -11,6 +11,7 @@
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
+import { isIP } from 'node:net';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -140,6 +141,28 @@ function preparar(db: DatabaseSync) {
 
 /** `espacio`: una base (con `clave` opcional para todas las peticiones) o una función que elige la base por la cabecera `x-brot-clave`.
  * `alta`: si se da, activa POST /api/cuentas para que cualquiera cree su propio nombre+clave (ver crearCuenta). */
+/** Quién llama, para los límites. Solo se cree la IP que anuncia el proxy (nginx: X-Brot-IP; o CF-Connecting-IP) si la conexión llega
+ * desde esta misma máquina; desde cualquier otro sitio manda la dirección real del socket. `cubo` es la clave de los límites:
+ * una IPv6 cuenta por su bloque /64. */
+export function ipCliente(req: Pick<IncomingMessage, 'headers' | 'socket'>): { ip: string; cubo: string } {
+  const socket = (req.socket.remoteAddress ?? '').split('%')[0]!;
+  const local = socket === '127.0.0.1' || socket === '::1' || socket === '::ffff:127.0.0.1';
+  const cab = (nombre: string) => { const v = req.headers[nombre]; return typeof v === 'string' ? v.trim().split('%')[0]! : ''; };
+  const anunciada = local ? (cab('x-brot-ip') || cab('cf-connecting-ip')) : '';
+  const ip = isIP(anunciada) ? anunciada : socket;
+  return { ip, cubo: cuboDe(ip) };
+}
+
+function cuboDe(ip: string): string {
+  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (v4) return v4[1]!;
+  if (isIP(ip) !== 6 || ip.includes('.')) return ip;
+  const [a = '', b = ''] = ip.toLowerCase().split('::');
+  const delante = a ? a.split(':') : [], detras = b ? b.split(':') : [];
+  const grupos = ip.includes('::') ? [...delante, ...Array<string>(Math.max(0, 8 - delante.length - detras.length)).fill('0'), ...detras] : delante;
+  return grupos.slice(0, 4).map(g => g.padStart(4, '0')).join(':') + '::/64';
+}
+
 export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number; alta?: { cuentas: Cuenta[]; datos: string; copiasDe?: { db: DatabaseSync; carpeta: string }[] } } = {}) {
   const ahora = opciones.ahora ?? Date.now;
   const escrituras = new Map<string, number[]>();
@@ -170,7 +193,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
 
   return createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://x');
-    const ip = String(req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '');
+    const { ip: ipReal, cubo: ip } = ipCliente(req);   // `ip` es la clave de los límites (IPv6 por bloque /64); `ipReal`, la dirección entera (Turnstile)
     if (escrituras.size > 5000) for (const [k, v] of escrituras) if (!v.some(x => ahora() - x < 60_000)) escrituras.delete(k);   // poda: que los mapas no crezcan sin límite
     if (fallos.size > 5000) for (const [k, v] of fallos) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallos.delete(k);
     if (fallosEnlace.size > 5000) for (const [k, v] of fallosEnlace) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallosEnlace.delete(k);
@@ -247,7 +270,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
       }
       if (req.method === 'POST' && (url.pathname === '/api/eventos' || url.pathname === '/api/ajustes')) {
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
-        if (!(await turnstileValido(req.headers['cf-turnstile-response'] as string | undefined, ip))) return json(res, 403, { error: 'verificación fallida' });
+        if (!(await turnstileValido(req.headers['cf-turnstile-response'] as string | undefined, ipReal))) return json(res, 403, { error: 'verificación fallida' });
         const b = await cuerpo(req) as { eventos?: unknown[]; ajustes?: unknown[] } | null;
         if (url.pathname === '/api/eventos') {
           const lista = Array.isArray(b?.eventos) ? b!.eventos : null;

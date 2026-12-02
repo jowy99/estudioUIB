@@ -7,7 +7,7 @@ import type { Server } from 'node:http';
 import { mkdirSync, mkdtempSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { abrir, copiar, crearCuenta, crearServidor, espaciosPorClave, leerClaves, leerRegistro, msHastaMedianoche, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS, CODIGO_MS } from './api.ts';
+import { abrir, copiar, crearCuenta, crearServidor, espaciosPorClave, ipCliente, leerClaves, leerRegistro, msHastaMedianoche, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS, CODIGO_MS } from './api.ts';
 import type { Cuenta } from './api.ts';
 import { BaseDatos, ajuste, guardarAjuste, idDispositivo, registrar, todosLosEventos } from '../src/datos/db.ts';
 import { bajar, crearCuenta as crearCuentaCliente, reiniciarTodo, subir } from '../src/datos/sincronizar.ts';
@@ -427,5 +427,34 @@ describe('subida por tandas de tamaño', () => {
     const datos = mkdtempSync(join(tmpdir(), 'brot-vacio-'));
     writeFileSync(join(datos, 'cuentas.json'), '');
     expect(leerRegistro(datos)).toEqual([]);
+  });
+});
+
+describe('ipCliente (quién llama, para los límites)', () => {
+  const pet = (socket: string, headers: Record<string, string> = {}) => ({ headers, socket: { remoteAddress: socket } }) as never;
+
+  it('desde esta misma máquina cree la IP que anuncia el proxy, mejor x-brot-ip que cf-connecting-ip', () => {
+    expect(ipCliente(pet('127.0.0.1', { 'x-brot-ip': '203.0.113.7' })).ip).toBe('203.0.113.7');
+    expect(ipCliente(pet('::1', { 'cf-connecting-ip': '203.0.113.8' })).ip).toBe('203.0.113.8');
+    expect(ipCliente(pet('127.0.0.1', { 'x-brot-ip': '203.0.113.7', 'cf-connecting-ip': '198.51.100.1' })).ip).toBe('203.0.113.7');
+  });
+
+  it('un valor que no es una IP, o ninguna cabecera, cae a la dirección del socket', () => {
+    expect(ipCliente(pet('127.0.0.1', { 'x-brot-ip': 'no-soy-una-ip' })).ip).toBe('127.0.0.1');
+    expect(ipCliente(pet('127.0.0.1')).ip).toBe('127.0.0.1');
+  });
+
+  it('desde otra máquina ignora las cabeceras: no se puede falsificar', () => {
+    expect(ipCliente(pet('192.168.1.50', { 'x-brot-ip': '8.8.8.8', 'cf-connecting-ip': '8.8.4.4' })).ip).toBe('192.168.1.50');
+  });
+
+  it('una IPv6 cuenta por su bloque /64 y ::ffff:a.b.c.d como IPv4', () => {
+    const a = ipCliente(pet('127.0.0.1', { 'x-brot-ip': '2001:db8:1:2:aaaa:bbbb:cccc:dddd' }));
+    const b = ipCliente(pet('127.0.0.1', { 'x-brot-ip': '2001:db8:1:2::9' }));
+    expect(a.cubo).toBe('2001:0db8:0001:0002::/64');
+    expect(b.cubo).toBe(a.cubo);
+    expect(a.ip).toBe('2001:db8:1:2:aaaa:bbbb:cccc:dddd');
+    expect(ipCliente(pet('127.0.0.1', { 'x-brot-ip': '2001:db8::1' })).cubo).toBe('2001:0db8:0000:0000::/64');
+    expect(ipCliente(pet('127.0.0.1', { 'x-brot-ip': '::ffff:203.0.113.9' })).cubo).toBe('203.0.113.9');
   });
 });
