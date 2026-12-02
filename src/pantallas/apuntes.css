@@ -1,14 +1,13 @@
 @scope (.p-apuntes) {
   .ap-h1 { font: 700 32px var(--display); letter-spacing: -0.02em; }
-  .ap-sub { color: var(--muted); margin: 4px 0 var(--s4); }
+  .ap-sub { color: var(--muted); margin: var(--s1) 0 var(--s4); }
   .ap-acciones { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-bottom: var(--s4); }
-  .ap-campo { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
+  .ap-campo { flex: 1 1 240px; display: flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s4); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
   .ap-campo svg.i { width: 20px; height: 20px; color: var(--muted); }
   .ap-campo input { appearance: none; -webkit-appearance: none; flex: 1; min-width: 0; border: 0; background: none; font: 500 16px var(--font); color: var(--fg); outline: none; }
   .ap-campo:focus-within { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
   .ap-campo input[type="search"]::-webkit-search-cancel-button { display: none; }   /* la propia (distinta por navegador); usamos solo la nuestra */
-  .ap-limpiar { border: 0; background: none; color: var(--muted); font-size: 14px; line-height: 1; padding: 6px; border-radius: 999px; cursor: pointer; }
-  .ap-limpiar:hover { color: var(--fg); background: var(--surface-2); }
+  .ap-cancelar { flex: none; min-height: 44px; padding: 0 var(--s1); border: 0; background: none; color: var(--accent); font: 700 16px var(--font); cursor: pointer; }
   /* Puntero, hover, foco y pulsación: regla global en base.css, para toda [role="button"].card */
   /* Detalle de un término: ventana centrada (no una hoja inferior), para leerlo cómodo en cualquier pantalla. */
   dialog.ap-detalle:focus-visible { outline: none; }
@@ -24,17 +23,18 @@
   dialog.ap-detalle .sheet-h .iconbtn { background: var(--accent-soft); color: var(--accent); box-shadow: none; }
   dialog.ap-detalle .sheet-h .iconbtn:hover { background: var(--accent); color: var(--on-accent); }
   .sheet-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s2); }
-  .ap-lista { display: grid; gap: var(--s3); margin: 0; }
+  .ap-lista { list-style: none; padding: 0; display: grid; gap: var(--s3); margin: 0; }
   @media (min-width: 760px) { .ap-lista { grid-template-columns: 1fr 1fr; } }
+  .ap-lista > li { display: block; min-width: 0; }
   .ap-item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s3); align-items: center; padding: var(--s4) var(--s4) var(--s4) calc(var(--s4) + 6px); overflow: hidden; }
   .ap-item::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--cx, var(--accent)); }
   .ap-item::after { content: '›'; grid-column: 2; grid-row: 1 / span 2; font: 700 24px/1 var(--display); color: var(--muted); }
-  .ap-item dt { grid-column: 1; font: 700 17px/1.3 var(--display); }
-  .ap-item dd { grid-column: 1; margin: 4px 0 0; color: var(--muted); line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .ap-item .ap-t { grid-column: 1; display: block; font: 700 17px/1.3 var(--display); }
+  .ap-item .ap-d { grid-column: 1; display: -webkit-box; margin: var(--s1) 0 0; color: var(--muted); line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .ap-vacio { color: var(--muted); padding: var(--s3); }
   .ap-vistas { margin: var(--s2) 0 var(--s4); }
   .ap-subs { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
-  .ap-subs li { padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); border-left: 4px solid var(--hl-y, #fff0a8); line-height: 1.45; }
+  .ap-subs li { padding: var(--s2) var(--s3); border-radius: var(--r-md); background: var(--surface-2); border-left: 4px solid var(--hl-y, #fff0a8); line-height: 1.45; }
   .rs-tema{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);font:700 20px var(--display);margin:var(--s5) 0 var(--s3)}
   .rs-tema small{font:600 13px var(--font);color:var(--muted)}
   .rs-ap{background:var(--surface);border-radius:var(--r-lg);padding:var(--s4);margin-bottom:var(--s3);box-shadow:var(--shadow)}

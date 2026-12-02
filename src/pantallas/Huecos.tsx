@@ -88,7 +88,7 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
           <div class="qmeta"><span>Completa la frase</span><span>Arrastra o toca la palabra</span></div>
           <p class="hc-frase">
             {p.antes}
-            <span ref={hueco} class={`hc-hueco${encima ? ' encima' : ''}${respondida ? (ok ? ' bien' : ' mal') : ''}`} aria-label={respondida ? puesta! : 'hueco'}>{puesta ?? ' '}</span>
+            <span ref={hueco} class={`hc-hueco${encima ? ' encima' : ''}${respondida ? (ok ? ' bien' : ' mal') : ''}`} role="img" aria-label={respondida ? puesta! : 'hueco'}>{puesta ?? ' '}</span>
             {p.despues}
           </p>
           <div class="hc-chips" role="group" aria-label="Palabras">

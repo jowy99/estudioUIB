@@ -85,15 +85,14 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
                       type="button"
                       class="tj"
                       aria-pressed={girada ? 'true' : 'false'}
-                      aria-label={girada ? `${t.frente}: volver` : `${t.frente}: ver definición`}
                       onClick={() => alternar(id)}
                     >
-                      <span class="tj-cara tj-frente">
+                      <span class="tj-cara tj-frente" aria-hidden={girada ? 'true' : undefined}>
                         <b>{t.frente}</b>
                         {t.estado === 'toca' && <span class="tj-toca">Toca hoy</span>}
                         <small>Toca para girar</small>
                       </span>
-                      <span class="tj-cara tj-dorso">{md(t.dorso)}</span>
+                      <span class="tj-cara tj-dorso" aria-hidden={girada ? undefined : 'true'}>{md(t.dorso)}</span>
                     </button>
                     {girada && (
                       <div class="tj-botones">
@@ -132,15 +131,14 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
                 type="button"
                 class="tj"
                 aria-pressed={girada ? 'true' : 'false'}
-                aria-label={girada ? `${t.frente}: volver` : `${t.frente}: ver definición`}
                 onClick={() => alternar(t.id)}
               >
-                <span class="tj-cara tj-frente">
+                <span class="tj-cara tj-frente" aria-hidden={girada ? 'true' : undefined}>
                   <b>{t.frente}</b>
                   {t.estado === 'toca' && <span class="tj-toca">Toca hoy</span>}
                   <small>Toca para girar</small>
                 </span>
-                <span class="tj-cara tj-dorso">{md(t.dorso)}</span>
+                <span class="tj-cara tj-dorso" aria-hidden={girada ? undefined : 'true'}>{md(t.dorso)}</span>
               </button>
             </li>
           );

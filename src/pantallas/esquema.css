@@ -15,7 +15,7 @@
 .es-idea{margin:0 var(--s4) var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--surface-2);line-height:1.5}
 .es-aps{display:grid;gap:2px;padding:0 var(--s3) var(--s3)}
 .es-ap > summary{padding:10px var(--s3);border-radius:12px;cursor:pointer;font-weight:600;line-height:1.35}
-.es-ap > summary span{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}
+.es-ap > summary span{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:var(--s1)}
 .es-ap[open] > summary{background:var(--surface-2)}
 .es-conceptos{display:grid;gap:6px;padding:var(--s2) var(--s3) 0 calc(var(--s3) + 14px);line-height:1.45;font-size:15px}
 .es-leer{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:calc(var(--s3) + 14px);color:var(--cx);font-weight:700;text-decoration:none}

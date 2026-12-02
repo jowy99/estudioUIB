@@ -12,10 +12,9 @@
 #semana{grid-area:semana} #errores{grid-area:errores} #examen{grid-area:examen} #continuar{grid-area:continuar} #misiones{grid-area:misiones}
 .big{font:700 26px/1.15 var(--display);letter-spacing:-.01em;margin-top:var(--s2)}
 .big small{font:600 15px var(--font);color:var(--muted)}
-.tiempo{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
+.tiempo{margin:var(--s1) 0 0;color:var(--muted);font-size:14px;font-weight:600}
 .days{display:flex;gap:6px;margin-top:var(--s3);list-style:none;padding:0}
 .racha{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:var(--s2);color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
-.rep-err{display:flex;align-items:center;min-height:44px}
 #semana,#errores{display:flex;flex-direction:column}
 #semana .racha,.rep-min,.rep-adelantar{margin-top:auto}
 #semana .days{margin-bottom:var(--s3)}
@@ -25,7 +24,7 @@
 .days li.rest{box-shadow:none;border:1.5px dashed var(--line)}
 .days li.today{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
 .note{font-size:13px;color:var(--muted);margin-top:var(--s2)}
-.go{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14.5px;color:var(--accent);margin-top:var(--s2)}
+.go{display:inline-flex;align-items:center;gap:var(--s1);font-weight:700;font-size:14.5px;color:var(--accent);margin-top:var(--s2)}
 .go svg.i{width:16px;height:16px}
 #examen{display:flex;flex-direction:column;align-items:stretch;gap:var(--s2)}
 .ex-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
@@ -75,14 +74,14 @@
 /* Misiones */
 .section-h h2{font:700 19px/1.2 var(--display)}
 .missions{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s3)}
-.missions li{display:grid;grid-template-columns:1fr auto;gap:4px var(--s3);align-items:center;font-size:15px}
+.missions li{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s3);align-items:center;font-size:15px}
 .missions .bar{grid-column:1/-1;height:6px}
 .missions .count{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .missions .done-m{color:var(--muted)}
 .missions .done-m .count{color:var(--ok)}
 .tag{display:block;font-size:13px;font-weight:700;color:var(--fg);margin-top:var(--s3)}
 
-.mis-ok{margin:var(--s2) 0 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ok) 14%,var(--surface));color:var(--ok);font-size:14px;font-weight:700}
+.mis-ok{margin:var(--s2) 0 0;padding:var(--s2) var(--s3);border-radius:12px;background:color-mix(in srgb,var(--ok) 14%,var(--surface));color:var(--ok);font-size:14px;font-weight:700}
 
 /* Asignaturas */
 .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);margin:var(--s6) 0 var(--s3)}
@@ -95,7 +94,7 @@
 .subject .mono{background:var(--cx)}
 .subject h3{font:600 16px/1.35 var(--font);overflow-wrap:anywhere}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:auto}
-.meter span{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:4px}
+.meter span{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:var(--s1)}
 .meter span b{color:var(--fg);font-variant-numeric:tabular-nums}
 .meter .bar{height:6px;background:color-mix(in srgb,var(--cx) 18%,var(--surface))}
 .empty{font-size:14px;color:var(--muted);margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
@@ -120,3 +119,9 @@
   .grid{gap:var(--s4);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"continuar continuar errores" "semana examen misiones"}
   .subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
 }
+
+.rep-refuerzo{margin-top:var(--s4);padding:var(--s4);border-radius:var(--r-md);background:var(--aviso-soft);display:grid;gap:var(--s3)}
+.rep-refuerzo-t{display:flex;align-items:baseline;gap:var(--s2);color:var(--aviso-fg);min-height:44px}
+.rep-refuerzo-t b{font:700 32px/1 var(--display)}
+.rep-refuerzo-t span{font:600 16px var(--font)}
+.rep-refuerzo .btn{width:100%}

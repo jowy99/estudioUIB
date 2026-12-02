@@ -73,7 +73,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
             <span class="jg-banner-t">
               <span class="jg-eb">PARTIDA RÁPIDA</span>
               <b>10 preguntas de lo que estás estudiando</b>
-              <small>{errores ? (errores === 1 ? "Con tu error primero" : `Con tus ${errores} errores primero`) : 'Test mezclado del tema actual'}</small>
+              <small>{errores ? (errores === 1 ? "Con tu pregunta a reforzar primero" : `Con tus ${errores} preguntas a reforzar primero`) : 'Test mezclado del tema actual'}</small>
             </span>
             <span class="jg-banner-ir"><Icono id="i-arrow" /></span>
           </button>
@@ -115,7 +115,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
                 <svg class="jg-fondo" aria-hidden="true"><use href="#i-errors" /></svg>
                 <span class="jg-mono"><Icono id="i-errors" /></span>
                 <span class="jg-tt">
-                  <b>Repasa tus errores</b>
+                  <b>Refuerza lo que fallaste</b>
                   <small>Las preguntas que fallaste</small>
                 </span>
                 <span class="jg-pie">
@@ -310,7 +310,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
       <button class="jg-rapida" onClick={() => jugar(`tipo=${juego.id}&temas=${temaActual!.id}&n=10&errores=1`)}>
         <span class="jg-eb">PARTIDA RÁPIDA</span>
         <span class="jg-rt">10 preguntas de «{temaActual.titulo}»</span>
-        <span class="jg-rp">{errores ? (errores === 1 ? "Lo que estás estudiando, con tu error primero." : `Lo que estás estudiando, con tus ${errores} errores primero.`) : 'Lo que estás estudiando ahora.'}</span>
+        <span class="jg-rp">{errores ? (errores === 1 ? "Lo que estás estudiando, con tu pregunta a reforzar primero." : `Lo que estás estudiando, con tus ${errores} preguntas a reforzar primero.`) : 'Lo que estás estudiando ahora.'}</span>
         <span class="jg-ir">Jugar ya<i><Icono id="i-arrow" /></i></span>
       </button>
       <div class="jg-h">O elige temas <small>Toca para marcar</small></div>
@@ -335,7 +335,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
       )}
       {errores > 0 && (juego.id === 'test' || juego.id === 'vf' || juego.id === 'contrarreloj') && (
         <button class="jg-errores" onClick={() => jugar(`tipo=${juego.id}&solo=errores&n=${errores}`)}>
-          <Icono id="i-errors" />Solo mis errores<span>{errores}</span>
+          <Icono id="i-errors" />Solo para reforzar<span>{errores}</span>
         </button>
       )}
     </div>

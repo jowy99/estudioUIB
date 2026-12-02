@@ -243,7 +243,7 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
 
     if (!tieneSugerencias && !tieneRecientes) {
       return (
-        <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
+        <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClose={() => setAbrir(false)} onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
           <div class="bx-campo">
             <Icono id="i-search" />
             <input ref={campo} type="search" placeholder="Busca en tus apuntes" value={q} onInput={(e: Event) => setQ((e.target as HTMLInputElement).value)} aria-label="Buscar" />
@@ -258,7 +258,7 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
     }
 
     return (
-      <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
+      <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClose={() => setAbrir(false)} onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
         <div class="bx-campo">
           <Icono id="i-search" />
           <input ref={campo} type="search" placeholder="Busca en tus apuntes" value={q} onInput={(e: Event) => setQ((e.target as HTMLInputElement).value)} aria-label="Buscar" aria-activedescendant={activo >= 0 && activo < sugerenciasRender.length ? `bx-${activo}` : undefined} />
@@ -287,7 +287,7 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
   const parecidos = raiz.length < 3 ? [] : [...new Set(datos.paquetes.flatMap(p => p.conceptos.map(c => c.termino)))].filter(t => normalizar(t).includes(raiz)).slice(0, 5);
   if (res.length === 0) {
     return (
-      <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
+      <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClose={() => setAbrir(false)} onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
         <div class="bx-campo">
           <Icono id="i-search" />
           <input ref={campo} type="search" placeholder="Busca en tus apuntes" value={q} onInput={(e: Event) => setQ((e.target as HTMLInputElement).value)} aria-label="Buscar" />
@@ -349,7 +349,7 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
   }
 
   return (
-    <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
+    <dialog class="bx-dialogo" ref={dialogo} aria-label="Buscar" onClose={() => setAbrir(false)} onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}>
       <div class="bx-campo">
         <Icono id="i-search" />
         <input ref={campo} type="search" placeholder="Busca en tus apuntes" value={q} onInput={(e: Event) => setQ((e.target as HTMLInputElement).value)} aria-label="Buscar" aria-activedescendant={activo >= 0 && activo < idx ? `bx-${activo}` : undefined} />

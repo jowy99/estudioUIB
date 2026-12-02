@@ -1,0 +1,86 @@
+.md-tabla {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s3) 0;
+}
+
+.md-fila {
+  display: block;
+  padding: var(--s3);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  line-height: 1.45;
+}
+
+.md-fila > div {
+  padding: var(--s1) 0;
+}
+
+.md-fila > div:first-child {
+  font: 700 17px var(--display);
+}
+
+.md-fila > div:not(:first-child)::before {
+  content: attr(data-label);
+  display: block;
+  font: 700 12.5px var(--font);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.md-cab {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  padding: 0;
+}
+
+@container (min-width: 760px) {
+  .md-tabla {
+    gap: 0;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .md-fila {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: var(--s3);
+    padding: var(--s3) var(--s4);
+    border-radius: 0;
+    box-shadow: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .md-fila:last-child {
+    border-bottom: 0;
+  }
+
+  .md-fila > div:first-child {
+    font: 700 15px var(--font);
+  }
+
+  .md-fila > div:not(:first-child)::before {
+    content: none;
+  }
+
+  .md-cab {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    background: var(--surface-2);
+    font: 700 13px var(--font);
+    color: var(--muted);
+  }
+}

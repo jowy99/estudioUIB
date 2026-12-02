@@ -72,3 +72,30 @@ export function trocear(md: string): Trozo[] {
   }
   return salida;
 }
+
+export type TablaMd = { antes: string; cabecera: string[]; filas: string[][]; despues: string };
+
+const SEPARADOR = /\|\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|/;
+
+/** Detecta una tabla Markdown (con filas en líneas o pegadas en una) y la parte en texto previo, cabecera, filas y texto posterior. */
+export function partirTabla(md: string): TablaMd | null {
+  const m = SEPARADOR.exec(md);
+  if (!m) return null;
+  const columnas = m[0].split('|').slice(1, -1).length;
+  const previo = md.slice(0, m.index);
+  const barras: number[] = [];
+  for (let i = 0; i < previo.length; i++) if (previo[i] === '|') barras.push(i);
+  const inicio = barras[barras.length - (columnas + 1)];
+  if (inicio === undefined) return null;
+  const cabecera = previo.slice(inicio).split('|').slice(1, -1).map(c => c.trim());
+  const celdas = md.slice(m.index + m[0].length).split('|').slice(1);
+  const filas: string[][] = [];
+  let i = 0;
+  while (i + columnas < celdas.length) {
+    filas.push(celdas.slice(i, i + columnas).map(c => c.trim()));
+    i += columnas;
+    if (i < celdas.length - 1 && celdas[i]!.trim() === '') i += 1; else break;
+  }
+  if (filas.length === 0) return null;
+  return { antes: previo.slice(0, inicio).trim(), cabecera, filas, despues: celdas.slice(i).join('|').trim() };
+}

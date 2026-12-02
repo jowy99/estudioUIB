@@ -10,6 +10,7 @@ import { arbol, circulo, type NodoApartado, type NodoSubtema } from '../estudio/
 import { alPulsarEnlace } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
+import { Idea } from '../ui/TablaMd.tsx';
 
 
 type Foco = { nivel: 'tema' } | { nivel: 'subtema'; s: NodoSubtema } | { nivel: 'apartado'; s: NodoSubtema; a: NodoApartado };
@@ -50,7 +51,7 @@ export function Esquema({ datos, tema }: { datos: Datos; tema: string }): preact
           {ar.subtemas.map((s, k) => (
             <li><details class="card es-sub" open={k === 0}>
               <summary><span class="es-n">{s.numero}</span><b>{s.titulo}</b><small>{s.apartados.length} {s.apartados.length === 1 ? 'apartado' : 'apartados'}</small></summary>
-              {s.ideas.map(i => <p class="es-idea"><Md md={i} /></p>)}
+              {s.ideas.map(i => <Idea md={i} clase="es-idea" texto={x => <Md md={x} />} />)}
               <ol class="es-aps">
                 {s.apartados.map(a => (
                   <li><details class="es-ap">

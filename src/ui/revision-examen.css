@@ -1,0 +1,12 @@
+dialog.ex-rev{border:0;padding:var(--s5);border-radius:var(--r-lg);background:var(--surface);color:var(--fg);width:calc(100% - 2 * var(--s4));max-width:560px;max-height:85dvh;overflow:auto;margin:auto;box-shadow:0 24px 64px rgb(0 0 0/.28)}
+dialog.ex-rev::backdrop{background:rgb(15 20 40/.45)}
+.ex-rev-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s3)}
+.ex-rev-h h2{font:700 20px var(--display)}
+.ex-rev-vacio{color:var(--muted);padding:var(--s3) 0}
+.ex-rev-lista{display:grid;gap:var(--s2)}
+.ex-rev-it summary{cursor:pointer;font-weight:700;padding:var(--s3);line-height:1.4}
+.ex-rev-cuerpo{display:grid;gap:var(--s2);padding:0 var(--s3) var(--s3);line-height:1.5}
+.ex-rev-ok{color:var(--ok);font-weight:600}
+.ex-rev .btn.ex-rev-rep{width:100%;margin-top:var(--s4)}
+@media (prefers-reduced-motion:no-preference){dialog.ex-rev[open]{animation:ex-rev-in .22s var(--t)}@keyframes ex-rev-in{from{opacity:0;transform:translateY(12px) scale(.97)}}}
+.ex-rev .linkish{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;color:var(--accent)}

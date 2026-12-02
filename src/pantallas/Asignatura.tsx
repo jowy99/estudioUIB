@@ -84,6 +84,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
   // ¿Ha respondido alguna pregunta de este subtema?
   const respondidas = new Set(eventos.filter(e => e.tipo === 'respuesta').map(e => String((e.datos as { actividad?: string }).actividad)));
   const practicado = (s: Subtema) => p!.actividades.some(x => respondidas.has(x.id) && s.apartados.some(a => a.id === x.apartado));
+  const conTest = new Set(p!.actividades.filter(a => a.tipo === 'test' && a.estado !== 'borrador').flatMap(a => a.conceptos ?? []));
 
   const tesela = (s: Subtema, i: number) => {
     const hechos = s.apartados.filter(a => leidos.has(a.id)).length;
@@ -201,7 +202,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           const fichas: { id: string; termino: string; d: ReturnType<typeof dominioDe> }[] = [];
           for (const s of t.subtemas) for (const a of s.apartados) for (const c of conceptosDe(p, new Set([a.id]))) {
             const info = p.conceptos.find(k => k.id === c);
-            if (info) {
+            if (info && !porSubtema.has(c)) {
               const d = dominioDe(map, c);
               fichas.push({ id: c, termino: info.termino, d });
               porSubtema.set(c, s);
@@ -226,9 +227,9 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
                     <summary><b>{s?.numero}. {s?.titulo}</b><small>{nDomina}/{f.length} dominadas</small></summary>
                     <div class="dm-rejilla">
                       {f.map(fc => (
-                        <a class={`dm-ficha ${fc.d.estado}`} href={`/jugar?tipo=test&concepto=${fc.id}`} onClick={alPulsarEnlace} title={`${fc.termino} · ${fc.d.aciertos} de ${fc.d.total} aciertos`} key={fc.id}>
-                          {fc.termino}
-                        </a>
+                        conTest.has(fc.id)
+                          ? <a class={`dm-ficha ${fc.d.estado}`} href={`/jugar?tipo=test&concepto=${fc.id}`} onClick={alPulsarEnlace} title={`${fc.termino} · ${fc.d.aciertos} de ${fc.d.total} aciertos`} key={fc.id}>{fc.termino}</a>
+                          : <span class={`dm-ficha ${fc.d.estado}`} title={`${fc.termino} · sin preguntas de test todavía`} key={fc.id}>{fc.termino}</span>
                       ))}
                     </div>
                   </details>
