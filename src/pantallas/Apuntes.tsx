@@ -51,6 +51,11 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   },
   [asig, datos.paquetes]);
 
+  const colorAsig = useMemo(() => {
+    const c = datos.paquetes.find(p => p.asignatura.id === asig)?.asignatura.color;
+    return (c ? { '--c': c.claro, '--cd': c.oscuro } : {}) as Record<string, string>;
+  }, [asig, datos.paquetes]);
+
   const filtrados = useMemo(() => {
     if (!filtro.trim()) return conceptosAsig;
     const q = normalizar(filtro);
@@ -127,7 +132,7 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
           </>
         );
       })() : (
-        <dl class="ap-lista">
+        <dl class="ap-lista" style={colorAsig}>
           {filtrados.map(c => (
             <div class="card ap-item" key={c.id} role="button" tabIndex={0}
               onClick={() => abrirTermino(c)}
