@@ -91,10 +91,15 @@ export function Inicio({ datos }: { datos: Datos }) {
           {repaso.pendientes.length
             ? <span class="big" style={{ display: 'block' }}>{repaso.pendientes.length} <small>{repaso.pendientes.length === 1 ? 'pregunta te toca' : 'preguntas te tocan'}</small></span>
             : <span class="note" style={{ display: 'block', marginTop: 8 }}>{repaso.nuevas.length ? 'Hoy no te toca repasar nada.' : 'Aún no hay preguntas para repasar.'}</span>}
-          {errores.length > 0 && <a class="note rep-err" href="/errores" onClick={alPulsarEnlace}>y {errores.length} {errores.length === 1 ? 'error pendiente' : 'errores pendientes'}</a>}
           {repaso.pendientes.length > 0
             ? <div class="rep-min" aria-label="Duración del repaso">{[5, 10, 15].map(m => <a class={m === 10 ? 'btn primary' : 'btn soft'} href={`/repaso/${m}`} onClick={alPulsarEnlace}>{m} min</a>)}</div>
             : repaso.nuevas.length > 0 && <a class="btn soft rep-adelantar" href="/repaso/10" onClick={alPulsarEnlace}>Adelantar 10 min</a>}
+          {errores.length > 0 && (
+            <div class="rep-refuerzo">
+              <a class="rep-refuerzo-t" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><span>{errores.length === 1 ? 'pregunta para reforzar' : 'preguntas para reforzar'}</span></a>
+              <a class="btn primary" href={`/jugar?tipo=test&solo=errores&n=${errores.length}`} onClick={alPulsarEnlace}>Reforzar ahora</a>
+            </div>
+          )}
         </section>
 
         <section class="card" id="examen" aria-labelledby="h-examen">

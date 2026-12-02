@@ -15,7 +15,6 @@
 .tiempo{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
 .days{display:flex;gap:6px;margin-top:var(--s3);list-style:none;padding:0}
 .racha{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:var(--s2);color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
-.rep-err{display:flex;align-items:center;min-height:44px}
 #semana,#errores{display:flex;flex-direction:column}
 #semana .racha,.rep-min,.rep-adelantar{margin-top:auto}
 #semana .days{margin-bottom:var(--s3)}
@@ -120,3 +119,9 @@
   .grid{gap:var(--s4);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"continuar continuar errores" "semana examen misiones"}
   .subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
 }
+
+.rep-refuerzo{margin-top:var(--s4);padding:var(--s4);border-radius:var(--r-md);background:var(--aviso-soft);display:grid;gap:var(--s3)}
+.rep-refuerzo-t{display:flex;align-items:baseline;gap:var(--s2);color:var(--aviso-fg);min-height:44px}
+.rep-refuerzo-t b{font:700 32px/1 var(--display)}
+.rep-refuerzo-t span{font:600 16px var(--font)}
+.rep-refuerzo .btn{width:100%}
