@@ -28,9 +28,12 @@ const Esquema = lazy(() => import('./pantallas/Esquema.tsx').then(m => ({ defaul
 const Semana = lazy(() => import('./pantallas/Semana.tsx').then(m => ({ default: m.Semana })));
 const Asignatura = lazy(() => import('./pantallas/Asignatura.tsx').then(m => ({ default: m.Asignatura })));
 
+/** Búsqueda de la URL sin `reanudar`: `Partida` lo añade al montarse y no debe cambiar la clave (remontaría la partida). */
+const busquedaEstable = (): string => { const u = new URLSearchParams(location.search); u.delete('reanudar'); return u.toString(); };
+
 /** /jugar?tipo=…: cada juego con su pantalla (test, V/F y contrarreloj comparten Partida). */
 function Jugar({ datos }: { datos: Datos }) {
-  const tipo = new URLSearchParams(location.search).get('tipo'), k = location.search;
+  const tipo = new URLSearchParams(location.search).get('tipo'), k = busquedaEstable();
   return tipo === 'relaciona' ? <Relaciona key={k} datos={datos} /> : tipo === 'huecos' ? <Huecos key={k} datos={datos} />
     : tipo === 'clasificar' ? <Clasifica key={k} datos={datos} /> : tipo === 'ordenar' ? <Ordena key={k} datos={datos} />
     : tipo === 'mudo' ? <Mudo key={k} datos={datos} /> : tipo === 'explica' ? <Explica key={k} datos={datos} /> : tipo === 'parte' ? <Parte key={location.search} datos={datos} /> : <Partida key={k} datos={datos} />;
@@ -92,7 +95,7 @@ export function App() {
             : ruta.nombre === 'semana' ? <Semana datos={datos} />
             : ruta.nombre === 'esquema' ? <Esquema datos={datos} tema={ruta.tema} />
             : ruta.nombre === 'apuntes' ? <Apuntes datos={datos} />
-            : ruta.nombre === 'repaso' ? <Partida key={location.pathname + location.search} datos={datos} minutos={ruta.minutos} />
+            : ruta.nombre === 'repaso' ? <Partida key={location.pathname + busquedaEstable()} datos={datos} minutos={ruta.minutos} />
             : <Estado tipo="404" titulo="Esta página no ha brotado" texto="No encontramos lo que buscas. Puede que el enlace esté mal escrito o que esa página ya no exista."
                 acciones={[{ texto: 'Ir al inicio', href: '/', principal: true }, { texto: 'Buscar', onClick: () => dispatchEvent(new Event('abrir-buscador')) }]} />}
           </Suspense>
