@@ -124,8 +124,6 @@
 }
 /* ── Escritorio ───────────────────────────────────────── */
 @media (min-width:1000px){
-  .top{display:flex} .mhead,.tabs{display:none}
-  main{padding-top:var(--s3);padding-bottom:var(--s7)}
   .grid{gap:var(--s4);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"continuar continuar errores" "semana examen misiones"}
   .subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
 }
