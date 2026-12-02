@@ -1,0 +1,25 @@
+# Estado · Correcciones UI/UX (lista del usuario, 2-12-2026)
+Actualizado: 2026-12-02 · sin commit (todo sin commitear)
+
+## Lo que quiere el usuario
+Arreglar su lista de `docs/issues-UI.md` (sin fiarse del documento: manda su lista) y revisar lo que hizo Openchamber.
+- Foco: nada queda «seleccionado» tras pulsar; ni recuadro con teclado.
+- Navbar PWA iPhone: pegada abajo como app nativa (`--tabs-bottom`: 4px, ~22px con inset de iPhone).
+- /apuntes: «Cancelar» dentro de la barra, sin ✕.
+- Barra de lectura móvil: 3 variantes en `propuestas/readbar/` (A píldora, B tarjeta, C compacta); elige él.
+- Exámenes hechos: poder revisar los fallos de cada uno. Su «privacidad» está SIN aclarar (preguntar).
+- Toasts: criterio mío (confirmaciones sí; avisos que bloquean, modal centrado). Tabla 7.1 real y responsive.
+
+## Bloques
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | Foco, Cancelar, navbar, barra de lectura | Hecho por local. Barra A aplicada (usuario la eligió) y vista en teoría real a 320/390/820 (Chromium+WebKit, claro). Sin ver: oscuro, /apuntes con Cancelar, foco tras cerrar diálogo, navbar en iPhone real |
+| 2 | Juegos (respuesta centrada, botón volver), aviso del examen | Escrito por local (`.fb-in` unificado, sin blur, clic fuera cierra aviso del examen, botón volver sobre la barra). SIN ver en pantalla (hay que jugar una partida/examen) |
+| 3 | Toasts (`src/ui/Toast.tsx`), tabla 7.1 (`partirTabla` + `Idea`), exámenes hechos con revisión de fallos (`RevisionExamen`, evento `sesion.fallos`) | Hecho, commiteado (6 commits, sin push). Falta decidir privacidad de exámenes |
+| 3b | Pulido 2-12: «errores»→«para reforzar» (Inicio con panel y botón «Reforzar ahora», navegación, /errores, Juegos, Partida), theme-color = fondo (quita tinte superior PWA), Relaciona oscuro, botones de fin iguales, accesibilidad axe WCAG AA (e2e/accesibilidad.spec.ts, 390 y 1280, claro y oscuro) | Hecho por local; axe 94/96 en verde; falla `/jugar?tipo=mudo&diagrama=flor` @390 (números 8 y 9 del diagrama a 26,8px; hace falta decisión de diseño). Sin ver en pantalla |
+| 4 | Repaso general | Parcial: axe 94/96, e2e 310 en verde; faltan Mudo en móvil (decisión), iPhone real y pruebas con varias asignaturas (lorem ipsum, tras el push) |
+
+## Siguiente paso
+Después de bloques 3 y 4: commit y, con permiso, push; luego probar con varias asignaturas/temas de relleno (lorem ipsum). El 2-12 se añadió @axe-core/playwright (aprobado por el usuario).
+Servidores de desarrollo: vite 5199, API 8787, http.server 8765 (cerrar). Apartado de prueba: /teoria/t4-1-2 (ids t4-1-1…).
+Capturar la app real (navbar, /apuntes con búsqueda, diálogo cerrado) en WebKit y Chromium a 1280/1512 y 390; enseñar variantes; luego bloque 2.
