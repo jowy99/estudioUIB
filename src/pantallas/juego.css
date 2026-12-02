@@ -57,6 +57,7 @@ body:has(.p-juego) main{max-width:760px;padding-top:var(--s3);padding-bottom:var
 .fb-in{position:relative;max-width:480px;width:100%;padding:var(--s5) var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:0 24px 64px rgb(0 0 0/.25);animation:fb-entra .22s cubic-bezier(.2,.7,.3,1);display:grid;gap:var(--s3);max-height:calc(100dvh - 2 * var(--s4));overflow:auto}
 @keyframes fb-entra{from{opacity:0;transform:scale(.94) translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.fb.show::before,.fb-in{animation:none}}
+@media (min-width:1024px){.fb[role="region"]{align-items:flex-end;padding-bottom:var(--s6)}.fb[role="region"] .fb-in{max-width:560px}}
 [tabindex="-1"]:focus{outline:none}
 .fb h2{font:700 20px var(--display);display:flex;align-items:center;gap:var(--s2)}
 .fb.ok h2{color:var(--ok)} .fb.bad h2{color:var(--warn)}
