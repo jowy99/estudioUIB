@@ -170,7 +170,7 @@ dialog.sheet .toc{display:block}
 .sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s2)}
 
 /* Concentración */
-:scope.focus .toc,:scope.focus .tools,:scope.focus .crumbs{display:none!important}
+:scope.focus .reader .toc,:scope.focus .tools,:scope.focus .crumbs{display:none!important}
 
 @media (max-width:639px){
   .vs{grid-template-columns:1fr}
