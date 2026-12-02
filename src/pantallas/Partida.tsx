@@ -3,6 +3,7 @@ import './juego.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
 import { conceptosDe } from '../estudio/conceptosDe.ts';
+import { borrarPartida, clavePartida, guardarPartida, leerPartida, marcarReanudable, quiereReanudar, urlDeVuelta } from '../estudio/reanudar.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
@@ -21,20 +22,27 @@ const COLOR: Record<string, [string, string]> = { repaso: ['#6d5dd3', '#c4bbff']
 /** Texto con el Markdown permitido, sin enlaces de glosario (en juego no se abre la definición). */
 const explicacion = (a: Actividad) => a.tipo === 'vf' || a.tipo === 'test' ? a.explicacion : '';
 
+type Guardada = { preguntas: Pregunta[]; i: number; elegida: unknown; resultados: boolean[]; quedan: number };
+
 /** `minutos`: repaso espaciado (mezcla test y V/F: primero lo que toca hoy y luego preguntas nuevas). */
 export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }): preact.JSX.Element {
   /** «¿Por qué?»: al apartado donde se explica el concepto, con su término resaltado. */
   const porQue = (a: { apartado: string; conceptos: string[] }) => {
     const c = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === a.conceptos[0]);
-    return `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}` : ''}`;
+    const ruta = `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}` : ''}`;
+    return `${ruta}${ruta.includes('?') ? '&' : '?'}volver=${encodeURIComponent(urlDeVuelta())}`;
   };
   const q = new URLSearchParams(location.search);
   const tipo = minutos ? 'repaso' : q.get('tipo') ?? 'test';
   const reloj = tipo === 'contrarreloj';
   const [c, cd] = COLOR[tipo] ?? COLOR.test!;
 
+  const clave = clavePartida();
+  const guardada = quiereReanudar() ? leerPartida<Guardada>(clave) : null;
+
   // La partida se prepara una sola vez (aunque los datos se recarguen al registrar respuestas)
   const [preguntas] = useState<Pregunta[]>(() => {
+    if (guardada) return guardada.preguntas;
     if (minutos) return sesionRepaso(actividades(datos.paquetes), datos.eventos, minutos)
       .map(a => a.tipo === 'test' ? { actividad: a, opciones: barajar([a.correcta, ...a.distractores]) } : { actividad: a });
     const temas = q.get('temas')?.split(',').filter(Boolean);
@@ -53,12 +61,17 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     return partida(acts, reloj ? 'vf' : tipo === 'vf' ? 'vf' : 'test', n, q.get('errores') ? errores : []);
   });
 
-  const [i, setI] = useState(0);
-  const [elegida, setElegida] = useState<unknown>(null);        // respuesta de la pregunta actual
-  const [resultados, setResultados] = useState<boolean[]>([]);
+  const [i, setI] = useState(guardada?.i ?? 0);
+  const [elegida, setElegida] = useState<unknown>(guardada?.elegida ?? null);        // respuesta de la pregunta actual
+  const [resultados, setResultados] = useState<boolean[]>(guardada?.resultados ?? []);
   const [acabada, setAcabada] = useState(false);
-  const [quedan, setQuedan] = useState(SEGUNDOS);
+  const [quedan, setQuedan] = useState(guardada?.quedan ?? SEGUNDOS);
   const [copiada, setCopiada] = useState(false);
+  useEffect(() => { marcarReanudable(); }, []);
+  useEffect(() => {
+    if (acabada) borrarPartida(clave);
+    else guardarPartida(clave, { preguntas, i, elegida, resultados, quedan } satisfies Guardada);
+  }, [i, elegida, resultados, quedan, acabada]);
   const [defs, setDefs] = useState(() => { try { return localStorage.getItem('brot-ver-definiciones') === '1'; } catch { return false; } });
   const toggleDefs = () => setDefs(d => { const n = !d; try { localStorage.setItem('brot-ver-definiciones', n ? '1' : '0'); } catch {} return n; });
   const inicio = useRef(Date.now());
