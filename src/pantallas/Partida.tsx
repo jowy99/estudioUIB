@@ -2,6 +2,7 @@
 import './juego.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
+import { conceptosDe } from '../estudio/conceptosDe.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
@@ -162,7 +163,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
           {!reloj && <p class="kbd">Atajos: <kbd>1</kbd>–<kbd>{a.tipo === 'vf' ? 2 : actual!.opciones!.length}</kbd> responder · <kbd>Intro</kbd> siguiente</p>}
         </div>
         {defs && (
-          <div class="g-defs">{a.conceptos.map(id => { const c = datos.paquetes.flatMap(p => p.conceptos).find(x => x.id === id); if (!c) return null; const def = c.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p><b>{c.termino}</b> {def}</p>; })}</div>
+          <div class="g-defs">{conceptosDe(a, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = c.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
         )}
       </section>
       {!reloj && (

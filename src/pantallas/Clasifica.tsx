@@ -4,6 +4,7 @@ import './juego.css';
 import './clasifica.css';
 import { useEffect, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
+import { conceptosDe } from '../estudio/conceptosDe.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
@@ -70,8 +71,8 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
         </div>
         {elegida === null && <p class="cl-ayuda">Toca el grupo al que pertenece.</p>}
       </div>
-      {defs && act.conceptos.length > 0 && (
-        <div class="g-defs">{act.conceptos.flatMap(id => { const c = datos.paquetes.flatMap(p => p.conceptos).find(x => x.id === id); if (!c) return []; return [{ termino: c.termino, definicion: c.definicion }]; }).map((c, k) => { const def = c.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={k}><b>{c.termino}</b> {def}</p>; })}</div>
+      {defs && (
+        <div class="g-defs">{conceptosDe(act, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = c.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
       )}
       <div class="cl-grupos" role="group" aria-label="Grupos">
         {act.categorias.map(c => (
