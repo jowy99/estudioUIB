@@ -122,9 +122,17 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
       }
     };
 
+    const ocultar = () => setGlobo(null);
     div.addEventListener('pointermove', onMove, { passive: true });
-    manejadoresRef.current.push(() => div.removeEventListener('pointermove', onMove));
-    return () => { div.removeEventListener('pointermove', onMove); };
+    div.addEventListener('pointerleave', ocultar);
+    window.addEventListener('scroll', ocultar, { passive: true, capture: true });
+    const quitar = () => {
+      div.removeEventListener('pointermove', onMove);
+      div.removeEventListener('pointerleave', ocultar);
+      window.removeEventListener('scroll', ocultar, { capture: true });
+    };
+    manejadoresRef.current.push(quitar);
+    return quitar;
   }, [svg]);
 
   // --- Selección ---
