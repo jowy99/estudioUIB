@@ -61,6 +61,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
   // Teclado: 1-4 (o V/F) para responder, ← → para moverse
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && confirmar) { setConfirmar(false); return; }
       if (entregado || (e.target as HTMLElement).tagName === 'TEXTAREA') return;
       const p = preguntas[i]; if (!p) return;
       if (e.key === 'ArrowLeft') { ir(i - 1); return; }
