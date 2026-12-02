@@ -88,6 +88,12 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 .tabs a:active{transform:scale(.94)}
 .tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tabs a svg.i{width:24px;height:24px}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .tabs{bottom:calc(4px + env(safe-area-inset-bottom));padding:4px}
+  .tabs a{height:40px}
+  body:has(.tabs)::before{bottom:calc(4px + env(safe-area-inset-bottom));height:48px}
+  body:has(.tabs)::after{height:calc(72px + env(safe-area-inset-bottom))}
+}
 .tabs a[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);anchor-name:--tab-m}
 .tabs a[aria-current="page"] svg.i{stroke-width:2.2}
 .tabs .badge{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;font-size:12.5px;background:var(--aviso);color:#fff}

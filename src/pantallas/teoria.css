@@ -151,6 +151,9 @@ details.more .body{padding-bottom:var(--s4);font-size:16.5px}
 .readbar .nextb{justify-self:end;background:var(--accent);color:var(--on-accent)}
 .readbar .mid{background:var(--surface-2)}
 .readbar svg.i{width:18px;height:18px}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .readbar{bottom:calc(54px + env(safe-area-inset-bottom));padding-top:4px;padding-bottom:4px}
+}
 
 dialog.sheet{border:0;padding:var(--s4);margin:auto 0 0;width:100%;max-width:none;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--surface);color:var(--fg);max-height:80vh}
 dialog.sheet::backdrop{background:rgb(0 0 0/.4)}
