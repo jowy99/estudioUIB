@@ -12,14 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Brot">
 <title>Brot</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>
-  // Tema antes de pintar: preferencia guardada o la del sistema (evita el destello)
-  (function () {
-    var t = null; try { t = localStorage.getItem('tema'); } catch (e) {}
-    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#16181d' : '#f2f2f6');
-  })();
-</script>
+<script src="/tema.js"></script>
 </head>
 <body>
 <div id="app"></div>
