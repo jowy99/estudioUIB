@@ -23,3 +23,8 @@ Arreglar su lista de `docs/issues-UI.md` (sin fiarse del documento: manda su lis
 Después de bloques 3 y 4: commit y, con permiso, push; luego probar con varias asignaturas/temas de relleno (lorem ipsum). El 2-12 se añadió @axe-core/playwright (aprobado por el usuario).
 Servidores de desarrollo: vite 5199, API 8787, http.server 8765 (cerrar). Apartado de prueba: /teoria/t4-1-2 (ids t4-1-1…).
 Capturar la app real (navbar, /apuntes con búsqueda, diálogo cerrado) en WebKit y Chromium a 1280/1512 y 390; enseñar variantes; luego bloque 2.
+
+## Cierre de la sesión del 2-12-2026
+- Mudo guiado (un número cada vez), dominio sin fichas repetidas ni enlaces a partidas vacías, sin mancha lila tras las barras, capturas de comprobación borradas.
+- Barrido visual (WebKit 390 y Chromium 1280, claro y oscuro) de 24 rutas: sin solapes; e2e 328 verdes (320/390/768/1280) incluida axe.
+- Pendiente: push (sin pedir aún), navbar/theme-color en iPhone real, pruebas con varias asignaturas (lorem ipsum).
