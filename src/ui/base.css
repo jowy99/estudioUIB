@@ -33,7 +33,9 @@ input[type="checkbox"][role="switch"]:focus-visible{outline:none}
 .iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--surface);box-shadow:var(--shadow);transition:color var(--t)}
 [data-theme="dark"] .iconbtn{box-shadow:var(--shadow)}
 .iconbtn:hover{color:var(--fg)}
-[data-theme="dark"] .sun,[data-theme="light"] .moon{display:none}
+.iconbtn .moon{display:none}
+[data-theme="dark"] .iconbtn .sun{display:none}
+[data-theme="dark"] .iconbtn .moon{display:block}
 
 /* ── Cabecera móvil ───────────────────────────────────── */
 .mhead{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4) 0}
