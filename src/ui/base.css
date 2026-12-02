@@ -70,7 +70,7 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 /* Mancha de color, contenida en la forma de la propia píldora (no un rectángulo suelto por fuera):
    mismo tamaño y posición que .tabs, con sus mismas esquinas redondeadas. Solo con barra inferior
    (móvil). (Ya no lleva view-transition-name: se quitó el fundido entre pantallas, ver router.ts.) */
-@media (max-width:999px){
+@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){
   body:has(.tabs)::before{content:"";position:fixed;left:10px;right:10px;bottom:calc(6px + env(safe-area-inset-bottom));
     height:60px;border-radius:999px;z-index:19;pointer-events:none;
     background:
@@ -78,7 +78,7 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
       radial-gradient(60% 140% at 88% 100%,color-mix(in srgb,var(--brand) 38%,transparent),transparent 70%)}
 }
 /* Misma idea para la píldora de escritorio: una mancha fija del tamaño de la cabecera (68px) */
-@media (min-width:1000px){
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
   body::before{content:"";position:fixed;left:0;right:0;top:0;height:68px;z-index:18;pointer-events:none;
     background:
       radial-gradient(45% 320% at 30% 0%,color-mix(in srgb,var(--accent) 32%,transparent) 0%,transparent 55%),
@@ -127,7 +127,7 @@ a.card:focus-visible,[role="button"].card:focus-visible{outline:2px solid var(--
 /* ── Página y navegación según el ancho (prototipo: «Página», «Tableta», «Escritorio») ── */
 main{max-width:1120px;margin:0 auto;padding:var(--s4) var(--s4) calc(96px + env(safe-area-inset-bottom))}
 @media (min-width:640px){ main{padding-left:var(--s6);padding-right:var(--s6)} }
-@media (min-width:1000px){
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
   .top{display:flex} .mhead,.tabs{display:none}
   body:has(.tabs)::after{display:none}
   main{padding-top:var(--s3);padding-bottom:var(--s7)}

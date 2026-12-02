@@ -1,7 +1,7 @@
 /* Pantalla de juego. Fuente: prototipos/fase1/juego.html (líneas 195-301) */
 
 body:has(.p-juego) main{max-width:760px;padding-top:var(--s3);padding-bottom:calc(140px + env(safe-area-inset-bottom))}
-@media (max-width:999px){body:has(.p-juego) main{padding-bottom:calc(210px + env(safe-area-inset-bottom))}}
+@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){body:has(.p-juego) main{padding-bottom:calc(210px + env(safe-area-inset-bottom))}}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
@@ -61,7 +61,7 @@ body:has(.p-juego) main{max-width:760px;padding-top:var(--s3);padding-bottom:cal
 
 /* Corrección */
 .fb{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -10px 30px rgb(20 20 40/.12),0 -1px 0 var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.7,.3,1),visibility 0s .25s}
-@media (max-width:999px){.fb{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:var(--s4)}}
+@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){.fb{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:var(--s4)}}
 [data-theme="dark"] .fb{box-shadow:0 -1px 0 var(--line),0 -10px 30px rgb(0 0 0/.4)}
 .fb.show{transform:none;visibility:visible;transition:transform .25s cubic-bezier(.2,.7,.3,1)}
 [tabindex="-1"]:focus{outline:none}

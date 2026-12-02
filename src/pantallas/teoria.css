@@ -27,7 +27,7 @@
 .toast.show{opacity:1}
 body:has(.p-teoria.focus) .top,body:has(.p-teoria.focus) .mhead{display:none!important}
 body:has(.p-teoria.focus) main{padding-top:80px}
-@media (min-width:1000px){ .toast{bottom:32px} }
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){ .toast{bottom:32px} }
 
 .lectura{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}.lectura i{display:block;height:100%;background:var(--accent);transition:width .1s linear}
 
@@ -187,7 +187,7 @@ dialog.sheet .toc{display:block}
   .tool{flex:none}
   :root{--read:17px}
 }
-@media (min-width:1000px){ .readbar{display:none} }
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){ .readbar{display:none} }
 @media (min-width:1120px){
   .reader{grid-template-columns:250px minmax(0,1fr)}
   :scope.focus .reader{grid-template-columns:minmax(0,720px);justify-content:center}
@@ -211,13 +211,13 @@ body.concentrado .p-teoria aside{display:none}
 
 .volver-juego{position:fixed;left:var(--s4);bottom:calc(150px + env(safe-area-inset-bottom));z-index:25;display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s4);border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
 .volver-juego svg.i{transform:scaleX(-1)}
-@media (min-width:1000px){.volver-juego{bottom:var(--s5);left:var(--s5)}}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){.volver-juego{bottom:var(--s5);left:var(--s5)}}
 body.concentrado .volver-juego{display:none}
 button.tool.tool-tam{display:none}
-@media (min-width:1000px){button.tool.tool-tam{display:inline-flex}}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){button.tool.tool-tam{display:inline-flex}}
 body.concentrado .readbar{bottom:0;background:var(--surface)}
 body.concentrado .arriba{bottom:calc(76px + env(safe-area-inset-bottom))}
-@media (min-width:1000px){body.concentrado .readbar{display:grid;left:50%;right:auto;width:min(640px,100%);transform:translateX(-50%);border-radius:var(--r-lg) var(--r-lg) 0 0}}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){body.concentrado .readbar{display:grid;left:50%;right:auto;width:min(640px,100%);transform:translateX(-50%);border-radius:var(--r-lg) var(--r-lg) 0 0}}
 body.concentrado button.tool.tool-tam{display:none}
 body.concentrado .p-teoria{padding-bottom:96px}
-@media (min-width:1000px){.arriba{bottom:32px}}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){.arriba{bottom:32px}}
