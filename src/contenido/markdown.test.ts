@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { trocear } from './markdown.ts';
+import { trocear, partirTabla } from './markdown.ts';
 
 describe('trocear', () => {
   it('texto plano', () => {
@@ -58,5 +58,29 @@ describe('trocear', () => {
 
   it('etiquetas HTML literales', () => {
     expect(trocear('<b>x</b>')).toEqual([{ texto: '<b>x</b>' }]);
+  });
+});
+
+describe('partirTabla', () => {
+  it('sin tabla → null', () => {
+    expect(partirTabla('hola | mundo')).toBeNull();
+  });
+
+  it('tabla aplastada en una línea', () => {
+    expect(partirTabla('Intro. | Regne | Cèl·lules | |---|---| | Moneres | Procariotes | | Fongs | Eucariotes |')).toEqual({
+      antes: 'Intro.',
+      cabecera: ['Regne', 'Cèl·lules'],
+      filas: [['Moneres', 'Procariotes'], ['Fongs', 'Eucariotes']],
+      despues: '',
+    });
+  });
+
+  it('tabla en líneas y texto posterior', () => {
+    expect(partirTabla('| A | B |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\nFin')).toEqual({
+      antes: '',
+      cabecera: ['A', 'B'],
+      filas: [['1', '2'], ['3', '4']],
+      despues: 'Fin',
+    });
   });
 });
