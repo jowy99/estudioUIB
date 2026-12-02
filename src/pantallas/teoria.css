@@ -3,7 +3,7 @@
 :root{--read:18px}
 ::highlight(brot-sub){background-color:var(--hl-y);color:var(--oscuro)}
 [data-theme="dark"] ::highlight(brot-sub){background-color:rgb(255 214 102/.32);color:inherit}
-.sel-barra{position:fixed;z-index:70;translate:-50% 0;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--oscuro);box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.sel-barra{position:fixed;z-index:70;translate:-50% 0;display:flex;gap:var(--s1);padding:var(--s1);border-radius:999px;background:var(--oscuro);box-shadow:0 8px 24px rgb(0 0 0/.25)}
 [data-theme="dark"] .sel-barra{background:var(--claro)}
 .sel-barra button{min-height:40px;padding:0 14px;border-radius:999px;color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap}
 [data-theme="dark"] .sel-barra button{color:var(--oscuro)}
@@ -56,7 +56,7 @@ article h1{font:700 clamp(28px,5vw,38px)/1.12 var(--display);letter-spacing:-.02
 .src::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .src.amp::before{background:var(--accent)}
 
-.formats{display:flex;gap:4px;padding:4px;margin:var(--s5) 0 var(--s3);background:var(--surface-2);border-radius:999px;overflow-x:auto;scrollbar-width:none}
+.formats{display:flex;gap:var(--s1);padding:var(--s1);margin:var(--s5) 0 var(--s3);background:var(--surface-2);border-radius:999px;overflow-x:auto;scrollbar-width:none}
 .formats button{flex:1 0 auto;min-height:40px;padding:0 var(--s4);border-radius:999px;font-weight:700;font-size:14.5px;color:var(--muted);white-space:nowrap}
 .formats button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
 .tools{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 var(--s5)}
@@ -98,7 +98,7 @@ mark.exam{background:none;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--ac
 .compare tbody th{font-weight:600;color:var(--muted);width:30%}
 .hide-answers .compare tbody td{color:transparent;background:repeating-linear-gradient(-45deg,var(--surface-2) 0 8px,var(--surface) 8px 16px);cursor:pointer;user-select:none}
 .hide-answers .compare tbody td.shown{color:inherit;background:none}
-.small-btn{min-height:36px;padding:0 12px;border-radius:999px;background:var(--surface-2);font:600 13.5px var(--font);color:var(--fg)}
+.small-btn{min-height:36px;padding:0 var(--s3);border-radius:999px;background:var(--surface-2);font:600 13.5px var(--font);color:var(--fg)}
 
 details.more{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);padding:0 var(--s4)}
 details.more summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:52px;cursor:pointer;list-style:none;font-weight:700;font-size:16px}
@@ -125,7 +125,7 @@ details.more .body{padding-bottom:var(--s4);font-size:16.5px}
 .opt.wrong{background:var(--warn-soft);box-shadow:inset 0 0 0 2px var(--warn)}
 .feedback{display:none;margin-top:var(--s4);padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2);font-size:16px;line-height:1.55}
 .feedback.show{display:block}
-.feedback b{display:block;font-family:var(--display);margin-bottom:4px}
+.feedback b{display:block;font-family:var(--display);margin-bottom:var(--s1)}
 .next-prev{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s6)}
 .np{display:flex;flex-direction:column;gap:2px;padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow);min-width:0}
 .np small{font-size:13px;color:var(--muted);font-weight:600}
@@ -135,7 +135,7 @@ details.more .body{padding-bottom:var(--s4);font-size:16.5px}
 /* Glosario */
 .gloss{position:absolute;z-index:45;width:min(320px,calc(100vw - 32px));padding:var(--s4);border-radius:var(--r-md);background:var(--surface);box-shadow:0 12px 36px rgb(20 20 40/.2),var(--shadow);display:none}
 .gloss.show{display:block}
-.gloss b{font:700 17px var(--display);display:block;margin-bottom:4px}
+.gloss b{font:700 17px var(--display);display:block;margin-bottom:var(--s1)}
 .gloss p{font-size:15px;line-height:1.5}
 .gloss .row{display:flex;gap:var(--s2);margin-top:var(--s3)}
 
@@ -201,7 +201,7 @@ body.concentrado .p-teoria aside{display:none}
 .conc{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;background:var(--surface);box-shadow:0 8px 24px rgb(0 0 0/.16)}
 .conc b{font:700 18px var(--display);font-variant-numeric:tabular-nums}
 .conc span{color:var(--muted);font-size:13px}
-.conc button{all:unset;cursor:pointer;min-height:36px;padding:0 12px;border-radius:999px;background:var(--surface-2);font-weight:600;font-size:14px}
+.conc button{all:unset;cursor:pointer;min-height:36px;padding:0 var(--s3);border-radius:999px;background:var(--surface-2);font-weight:600;font-size:14px}
 .conc button:focus-visible{outline:3px solid var(--accent)}
 
 .volver-juego{position:fixed;left:var(--s4);bottom:calc(var(--tabs-bottom) + 60px + var(--s2) + 54px + var(--s3));z-index:25;display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s4);border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}

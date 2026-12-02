@@ -10,7 +10,7 @@
   .rl-op:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .rl-op.sel{box-shadow:inset 0 0 0 3px var(--ob),0 6px 16px color-mix(in srgb,var(--ob) 25%,transparent);transform:translateY(-2px)}
   .rl-op.hecho{background:var(--oc);box-shadow:inset 0 0 0 2.5px var(--ob);color:var(--fg);cursor:default;animation:rl-ok .45s cubic-bezier(.2,.8,.2,1)}
-  .rl-op.hecho::after{content:'✓';margin-left:auto;padding-left:8px;font-weight:800;color:var(--ob)}
+  .rl-op.hecho::after{content:'✓';margin-left:auto;padding-left:var(--s2);font-weight:800;color:var(--ob)}
   .rl-op.mal{background:var(--warn-soft);box-shadow:inset 0 0 0 2.5px var(--warn);animation:rl-mal .4s}
   .rl-op.sale{animation:rl-sale .3s ease-in both;animation-delay:calc(var(--i,0) * 35ms)}
   .op1{--oc:#e8e9fb;--ob:#5b63c7}.op2{--oc:#e3f0ef;--ob:#0b7a75}.op3{--oc:#fbe9df;--ob:#c2571b}.op4{--oc:#f5e6f4;--ob:#8e3d8a}.op5{--oc:#e3edf8;--ob:#1d5fa6}.op6{--oc:#fdf3d7;--ob:#a87a00}
