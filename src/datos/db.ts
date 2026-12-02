@@ -2,7 +2,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { Paquete } from '../contenido/esquema.ts';
 import { crearEvento, type Evento, type TipoEvento } from './eventos.ts';
-import { idSesionActiva, nombreBase } from './sesiones.ts';
 
 export interface PaqueteGuardado { id: string; paquete: Paquete; importado: string }   // id = paquete.asignatura.id
 /** fecha: última modificación (para sincronizar: gana la más reciente). */
@@ -25,8 +24,7 @@ export class BaseDatos extends Dexie {
     });
   }
 }
-// Si estás viendo la sesión de otra persona, esta es SU base, aparte de la tuya (ver sesiones.ts).
-export const bd = new BaseDatos(nombreBase(idSesionActiva()));
+export const bd = new BaseDatos();
 
 /** Ajustes que viajan entre dispositivos (el resto, como el id del dispositivo, son locales). */
 export const SINCRONIZABLES = new Set(['examenes', 'simulacros', 'objetivo-dias', 'descanso-dias']);

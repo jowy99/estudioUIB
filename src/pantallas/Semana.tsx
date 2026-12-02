@@ -8,18 +8,8 @@ import { racha, resumenSemana } from '../estudio/semana.ts';
 import { minutosSemana } from '../estudio/tiempo.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
-import { useEffect, useState } from 'preact/hooks';
-import { estadoSync, sincronizar } from '../datos/sincronizar.ts';
-
-/** Estado de la sincronización con el resto de tus dispositivos (propuesta 38). */
-function EstadoSincronizacion() {
-  const [e, setE] = useState(estadoSync());
-  useEffect(() => { const f = () => setE(estadoSync()); addEventListener('brot-sync', f); return () => removeEventListener('brot-sync', f); }, []);
-  const hora = e.ultima ? new Date(e.ultima).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : null;
-  const texto = e.estado === 'sincronizando' ? 'Sincronizando…' : e.estado === 'al-dia' ? `Tus dispositivos están al día${hora ? ` (${hora})` : ''}.`
-    : e.estado === 'sin-conexion' ? 'Sin conexión: se guardará todo y se enviará al volver la conexión.' : e.estado === 'error' ? 'No se ha podido sincronizar. Lo reintentaremos solos.' : 'Aún no se ha sincronizado.';
-  return <p class="se-sync" role="status"><span class={`se-punto ${e.estado}`} aria-hidden="true" />{texto}{(e.estado === 'error' || e.estado === 'sin-conexion') && <button class="se-reintentar" onClick={() => void sincronizar(recargarDatos)}>Reintentar</button>}</p>;
-}
+import { Simulacros } from './Simulacros.tsx';
+import { Enlazar } from './Enlazar.tsx';
 
 export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
   const ahora = new Date();
@@ -46,9 +36,10 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
           ? <p class="se-vacio">Aún no hay minutos esta semana. Se cuentan solos mientras estudias o juegas.</p>
           : <div class="se-barras" role="img" aria-label={`Minutos por día: lunes ${mins[0]}, martes ${mins[1]}, miércoles ${mins[2]}, jueves ${mins[3]}, viernes ${mins[4]}, sábado ${mins[5]}, domingo ${mins[6]}`}>
               {mins.map((m, i) => (
-                <div class={`se-barra${i === hoy ? ' hoy' : ''}`} style={{ '--h': m > 0 ? Math.max(m / max * 100, 4) : 0 }}>
-                  {m > 0 && <span class="se-barra-min">{m}</span>}
-                  <span class="se-dia-label" style={{ display: 'block', textAlign: 'center', fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>{['L', 'M', 'X', 'J', 'V', 'S', 'D'][i]}</span>
+                <div class={`se-col${i === hoy ? ' hoy' : ''}`}>
+                  <span class="se-barra-min">{m > 0 ? m : ''}</span>
+                  <div class="se-pista"><div class={`se-barra${m > 0 ? '' : ' vacia'}`} style={{ '--h': m > 0 ? Math.max(m / max * 100, 4) : 0 }} /></div>
+                  <span class="se-dia-label">{['L', 'M', 'X', 'J', 'V', 'S', 'D'][i]}</span>
                 </div>
               ))}
             </div>
@@ -95,7 +86,8 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
           </div>
         </div>
       </section>
-      <EstadoSincronizacion />
+      <Simulacros datos={datos} />
+      <Enlazar />
     </div>
   );
 }

@@ -24,6 +24,7 @@ async function revisar(page: Page) {
     const nombre = (el: Element) => `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]} «${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 20)}»`;
     const pequenos = [...document.querySelectorAll('main a, main button, main summary, main [role=tab], main select')].filter(el => {
       if (!vis(el) || el.closest('.prose p, .prose li, .prose td, .toc ol, dialog:not([open]), .fb:not(.show)')) return false;
+      if (el.matches('.mu-num')) return false;   // 28×28 a propósito en móvil: su ::after amplía el toque real a 44×44 (clasifica.css)
       const r = el.getBoundingClientRect(); return r.height < 40 || r.width < 40;
     }).map(nombre).slice(0, 5);
     const letraPequena = [...document.querySelectorAll('main *')].filter(el => vis(el) && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && parseFloat(getComputedStyle(el).fontSize) < 12.4 && !el.closest('svg')).map(nombre).slice(0, 5);

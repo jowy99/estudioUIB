@@ -1,6 +1,6 @@
 // Pantalla de apuntes: glosario por asignatura con buscador y repaso en tarjetas.
 import { textoPlano as limpio } from '../contenido/util.ts';
-import { useState, useMemo } from 'preact/hooks';
+import { useState, useMemo, useRef } from 'preact/hooks';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
@@ -8,6 +8,7 @@ import type { TemaResumen } from '../estudio/resumen-propio.ts';
 import { normalizar } from '../estudio/buscar.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import './apuntes.css';
+import './imprimir.css';
 import { miResumen } from '../estudio/resumen-propio.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { mazo } from '../estudio/mazo.ts';
@@ -15,6 +16,9 @@ import { mazo } from '../estudio/mazo.ts';
 export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [filtro, setFiltro] = useState('');
   const [repasando, setRepasando] = useState(false);
+  const [abierto, setAbierto] = useState<{ termino: string; definicion: string } | null>(null);
+  const detalle = useRef<HTMLDialogElement>(null);
+  const abrirTermino = (c: { termino: string; definicion: string }) => { setAbierto(c); detalle.current?.showModal(); };
   const [vista, setVista] = useState<'glosario' | 'resumen'>(() => location.hash === '#resumen' || location.hash === '#notas' ? 'resumen' : 'glosario');
 
   const paquetes = useMemo(() =>
@@ -47,6 +51,11 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
     return p?.asignatura.nombreCorto ?? '';
   },
   [asig, datos.paquetes]);
+
+  const colorAsig = useMemo(() => {
+    const c = datos.paquetes.find(p => p.asignatura.id === asig)?.asignatura.color;
+    return (c ? { '--c': c.claro, '--cd': c.oscuro } : {}) as Record<string, string>;
+  }, [asig, datos.paquetes]);
 
   const filtrados = useMemo(() => {
     if (!filtro.trim()) return conceptosAsig;
@@ -95,6 +104,7 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
             onInput={e => setFiltro((e.target as HTMLInputElement).value)}
             aria-label="Buscar en el glosario"
           />
+          {filtro && <button type="button" class="ap-limpiar" aria-label="Borrar la búsqueda" onClick={() => setFiltro('')}>✕</button>}
         </label>
         <button class="btn primary" onClick={() => setRepasando(!repasando)}>
           {repasando ? 'Ver la lista' : 'Repasar en tarjetas'}
@@ -123,15 +133,25 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
           </>
         );
       })() : (
-        <dl class="ap-lista">
+        <dl class="ap-lista" style={colorAsig}>
           {filtrados.map(c => (
-            <div class="card ap-item" key={c.id}>
+            <div class="card ap-item" key={c.id} role="button" tabIndex={0}
+              onClick={() => abrirTermino(c)}
+              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirTermino(c); } }}>
               <dt>{c.termino}</dt>
               <dd>{limpio(c.definicion)}</dd>
             </div>
           ))}
         </dl>
       )}
+
+      <dialog class="ap-detalle" ref={detalle} aria-label="Término" onClick={e => { if (e.target === e.currentTarget) detalle.current?.close(); }}>
+        {abierto && <>
+          <div class="sheet-h"><h2>{abierto.termino}</h2>
+            <button type="button" class="iconbtn" aria-label="Cerrar" onClick={() => detalle.current?.close()}>✕</button></div>
+          <p>{limpio(abierto.definicion)}</p>
+        </>}
+      </dialog>
 
       {filtrados.length === 0 && !repasando && (
         <p class="ap-vacio">Ningún término con «{filtro}».</p>
@@ -148,18 +168,36 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   );
 }
 
-/** Componente «Mi resumen»: lista de temas con apartados, subrayados y notas. */
+/** Portada de la hoja impresa (solo se ve al imprimir). */
+function Portada({ resumen }: { resumen: TemaResumen[] }) {
+  const asignaturas = [...new Set(resumen.map(t => t.asignatura))];
+  const unaAsignatura = asignaturas.length === 1;
+  const titulo = unaAsignatura ? asignaturas[0]! : 'Mis apuntes';
+  const subtitulo = resumen.length === 1 ? resumen[0]!.titulo : unaAsignatura ? `${resumen.length} temas` : `${asignaturas.length} asignaturas`;
+  const fecha = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  return (
+    <header class="rs-portada">
+      <p class="rs-marca">Brot</p>
+      <h1>{titulo}</h1>
+      <p class="rs-sub">{subtitulo}</p>
+      <p class="rs-meta">Subrayados y notas · {fecha}</p>
+    </header>
+  );
+}
+
+
 function MiResumen({ resumen }: { resumen: TemaResumen[] }) {
   return (
     <>
       <button class="btn soft rs-imprimir" onClick={() => window.print()}>Imprimir o guardar en PDF</button>
+      <Portada resumen={resumen} />
       {resumen.map(t => (
         <section key={t.id}>
           <h2 class="rs-tema">{t.titulo}<small>{t.asignatura}</small></h2>
           {t.apartados.map(a => (
             <article class="rs-ap" key={a.id}>
               <h3><a href={`/teoria/${a.id}`} onClick={alPulsarEnlace}>{a.titulo}</a></h3>
-              <ul>{a.subrayados.map(s => <li key={s}><mark>{s}</mark></li>)}</ul>
+              <ul class="ap-subs">{a.subrayados.map(s => <li key={s}><mark>{s}</mark></li>)}</ul>
               {a.nota && <p class="rs-nota">{a.nota}</p>}
             </article>
           ))}

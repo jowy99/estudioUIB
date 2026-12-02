@@ -3,8 +3,6 @@
 // (2 s después), cada 5 minutos, al recuperar la conexión y al volver a la pestaña.
 import type { Evento } from './eventos.ts';
 import { bd, type BaseDatos } from './db.ts';
-import { sesionActiva } from './sesiones.ts';
-
 export type EstadoSync = { estado: 'nunca' | 'sincronizando' | 'al-dia' | 'sin-conexion' | 'sin-clave' | 'error'; ultima?: string };
 let actual: EstadoSync = { estado: 'nunca' };
 export const estadoSync = () => actual;
@@ -12,21 +10,83 @@ function fijar(e: EstadoSync) { actual = e; if (typeof dispatchEvent === 'functi
 
 type Pedir = (url: string, init?: RequestInit) => Promise<Response>;
 const LOTE = 500;
-/** localStorage: clave del servidor de sincronización (BROT_CLAVE). */
+/** localStorage: tu clave de sincronización (la del servidor con un único espacio, una de BROT_CLAVES,
+ * o la que te creaste tú mismo con crearCuenta más abajo: para este archivo da igual cuál sea). */
 export const CLAVE_SYNC = 'brot-clave-sync';
+
+/** Crea tu propia cuenta en el servidor (nombre + clave que eliges tú). Lanza con el mensaje del servidor si falla
+ * (nombre o clave ya usados, clave corta, o el servidor no tiene esto activado). No guarda nada aquí: eso lo hace quien llama. */
+export async function crearCuenta(nombre: string, clave: string, pedir: Pedir = fetch, base = '/api'): Promise<void> {
+  const r = await pedir(`${base}/cuentas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre, clave }) });
+  if (!r.ok) throw new Error((await r.json().catch(() => null) as { error?: string } | null)?.error ?? 'no se pudo crear la cuenta');
+}
+
+let altaIntentada = false;
+const AZAR = 'abcdefghjkmnpqrstuvwxyz23456789';
+const azar = (n: number) => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => AZAR.charAt(x % AZAR.length)).join('');
+
+/** Crea tu espacio en el servidor sin que hagas nada (nombre y clave al azar). Se intenta una vez por sesión y solo
+ * funciona si el servidor tiene el alta abierta; si no, la app sigue funcionando solo en este dispositivo. */
+export async function altaAutomatica(pedir: Pedir = fetch, base = '/api'): Promise<boolean> {
+  if (altaIntentada || typeof localStorage === 'undefined') return false;
+  altaIntentada = true;
+  const clave = azar(16);
+  try {
+    const r = await pedir(`${base}/cuentas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre: `brot-${azar(10)}`, clave }) });
+    if (!r.ok || ((await r.json()) as { ok?: boolean }).ok !== true) return false;
+  } catch { return false; }
+  if (localStorage.getItem(CLAVE_SYNC)) return false;   // mientras esperaba se unió con un código: esa clave manda
+  localStorage.setItem(CLAVE_SYNC, clave);
+  return true;
+}
+
+/** Pide un código de 8 caracteres (vale 10 minutos, un solo uso) para unir otro dispositivo a tu progreso. */
+export async function pedirCodigoEnlace(pedir: Pedir = fetch, base = '/api'): Promise<string> {
+  const clave = typeof localStorage !== 'undefined' ? localStorage.getItem(CLAVE_SYNC) : null;
+  if (!clave) throw new Error('Este dispositivo aún no está sincronizado.');
+  const r = await pedir(`${base}/enlace`, { method: 'POST', headers: { 'x-brot-clave': clave } });
+  if (!r.ok) throw new Error('No se pudo crear el código. Inténtalo de nuevo en un momento.');
+  return ((await r.json()) as { codigo: string }).codigo;
+}
+
+/** Une este dispositivo al progreso de otro con su código: guarda la clave y sincroniza. */
+export async function canjearCodigoEnlace(codigo: string, pedir: Pedir = fetch, base = '/api'): Promise<void> {
+  const r = await pedir(`${base}/enlace/canjear`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codigo }) });
+  if (!r.ok) throw new Error(r.status === 429 ? 'Demasiados intentos. Espera unos minutos.' : 'Código incorrecto o caducado.');
+  const nueva = ((await r.json().catch(() => null)) as { clave?: unknown } | null)?.clave;
+  if (typeof nueva !== 'string' || nueva.length < 8) throw new Error('Respuesta no válida del servidor.');
+  localStorage.setItem(CLAVE_SYNC, nueva);
+  await sincronizar();   // si ya había una en curso con la clave anterior, la segunda usa la nueva
+  if (estadoSync().estado !== 'al-dia') await sincronizar();
+}
+
+/** Borra TODO tu historial, aquí y en el servidor: sin marcha atrás. Solo quien tiene tu clave puede hacerlo
+ * (nadie más podría, aunque lo intentara). Pensado para un dispositivo de pruebas, no para el uso normal. */
+export async function reiniciarTodo(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/api'): Promise<void> {
+  const r = await pedir(`${base}/reiniciar`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ confirmar: true }) });
+  if (!r.ok) throw new Error('no se pudo reiniciar en el servidor');
+  await b.eventos.clear();
+  await b.pendientes.clear();
+  await b.ajustes.where('clave').notEqual('dispositivo').delete();   // el id del dispositivo se queda: no hace falta uno nuevo
+}
 
 /** Sube lo pendiente. Devuelve cuántos eventos se han subido. */
 export async function subir(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/api'): Promise<number> {
   const pend = (await b.pendientes.toArray()).map(p => p.id);
   const idsEv = pend.filter(id => !id.startsWith('ajuste:'));
   let subidos = 0;
-  for (let i = 0; i < idsEv.length; i += LOTE) {
+  for (let i = 0; i < idsEv.length;) {
     const ids = idsEv.slice(i, i + LOTE);
-    const eventos = (await b.eventos.bulkGet(ids)).filter((e): e is Evento => !!e);
+    const todos = await b.eventos.bulkGet(ids);
+    let bytes = 0, n = 0;   // un lote nunca pasa de ~1,5 MB: el servidor admite 2 MB por petición
+    for (; n < ids.length; n++) { bytes += JSON.stringify(todos[n] ?? null).length; if (bytes > 1_500_000 && n > 0) break; }
+    const idsLote = ids.slice(0, n);
+    const eventos = todos.slice(0, n).filter((e): e is Evento => !!e);
     const r = await pedir(`${base}/eventos`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ eventos }) });
     if (!r.ok) throw new Error(`subir eventos: ${r.status}`);
-    await b.pendientes.bulkDelete(ids);
+    await b.pendientes.bulkDelete(idsLote);
     subidos += eventos.length;
+    i += n;
   }
   const claves = pend.filter(id => id.startsWith('ajuste:')).map(id => id.slice(7));
   if (claves.length) {
@@ -68,9 +128,9 @@ export function sincronizar(alCambiar: () => void = () => {}): Promise<void> {
   return enCurso ??= (async () => {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) { fijar({ ...actual, estado: 'sin-conexion' }); return; }
     // Clave del servidor: se guarda solo en este dispositivo (no viaja en la sincronización).
-    // Si estás viendo la sesión de otra persona, usa SU clave y nunca sube nada (ver sesiones.ts).
-    const ajena = sesionActiva();
-    const clave = ajena ? ajena.clave : typeof localStorage !== 'undefined' ? localStorage.getItem(CLAVE_SYNC) : null;
+    let guardada = typeof localStorage !== 'undefined' ? localStorage.getItem(CLAVE_SYNC) : null;
+    if (!guardada && await altaAutomatica()) guardada = localStorage.getItem(CLAVE_SYNC);
+    const clave = guardada;
     if (!clave) { fijar({ ...actual, estado: 'sin-clave' }); return; }
     let rechazada = false;
     const pedir: Pedir = async (url, init = {}) => {
@@ -80,7 +140,7 @@ export function sincronizar(alCambiar: () => void = () => {}): Promise<void> {
     };
     fijar({ ...actual, estado: 'sincronizando' });
     try {
-      if (!ajena) await subir(bd, pedir);   // una sesión ajena es de solo ver: nunca escribe en su cuenta
+      await subir(bd, pedir);
       if (await bajar(bd, pedir)) alCambiar();
       fijar({ estado: 'al-dia', ultima: new Date().toISOString() });
     } catch (e) {

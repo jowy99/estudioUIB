@@ -16,7 +16,6 @@ export type Ruta =
   | { nombre: 'esquema'; tema: string }
   | { nombre: 'errores' }
   | { nombre: 'apuntes' }
-  | { nombre: 'ajustes' }
   | { nombre: 'repaso'; minutos: number }
   | { nombre: 'no-encontrada' };
 
@@ -54,7 +53,6 @@ export function analizar(ruta: string): Ruta {
   if (mEsq) return { nombre: 'esquema', tema: mEsq[1]! };
   if (limpio === '/errores') return { nombre: 'errores' };
   if (limpio === '/apuntes') return { nombre: 'apuntes' };
-  if (limpio === '/ajustes') return { nombre: 'ajustes' };
 
   // /repaso/<minutos> — solo 5, 10 o 15.
   const mRepaso = limpio.match(/^\/repaso\/(\d+)$/);
@@ -88,6 +86,10 @@ export function useRuta(): Ruta {
   const [ruta, setRuta] = useState<Ruta>(analizar(location.pathname));
 
   useEffect(() => {
+    // Se probó un fundido con la View Transitions API (01-12-2026): daba un «glow» raro al
+    // cambiar de pestaña (fallaba igual tras dos intentos distintos de arreglarlo), así que se
+    // quitó. Cambio de pantalla de golpe, como siempre; el indicador deslizante del nav es aparte
+    // (CSS puro, sin relación con esto) y sigue funcionando.
     function onPopstate(): void {
       setRuta(analizar(location.pathname));
     }

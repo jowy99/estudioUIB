@@ -1,0 +1,14 @@
+@scope (.p-enlazar) {
+:scope p{color:var(--muted);margin:0;line-height:1.5}
+.enl-estado{font-size:14px}
+.enl-codigo{display:grid;gap:var(--s3);padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2);text-align:center}
+.enl-codigo b{font:800 clamp(28px,9vw,36px)/1.1 var(--display);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.enl-unir{display:grid;gap:var(--s2)}
+.enl-unir input{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid transparent;background:var(--surface-2);color:var(--fg);font:600 18px var(--font);letter-spacing:.08em;text-transform:uppercase}
+.enl-unir input::placeholder{letter-spacing:0;text-transform:none;font-weight:500}
+.enl-unir input:focus-visible{outline:none;border-color:var(--accent)}
+.enl-ok{color:var(--ok)!important;font-weight:600}
+.enl-err{color:var(--aviso-fg)!important;font-weight:600}
+.btn{width:100%}
+.btn:disabled{opacity:.6}
+}

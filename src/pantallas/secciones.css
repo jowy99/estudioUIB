@@ -3,8 +3,6 @@
 @scope (.p-secciones) {
 .sec-h1 { font: 700 32px var(--display); letter-spacing: -.02em; }
 .sec-sub { color: var(--muted); margin: 4px 0 var(--s5); }
-.sec-h2 { font: 700 20px var(--display); margin: var(--s5) 0 var(--s3); }
-
 .sec-lista { display: grid; gap: var(--s3); }
 @media (min-width: 760px) { .sec-lista { grid-template-columns: 1fr 1fr; } }
 

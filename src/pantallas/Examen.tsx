@@ -47,10 +47,11 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
     void registrar('sesion', { juego: simulacro ? 'simulacro' : 'examen', aciertos: c.aciertos, total, nota: c.nota, ...(temas ? { temas } : {}) });
   }
 
+  const entregarRef = useRef(entregar); entregarRef.current = entregar;
   // Simulacro: cuenta atrás; al llegar a 0 se entrega solo
   useEffect(() => {
     if (!simulacro || entregado) return;
-    const t = setInterval(() => setQuedan(s => { if (s <= 1) { clearInterval(t); entregar(); return 0; } return s - 1; }), 1000);
+    const fin = Date.now() + quedan * 1000; const t = setInterval(() => { const q = Math.max(0, Math.round((fin - Date.now()) / 1000)); setQuedan(q); if (q === 0) { clearInterval(t); entregarRef.current(); } }, 1000);
     return () => clearInterval(t);
   }, [simulacro, entregado]);
 

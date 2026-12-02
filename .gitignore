@@ -4,5 +4,6 @@ dist/
 *.local
 .env
 .env.*
+.datos-dev/
 test-results/
 playwright-report/

@@ -16,8 +16,11 @@ import { Estado } from '../ui/Estado.tsx';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
 type Abrir = (id: string, el: HTMLElement) => void;
-const TAMANOS = ['17px', '19px', '21px'];
-const NOMBRES_TAMANO = ['normal', 'grande', 'muy grande'];
+const TAMANOS = ['17px', '21px'];
+const NOMBRES_TAMANO = ['normal', 'grande'];
+
+/** Estado del modo concentración: vive fuera del componente porque cada cambio de tema vuelve a montar la página. */
+const sesion = { conc: false, foco: false, seg: 25 * 60, pausado: false, fase: 'estudio' as 'estudio' | 'descanso' };
 
 function Md({ md, glosario }: { md: string; glosario: Abrir }) {
   return <>{trocear(md).map(t => {
@@ -116,11 +119,13 @@ const ORIGEN = { original: 'De tus apuntes', ampliacion: 'Ampliación', editado:
 export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) {
   const q = new URLSearchParams(location.search);
   const resaltar = q.get('resaltar') ?? '';
+  const volver = q.get('volver');
+  const urlVolver = volver && volver.startsWith('/') && !volver.startsWith('//') ? volver : null;
   const sitio = localizar(datos.paquetes, apartado);
   const [sencillo, setSencillo] = useState(false);
-  const [foco, setFoco] = useState(false);
+  const [foco, setFoco] = useState(sesion.foco);
   const [tam, setTam] = useState(() => {
-    try { return Number(localStorage.getItem('tam-letra') ?? 0) || 0; } catch { return 0; }
+    try { return Number(localStorage.getItem('tam-letra') ?? 0) >= 1 ? 1 : 0; } catch { return 0; }
   });
   const [avance, setAvance] = useState(0);
   const [retomar, setRetomar] = useState<number | null>(null);
@@ -132,11 +137,10 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const fin = useRef<HTMLElement>(null);
   const indice = useRef<HTMLDialogElement>(null);
   const prosa = useRef<HTMLDivElement>(null);
-  const [conc, setConc] = useState(false);
-  const [seg, setSeg] = useState(25 * 60);
-  const [pausado, setPausado] = useState(false);
-  const [fase, setFase] = useState<'estudio' | 'descanso'>('estudio');
-  const intervalo = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [conc, setConc] = useState(sesion.conc);
+  const [seg, setSeg] = useState(sesion.seg);
+  const [pausado, setPausado] = useState(sesion.pausado);
+  const [fase, setFase] = useState<'estudio' | 'descanso'>(sesion.fase);
   const [pistaSubrayar, setPistaSubrayar] = useState(() => {
     try { return !localStorage.getItem('brot-pista-subrayar'); } catch { return false; }
   });
@@ -227,53 +231,31 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     return () => { removeEventListener('keydown', k); removeEventListener('click', c); };
   }, [glosa, foco]);
 
-  // Modo concentración: bloque scroll y clase global
-  useEffect(() => {
-    if (conc) {
-      document.body.classList.add('concentrado');
-      document.body.style.overflow = 'hidden';
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
-      return () => {
-        const top = document.body.style.top;
-        document.body.classList.remove('concentrado');
-        document.body.style.overflow = '';
-        document.body.style.top = '';
-        document.body.style.position = '';
-        document.body.style.width = '';
-        if (top) scrollTo(0, parseInt(top, 10) * -1);
-      };
-    } else {
-      document.body.classList.remove('concentrado');
-      document.body.style.overflow = '';
-      document.body.style.top = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-    }
-  }, [conc]);
+  // Modo concentración: clase global (el scroll de la página sigue libre)
+  useEffect(() => { document.body.classList.toggle('concentrado', conc); }, [conc]);
+  useEffect(() => () => {
+    if (!location.pathname.startsWith('/teoria/')) document.body.classList.remove('concentrado');
+  }, []);
 
-  // Cuenta atrás
-  useEffect(() => {
-    if (!conc) return;
-    intervalo.current = setInterval(() => {
-      setSeg(s => {
-        if (s <= 1) {
-          if (fase === 'estudio') { setFase('descanso'); return 5 * 60; }
-          else { setFase('estudio'); return 25 * 60; }
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => { clearInterval(intervalo.current ?? undefined); intervalo.current = null; };
-  }, [conc, fase]);
+  // Copia el estado del modo concentración al módulo; al salir de Teoría por completo, se borra
+  useEffect(() => { sesion.conc = conc; sesion.foco = foco; sesion.seg = seg; sesion.pausado = pausado; sesion.fase = fase; }, [conc, foco, seg, pausado, fase]);
+  useEffect(() => () => {
+    if (!location.pathname.startsWith('/teoria/')) Object.assign(sesion, { conc: false, foco: false, seg: 25 * 60, pausado: false, fase: 'estudio' });
+  }, []);
 
-  const pausar = () => {
-    if (pausado) {
-      setPausado(false);
-      setSeg(fase === 'estudio' ? 25 * 60 : 5 * 60);
-    } else { setPausado(true); }
-  };
+  // Cuenta atrás: se detiene en pausa y, al llegar a 0, cambia de fase
+  useEffect(() => {
+    if (!conc || pausado) return;
+    const id = setInterval(() => setSeg(s => s - 1), 1000);
+    return () => clearInterval(id);
+  }, [conc, pausado]);
+  useEffect(() => {
+    if (!conc || seg > 0) return;
+    if (fase === 'estudio') { setFase('descanso'); setSeg(5 * 60); }
+    else { setFase('estudio'); setSeg(25 * 60); }
+  }, [conc, seg, fase]);
+
+  const pausar = () => setPausado(p => !p);
   const salir = () => { setConc(false); setFoco(false); setPausado(false); setSeg(25 * 60); setFase('estudio'); };
 
   if (!sitio) return <Estado tipo="404" titulo="Este apartado no existe" texto="Puede que haya cambiado de sitio al actualizar los apuntes." acciones={[{ texto: 'Ver asignaturas', href: '/estudiar', principal: true }, { texto: 'Buscar', href: '/buscar' }]} />;
@@ -319,7 +301,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <div class="meta-row"><span>Apartado {n} de {s.apartados.length} · {Math.max(1, Math.round(palabras(a.bloques) / 200))} min</span><span class="src">{ORIGEN[a.origen]}</span></div>
           <div class="tools">
             {tieneSencillo && <button class="tool" aria-pressed={sencillo} onClick={() => setSencillo(!sencillo)}><Icono id="i-study" />Más sencillo</button>}
-            <button class="tool" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
+            <button class="tool tool-tam" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
             <button class="tool" onClick={() => { void copiar(preguntaApartado(p.asignatura.nombre, etiqueta(a), a.bloques, p.asignatura.idioma)).then(ok => setAviso(ok ? 'Copiada: pégala en claude.ai y escribe tu duda' : 'No se ha podido copiar')); }}><Icono id="i-notes" />Preguntar a Claude</button>
             <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
@@ -350,14 +332,14 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       )}
       <BarraSeleccion m={marcas} />
       <div class={`toast${aviso ? ' show' : ''}`} role="status" aria-live="polite">{aviso}</div>
-      <button class="iconbtn exit-focus" aria-label="Salir del modo concentración" onClick={salir}>✕</button>
-      {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={() => { setConc(false); setFoco(false); }} aria-label="Salir del modo concentración">✕</button></div>}
+      {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={salir} aria-label="Salir del modo concentración">✕</button></div>}
+      {urlVolver && <a class="volver-juego" href={urlVolver} onClick={alPulsarEnlace}><Icono id="i-arrow" />Volver a tu partida</a>}
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
 
       <nav class="readbar" aria-label="Lectura">
         {antes ? <a class="prev" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{antes.numero}</a> : <span />}
         <button class="mid" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>Índice</button>
-        <button class="mid" aria-label="Tamaño de letra" onClick={cambiarTam}>Aa</button>
+        <button class="mid" aria-label="Tamaño de letra" aria-pressed={tam === 1} onClick={cambiarTam}>Aa</button>
         {despues ? <a class="nextb" href={`/teoria/${despues.id}`} onClick={alPulsarEnlace}>{despues.numero}<Icono id="i-arrow" /></a> : <span />}
       </nav>
       <dialog class="sheet" ref={indice} aria-label="Índice" onClick={e => { if (e.target === e.currentTarget) indice.current?.close(); }}>
