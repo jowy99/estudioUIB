@@ -16,8 +16,8 @@ import { Estado } from '../ui/Estado.tsx';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
 type Abrir = (id: string, el: HTMLElement) => void;
-const TAMANOS = ['17px', '19px', '21px'];
-const NOMBRES_TAMANO = ['normal', 'grande', 'muy grande'];
+const TAMANOS = ['17px', '21px'];
+const NOMBRES_TAMANO = ['normal', 'grande'];
 
 function Md({ md, glosario }: { md: string; glosario: Abrir }) {
   return <>{trocear(md).map(t => {
@@ -122,7 +122,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const [sencillo, setSencillo] = useState(false);
   const [foco, setFoco] = useState(false);
   const [tam, setTam] = useState(() => {
-    try { return Number(localStorage.getItem('tam-letra') ?? 0) || 0; } catch { return 0; }
+    try { return Number(localStorage.getItem('tam-letra') ?? 0) >= 1 ? 1 : 0; } catch { return 0; }
   });
   const [avance, setAvance] = useState(0);
   const [retomar, setRetomar] = useState<number | null>(null);
@@ -293,7 +293,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <div class="meta-row"><span>Apartado {n} de {s.apartados.length} · {Math.max(1, Math.round(palabras(a.bloques) / 200))} min</span><span class="src">{ORIGEN[a.origen]}</span></div>
           <div class="tools">
             {tieneSencillo && <button class="tool" aria-pressed={sencillo} onClick={() => setSencillo(!sencillo)}><Icono id="i-study" />Más sencillo</button>}
-            <button class="tool" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
+            <button class="tool tool-tam" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
             <button class="tool" onClick={() => { void copiar(preguntaApartado(p.asignatura.nombre, etiqueta(a), a.bloques, p.asignatura.idioma)).then(ok => setAviso(ok ? 'Copiada: pégala en claude.ai y escribe tu duda' : 'No se ha podido copiar')); }}><Icono id="i-notes" />Preguntar a Claude</button>
             <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
@@ -331,7 +331,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       <nav class="readbar" aria-label="Lectura">
         {antes ? <a class="prev" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{antes.numero}</a> : <span />}
         <button class="mid" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>Índice</button>
-        <button class="mid" aria-label="Tamaño de letra" onClick={cambiarTam}>Aa</button>
+        <button class="mid" aria-label="Tamaño de letra" aria-pressed={tam === 1} onClick={cambiarTam}>Aa</button>
         {despues ? <a class="nextb" href={`/teoria/${despues.id}`} onClick={alPulsarEnlace}>{despues.numero}<Icono id="i-arrow" /></a> : <span />}
       </nav>
       <dialog class="sheet" ref={indice} aria-label="Índice" onClick={e => { if (e.target === e.currentTarget) indice.current?.close(); }}>

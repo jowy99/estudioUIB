@@ -214,3 +214,8 @@ body.concentrado .p-teoria aside{display:none}
 .volver-juego svg.i{transform:scaleX(-1)}
 @media (min-width:1000px){.volver-juego{bottom:var(--s5);left:var(--s5)}}
 body.concentrado .volver-juego{display:none}
+button.tool.tool-tam{display:none}
+@media (min-width:1000px){button.tool.tool-tam{display:inline-flex}}
+body.concentrado .readbar{bottom:0;background:var(--surface)}
+body.concentrado .arriba{bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (min-width:1000px){body.concentrado .arriba{bottom:32px}}
