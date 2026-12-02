@@ -36,6 +36,7 @@ function Jugar({ datos }: { datos: Datos }) {
     : tipo === 'mudo' ? <Mudo key={k} datos={datos} /> : tipo === 'explica' ? <Explica key={k} datos={datos} /> : tipo === 'parte' ? <Parte key={location.search} datos={datos} /> : <Partida key={k} datos={datos} />;
 }
 import { Buscador } from './ui/Buscador.tsx';
+import { Pie } from './ui/Pie.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
 import { useState, useEffect } from 'preact/hooks';
 
@@ -96,6 +97,7 @@ export function App() {
           </Suspense>
         </Barrera>
       </main>
+      <Pie />
       {datos && <Buscador datos={datos} />}
       <SinRed />
       <BarraInferior actual={seccion(ruta)} errores={nErrores} />
