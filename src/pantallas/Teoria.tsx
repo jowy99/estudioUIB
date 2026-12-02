@@ -19,6 +19,9 @@ type Abrir = (id: string, el: HTMLElement) => void;
 const TAMANOS = ['17px', '21px'];
 const NOMBRES_TAMANO = ['normal', 'grande'];
 
+/** Estado del modo concentración: vive fuera del componente porque cada cambio de tema vuelve a montar la página. */
+const sesion = { conc: false, foco: false, seg: 25 * 60, pausado: false, fase: 'estudio' as 'estudio' | 'descanso' };
+
 function Md({ md, glosario }: { md: string; glosario: Abrir }) {
   return <>{trocear(md).map(t => {
     let el: preact.ComponentChild = t.texto;
@@ -120,7 +123,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const urlVolver = volver && volver.startsWith('/') && !volver.startsWith('//') ? volver : null;
   const sitio = localizar(datos.paquetes, apartado);
   const [sencillo, setSencillo] = useState(false);
-  const [foco, setFoco] = useState(false);
+  const [foco, setFoco] = useState(sesion.foco);
   const [tam, setTam] = useState(() => {
     try { return Number(localStorage.getItem('tam-letra') ?? 0) >= 1 ? 1 : 0; } catch { return 0; }
   });
@@ -134,10 +137,10 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const fin = useRef<HTMLElement>(null);
   const indice = useRef<HTMLDialogElement>(null);
   const prosa = useRef<HTMLDivElement>(null);
-  const [conc, setConc] = useState(false);
-  const [seg, setSeg] = useState(25 * 60);
-  const [pausado, setPausado] = useState(false);
-  const [fase, setFase] = useState<'estudio' | 'descanso'>('estudio');
+  const [conc, setConc] = useState(sesion.conc);
+  const [seg, setSeg] = useState(sesion.seg);
+  const [pausado, setPausado] = useState(sesion.pausado);
+  const [fase, setFase] = useState<'estudio' | 'descanso'>(sesion.fase);
   const [pistaSubrayar, setPistaSubrayar] = useState(() => {
     try { return !localStorage.getItem('brot-pista-subrayar'); } catch { return false; }
   });
@@ -234,6 +237,12 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     document.body.classList.add('concentrado');
     return () => document.body.classList.remove('concentrado');
   }, [conc]);
+
+  // Copia el estado del modo concentración al módulo; al salir de Teoría por completo, se borra
+  useEffect(() => { sesion.conc = conc; sesion.foco = foco; sesion.seg = seg; sesion.pausado = pausado; sesion.fase = fase; }, [conc, foco, seg, pausado, fase]);
+  useEffect(() => () => {
+    if (!location.pathname.startsWith('/teoria/')) Object.assign(sesion, { conc: false, foco: false, seg: 25 * 60, pausado: false, fase: 'estudio' });
+  }, []);
 
   // Cuenta atrás: se detiene en pausa y, al llegar a 0, cambia de fase
   useEffect(() => {
