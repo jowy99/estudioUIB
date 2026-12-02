@@ -2,15 +2,14 @@
 .hello{margin:var(--s2) 0 var(--s5)}
 .hello h1{font:700 clamp(28px,6vw,36px)/1.1 var(--display);letter-spacing:-.02em}
 .hello p{color:var(--muted);margin-top:var(--s1)}
-.grid{display:grid;gap:var(--s3);grid-template-columns:1fr 1fr;grid-template-areas:"semana semana" "errores examen" "continuar continuar" "misiones misiones"}
+.grid{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr);grid-template-areas:"continuar" "errores" "semana" "examen" "misiones"}
 .card{background:var(--surface);border-radius:var(--r-lg);padding:var(--s4);box-shadow:var(--shadow);min-width:0}
 [data-theme="dark"] .card{box-shadow:var(--shadow)}
 .eyebrow{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
 .eyebrow svg.i{width:16px;height:16px}
 
 /* Widgets */
-#semana{grid-area:semana} #errores{grid-area:errores} #examen{grid-area:examen} #continuar{grid-area:continuar} #misiones{grid-area:misiones} #resumen{grid-area:resumen}
-.resumen{display:none}
+#semana{grid-area:semana} #errores{grid-area:errores} #examen{grid-area:examen} #continuar{grid-area:continuar} #misiones{grid-area:misiones}
 .big{font:700 26px/1.15 var(--display);letter-spacing:-.01em;margin-top:var(--s2)}
 .big small{font:600 15px var(--font);color:var(--muted)}
 .tiempo{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600}
@@ -110,15 +109,8 @@
 
 
 @media (max-width:639px){
-  .grid{grid-template-areas:"continuar continuar" "errores errores" "resumen resumen" "misiones misiones"}
-  #semana,#examen{display:none}
-  .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
-  .mini{display:grid;justify-items:center;gap:2px;padding:var(--s3) var(--s2);text-align:center;color:var(--fg);text-decoration:none}
-  .mini b{font:800 20px var(--display)}
-  .mini small{font-size:12.5px;line-height:1.25;color:var(--muted)}
 }
 @media (max-width:399px){
-  .grid{grid-template-areas:"continuar continuar" "errores errores" "resumen resumen" "misiones misiones"}
   .actions{flex-direction:column;align-items:stretch}
   .quick{display:grid;grid-template-columns:repeat(3,1fr)}
   .quick > span{grid-column:1/-1}
@@ -127,14 +119,14 @@
 /* ── Tableta ──────────────────────────────────────────── */
 @media (min-width:640px){
   main{padding-left:var(--s6);padding-right:var(--s6)}
-  .grid{grid-template-columns:repeat(3,1fr);grid-template-areas:"semana errores examen" "continuar continuar continuar" "misiones misiones misiones"}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"continuar continuar" "errores semana" "examen misiones"}
   .subjects{grid-template-columns:repeat(2,1fr)}
 }
 /* ── Escritorio ───────────────────────────────────────── */
 @media (min-width:1000px){
   .top{display:flex} .mhead,.tabs{display:none}
   main{padding-top:var(--s3);padding-bottom:var(--s7)}
-  .grid{gap:var(--s4);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"semana errores examen" "continuar continuar misiones"}
+  .grid{gap:var(--s4);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"continuar continuar errores" "semana examen misiones"}
   .subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
 }
 @media (hover:hover){ .widget-link:hover{transform:translateY(-2px)} }
