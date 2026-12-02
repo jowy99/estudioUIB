@@ -75,13 +75,18 @@ export async function subir(b: BaseDatos = bd, pedir: Pedir = fetch, base = '/ap
   const pend = (await b.pendientes.toArray()).map(p => p.id);
   const idsEv = pend.filter(id => !id.startsWith('ajuste:'));
   let subidos = 0;
-  for (let i = 0; i < idsEv.length; i += LOTE) {
+  for (let i = 0; i < idsEv.length;) {
     const ids = idsEv.slice(i, i + LOTE);
-    const eventos = (await b.eventos.bulkGet(ids)).filter((e): e is Evento => !!e);
+    const todos = await b.eventos.bulkGet(ids);
+    let bytes = 0, n = 0;   // un lote nunca pasa de ~1,5 MB: el servidor admite 2 MB por petición
+    for (; n < ids.length; n++) { bytes += JSON.stringify(todos[n] ?? null).length; if (bytes > 1_500_000 && n > 0) break; }
+    const idsLote = ids.slice(0, n);
+    const eventos = todos.slice(0, n).filter((e): e is Evento => !!e);
     const r = await pedir(`${base}/eventos`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ eventos }) });
     if (!r.ok) throw new Error(`subir eventos: ${r.status}`);
-    await b.pendientes.bulkDelete(ids);
+    await b.pendientes.bulkDelete(idsLote);
     subidos += eventos.length;
+    i += n;
   }
   const claves = pend.filter(id => id.startsWith('ajuste:')).map(id => id.slice(7));
   if (claves.length) {

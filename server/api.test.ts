@@ -410,3 +410,22 @@ describe('registro de cuentas y alta con carpeta existente', () => {
     await new Promise<void>(r2 => s.close(() => r2()));
   });
 });
+
+describe('subida por tandas de tamaño', () => {
+  it('muchos eventos grandes se suben sin superar el límite de la petición', async () => {
+    const s = crearServidor(abrir(':memory:'));
+    await new Promise<void>(r => s.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(s.address() as AddressInfo).port}/api`;
+    const grande = new BaseDatos('grande');
+    for (let i = 0; i < 14; i++) await registrar('nota', { apartado: `a${i}`, texto: 'z'.repeat(150_000) }, grande);
+    expect(await subir(grande, fetch, url)).toBe(14);
+    expect(await grande.pendientes.count()).toBe(0);
+    await new Promise<void>(r => s.close(() => r()));
+  });
+
+  it('leerRegistro trata un archivo vacío como sin cuentas', () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-vacio-'));
+    writeFileSync(join(datos, 'cuentas.json'), '');
+    expect(leerRegistro(datos)).toEqual([]);
+  });
+});

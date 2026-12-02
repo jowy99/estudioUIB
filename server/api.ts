@@ -110,6 +110,7 @@ export function leerRegistro(datos: string): { nombre: string; clave: string }[]
   let texto: string;
   try { texto = readFileSync(rutaRegistro(datos), 'utf8'); }
   catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return []; throw e; }
+  if (!texto.trim()) return [];   // archivo vacío: se trata como «sin cuentas» (los nombres con carpeta existente los protege el alta)
   const l = JSON.parse(texto);   // si está corrupto lanza: mejor no arrancar que arrancar sin cuentas y dejar reclamar un nombre ya existente
   return Array.isArray(l) ? l.filter(e => typeof e?.nombre === 'string' && typeof e?.clave === 'string') : [];
 }
@@ -142,9 +143,9 @@ function preparar(db: DatabaseSync) {
 export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number; alta?: { cuentas: Cuenta[]; datos: string; copiasDe?: { db: DatabaseSync; carpeta: string }[] } } = {}) {
   const ahora = opciones.ahora ?? Date.now;
   const escrituras = new Map<string, number[]>();
-  const fallos = new Map<string, { n: number; hasta: number }>();   // intentos de clave incorrecta seguidos, por IP
+  const fallos = new Map<string, { n: number; hasta: number; t: number }>();   // intentos de clave incorrecta seguidos, por IP
   const enlaces = new Map<string, { clave: string; hasta: number }>();   // códigos de un solo uso para unir dispositivos
-  const fallosEnlace = new Map<string, { n: number; hasta: number }>();   // intentos de código incorrecto por IP; una clave válida NO los borra
+  const fallosEnlace = new Map<string, { n: number; hasta: number; t: number }>();   // intentos de código incorrecto por IP; una clave válida NO los borra
   const elegir: Espacios = typeof espacio === 'function' ? espacio : (dada => claveValida(dada, opciones.clave) ? espacio : null);
   const sentencias = new Map<DatabaseSync, Sentencias>();
   const de = (db: DatabaseSync) => { let s = sentencias.get(db); if (!s) sentencias.set(db, s = preparar(db)); return s; };
@@ -171,14 +172,14 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
     const url = new URL(req.url ?? '/', 'http://x');
     const ip = String(req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '');
     if (escrituras.size > 5000) for (const [k, v] of escrituras) if (!v.some(x => ahora() - x < 60_000)) escrituras.delete(k);   // poda: que los mapas no crezcan sin límite
-    if (fallos.size > 5000) for (const [k, v] of fallos) if (v.hasta <= ahora()) fallos.delete(k);
-    if (fallosEnlace.size > 5000) for (const [k, v] of fallosEnlace) if (v.hasta <= ahora()) fallosEnlace.delete(k);
+    if (fallos.size > 5000) for (const [k, v] of fallos) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallos.delete(k);
+    if (fallosEnlace.size > 5000) for (const [k, v] of fallosEnlace) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallosEnlace.delete(k);
     try {
       const bloqueada = fallos.get(ip);
       if (bloqueada && bloqueada.hasta > ahora()) return json(res, 429, { error: 'demasiados intentos con clave incorrecta, espera unos minutos' });
       // Un 409 (nombre o clave ya en uso) también cuenta como fallo: si no, el alta se podría usar para
       // probar qué nombres o claves existen sin pasar nunca por el bloqueo de LIMITE_FALLOS.
-      const fallar = () => { const n = (fallos.get(ip)?.n ?? 0) + 1; fallos.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0 }); };
+      const fallar = () => { const n = (fallos.get(ip)?.n ?? 0) + 1; fallos.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0, t: ahora() }); };
       if (req.method === 'POST' && url.pathname === '/api/cuentas') {
         if (!opciones.alta) return json(res, 404, { error: 'no existe' });
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
@@ -202,7 +203,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         const b = await cuerpo(req) as { codigo?: unknown } | null;
         const codigo = typeof b?.codigo === 'string' ? b.codigo.toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
         const e = enlaces.get(codigo);
-        if (!e || e.hasta <= ahora()) { const n = (fallosEnlace.get(ip)?.n ?? 0) + 1; fallosEnlace.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0 }); return json(res, 404, { error: 'código incorrecto o caducado' }); }
+        if (!e || e.hasta <= ahora()) { const n = (fallosEnlace.get(ip)?.n ?? 0) + 1; fallosEnlace.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0, t: ahora() }); return json(res, 404, { error: 'código incorrecto o caducado' }); }
         enlaces.delete(codigo);
         return json(res, 200, { clave: e.clave });
       }
