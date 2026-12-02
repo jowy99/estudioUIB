@@ -38,3 +38,10 @@ Capturar la app real (navbar, /apuntes con búsqueda, diálogo cerrado) en WebKi
 ## Modo oscuro y @scope · 2-12-2026
 - Las reglas `[data-theme="dark"]` escritas dentro de un `@scope` no se aplicaban (el selector se busca dentro del ámbito, no en `<html>`). 9 movidas al final de asignatura.css, juego.css y teoria.css (examenes.css ya lo hizo). Regla: las reglas oscuras van FUERA del `@scope`; lo vigila `src/ui/css-oscuro.test.ts`.
 - Visible: en oscuro, adornos de las losetas más visibles (0,18/0,26 en vez de 0,11), números de tema en #111, sombra reforzada de la barra de selección.
+
+## Pie en el examen y WebKit · 2-12-2026
+- El pie de la web (`.pie`) ya no se muestra en el examen (lo tapaba la barra Anterior/Siguiente a 1280). Regla en `examen.css`, fuera del `@scope`; prueba `e2e/examen-pie.spec.ts` (fallaba sin el arreglo).
+- Bloque 2 visto en Chromium (Test y V/F: respuesta centrada; aviso del examen; «Volver a tu partida») a 1280/1512/390. Sin jugar Relaciona, Huecos, Clasificar y Explica; 320 y 1920 sin probar.
+- WebKit con `pantallas.mjs`: no usar el puerto 4190 (WebKit lo bloquea como restringido); vale 4180. La API (`server/api.ts`) hace falta para evitar 502 en `/api/cuentas`.
+- Quitado de la lista a petición del usuario: PWA/iPhone real (por ahora), controles táctiles a 44 px (se quedan en 40) y privacidad entre usuarios (ya resuelta en el servidor: espacio por clave).
+

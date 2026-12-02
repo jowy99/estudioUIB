@@ -24,3 +24,6 @@
 .inf-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .inf-chip{padding:6px 12px;border-radius:999px;background:var(--aviso-soft);color:var(--aviso-fg);font-weight:600;font-size:14px}
 }
+
+/* El pie de la web no se muestra en el examen: lo tapaba la barra fija Anterior/Siguiente. */
+body:has(.ex-nav) .pie{display:none}
