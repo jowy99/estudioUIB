@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { apartar, type Caja } from './etiquetas.ts';
+import { apartar, cabe, pisadas, type Caja } from './etiquetas.ts';
 
 const solapes = (cajas: Caja[], c: { x: number; y: number }[]): number => {
   let n = 0;
@@ -39,5 +39,28 @@ describe('apartar', () => {
     const c = apartar(cajas, 400, 300, 3, new Set([1]));
     expect(c[1]).toEqual({ x: 104, y: 102 });
     expect(solapes(cajas, c)).toBe(0);
+  });
+});
+
+describe('pisadas', () => {
+  it('cuenta las parejas que se solapan', () => {
+    const cajas: Caja[] = [{ x: 10, y: 10, w: 20, h: 20 }, { x: 20, y: 10, w: 20, h: 20 }, { x: 200, y: 10, w: 20, h: 20 }];
+    expect(pisadas(cajas, cajas)).toBe(1);
+  });
+  it('dos cajas que solo se tocan no se pisan', () => {
+    const cajas: Caja[] = [{ x: 10, y: 10, w: 20, h: 20 }, { x: 30, y: 10, w: 20, h: 20 }];
+    expect(pisadas(cajas, cajas)).toBe(0);
+  });
+});
+
+describe('cabe', () => {
+  const puntos = (xs: number[]): Caja[] => xs.map(x => ({ x, y: 100, w: 30, h: 30 }));
+  it('es verdadero si hay sitio de sobra en todos los pasos', () => {
+    const nombres: Caja[] = [100, 200, 300].map(x => ({ x, y: 100, w: 60, h: 24 }));
+    expect(cabe(nombres, puntos([100, 200, 300]), 600, 300)).toBe(true);
+  });
+  it('es falso si las etiquetas no caben en el lienzo', () => {
+    const nombres: Caja[] = [100, 105, 110, 115].map(x => ({ x, y: 50, w: 180, h: 24 }));
+    expect(cabe(nombres, puntos([100, 105, 110, 115]), 200, 60)).toBe(false);
   });
 });

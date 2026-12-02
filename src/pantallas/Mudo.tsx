@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Diagrama } from '../contenido/esquema.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { apartar, type Caja } from '../estudio/etiquetas.ts';
+import { apartar, cabe, type Caja } from '../estudio/etiquetas.ts';
 import { barajar } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
@@ -34,6 +34,8 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
   const [malo, setMalo] = useState<string | null>(null);                 // último nombre fallado (se pone rojo un momento)
   const [medida, setMedida] = useState({ w: 0, h: 0 });                  // tamaño en px del dibujo
   const lienzo = useRef<HTMLDivElement>(null);
+  const medidor = useRef<HTMLDivElement>(null);
+  const [anchos, setAnchos] = useState<number[]>([]);                    // ancho real en px de cada etiqueta con nombre
   const volver = '/juegos/mudo';
   const total = d?.partes.length ?? 0;
   const terminado = total > 0 && paso >= total;
@@ -53,12 +55,22 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
     return () => ro.disconnect();
   }, [svg]);
 
+  useEffect(() => {
+    const el = medidor.current;
+    if (!el) return;
+    const w = Array.from(el.children).map(c => (c as HTMLElement).offsetWidth);
+    setAnchos(prev => prev.length === w.length && prev.every((v, i) => v === w[i]) ? prev : w);
+  }, [svg, medida.w]);
+
   if (!d) return <Estado tipo="vacio" titulo="No encontramos ese dibujo" texto="Elige otro dibujo de la lista." acciones={[{ texto: 'Ver dibujos', href: volver, principal: true }]} />;
   const estilo = { '--c': '#0b7a75', '--cd': '#7fd3cc' } as Record<string, string>;
   const nombre = (pid: string) => d.partes.find(p => p.id === pid)?.nombre ?? '';
   const primera = d.partes.filter(p => !fallos[p.id]).length;            // aciertos a la primera
   const hechos = new Set(d.partes.slice(0, paso).map(p => p.id));
-  const estrecho = medida.w > 0 && medida.w < 332;
+  const punto = (k: number) => ({ x: d.partes[k]!.x / (svg?.w ?? 1) * medida.w, y: d.partes[k]!.y / (svg?.h ?? 1) * medida.h });
+  const conNombre: Caja[] = svg && medida.w > 0 && anchos.length === d.partes.length ? d.partes.map((_, k) => ({ ...punto(k), w: anchos[k]!, h: 24 })) : [];
+  const puntos: Caja[] = svg && medida.w > 0 ? d.partes.map((_, k) => ({ ...punto(k), w: 30, h: 30 })) : [];
+  const estrecho = medida.w > 0 && (conNombre.length === 0 || !cabe(conNombre, puntos, medida.w, medida.h));   // sin sitio para los nombres: solo número + leyenda
 
   function elegir(nom: string) {
     if (terminado) return;
@@ -80,7 +92,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
   const resueltas = d.partes.slice(0, paso);
   const cajas: Caja[] = svg && medida.w > 0
     ? [
-        ...resueltas.map(p => ({ x: p.x / svg.w * medida.w, y: p.y / svg.h * medida.h, w: estrecho ? 30 : 36 + 6.2 * p.nombre.length, h: 24 })),
+        ...resueltas.map((p, k) => ({ x: p.x / svg.w * medida.w, y: p.y / svg.h * medida.h, w: estrecho ? 30 : anchos[k] ?? 30, h: 24 })),
         ...(terminado ? [] : [{ x: d.partes[paso]!.x / svg.w * medida.w, y: d.partes[paso]!.y / svg.h * medida.h, w: 30, h: 30 }]),
       ]
     : [];
@@ -96,6 +108,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
       <div class="card mu-lienzo">
         {svg ? <div class="mu-svg" ref={lienzo} style={{ aspectRatio: `${svg.w} / ${svg.h}` }}>
           <div class="mu-dibujo" dangerouslySetInnerHTML={{ __html: svg.html }} />
+          <div class="mu-medidor" ref={medidor} aria-hidden="true">{d.partes.map((p, k) => <span key={p.id} class="mu-med"><b>{k + 1}</b>{p.nombre}</span>)}</div>
           {centros.length ? <svg class="mu-guias" viewBox={`0 0 ${medida.w} ${medida.h}`} aria-hidden="true">
             {resueltas.map((p, k) => <g key={p.id}><line x1={cajas[k]!.x} y1={cajas[k]!.y} x2={centros[k]!.x} y2={centros[k]!.y} /><circle cx={cajas[k]!.x} cy={cajas[k]!.y} r="2.5" /></g>)}
           </svg> : null}

@@ -24,3 +24,23 @@ export function apartar(cajas: Caja[], ancho: number, alto: number, hueco = 3, f
   }
   return p;
 }
+
+/** Cuenta las parejas de cajas que se solapan (si solo se tocan, no cuentan). `centros` son las posiciones de cada caja. */
+export function pisadas(cajas: Caja[], centros: { x: number; y: number }[]): number {
+  let n = 0;
+  for (let i = 0; i < cajas.length; i++) for (let j = i + 1; j < cajas.length; j++) {
+    const a = cajas[i]!, b = cajas[j]!, ca = centros[i]!, cb = centros[j]!;
+    if ((a.w + b.w) / 2 - Math.abs(cb.x - ca.x) > 0 && (a.h + b.h) / 2 - Math.abs(cb.y - ca.y) > 0) n++;
+  }
+  return n;
+}
+
+/** ¿Caben todas las etiquetas con nombre sin pisarse en cada paso del juego? En el paso k están puestas las k primeras y el punto k (un obstáculo fijo) marca el número que toca; al final están todas. */
+export function cabe(nombres: Caja[], puntos: Caja[], ancho: number, alto: number): boolean {
+  for (let k = 0; k <= nombres.length; k++) {
+    const cajas = k < nombres.length ? [...nombres.slice(0, k), puntos[k]!] : nombres.slice();
+    const c = apartar(cajas, ancho, alto, 3, new Set(k < nombres.length ? [k] : []));
+    if (pisadas(cajas, c) > 0) return false;
+  }
+  return true;
+}
