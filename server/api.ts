@@ -11,7 +11,7 @@
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** Devuelve la base de la clave dada, o null si la clave no vale. */
@@ -25,11 +25,11 @@ export const LIMITE_FALLOS = 10;              // intentos de clave incorrecta se
 export const BLOQUEO_MS = 15 * 60_000;        // cuánto queda bloqueada esa IP al llegar al límite
 const NOMBRE_VALIDO = /^[a-z0-9-]{1,32}$/;
 const MAX_CUERPO = 2_000_000;                 // 2 MB por petición
-const MAX_DATOS_EVENTO = 32_000;              // caracteres del JSON de `datos` de un evento
+const MAX_DATOS_EVENTO = 200_000;             // caracteres del JSON de `datos` de un evento (una nota larga cabe de sobra)
 const MAX_VALOR_AJUSTE = 16_000;              // caracteres del JSON del valor de un ajuste
 const MAX_BYTES_LECTURA = 1_000_000;          // lo máximo que devuelve de una vez GET /api/eventos (el resto, en la vuelta siguiente)
 const MAX_CUENTAS = 2000;                     // altas en total (cada una deja una base abierta)
-const MAX_EVENTOS = 2000;
+const MAX_EVENTOS = 2000;                     // por petición
 const DIAS_COPIA = 30;
 const ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const CODIGO_MS = 10 * 60_000;   // lo que vale un código para unir dispositivos
@@ -105,12 +105,13 @@ export function espaciosPorClave(lista: { clave: string; db: DatabaseSync }[]): 
 
 function rutaRegistro(datos: string): string { return join(datos, 'cuentas.json'); }
 
-/** Cuentas dadas de alta ellas solas en un arranque anterior (vacío si no hay archivo o está corrupto). */
+/** Cuentas dadas de alta ellas solas en un arranque anterior (vacío si no hay archivo; si está corrupto, lanza un error). */
 export function leerRegistro(datos: string): { nombre: string; clave: string }[] {
-  try {
-    const l = JSON.parse(readFileSync(rutaRegistro(datos), 'utf8'));
-    return Array.isArray(l) ? l.filter(e => typeof e?.nombre === 'string' && typeof e?.clave === 'string') : [];
-  } catch { return []; }
+  let texto: string;
+  try { texto = readFileSync(rutaRegistro(datos), 'utf8'); }
+  catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return []; throw e; }
+  const l = JSON.parse(texto);   // si está corrupto lanza: mejor no arrancar que arrancar sin cuentas y dejar reclamar un nombre ya existente
+  return Array.isArray(l) ? l.filter(e => typeof e?.nombre === 'string' && typeof e?.clave === 'string') : [];
 }
 
 /** Dada de alta: crea su carpeta y su base, la añade a la lista en memoria (efecto inmediato) y la persiste en disco. */
@@ -118,7 +119,9 @@ export function crearCuenta(nombre: string, clave: string, datos: string, cuenta
   mkdirSync(join(datos, nombre), { recursive: true });
   const cuenta: Cuenta = { nombre, clave, db: abrir(join(datos, nombre, 'brot.sqlite')), alta: true };
   cuentas.push(cuenta);
-  writeFileSync(rutaRegistro(datos), JSON.stringify(cuentas.filter(c => c.alta).map(c => ({ nombre: c.nombre, clave: c.clave }))));
+  const tmp = rutaRegistro(datos) + '.tmp';
+  writeFileSync(tmp, JSON.stringify(cuentas.filter(c => c.alta).map(c => ({ nombre: c.nombre, clave: c.clave }))), { mode: 0o600 });
+  renameSync(tmp, rutaRegistro(datos));   // atómico: un corte a mitad de escritura no deja el registro a medias
   copiasDe?.push({ db: cuenta.db, carpeta: join(datos, nombre, 'copias') });   // para que también reciba copia diaria, sin reiniciar
   return cuenta;
 }
@@ -167,6 +170,9 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
   return createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://x');
     const ip = String(req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '');
+    if (escrituras.size > 5000) for (const [k, v] of escrituras) if (!v.some(x => ahora() - x < 60_000)) escrituras.delete(k);   // poda: que los mapas no crezcan sin límite
+    if (fallos.size > 5000) for (const [k, v] of fallos) if (v.hasta <= ahora()) fallos.delete(k);
+    if (fallosEnlace.size > 5000) for (const [k, v] of fallosEnlace) if (v.hasta <= ahora()) fallosEnlace.delete(k);
     try {
       const bloqueada = fallos.get(ip);
       if (bloqueada && bloqueada.hasta > ahora()) return json(res, 429, { error: 'demasiados intentos con clave incorrecta, espera unos minutos' });
@@ -184,6 +190,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         const { cuentas, datos } = opciones.alta;
         if (cuentas.length >= MAX_CUENTAS) return json(res, 503, { error: 'no se admiten más espacios por ahora' });
         if (cuentas.some(c => c.nombre === nombre)) { fallar(); return json(res, 409, { error: 'ese nombre ya está en uso, prueba con otro' }); }
+        if (existsSync(join(datos, nombre))) { fallar(); return json(res, 409, { error: 'ese nombre ya está en uso, prueba con otro' }); }   // carpeta existente sin cuenta: no abrir la base de otra persona
         if (cuentas.some(c => claveValida(clave, c.clave))) { fallar(); return json(res, 409, { error: 'esa clave ya está en uso, prueba con otra' }); }
         const cuenta = crearCuenta(nombre, clave, datos, cuentas, opciones.alta.copiasDe);
         return json(res, 200, { ok: true, nombre: cuenta.nombre });

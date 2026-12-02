@@ -4,10 +4,11 @@ import 'fake-indexeddb/auto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
-import { mkdtempSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { abrir, copiar, crearServidor, espaciosPorClave, leerClaves, leerRegistro, msHastaMedianoche, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS, CODIGO_MS } from './api.ts';
+import { abrir, copiar, crearCuenta, crearServidor, espaciosPorClave, leerClaves, leerRegistro, msHastaMedianoche, LIMITE_ESCRITURAS, LIMITE_FALLOS, BLOQUEO_MS, CODIGO_MS } from './api.ts';
+import type { Cuenta } from './api.ts';
 import { BaseDatos, ajuste, guardarAjuste, idDispositivo, registrar, todosLosEventos } from '../src/datos/db.ts';
 import { bajar, crearCuenta as crearCuentaCliente, reiniciarTodo, subir } from '../src/datos/sincronizar.ts';
 
@@ -343,7 +344,7 @@ describe('límites de tamaño, de respuesta y de cuentas', () => {
   it('rechaza un evento con datos enormes y acepta uno normal', async () => {
     const { url, cerrar } = await levantar(abrir(':memory:'));
     expect((await enviar(url, [ev('ok1', { texto: 'hola' })])).status).toBe(200);
-    expect((await enviar(url, [ev('gr1', { texto: 'x'.repeat(40_000) })])).status).toBe(400);
+    expect((await enviar(url, [ev('gr1', { texto: 'x'.repeat(250_000) })])).status).toBe(400);
     await cerrar();
   });
 
@@ -377,5 +378,35 @@ describe('límites de tamaño, de respuesta y de cuentas', () => {
     const r = await fetch(`${url}/cuentas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre: 'nueva', clave: 'clave-nueva-123' }) });
     expect(r.status).toBe(503);
     await cerrar();
+  });
+});
+
+describe('registro de cuentas y alta con carpeta existente', () => {
+  it('leerRegistro: sin archivo devuelve vacío y con archivo corrupto lanza', () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-reg-'));
+    expect(leerRegistro(datos)).toEqual([]);
+    writeFileSync(join(datos, 'cuentas.json'), '{corrupto');
+    expect(() => leerRegistro(datos)).toThrow();
+  });
+
+  it('el registro se guarda con permisos 0600 y sin dejar archivos temporales', () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-perm-'));
+    crearCuenta('ana', 'clave-de-ana-12', datos, []);
+    expect(statSync(join(datos, 'cuentas.json')).mode & 0o777).toBe(0o600);
+    expect(readdirSync(datos).filter(f => f.endsWith('.tmp'))).toEqual([]);
+  });
+
+  it('un alta cuyo nombre ya tiene carpeta se rechaza con 409 sin abrir esa base', async () => {
+    const datos = mkdtempSync(join(tmpdir(), 'brot-dir-'));
+    mkdirSync(join(datos, 'huerfana'));
+    const cuentas: Cuenta[] = [];
+    const s = crearServidor(espaciosPorClave(cuentas), { alta: { cuentas, datos } });
+    await new Promise<void>(r => s.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(s.address() as AddressInfo).port}/api`;
+    const r = await fetch(`${url}/cuentas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre: 'huerfana', clave: 'clave-nueva-123' }) });
+    expect(r.status).toBe(409);
+    expect(readdirSync(join(datos, 'huerfana'))).toEqual([]);
+    expect(cuentas.length).toBe(0);
+    await new Promise<void>(r2 => s.close(() => r2()));
   });
 });
