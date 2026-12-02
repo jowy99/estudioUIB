@@ -29,3 +29,15 @@ test('Examen: Escape cierra el aviso de entrega', async ({ page }) => {
   await page.waitForTimeout(150);   // deja que el estado de la pantalla se asiente (una persona tarda más)
   await expect(page.locator('.fb[role="dialog"].show')).toHaveCount(0);
 });
+
+test('Nuevo simulacro: pulsar fuera lo cierra y al reabrirlo conserva lo escrito', async ({ page }) => {
+  await page.goto('/examenes?nuevo=1');
+  await expect(page.locator('dialog.ex-dialogo[open]')).toHaveCount(1);
+  await page.locator('.ex-form input').first().fill('Parcial de teoría T1');
+  await page.mouse.click(2, 2);
+  await page.waitForTimeout(150);
+  await expect(page.locator('dialog.ex-dialogo[open]')).toHaveCount(0);
+  await page.getByRole('button', { name: /^(\+ )?Añadir/ }).first().click();
+  await expect(page.locator('dialog.ex-dialogo[open]')).toHaveCount(1);
+  await expect(page.locator('.ex-form input').first()).toHaveValue('Parcial de teoría T1');
+});

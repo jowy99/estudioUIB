@@ -215,7 +215,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
             </div>}
       </section>
 
-      <dialog class="ex-dialogo" ref={dialogo} aria-labelledby="ex-dt">
+      <dialog class="ex-dialogo" ref={dialogo} aria-labelledby="ex-dt" onClick={e => { if (e.target === e.currentTarget) dialogo.current?.close(); }}>
         <form method="dialog" class="ex-form" onSubmit={guardar}>
           <div class="ex-fcab"><h2 id="ex-dt">Nuevo simulacro</h2><button type="button" class="ex-cerrar" aria-label="Cerrar" onClick={() => dialogo.current?.close()}>✕</button></div>
           <label>Asignatura
