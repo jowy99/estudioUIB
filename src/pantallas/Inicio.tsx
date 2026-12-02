@@ -6,7 +6,7 @@ import { PLAN_3 } from '../contenido/plan.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { apartadosLeidos, dominio } from '../datos/eventos.ts';
 import { diasEstudiados, erroresPendientes, misiones, ultimoApartado } from '../estudio/resumen.ts';
-import { diasHasta, proximo, enlacePractica, URGENTE } from '../estudio/examenes.ts';
+import { diasHasta, enlacePractica, URGENTE } from '../estudio/examenes.ts';
 import { actividades } from '../estudio/juego.ts';
 import { estadoRepaso } from '../estudio/repaso.ts';
 import { racha } from '../estudio/semana.ts';
@@ -48,8 +48,6 @@ export function Inicio({ datos }: { datos: Datos }) {
   const repaso = estadoRepaso(actividades(paquetes), eventos, ahora);
   const r = racha(eventos, ahora, datos.objetivo);
   const m = misiones(eventos, ahora);
-  const ex = proximo(datos.examenes, ahora);
-  const dex = ex ? diasHasta(ex.fecha, ahora) : null;
   const sug = sugerencias(datos.eventos, temasLectura(datos), datos.examenes, ahora, datos.simulacros);
 
   // Continuar: último apartado leído, o el primero del primer paquete
@@ -158,12 +156,6 @@ export function Inicio({ datos }: { datos: Datos }) {
           </section>
         )}
 
-        <div class="resumen" id="resumen">
-          <a class="card mini" href="/semana" onClick={alPulsarEnlace}><b>{hechos}/{datos.objetivo}</b><small>días esta semana</small></a>
-          <a class="card mini" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><small>{errores.length === 1 ? 'error' : 'errores'}</small></a>
-          <a class="card mini" href="/examenes" onClick={alPulsarEnlace}><b>{dex ?? '—'}</b><small>{ex ? (dex === 1 ? 'día al simulacro' : 'días al simulacro') : 'sin simulacro'}</small></a>
-        </div>
-
         <section class="card" id="misiones" aria-labelledby="h-mis">
           <h2 class="eyebrow" id="h-mis"><Icono id="i-sprout" />Misiones</h2>
           <span class="tag">Hoy</span>
@@ -185,7 +177,6 @@ export function Inicio({ datos }: { datos: Datos }) {
         <h2>Mis asignaturas</h2>
         <p>3.º · 1.er semestre</p>
       </div>
-      <a class="aj-enlace" href="/ajustes" onClick={alPulsarEnlace}>Ajustes y copia de seguridad</a>
       <div class="subjects">
         {PLAN_3.filter(a => a.semestre === 1).map(a => {
           const p = paquetes.find(x => x.asignatura.id === a.id);

@@ -105,7 +105,7 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
                 );
               })}
             </ul>
-            {mas > 0 && <button class="btn soft" onClick={() => setPagina(p => p + 12)}>Ver {mas} más</button>}
+            {mas > 0 && <button class="btn soft tj-mas" onClick={() => setPagina(p => p + 12)}>Ver {mas} más</button>}
           </>
         )}
       </section>
@@ -146,7 +146,7 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
           );
         })}
       </ul>
-      {mas > 0 && <button class="btn soft" onClick={() => setPagina(p => p + 12)}>Ver {mas} más</button>}
+      {mas > 0 && <button class="btn soft tj-mas" onClick={() => setPagina(p => p + 12)}>Ver {mas} más</button>}
     </section>
   );
 }

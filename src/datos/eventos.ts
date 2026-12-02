@@ -16,12 +16,6 @@ export interface Evento {
   datos: Record<string, unknown>;
 }
 
-export interface DatosRespuesta {
-  actividad: string;
-  conceptos: string[];
-  acierto: boolean;
-}
-
 export interface Marcador {
   aciertos: number;
   fallos: number;

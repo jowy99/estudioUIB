@@ -16,8 +16,6 @@
 .stat{display:flex;align-items:center;gap:var(--s3)}
 .stat span{font-size:14px;color:var(--muted);line-height:1.3}
 .stat span strong{display:block;color:var(--fg);font-size:15px}
-.pill-exam{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--s3);border-radius:999px;background:var(--surface);font-size:14px;font-weight:600}
-.pill-exam svg.i{width:16px;height:16px;color:var(--cx)}
 .hero .actions{margin:0}
 .hero .chip{background:var(--surface)}
 
@@ -68,17 +66,13 @@
 .tile.now .bar i{background:var(--cx)}
 .tile .seguir{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--cx)}
 .tile .seguir svg.i{width:16px;height:16px}
-.label-now{position:absolute;top:var(--s4);right:var(--s4);font-size:12.5px;font-weight:700;color:var(--cx);text-transform:uppercase;letter-spacing:.05em}
-
 /* Selección */
 .pick{display:none;position:absolute;top:6px;right:6px;width:44px;height:44px;place-items:center;cursor:pointer;z-index:1}
 .pick input{width:22px;height:22px;accent-color:var(--accent);margin:0;cursor:pointer}
 :scope.sel-mode .pick{display:grid}
-:scope.sel-mode .label-now{display:none}
 .pick-all{display:none;align-items:center;gap:var(--s2);min-height:44px;font-weight:600;font-size:14.5px;cursor:pointer}
 .pick-all input{width:22px;height:22px;accent-color:var(--accent);margin:0}
 :scope.sel-mode .pick-all{display:inline-flex}
-:scope.sel-mode .t-actions{display:none}
 :scope.sel-mode li:has(input:checked) .tile{box-shadow:inset 0 0 0 2px var(--accent)}
 .selbar{position:fixed;left:50%;translate:-50% 0;z-index:25;width:calc(100% - 32px);max-width:560px;display:none;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s3) var(--s3) var(--s5);
   bottom:calc(84px + env(safe-area-inset-bottom));box-shadow:0 8px 32px rgb(20 20 40/.18)}
@@ -102,15 +96,13 @@
 @media (max-width:639px){
   .hero{padding:var(--s4)}
   .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
-  .hero .actions .btn,.hero .actions .pill-exam{grid-column:1/-1}
-  .hero .actions .pill-exam{justify-self:start;order:-1}
+  .hero .actions .btn{grid-column:1/-1}
   .hero .actions .chip{justify-content:center}
   .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
   .ring{width:56px;height:56px}.ring b{width:44px;height:44px;font-size:15px}
   .stat span{font-size:12.5px}
   .tiles{grid-template-columns:1fr 1fr}
   .tile{min-height:136px;padding:var(--s3)}
-  .label-now{display:none}
 }
 @media (max-width:399px){ .hero .btn{padding:0 var(--s4);font-size:15px;gap:6px} }
 @media (max-width:359px){ .tiles{grid-template-columns:1fr} .tile{min-height:0} }

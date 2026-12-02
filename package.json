@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "api": "BROT_ALTA=1 BROT_DATOS=.datos-dev node server/api.ts",
     "build": "pnpm -s validar && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",

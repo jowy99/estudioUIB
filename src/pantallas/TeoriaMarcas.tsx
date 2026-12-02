@@ -79,11 +79,11 @@ export function BarraSeleccion({ m }: { m: Marcas }) {
 /** Tarjeta al final del apartado con la nota y la lista de subrayados. */
 export function TusNotas({ m }: { m: Marcas }) {
   const [abierta, setAbierta] = useState(false);
-  if (!m.texto && !abierta) return <button class="btn soft notas-abrir" onClick={() => setAbierta(true)}>Añadir nota</button>;
+  if (!m.texto && !abierta && m.subs.length === 0) return <button class="btn soft notas-abrir" onClick={() => setAbierta(true)}>Añadir nota</button>;
   return (
     <section class="card mis-notas" aria-labelledby="h-notas">
       <h2 id="h-notas">Tus notas</h2>
-      <textarea rows={m.texto ? 5 : 3} value={m.texto} placeholder="Escribe aquí lo que quieras recordar. También puedes seleccionar texto del apartado para subrayarlo o traerlo aquí."
+      <textarea rows={m.texto ? 5 : 3} maxLength={20000} value={m.texto} placeholder="Escribe aquí lo que quieras recordar. También puedes seleccionar texto del apartado para subrayarlo o traerlo aquí."
         aria-label="Tus notas de este apartado" onInput={e => m.setTexto((e.target as HTMLTextAreaElement).value)} />
       {m.subs.length > 0 && <>
         <h3>Subrayado</h3>

@@ -16,3 +16,13 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 
 // Sincronización con el servidor: sube lo pendiente y baja lo de otros dispositivos
 iniciarSincronizacion(recargarDatos);
+
+// Si se publica una versión nueva con esta pestaña abierta, sus archivos antiguos ya no existen: se recarga una sola vez
+addEventListener('vite:preloadError', () => {
+  try {
+    if (sessionStorage.getItem('brot-recarga-chunk')) return;
+    sessionStorage.setItem('brot-recarga-chunk', '1');
+  } catch { /* sin sessionStorage: se recarga igualmente */ }
+  location.reload();
+});
+addEventListener('load', () => setTimeout(() => { try { sessionStorage.removeItem('brot-recarga-chunk'); } catch { /* nada */ } }, 10000));

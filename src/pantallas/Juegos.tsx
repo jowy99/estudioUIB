@@ -235,7 +235,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
           <span><b>Encuentra la parte</b><small>Identifica las partes del diagrama</small></span>
         </div>
         <div class="jg-rejilla">
-          {juegos.map(({ d, apartado }) => (
+          {juegos.map(({ d }) => (
             <a class="jg-tarjeta" href={`/jugar?tipo=parte&diagrama=${d.id}`} onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
               <span class="jg-mono"><Icono id="g-parte" /></span>
               <b>{d.titulo}</b>
@@ -273,7 +273,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
 
   // Tema actual: el que contiene el último apartado leído, o el primero con contenido
   const ultimo = ultimoApartado(datos.eventos);
-  let temaActual = temas.find(({ t, n }) => n > 0)?.t ?? null;
+  let temaActual = temas.find(({ n }) => n > 0)?.t ?? null;
   if (ultimo) {
     const ultimoTema = temas.find(({ t }) => t.subtemas.some(s => s.apartados.some(a => a.id === ultimo)));
     if (ultimoTema) temaActual = ultimoTema.t;

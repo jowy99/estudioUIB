@@ -3,20 +3,37 @@
 // Variables: PORT (8787), TURNSTILE_SECRET (si existe, las escrituras exigen la cabecera cf-turnstile-response válida) y
 //  - varias personas: BROT_CLAVES=«nombre:clave,nombre:clave» y BROT_DATOS (carpeta): cada nombre tiene
 //    BROT_DATOS/<nombre>/brot.sqlite y BROT_DATOS/<nombre>/copias, y su clave solo ve y escribe lo suyo;
+//    con BROT_ALTA=1, además cualquiera puede darse de alta sola con POST /api/cuentas (nombre+clave propios);
+//    esas cuentas quedan en BROT_DATOS/cuentas.json (claves en claro, igual que BROT_CLAVES) y sobreviven a un reinicio;
 //  - un solo espacio: BROT_CLAVE, BROT_DB (./brot.sqlite) y BROT_COPIAS (opcional).
-import { createHash, timingSafeEqual } from 'node:crypto';
+// Las claves son cortas a propósito (CLAVE_MINIMA caracteres): para que compensar no dependa solo de su longitud,
+// tras varios fallos seguidos una misma IP queda bloqueada un rato, aparte del límite general de peticiones.
+import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { isIP } from 'node:net';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** Devuelve la base de la clave dada, o null si la clave no vale. */
 export type Espacios = (clave: unknown) => DatabaseSync | null;
+/** Una cuenta (nombre + clave + su base). `alta`: se creó ella sola con POST /api/cuentas (se persiste en cuentas.json). */
+export interface Cuenta { nombre: string; clave: string; db: DatabaseSync; alta?: boolean }
 
 export const LIMITE_ESCRITURAS = 60;          // por minuto e IP
+export const CLAVE_MINIMA = 8;                // caracteres; corto a propósito, compensado con el bloqueo por fallos
+export const LIMITE_FALLOS = 10;              // intentos de clave incorrecta seguidos, por IP
+export const BLOQUEO_MS = 15 * 60_000;        // cuánto queda bloqueada esa IP al llegar al límite
+const NOMBRE_VALIDO = /^[a-z0-9-]{1,32}$/;
 const MAX_CUERPO = 2_000_000;                 // 2 MB por petición
+const MAX_DATOS_EVENTO = 200_000;             // caracteres del JSON de `datos` de un evento (una nota larga cabe de sobra)
+const MAX_VALOR_AJUSTE = 16_000;              // caracteres del JSON del valor de un ajuste
+const MAX_BYTES_LECTURA = 1_000_000;          // lo máximo que devuelve de una vez GET /api/eventos (el resto, en la vuelta siguiente)
+const MAX_CUENTAS = 2000;                     // altas en total (cada una deja una base abierta)
 const MAX_EVENTOS = 2000;                     // por petición
 const DIAS_COPIA = 30;
+const ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const CODIGO_MS = 10 * 60_000;   // lo que vale un código para unir dispositivos
 const AJUSTES = new Set(['examenes', 'objetivo-dias', 'descanso-dias']);   // ajustes que viajan entre dispositivos
 const TIPOS = new Set(['apartado-leido', 'respuesta', 'subrayado', 'nota', 'marca', 'sesion']);
 
@@ -32,8 +49,14 @@ interface EventoIn { id: string; tipo: string; fecha: string; dispositivo: strin
 const esEvento = (e: unknown): e is EventoIn => {
   const x = e as EventoIn;
   return !!x && typeof x.id === 'string' && x.id.length <= 64 && TIPOS.has(x.tipo) && typeof x.fecha === 'string' && !Number.isNaN(Date.parse(x.fecha))
-    && typeof x.dispositivo === 'string' && x.dispositivo.length <= 64 && !!x.datos && typeof x.datos === 'object' && !Array.isArray(x.datos);
+    && typeof x.dispositivo === 'string' && x.dispositivo.length <= 64 && !!x.datos && typeof x.datos === 'object' && !Array.isArray(x.datos) && JSON.stringify(x.datos).length <= MAX_DATOS_EVENTO;
 };
+
+/** Milisegundos hasta la próxima medianoche (hora del propio servidor), para programar la copia justo a esa hora. */
+export function msHastaMedianoche(ahora = new Date()): number {
+  const manana = new Date(ahora); manana.setHours(24, 0, 0, 0);
+  return manana.getTime() - ahora.getTime();
+}
 
 /** Copia diaria con VACUUM INTO y rotación (se queda con las de los últimos 30 días). */
 export function copiar(db: DatabaseSync, carpeta: string, hoy = new Date()): string {
@@ -60,7 +83,7 @@ function claveValida(dada: unknown, esperada: string | undefined): boolean {
   return timingSafeEqual(a, b);
 }
 
-/** Lee BROT_CLAVES («nombre:clave,nombre:clave»). Nombres en minúsculas, claves de 16 caracteres o más y sin repetir. */
+/** Lee BROT_CLAVES («nombre:clave,nombre:clave»). Nombres en minúsculas, claves de CLAVE_MINIMA o más y sin repetir. */
 export function leerClaves(texto: string): { nombre: string; clave: string }[] {
   const lista = texto.split(',').map(t => t.trim()).filter(Boolean).map(t => {
     const i = t.indexOf(':');
@@ -69,16 +92,40 @@ export function leerClaves(texto: string): { nombre: string; clave: string }[] {
   });
   if (!lista.length) throw new Error('BROT_CLAVES está vacía');
   for (const { nombre, clave } of lista) {
-    if (!/^[a-z0-9-]{1,32}$/.test(nombre)) throw new Error(`BROT_CLAVES: nombre no válido «${nombre}» (minúsculas, números y guiones)`);
-    if (clave.length < 16) throw new Error(`BROT_CLAVES: la clave de «${nombre}» tiene menos de 16 caracteres`);
+    if (!NOMBRE_VALIDO.test(nombre)) throw new Error(`BROT_CLAVES: nombre no válido «${nombre}» (minúsculas, números y guiones)`);
+    if (clave.length < CLAVE_MINIMA) throw new Error(`BROT_CLAVES: la clave de «${nombre}» tiene menos de ${CLAVE_MINIMA} caracteres`);
   }
   if (new Set(lista.map(e => e.nombre)).size !== lista.length || new Set(lista.map(e => e.clave)).size !== lista.length) throw new Error('BROT_CLAVES: nombres o claves repetidos');
   return lista;
 }
 
-/** Cada clave, su base. Compara con todas en tiempo constante. */
+/** Cada cuenta, su base. Compara con todas en tiempo constante. La lista se puede seguir ampliando (altas en caliente). */
 export function espaciosPorClave(lista: { clave: string; db: DatabaseSync }[]): Espacios {
   return dada => { let elegida: DatabaseSync | null = null; for (const e of lista) if (claveValida(dada, e.clave)) elegida = e.db; return elegida; };
+}
+
+function rutaRegistro(datos: string): string { return join(datos, 'cuentas.json'); }
+
+/** Cuentas dadas de alta ellas solas en un arranque anterior (vacío si no hay archivo; si está corrupto, lanza un error). */
+export function leerRegistro(datos: string): { nombre: string; clave: string }[] {
+  let texto: string;
+  try { texto = readFileSync(rutaRegistro(datos), 'utf8'); }
+  catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return []; throw e; }
+  if (!texto.trim()) return [];   // archivo vacío: se trata como «sin cuentas» (los nombres con carpeta existente los protege el alta)
+  const l = JSON.parse(texto);   // si está corrupto lanza: mejor no arrancar que arrancar sin cuentas y dejar reclamar un nombre ya existente
+  return Array.isArray(l) ? l.filter(e => typeof e?.nombre === 'string' && typeof e?.clave === 'string') : [];
+}
+
+/** Dada de alta: crea su carpeta y su base, la añade a la lista en memoria (efecto inmediato) y la persiste en disco. */
+export function crearCuenta(nombre: string, clave: string, datos: string, cuentas: Cuenta[], copiasDe?: { db: DatabaseSync; carpeta: string }[]): Cuenta {
+  mkdirSync(join(datos, nombre), { recursive: true });
+  const cuenta: Cuenta = { nombre, clave, db: abrir(join(datos, nombre, 'brot.sqlite')), alta: true };
+  cuentas.push(cuenta);
+  const tmp = rutaRegistro(datos) + '.tmp';
+  writeFileSync(tmp, JSON.stringify(cuentas.filter(c => c.alta).map(c => ({ nombre: c.nombre, clave: c.clave }))), { mode: 0o600 });
+  renameSync(tmp, rutaRegistro(datos));   // atómico: un corte a mitad de escritura no deja el registro a medias
+  copiasDe?.push({ db: cuenta.db, carpeta: join(datos, nombre, 'copias') });   // para que también reciba copia diaria, sin reiniciar
+  return cuenta;
 }
 
 type Sentencias = ReturnType<typeof preparar>;
@@ -92,16 +139,42 @@ function preparar(db: DatabaseSync) {
   };
 }
 
-/** `espacio`: una base (con `clave` opcional para todas las peticiones) o una función que elige la base por la cabecera `x-brot-clave`. */
-export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number } = {}) {
+/** `espacio`: una base (con `clave` opcional para todas las peticiones) o una función que elige la base por la cabecera `x-brot-clave`.
+ * `alta`: si se da, activa POST /api/cuentas para que cualquiera cree su propio nombre+clave (ver crearCuenta). */
+/** Quién llama, para los límites. Solo se cree la IP que anuncia el proxy (nginx: X-Brot-IP; o CF-Connecting-IP) si la conexión llega
+ * desde esta misma máquina; desde cualquier otro sitio manda la dirección real del socket. `cubo` es la clave de los límites:
+ * una IPv6 cuenta por su bloque /64. */
+export function ipCliente(req: Pick<IncomingMessage, 'headers' | 'socket'>): { ip: string; cubo: string } {
+  const socket = (req.socket.remoteAddress ?? '').split('%')[0]!;
+  const local = socket === '127.0.0.1' || socket === '::1' || socket === '::ffff:127.0.0.1';
+  const cab = (nombre: string) => { const v = req.headers[nombre]; return typeof v === 'string' ? v.trim().split('%')[0]! : ''; };
+  const anunciada = local ? (cab('x-brot-ip') || cab('cf-connecting-ip')) : '';
+  const ip = isIP(anunciada) ? anunciada : socket;
+  return { ip, cubo: cuboDe(ip) };
+}
+
+function cuboDe(ip: string): string {
+  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (v4) return v4[1]!;
+  if (isIP(ip) !== 6 || ip.includes('.')) return ip;
+  const [a = '', b = ''] = ip.toLowerCase().split('::');
+  const delante = a ? a.split(':') : [], detras = b ? b.split(':') : [];
+  const grupos = ip.includes('::') ? [...delante, ...Array<string>(Math.max(0, 8 - delante.length - detras.length)).fill('0'), ...detras] : delante;
+  return grupos.slice(0, 4).map(g => g.padStart(4, '0')).join(':') + '::/64';
+}
+
+export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number; alta?: { cuentas: Cuenta[]; datos: string; copiasDe?: { db: DatabaseSync; carpeta: string }[] } } = {}) {
   const ahora = opciones.ahora ?? Date.now;
   const escrituras = new Map<string, number[]>();
+  const fallos = new Map<string, { n: number; hasta: number; t: number }>();   // intentos de clave incorrecta seguidos, por IP
+  const enlaces = new Map<string, { clave: string; hasta: number }>();   // códigos de un solo uso para unir dispositivos
+  const fallosEnlace = new Map<string, { n: number; hasta: number; t: number }>();   // intentos de código incorrecto por IP; una clave válida NO los borra
   const elegir: Espacios = typeof espacio === 'function' ? espacio : (dada => claveValida(dada, opciones.clave) ? espacio : null);
   const sentencias = new Map<DatabaseSync, Sentencias>();
   const de = (db: DatabaseSync) => { let s = sentencias.get(db); if (!s) sentencias.set(db, s = preparar(db)); return s; };
 
   const json = (res: ServerResponse, estado: number, datos: unknown) => {
-    res.writeHead(estado, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+    res.writeHead(estado, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; frame-ancestors 'none'" });
     res.end(JSON.stringify(datos));
   };
   const limitar = (ip: string) => {
@@ -112,31 +185,92 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
   async function turnstileValido(token: string | undefined, ip: string): Promise<boolean> {
     if (!opciones.turnstile) return true;
     if (!token) return false;
-    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: opciones.turnstile, response: token, remoteip: ip }) });
-    return ((await r.json()) as { success?: boolean }).success === true;
+    try {
+      const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret: opciones.turnstile, response: token, remoteip: ip }), signal: AbortSignal.timeout(5000) });
+      return ((await r.json()) as { success?: boolean }).success === true;
+    } catch { return false; }   // sin respuesta a tiempo: se rechaza (403) en vez de dejar la petición colgada
   }
 
   return createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://x');
-    const ip = String(req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '');
+    const { ip: ipReal, cubo: ip } = ipCliente(req);   // `ip` es la clave de los límites (IPv6 por bloque /64); `ipReal`, la dirección entera (Turnstile)
+    if (escrituras.size > 5000) for (const [k, v] of escrituras) if (!v.some(x => ahora() - x < 60_000)) escrituras.delete(k);   // poda: que los mapas no crezcan sin límite
+    if (fallos.size > 5000) for (const [k, v] of fallos) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallos.delete(k);
+    if (fallosEnlace.size > 5000) for (const [k, v] of fallosEnlace) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallosEnlace.delete(k);
     try {
+      const bloqueada = fallos.get(ip);
+      if (bloqueada && bloqueada.hasta > ahora()) return json(res, 429, { error: 'demasiados intentos con clave incorrecta, espera unos minutos' });
+      // Un 409 (nombre o clave ya en uso) también cuenta como fallo: si no, el alta se podría usar para
+      // probar qué nombres o claves existen sin pasar nunca por el bloqueo de LIMITE_FALLOS.
+      const fallar = () => { const n = (fallos.get(ip)?.n ?? 0) + 1; fallos.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0, t: ahora() }); };
+      if (req.method === 'POST' && url.pathname === '/api/cuentas') {
+        if (!opciones.alta) return json(res, 404, { error: 'no existe' });
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        const b = await cuerpo(req) as { nombre?: unknown; clave?: unknown } | null;
+        const nombre = typeof b?.nombre === 'string' ? b.nombre.trim().toLowerCase() : '';
+        const clave = typeof b?.clave === 'string' ? b.clave.trim() : '';
+        if (!NOMBRE_VALIDO.test(nombre)) return json(res, 400, { error: 'nombre no válido: minúsculas, números y guiones, hasta 32 caracteres' });
+        if (clave.length < CLAVE_MINIMA) return json(res, 400, { error: `la clave necesita al menos ${CLAVE_MINIMA} caracteres` });
+        const { cuentas, datos } = opciones.alta;
+        if (cuentas.length >= MAX_CUENTAS) return json(res, 503, { error: 'no se admiten más espacios por ahora' });
+        if (cuentas.some(c => c.nombre === nombre)) { fallar(); return json(res, 409, { error: 'ese nombre ya está en uso, prueba con otro' }); }
+        if (existsSync(join(datos, nombre))) { fallar(); return json(res, 409, { error: 'ese nombre ya está en uso, prueba con otro' }); }   // carpeta existente sin cuenta: no abrir la base de otra persona
+        if (cuentas.some(c => claveValida(clave, c.clave))) { fallar(); return json(res, 409, { error: 'esa clave ya está en uso, prueba con otra' }); }
+        const cuenta = crearCuenta(nombre, clave, datos, cuentas, opciones.alta.copiasDe);
+        return json(res, 200, { ok: true, nombre: cuenta.nombre });
+      }
+      if (req.method === 'POST' && url.pathname === '/api/enlace/canjear') {
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        const bl = fallosEnlace.get(ip);
+        if (bl && bl.hasta > ahora()) return json(res, 429, { error: 'demasiados intentos con código incorrecto, espera unos minutos' });
+        const b = await cuerpo(req) as { codigo?: unknown } | null;
+        const codigo = typeof b?.codigo === 'string' ? b.codigo.toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+        const e = enlaces.get(codigo);
+        if (!e || e.hasta <= ahora()) { const n = (fallosEnlace.get(ip)?.n ?? 0) + 1; fallosEnlace.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0, t: ahora() }); return json(res, 404, { error: 'código incorrecto o caducado' }); }
+        enlaces.delete(codigo);
+        return json(res, 200, { clave: e.clave });
+      }
       const db = elegir(req.headers['x-brot-clave']);
       if (!db) {
+        fallar();
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });   // frena a quien prueba claves
         return json(res, 401, { error: 'clave incorrecta' });
+      }
+      fallos.delete(ip);   // clave correcta: se olvidan los fallos anteriores de esta IP
+      if (req.method === 'POST' && url.pathname === '/api/enlace') {
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        const t = ahora();
+        for (const [k, v] of enlaces) if (v.hasta <= t) enlaces.delete(k);
+        let codigo = '';
+        do { codigo = Array.from({ length: 8 }, () => ALFABETO_CODIGO.charAt(randomInt(ALFABETO_CODIGO.length))).join(''); } while (enlaces.has(codigo));
+        enlaces.set(codigo, { clave: String(req.headers['x-brot-clave']), hasta: t + CODIGO_MS });
+        return json(res, 200, { codigo, caduca: new Date(t + CODIGO_MS).toISOString() });
+      }
+      // Borra TODO lo de esta cuenta, en el servidor: la única excepción al «los eventos nunca se borran»,
+      // y solo porque quien la pide ya demostró tener la clave (nadie más puede). Pensado para una cuenta
+      // de pruebas, no para el uso normal: el cliente debe avisar bien antes de llamar a esto.
+      if (req.method === 'POST' && url.pathname === '/api/reiniciar') {
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        const b = await cuerpo(req) as { confirmar?: unknown } | null;
+        if (b?.confirmar !== true) return json(res, 400, { error: 'falta confirmar: true' });
+        db.exec('DELETE FROM eventos; DELETE FROM ajustes;');
+        return json(res, 200, { ok: true });
       }
       const { insertar, leer, ajuste, ajustes, maximo } = de(db);
       if (req.method === 'GET' && url.pathname === '/api/eventos') {
         const desde = Math.max(0, Number(url.searchParams.get('desde')) || 0);
-        const filas = leer.all(desde, 1000) as { seq: number; id: string; tipo: string; fecha: string; dispositivo: string; datos: string }[];
-        return json(res, 200, { eventos: filas.map(f => ({ id: f.id, tipo: f.tipo, fecha: f.fecha, dispositivo: f.dispositivo, datos: JSON.parse(f.datos) })), cursor: filas.at(-1)?.seq ?? desde, mas: filas.length === 1000, ultimo: (maximo.get() as { m: number }).m });   // ultimo: si el cliente va por delante (copia restaurada), debe volver a empezar
+        const todas = leer.all(desde, 1000) as { seq: number; id: string; tipo: string; fecha: string; dispositivo: string; datos: string }[];
+        let bytes = 0, corte = todas.length;   // tope de bytes por respuesta: lo que sobre se baja en la vuelta siguiente (mas: true)
+        for (let i = 0; i < todas.length; i++) { bytes += todas[i]!.datos.length + 200; if (bytes > MAX_BYTES_LECTURA && i > 0) { corte = i; break; } }
+        const filas = todas.slice(0, corte);
+        return json(res, 200, { eventos: filas.map(f => ({ id: f.id, tipo: f.tipo, fecha: f.fecha, dispositivo: f.dispositivo, datos: JSON.parse(f.datos) })), cursor: filas.at(-1)?.seq ?? desde, mas: corte < todas.length || filas.length === 1000, ultimo: (maximo.get() as { m: number }).m });   // ultimo: si el cliente va por delante (copia restaurada), debe volver a empezar
       }
       if (req.method === 'GET' && url.pathname === '/api/ajustes') {
         return json(res, 200, { ajustes: (ajustes.all() as { clave: string; valor: string; fecha: string }[]).map(a => ({ clave: a.clave, valor: JSON.parse(a.valor), fecha: a.fecha })) });
       }
       if (req.method === 'POST' && (url.pathname === '/api/eventos' || url.pathname === '/api/ajustes')) {
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
-        if (!(await turnstileValido(req.headers['cf-turnstile-response'] as string | undefined, ip))) return json(res, 403, { error: 'verificación fallida' });
+        if (!(await turnstileValido(req.headers['cf-turnstile-response'] as string | undefined, ipReal))) return json(res, 403, { error: 'verificación fallida' });
         const b = await cuerpo(req) as { eventos?: unknown[]; ajustes?: unknown[] } | null;
         if (url.pathname === '/api/eventos') {
           const lista = Array.isArray(b?.eventos) ? b!.eventos : null;
@@ -149,7 +283,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
           return json(res, 200, { ok: true, nuevos });
         }
         const lista = Array.isArray(b?.ajustes) ? b!.ajustes as { clave?: unknown; valor?: unknown; fecha?: unknown }[] : null;
-        if (!lista || !lista.every(a => typeof a.clave === 'string' && AJUSTES.has(a.clave) && typeof a.fecha === 'string' && !Number.isNaN(Date.parse(a.fecha)) && a.valor !== undefined)) return json(res, 400, { error: 'ajustes no válidos' });
+        if (!lista || !lista.every(a => typeof a.clave === 'string' && AJUSTES.has(a.clave) && typeof a.fecha === 'string' && !Number.isNaN(Date.parse(a.fecha)) && a.valor !== undefined && JSON.stringify(a.valor).length <= MAX_VALOR_AJUSTE)) return json(res, 400, { error: 'ajustes no válidos' });
         for (const a of lista) ajuste.run(a.clave as string, JSON.stringify(a.valor), a.fecha as string);
         return json(res, 200, { ok: true });
       }
@@ -164,24 +298,35 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
 if (import.meta.url === `file://${process.argv[1]}`) {
   const puerto = Number(process.env.PORT ?? 8787);
   const copiasDe: { db: DatabaseSync; carpeta: string }[] = [];
-  let espacio: DatabaseSync | Espacios, clave: string | undefined;
-  if (process.env.BROT_CLAVES) {
+  let espacio: DatabaseSync | Espacios, clave: string | undefined, alta: { cuentas: Cuenta[]; datos: string; copiasDe: { db: DatabaseSync; carpeta: string }[] } | undefined;
+  if (process.env.BROT_CLAVES || process.env.BROT_ALTA) {
     const datos = process.env.BROT_DATOS ?? 'datos';
-    let lista: { nombre: string; clave: string }[];
-    try { lista = leerClaves(process.env.BROT_CLAVES); } catch (e) { console.error((e as Error).message); process.exit(1); }
-    const abiertos = lista.map(e => { mkdirSync(join(datos, e.nombre), { recursive: true }); return { ...e, db: abrir(join(datos, e.nombre, 'brot.sqlite')) }; });
-    for (const e of abiertos) copiasDe.push({ db: e.db, carpeta: join(datos, e.nombre, 'copias') });
-    espacio = espaciosPorClave(abiertos);
-    console.log(`Espacios: ${abiertos.map(e => e.nombre).join(', ')}`);
+    let lista: { nombre: string; clave: string }[] = [];
+    if (process.env.BROT_CLAVES) {
+      try { lista = leerClaves(process.env.BROT_CLAVES); } catch (e) { console.error((e as Error).message); process.exit(1); }
+    }
+    const cuentas: Cuenta[] = lista.map(e => { mkdirSync(join(datos, e.nombre), { recursive: true }); return { ...e, db: abrir(join(datos, e.nombre, 'brot.sqlite')) }; });
+    for (const e of leerRegistro(datos)) {
+      if (cuentas.some(c => c.nombre === e.nombre)) continue;   // una cuenta dada de alta no pisa una del .env
+      mkdirSync(join(datos, e.nombre), { recursive: true });
+      cuentas.push({ ...e, db: abrir(join(datos, e.nombre, 'brot.sqlite')), alta: true });
+    }
+    for (const c of cuentas) copiasDe.push({ db: c.db, carpeta: join(datos, c.nombre, 'copias') });
+    espacio = espaciosPorClave(cuentas);
+    console.log(`Espacios: ${cuentas.map(c => c.nombre).join(', ') || '(ninguno todavía)'}`);
+    if (process.env.BROT_ALTA) alta = { cuentas, datos, copiasDe };
   } else {
     clave = process.env.BROT_CLAVE;
-    if (!clave || clave.length < 16) { console.error('Falta BROT_CLAVES o BROT_CLAVE (mínimo 16 caracteres): sin ella cualquiera podría leer tus datos.'); process.exit(1); }
+    if (!clave || clave.length < CLAVE_MINIMA) { console.error(`Falta BROT_CLAVES, BROT_ALTA o BROT_CLAVE (mínimo ${CLAVE_MINIMA} caracteres): sin ella cualquiera podría leer tus datos.`); process.exit(1); }
     espacio = abrir(process.env.BROT_DB ?? 'brot.sqlite');
     if (process.env.BROT_COPIAS) copiasDe.push({ db: espacio, carpeta: process.env.BROT_COPIAS });
   }
-  crearServidor(espacio, { turnstile: process.env.TURNSTILE_SECRET, clave }).listen(puerto, '127.0.0.1', () => console.log(`Brot API en http://127.0.0.1:${puerto}`));
-  if (copiasDe.length) {
+  crearServidor(espacio, { turnstile: process.env.TURNSTILE_SECRET, clave, alta }).listen(puerto, '127.0.0.1', () => console.log(`Brot API en http://127.0.0.1:${puerto}`));
+  // Con BROT_ALTA, copiasDe sigue creciendo (crearCuenta añade ahí): el intervalo debe arrancar aunque
+  // empiece vacío, o una cuenta dada de alta después de este arranque no tendría copia hasta reiniciar.
+  if (copiasDe.length || alta) {
     const hacer = () => { for (const c of copiasDe) { try { console.log('copia', copiar(c.db, c.carpeta)); } catch (e) { console.error('copia fallida', e); } } };
-    hacer(); setInterval(hacer, 6 * 3600_000);
+    hacer();   // por si el servidor llevaba tiempo parado, no esperar hasta la medianoche para la primera
+    setTimeout(() => { hacer(); setInterval(hacer, 24 * 3600_000); }, msHastaMedianoche());
   }
 }
