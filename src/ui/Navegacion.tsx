@@ -12,7 +12,7 @@ const APARTADOS: { seccion: Seccion; texto: string; href: string; icono: string 
   { seccion: 'estudiar', texto: 'Estudiar', href: '/estudiar', icono: 'i-study' },
   { seccion: 'juegos',  texto: 'Juegos',  href: '/juegos',   icono: 'i-games' },
   { seccion: 'examenes', texto: 'Exámenes', href: '/examenes', icono: 'i-exam' },
-  { seccion: 'errores', texto: 'Errores', href: '/errores',  icono: 'i-errors' },
+  { seccion: 'errores', texto: 'Reforzar', href: '/errores',  icono: 'i-errors' },
   { seccion: 'apuntes', texto: 'Apuntes', href: '/apuntes',  icono: 'i-notes' },
 ];
 
@@ -23,6 +23,7 @@ export function alternarTema(): void {
   // Sin transiciones durante el cambio: si no, las tarjetas pasan un instante por colores mezclados
   root.classList.add('sin-transicion');
   root.dataset.theme = nuevo;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nuevo === 'dark' ? '#16181d' : '#f2f2f6');
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('sin-transicion')));
   try {
     localStorage.setItem('tema', nuevo);
@@ -79,7 +80,7 @@ export function BarraSuperior({ actual, errores }: { actual: Seccion | null; err
             <Icono id={icono} />
             {texto}
             {seccion === 'inicio' && errores > 0
-              ? <span class="badge" aria-label={`${errores} ${errores === 1 ? "error pendiente" : "errores pendientes"}`}>{errores}</span>
+              ? <span class="badge" aria-label={`${errores} ${errores === 1 ? "pregunta para reforzar" : "preguntas para reforzar"}`}>{errores}</span>
               : null}
           </a>
         ))}
@@ -117,7 +118,7 @@ export function BarraInferior({ actual, errores }: { actual: Seccion | null; err
           key={seccion}
           href={href}
           onClick={alPulsarEnlace}
-          aria-label={seccion === 'inicio' && errores > 0 ? `${texto}, ${errores} ${errores === 1 ? "error pendiente" : "errores pendientes"}` : texto}
+          aria-label={seccion === 'inicio' && errores > 0 ? `${texto}, ${errores} ${errores === 1 ? "pregunta para reforzar" : "preguntas para reforzar"}` : texto}
           title={texto}
           aria-current={actual === seccion ? 'page' : undefined}
         >

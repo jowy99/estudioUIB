@@ -23,7 +23,7 @@
   .tj-ayuda {
     color: var(--muted);
     font-size: 14px;
-    margin: 4px 0 var(--s3);
+    margin: var(--s1) 0 var(--s3);
   }
 
   .tj-fin {

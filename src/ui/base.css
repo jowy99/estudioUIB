@@ -4,7 +4,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--font)
 h1,h2,h3,p{margin:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:none}
+:root{--tabs-bottom:calc(var(--s1) + max(0px, env(safe-area-inset-bottom) - var(--s4)))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
@@ -15,7 +16,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .brand{display:flex;align-items:center;min-height:44px;gap:var(--s2);font:700 21px/1 var(--display);letter-spacing:-.01em}
 .logo{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff}
 .logo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pill{margin:0 auto;display:flex;gap:2px;padding:4px;border-radius:999px;border:1px solid rgb(255 255 255/.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),var(--shadow)}
+.pill{margin:0 auto;display:flex;gap:2px;padding:var(--s1);border-radius:999px;border:1px solid rgb(255 255 255/.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),var(--shadow)}
 [data-theme="dark"] .pill{border-color:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),var(--shadow)}
 .pill a{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--muted);transition:background var(--t),color var(--t);position:relative;z-index:1}
 .pill a svg.i{width:18px;height:18px}
@@ -28,7 +29,7 @@ input[type="checkbox"][role="switch"]{appearance:none;-webkit-appearance:none;fl
 input[type="checkbox"][role="switch"]::before{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:translate var(--t)}
 input[type="checkbox"][role="switch"]:checked{background:var(--accent)}
 input[type="checkbox"][role="switch"]:checked::before{translate:18px 0}
-input[type="checkbox"][role="switch"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type="checkbox"][role="switch"]:focus-visible{outline:none}
 .iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--surface);box-shadow:var(--shadow);transition:color var(--t)}
 [data-theme="dark"] .iconbtn{box-shadow:var(--shadow)}
 .iconbtn:hover{color:var(--fg)}
@@ -38,16 +39,12 @@ input[type="checkbox"][role="switch"]:focus-visible{outline:2px solid var(--acce
 .mhead{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4) 0}
 
 /* Nav compartido entre la barra inferior de móvil (.tabs) y la píldora de escritorio (.pill).
-   El vidrio (backdrop-filter) solo se nota si hay algo variado detrás que desenfocar; sobre el
-   fondo casi plano de Brot no se veía (3 rondas fallidas: mucha luz, lento en iPhone, invisible
-   en pantallas claras). Por eso hay una mancha de color fija justo detrás de cada nav
-   (body:has(.tabs)::after y body:has(.pill)::before, más abajo): ahora el cristal sí tiene algo
-   que distorsionar, en cualquier pantalla y tema. */
+   Sin mancha de color detrás: el fondo queda liso. */
 .tabs,.pill{position:relative;overflow:hidden;
   background:color-mix(in srgb,var(--surface) 52%,transparent);
   -webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%)}
-.tabs{left:10px;right:10px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:20;position:fixed;
-  display:flex;justify-content:space-between;gap:4px;padding:6px;border-radius:999px;
+.tabs{left:10px;right:10px;bottom:var(--tabs-bottom);z-index:20;position:fixed;
+  display:flex;justify-content:space-between;gap:var(--s1);padding:6px;border-radius:999px;
   border:1px solid rgb(255 255 255/.5);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.95),inset 0 -1px 0 rgb(15 20 40/.05),0 14px 34px rgb(15 20 40/.18),0 2px 6px rgb(15 20 40/.1)}
 [data-theme="dark"] .tabs{border-color:rgb(255 255 255/.16);
@@ -67,31 +64,13 @@ input[type="checkbox"][role="switch"]:focus-visible{outline:2px solid var(--acce
 /* Fundido bajo la barra: el contenido se apaga al pasar por debajo (solo donde hay barra inferior). */
 body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;
   background:linear-gradient(to top,var(--bg) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,transparent)}
-/* Mancha de color, contenida en la forma de la propia píldora (no un rectángulo suelto por fuera):
-   mismo tamaño y posición que .tabs, con sus mismas esquinas redondeadas. Solo con barra inferior
-   (móvil). (Ya no lleva view-transition-name: se quitó el fundido entre pantallas, ver router.ts.) */
-@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){
-  body:has(.tabs)::before{content:"";position:fixed;left:10px;right:10px;bottom:calc(6px + env(safe-area-inset-bottom));
-    height:60px;border-radius:999px;z-index:19;pointer-events:none;
-    background:
-      radial-gradient(70% 160% at 18% 100%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 70%),
-      radial-gradient(60% 140% at 88% 100%,color-mix(in srgb,var(--brand) 38%,transparent),transparent 70%)}
-}
-/* Misma idea para la píldora de escritorio: una mancha fija del tamaño de la cabecera (68px) */
-@media (min-width:1000px) and (hover:hover) and (pointer:fine){
-  body::before{content:"";position:fixed;left:0;right:0;top:0;height:68px;z-index:18;pointer-events:none;
-    background:
-      radial-gradient(45% 320% at 30% 0%,color-mix(in srgb,var(--accent) 32%,transparent) 0%,transparent 55%),
-      radial-gradient(40% 300% at 75% 0%,color-mix(in srgb,var(--brand) 28%,transparent) 0%,transparent 55%)}
-}
 .tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1}
 .tabs a:active{transform:scale(.94)}
-.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs a:focus-visible{outline:none}
 .tabs a svg.i{width:24px;height:24px}
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
-  .tabs{bottom:calc(4px + env(safe-area-inset-bottom));padding:4px}
+  .tabs{bottom:var(--tabs-bottom);padding:var(--s1)}
   .tabs a{height:40px}
-  body:has(.tabs)::before{bottom:calc(4px + env(safe-area-inset-bottom));height:48px}
   body:has(.tabs)::after{height:calc(72px + env(safe-area-inset-bottom))}
 }
 .tabs a[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);anchor-name:--tab-m}
@@ -112,7 +91,7 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 a.card,[role="button"].card{cursor:pointer}
 a.card:hover,[role="button"].card:hover{box-shadow:0 0 0 2px var(--accent-soft),var(--shadow);transform:translateY(-1px)}
 a.card:active,[role="button"].card:active{transform:scale(.98)}
-a.card:focus-visible,[role="button"].card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a.card:focus-visible,[role="button"].card:focus-visible{outline:none}
 .eyebrow{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
 .eyebrow svg.i{width:16px;height:16px}
 .btn{min-height:48px;padding:0 var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
@@ -126,7 +105,7 @@ a.card:focus-visible,[role="button"].card:focus-visible{outline:2px solid var(--
 .mono{flex:none;width:44px;height:44px;border-radius:13px;background:var(--cx);color:#fff;display:grid;place-items:center;font:700 16px var(--display)}
 .mono svg.i{width:24px;height:24px}
 [data-theme="dark"] .mono{color:#111}
-.go{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14.5px;color:var(--accent);margin-top:var(--s2)}
+.go{display:inline-flex;align-items:center;gap:var(--s1);font-weight:700;font-size:14.5px;color:var(--accent);margin-top:var(--s2)}
 .go svg.i{width:16px;height:16px}
 [style*="--c:"]{--cx:var(--c)}
 [data-theme="dark"] [style*="--c:"]{--cx:var(--cd)}
@@ -144,8 +123,14 @@ main{max-width:1120px;margin:0 auto;padding:var(--s4) var(--s4) calc(96px + env(
 .volver{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--muted);font-weight:600;font-size:15px;text-decoration:none}
 .volver:hover{color:var(--fg)}
 .volver svg.i{width:18px;height:18px;transform:scaleX(-1)}
-.segmentos{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2);justify-self:start}
+.segmentos{display:inline-flex;flex-wrap:wrap;gap:var(--s1);padding:var(--s1);border-radius:999px;background:var(--surface-2);justify-self:start}
 .segmentos button{min-width:44px;min-height:40px;padding:0 var(--s4);border-radius:999px;font-weight:700;color:var(--muted)}
 .segmentos button[aria-pressed="true"],.segmentos button[aria-selected="true"]{background:var(--surface);box-shadow:var(--shadow);color:var(--fg)}
 .sin-transicion,.sin-transicion *{transition:none!important}
 .sin-red{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:70;max-width:calc(100vw - 24px);padding:8px 14px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:13px;font-weight:600;box-shadow:0 8px 20px rgb(0 0 0/.18);text-align:center}
+
+/* Táctil: nada queda «seleccionado» tras pulsar */
+html{-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  a.card:hover,[role="button"].card:hover{transform:none;box-shadow:var(--shadow)}
+}

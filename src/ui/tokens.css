@@ -7,7 +7,7 @@
 /* ── Tokens ───────────────────────────────────────────── */
 :root{
   --bg:#f2f2f6; --surface:#fff; --surface-2:#ebebf1; --fg:#1d1e29; --muted:#5f6175; --line:#dcdce4;
-  --accent:#6a58dc; --accent-soft:#ece8fe; --on-accent:#fff; --brand:#8b7cf6; --ok:#2f7a3a;
+  --accent:#6350d6; --accent-soft:#ece8fe; --on-accent:#fff; --brand:#8b7cf6; --ok:#2f7a3a;
   /* aviso: errores y cuenta atrás · warn: fallos en juegos · hl-*: subrayados · oscuro/claro: barras flotantes */
   --aviso:#c2571b; --aviso-soft:#fde7da; --aviso-fg:#9a3d12; --warn:#8a5300; --warn-soft:#fff3dc;
   --hl-y:#fff0a8; --hl-g:#d6f5d8; --hl-p:#fde0ee; --oscuro:#1d1e29; --claro:#f2f2f6;

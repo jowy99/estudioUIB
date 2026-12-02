@@ -9,8 +9,8 @@
 .se-cifras b{font:800 26px var(--display)}
 .se-cifras small{color:var(--muted);font-size:13.5px;line-height:1.3}
 .se-tiempo-total{font:800 clamp(28px,6vw,40px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 var(--s3)}
-.se-barras{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:0}
-.se-col{display:grid;grid-template-rows:16px 96px auto;gap:4px;min-width:0}
+.se-barras{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s2);min-width:0}
+.se-col{display:grid;grid-template-rows:16px 96px auto;gap:var(--s1);min-width:0}
 .se-pista{display:flex;align-items:flex-end}
 .se-barra{width:100%;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--accent) 40%,var(--surface-2));height:calc(var(--h, 0) * 1%)}
 .se-barra.vacia{height:3px;border-radius:2px;background:var(--surface-2)}
@@ -22,7 +22,7 @@
 .se-bloque h2{font:700 18px var(--display)}
 .se-chips{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;padding:0;margin:0}
 .se-chips li{border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,var(--surface-2));font-weight:600;font-size:15px}
-.se-chips li:not(:has(a)){padding:8px 14px}.se-chips a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:inherit;text-decoration:none}
+.se-chips li:not(:has(a)){padding:8px 14px}.se-chips a{display:flex;align-items:center;min-height:44px;padding:0 var(--s4);color:inherit;text-decoration:none}
 #se-rep ~ .se-chips li{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--line)}
 .se-nota{color:var(--muted);line-height:1.45}
 .se-btn{justify-self:start}
@@ -31,7 +31,7 @@
 .se-racha b{font:800 22px var(--display)}
 .se-objetivo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
 .se-objetivo > span{font-weight:700}
-.se-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1 1 260px;max-width:340px}
+.se-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1);flex:1 1 260px;max-width:340px}
 .se-dias button{width:100%;height:44px;border-radius:999px;background:var(--surface-2);font-weight:700;color:var(--muted)}
 .se-dias button[aria-pressed="true"]{background:var(--accent-soft);color:var(--fg);box-shadow:inset 0 0 0 2px var(--accent)}
 @media (max-width:349px){.se-dias{grid-template-columns:repeat(4,minmax(0,1fr))}}

@@ -3,6 +3,9 @@ import { render } from 'preact';
 /// <reference types="vite-plugin-pwa/client" />
 import './ui/tokens.css';
 import './ui/base.css';
+import './ui/toast.css';
+import './ui/tabla-md.css';
+import './ui/revision-examen.css';
 import { App } from './app.tsx';
 import { iniciarSincronizacion } from './datos/sincronizar.ts';
 import { recargarDatos } from './datos/useDatos.ts';

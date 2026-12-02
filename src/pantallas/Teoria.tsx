@@ -9,11 +9,13 @@ import { BarraSeleccion, TusNotas, useMarcas } from './TeoriaMarcas.tsx';
 import { copiar, preguntaApartado } from '../estudio/claude.ts';
 import { apartadosLeidos } from '../datos/eventos.ts';
 import { alPulsarEnlace } from '../router.ts';
+import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Estado } from '../ui/Estado.tsx';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
+import { Idea } from '../ui/TablaMd.tsx';
 
 type Abrir = (id: string, el: HTMLElement) => void;
 const TAMANOS = ['17px', '21px'];
@@ -132,7 +134,6 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const [mostrarArriba, setMostrarArriba] = useState(false);
   const artRef = useRef<HTMLElement>(null);
   const reducedMotion = typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const [aviso, setAviso] = useState('');
   const [glosa, setGlosa] = useState<{ c: Concepto; x: number; y: number } | null>(null);
   const fin = useRef<HTMLElement>(null);
   const indice = useRef<HTMLDialogElement>(null);
@@ -222,7 +223,6 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   }, [apartado, reducedMotion]);
   useEffect(() => { document.documentElement.style.setProperty('--read', TAMANOS[tam]!); }, [tam]);
   useEffect(() => () => document.documentElement.style.removeProperty('--read'), []);
-  useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(''), 1800); return () => clearTimeout(t); }, [aviso]);
   useEffect(() => {
     if (!glosa && !foco) return;
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { setGlosa(null); if (!glosa) { setFoco(false); setConc(false); } } };
@@ -277,7 +277,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     .slice(0, 6).map(c => ({ id: c.id, frente: c.termino, dorso: `**${c.termino}:** ${c.definicion}` }));
   const n = s.apartados.findIndex(x => x.id === a.id) + 1;
   const estilo = { '--c': p.asignatura.color.claro, '--cd': p.asignatura.color.oscuro } as Record<string, string>;
-  const cambiarTam = () => { const n2 = (tam + 1) % TAMANOS.length; setTam(n2); try { localStorage.setItem('tam-letra', String(n2)); } catch { /* noop */ } setAviso(`Letra: ${NOMBRES_TAMANO[n2]}`); };
+  const cambiarTam = () => { const n2 = (tam + 1) % TAMANOS.length; setTam(n2); try { localStorage.setItem('tam-letra', String(n2)); } catch { /* noop */ } avisar(`Letra: ${NOMBRES_TAMANO[n2]}`); };
   const etiqueta = (x: Apartado) => `${x.numero}. ${x.titulo}`;
 
   const toc = (
@@ -302,13 +302,13 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <div class="tools">
             {tieneSencillo && <button class="tool" aria-pressed={sencillo} onClick={() => setSencillo(!sencillo)}><Icono id="i-study" />Más sencillo</button>}
             <button class="tool tool-tam" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
-            <button class="tool" onClick={() => { void copiar(preguntaApartado(p.asignatura.nombre, etiqueta(a), a.bloques, p.asignatura.idioma)).then(ok => setAviso(ok ? 'Copiada: pégala en claude.ai y escribe tu duda' : 'No se ha podido copiar')); }}><Icono id="i-notes" />Preguntar a Claude</button>
+            <button class="tool" onClick={() => { void copiar(preguntaApartado(p.asignatura.nombre, etiqueta(a), a.bloques, p.asignatura.idioma)).then(ok => avisar(ok ? 'Pregunta copiada: pégala en claude.ai' : 'No se pudo copiar', ok ? 'ok' : 'error')); }}><Icono id="i-notes" />Preguntar a Claude</button>
             <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
           <div class="prose" ref={prosa}>
             {pistaSubrayar && <p class="pista" role="note">Selecciona cualquier frase para subrayarla. <button onClick={cerrarPista}>Entendido</button></p>}
-            {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <p><Md md={i} glosario={glosario} /></p>)}
+            {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <Idea md={i} texto={x => <Md md={x} glosario={glosario} />} />)}
             <Bloques bloques={a.bloques} g={glosario} ds={p.diagramas} />
           </div>
           <Tarjetas key={a.id} tarjetas={tarjetas} md={t => <Md md={t} glosario={glosario} />} />
@@ -331,7 +331,6 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
         </div>
       )}
       <BarraSeleccion m={marcas} />
-      <div class={`toast${aviso ? ' show' : ''}`} role="status" aria-live="polite">{aviso}</div>
       {conc && <div class="conc" role="timer" aria-live="off"><b>{String(Math.floor(seg / 60)).padStart(2, '0')}:{String(seg % 60).padStart(2, '0')}</b><span>{fase === 'estudio' ? 'Estudio' : 'Descanso'}</span><button onClick={pausar}>{pausado ? 'Seguir' : 'Pausa'}</button><button onClick={salir} aria-label="Salir del modo concentración">✕</button></div>}
       {urlVolver && <a class="volver-juego" href={urlVolver} onClick={alPulsarEnlace}><Icono id="i-arrow" />Volver a tu partida</a>}
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}

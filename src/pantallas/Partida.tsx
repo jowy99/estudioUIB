@@ -13,6 +13,7 @@ import { copiar, preguntaActividad } from '../estudio/claude.ts';
 import { localizar } from '../contenido/util.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
+import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 
@@ -66,7 +67,6 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   const [resultados, setResultados] = useState<boolean[]>(guardada?.resultados ?? []);
   const [acabada, setAcabada] = useState(false);
   const [quedan, setQuedan] = useState(guardada?.quedan ?? SEGUNDOS);
-  const [copiada, setCopiada] = useState(false);
   useEffect(() => { marcarReanudable(); }, []);
   useEffect(() => {
     if (acabada) borrarPartida(clave);
@@ -136,7 +136,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
             <div class="bigring" style={{ '--v': pct }}><b>{pct} %<small>aciertos</small></b></div>
             <h1 id="r-h">{pct >= 80 ? '¡Muy bien!' : pct >= 50 ? 'Vas por buen camino' : 'A repasar un poco'}</h1>
             <p>{reloj ? `${aciertos} aciertos en ${SEGUNDOS} segundos.` : `${aciertos} de ${total} correctas.`}</p>
-            <div class="stats"><div><b>{aciertos}</b><span>Aciertos</span></div><div><b>{total - aciertos}</b><span>Errores</span></div><div><b>{Math.floor(segundos / 60)}:{String(segundos % 60).padStart(2, '0')}</b><span>Tiempo</span></div></div>
+            <div class="stats"><div><b>{aciertos}</b><span>Aciertos</span></div><div><b>{total - aciertos}</b><span>Falladas</span></div><div><b>{Math.floor(segundos / 60)}:{String(segundos % 60).padStart(2, '0')}</b><span>Tiempo</span></div></div>
           </div>
           {falladas.length > 0 && <div class="res-sec"><h2>Preguntas falladas</h2><div class="missed">
             {falladas.map(f => <details class="card"><summary><Md md={enunciado(f.actividad)} /></summary><p><Md md={explicacion(f.actividad)} /></p>
@@ -189,8 +189,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
                 <a class="linkish" href={porQue(a)} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a>
                 <button class="linkish" onClick={() => {
                   const l = localizar(datos.paquetes, a.apartado);
-                  void copiar(preguntaActividad(a, l?.p.asignatura.nombre ?? '', l ? `${l.a.numero} ${l.a.titulo}` : '', l?.p.asignatura.idioma ?? 'es', elegida === null ? undefined : typeof elegida === 'boolean' ? (elegida ? 'Verdadero' : 'Falso') : String(elegida))).then(ok => { setCopiada(ok); setTimeout(() => setCopiada(false), 2500); });
-                }}><Icono id="i-notes" /><span aria-live="polite">{copiada ? 'Copiada: pégala en claude.ai' : 'Copiar pregunta para Claude'}</span></button>
+                  void copiar(preguntaActividad(a, l?.p.asignatura.nombre ?? '', l ? `${l.a.numero} ${l.a.titulo}` : '', l?.p.asignatura.idioma ?? 'es', elegida === null ? undefined : typeof elegida === 'boolean' ? (elegida ? 'Verdadero' : 'Falso') : String(elegida))).then(ok => avisar(ok ? 'Pregunta copiada: pégala en claude.ai' : 'No se pudo copiar', ok ? 'ok' : 'error'));
+                }}><Icono id="i-notes" /><span>Copiar pregunta para Claude</span></button>
               </span>
               <button class="btn primary" onClick={siguiente}>{i + 1 >= preguntas.length ? 'Ver resultados' : 'Siguiente'}<Icono id="i-arrow" /></button>
             </div>
