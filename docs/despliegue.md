@@ -1,6 +1,6 @@
 # Despliegue de Brot
 
-Sigue las convenciones de `/srv/README.md` del servidor: contenedor Debian en TrueNAS, `ssh -p 2223 jowy@192.168.86.150`. Dominio: `brot.joelarnaud.com`, por el túnel `casa` → `localhost:80`.
+Sigue las convenciones del servidor propio (contenedor Debian con nginx y un túnel de Cloudflare hacia `localhost:80`). Los datos concretos de acceso, el dominio y la configuración de nginx no están en este repositorio público.
 
 ## Piezas
 - **Web**: `pnpm build` → `dist/` estático servido por nginx (PWA).
@@ -10,7 +10,7 @@ Sigue las convenciones de `/srv/README.md` del servidor: contenedor Debian en Tr
   - `BROT_ALTA=1` (opcional, desactivado por defecto): activa `POST /api/cuentas` para que cualquier dispositivo nuevo se cree su propio nombre+clave, sin que el admin la genere a mano. Se guardan en `BROT_DATOS/cuentas.json`. Pensado para un grupo cerrado (p. ej. compañeros de clase con el enlace); no lo actives en un despliegue realmente público sin pensarlo.
   - Cualquiera con su propia clave puede borrar TODO su historial (servidor y su dispositivo) con `POST /api/reiniciar`, desde Ajustes → «Borrar todo mi historial». Es la única excepción a que los eventos nunca se borran, y solo afecta a su propia cuenta.
   - Eventos de solo añadir (`POST/GET /api/eventos`), ajustes `examenes` y `objetivo-dias` (gana el más reciente).
-  - Límite de 60 escrituras por minuto e IP (`cf-connecting-ip`), cuerpo ≤ 2 MB, cabecera `x-robots-tag: noindex`.
+  - Límite de 60 escrituras por minuto e IP (la que anuncia nginx en `X-Brot-IP`; solo se cree si la conexión llega de la propia máquina, y una IPv6 cuenta por su bloque /64), cuerpo ≤ 2 MB, cabecera `x-robots-tag: noindex`.
   - Copia diaria con `VACUUM INTO` en `BROT_COPIAS`, rotación a 30 días.
   - Turnstile: si existe `TURNSTILE_SECRET`, las escrituras exigen el token. **Falta** el widget invisible en el cliente (necesita la clave de sitio de Cloudflare): hasta entonces, no definir la variable.
 
@@ -21,10 +21,10 @@ Sigue las convenciones de `/srv/README.md` del servidor: contenedor Debian en Tr
 - `sudoers` del usuario del runner: solo `NOPASSWD: /usr/local/bin/deploy-web brot *`.
 
 ## Pasos en el servidor (los ejecutas tú con `sudo`)
-1. `/etc/apps/brot.env`: `BROT_CLAVES=pareja:<openssl rand -base64 32>,jowy:<openssl rand -base64 32>` (obligatoria: sin ella la API no arranca), `PORT=8788`, `BROT_DATOS=/srv/datos/brot`.
+1. `/etc/apps/brot.env`: `BROT_CLAVES=persona1:<openssl rand -base64 32>,persona2:<openssl rand -base64 32>` (obligatoria: sin ella la API no arranca), `PORT=8788`, `BROT_DATOS=/srv/datos/brot`.
 2. `web-brot.service` (systemd): `ExecStart=/usr/bin/node /srv/web/brot/server/api.ts`, `EnvironmentFile=/etc/apps/brot.env`, usuario sin privilegios, `Restart=on-failure`.
-3. `/etc/nginx/conf.d/brot.conf`: `root /srv/web/brot/dist;` `try_files $uri /index.html;` `location /api/ { proxy_pass http://127.0.0.1:8788; }` y `add_header X-Robots-Tag noindex;`. `robots.txt` con `Disallow: /`.
-4. Cloudflare Zero Trust, túnel `casa`: `brot.joelarnaud.com` → `http://localhost:80`.
+3. `/etc/nginx/conf.d/brot.conf`: `listen 127.0.0.1:80;` (solo el túnel entra), `root` en el `dist/` publicado, `try_files $uri /index.html;`, `location /api/` hacia `http://127.0.0.1:8788` con `proxy_set_header X-Brot-IP $http_cf_connecting_ip;`, cabeceras de seguridad (`nosniff`, `Referrer-Policy`, CSP) y `Cache-Control: no-cache` para `index.html`, `sw.js` y `manifest.webmanifest`. `robots.txt` con `Disallow: /`.
+4. Cloudflare Zero Trust: el túnel del dominio de Brot apunta a `http://localhost:80`. Reglas en Cloudflare: Rate Limiting para `/api/cuentas` y `/api/enlace/canjear`, Cache Rule «Bypass» para `/api/*`, `/`, `index.html`, `sw.js` y `manifest.webmanifest`, «Always Use HTTPS» y HSTS.
 5. `/srv/web/brot` es un clon de `main` (usuario `apps`). `sudo deploy-web brot` hace `git pull`, `pnpm install`, `pnpm build` y reinicia `web-brot`. El script es común a todas las webs: el runner le pasa la carpeta, pero `deploy-web` la ignora y despliega desde git.
 6. Runner: usuario `runner-brot` (sin login) en `/opt/runner-brot`, registrado solo en este repositorio con la etiqueta `brot`. Su sudoers es `/etc/sudoers.d/runner-brot`.
 
