@@ -1,6 +1,11 @@
 # Estado · Correcciones UI/UX (lista del usuario, 2-12-2026)
 Actualizado: 2026-12-03 · lotes 2 y 3 del repaso commiteados (sin push)
 
+## Al retomar con `/orquestador sigue` (haz esto, en orden, sin preguntar qué hacer)
+1. **Verificar sin pedir permiso**: `git status`/`git log`; servidores dev (vite 5199, API 8787; reiniciar API si da 503); `pantallas.mjs` en `/asignatura/ce1` (falta tras L5) y `/juegos`; medir a 402 px; typecheck + vitest + e2e por el agente `tests-y-logs`; `--anchos 375,768,1920` (se cae con «Target closed»: probar de una ruta en una ruta).
+2. **Plantear en el cuadro de opciones** (`AskUserQuestion`) solo lo de abajo que siga abierto: (a) texto exacto de «Atrás» en Esquema/Mapa: «← Teoría» fijo o «← <nombre del tema>»; (b) ¿lo del lote 4 está bien visto por ti?; (c) permiso de push; (d) privacidad de exámenes hechos.
+3. **Seguir** con el Bloque 5, paso (a), por encargos cortos a claude-local, cada uno medido con `pantallas.mjs` antes (falla) y después (sin fallo).
+
 ## Lo que quiere el usuario
 Arreglar su lista de `docs/issues-UI.md` (sin fiarse del documento: manda su lista) y revisar lo que hizo Openchamber.
 - Foco: nada queda «seleccionado» tras pulsar; ni recuadro con teclado.
