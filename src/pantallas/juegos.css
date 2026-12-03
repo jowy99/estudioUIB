@@ -62,7 +62,7 @@
 .jg-empezar{all:unset;box-sizing:border-box;display:flex;justify-content:center;align-items:center;width:100%;min-height:52px;margin-top:var(--s3);border-radius:999px;background:var(--c);color:#fff;font-weight:800;cursor:pointer}
 .jg-errores{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin-top:var(--s3);padding:0 var(--s4);border-radius:16px;background:var(--aviso-soft);color:var(--aviso-fg);font-weight:600;cursor:pointer}
 .jg-errores span{margin-left:auto;font-weight:800}
-@media (max-width:420px){.jg-tarjeta{min-height:150px;padding:var(--s3)}.jg-tt b{font-size:15.5px}.jg-tt small{display:none}.jg-banner{padding:var(--s3) var(--s4)}.jg-banner-t b{font-size:16.5px}}
+@media (max-width:420px){.jg-tarjeta{min-height:150px;padding:var(--s3)}.jg-tt b{font-size:15.5px}.jg-banner{padding:var(--s3) var(--s4)}.jg-banner-t b{font-size:16.5px}}
 }
 
 /* Tema oscuro */

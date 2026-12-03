@@ -34,7 +34,7 @@
   .dg-quitar {
     min-height: 40px;
     border-radius: 999px;
-    padding: 0 14px;
+    padding: 0 var(--s4);
     font: 600 14px var(--font);
     background: var(--surface-2);
     color: var(--fg);

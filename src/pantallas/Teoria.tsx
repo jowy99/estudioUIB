@@ -299,6 +299,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <div class="crumbs"><a href={`/asignatura/${p.asignatura.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{t.titulo}</a><span aria-hidden="true">·</span><span>{s.numero}. {s.titulo}</span></div>
           <h1>{etiqueta(a)}</h1>
           <div class="meta-row"><span>Apartado {n} de {s.apartados.length} · {Math.max(1, Math.round(palabras(a.bloques) / 200))} min</span><span class="src">{ORIGEN[a.origen]}</span></div>
+          <p class="vistas-movil"><a href={`/esquema/${t.id}`} onClick={alPulsarEnlace}>Esquema del tema</a><a href={`/esquema/${t.id}?vista=mapa`} onClick={alPulsarEnlace}>Mapa conceptual</a></p>
           <div class="tools">
             {tieneSencillo && <button class="tool" aria-pressed={sencillo} onClick={() => setSencillo(!sencillo)}><Icono id="i-study" />Más sencillo</button>}
             <button class="tool tool-tam" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
