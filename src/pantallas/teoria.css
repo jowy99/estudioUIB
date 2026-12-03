@@ -59,7 +59,7 @@ article h1{font:700 clamp(28px,5vw,38px)/1.12 var(--display);letter-spacing:-.02
 .formats button{flex:1 0 auto;min-height:40px;padding:0 var(--s4);border-radius:999px;font-weight:700;font-size:14.5px;color:var(--muted);white-space:nowrap}
 .formats button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
 .tools{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 var(--s5)}
-.tool{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-weight:600;font-size:14px}
+.tool{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 var(--s4);border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-weight:600;font-size:14px}
 .tool svg.i{width:18px;height:18px;color:var(--cx)}
 .tool[aria-pressed="true"]{background:color-mix(in srgb,var(--cx) 18%,var(--surface));}
 .tool:hover{color:var(--cx)}

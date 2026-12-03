@@ -24,6 +24,7 @@
 .days li.rest{box-shadow:none;border:1.5px dashed var(--line)}
 .days li.today{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
 .note{font-size:13px;color:var(--muted);margin-top:var(--s2)}
+#errores .note{margin-bottom:var(--s4)}
 .go{display:inline-flex;align-items:center;gap:var(--s1);font-weight:700;font-size:14.5px;color:var(--accent);margin-top:var(--s2)}
 .go svg.i{width:16px;height:16px}
 #examen{display:flex;flex-direction:column;align-items:stretch;gap:var(--s2)}
