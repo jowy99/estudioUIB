@@ -112,3 +112,10 @@ Orden propuesto: (a) botones + atrás + volver (pequeños, dictados), (b) compar
 - Conflicto previsto solo en `docs/ESTADO.md` (comprobado con `git merge-tree`): al fusionar el segundo, resolver conservando ambos.
 - Los CI de los PR no mostraban comprobaciones al abrirlos (`statusCheckRollup` vacío en #9): mirarlos antes de fusionar.
 - API 8787 cerrada. Sigue abierto el punto 6 (interruptor coloquial/técnico), esperando los apuntes del usuario. Worktree sobrante `/private/tmp/estudio-uib-preview` (rama `preview-cambios`): preguntar antes de quitarlo.
+
+## Punto 6 · interruptor Coloquial / Técnico · 4-12-2026 (rama `feature/registro-coloquial-tecnico`, sale de `fix/juegos-bloque-6`; sin push)
+- Hecho (claude-local L9, 1 intento, diff +11 -3 `Teoria.tsx` y +2 `teoria.css`, revisado): grupo «Registro del texto» con «Coloquial» y «Técnico» bajo la fila de meta de cada apartado; coloquial por defecto; se recuerda en `localStorage` `brot-registro`; sin versión coloquial muestra el técnico con «Todavía sin versión coloquial: se muestra la técnica.». Sustituye al botón «Más sencillo» (usaba el mismo campo `sencillo` de los bloques, que ahora es la versión coloquial).
+- Probado: `e2e/registro.spec.ts` falló 6/6 antes y pasa 27/27 (todos los anchos); typecheck limpio. `pantallas.mjs` en `/teoria/t4-1-2`: 42 fallos en 7 grupos, idénticos a los del commit anterior (comparado con worktree): ninguno nuevo.
+- NO probado: con un apartado que SÍ tenga bloques `sencillo` (ningún paquete los tiene todavía; se probará cuando lleguen los apuntes coloquiales). Sin ver por el usuario.
+- Hallazgo previo, sin arreglar: a 320 px `div.tools` y «Concentración» se salen de la zona de `article` en Teoría (pantallas.mjs, Chromium y WebKit).
+- Falta: los apuntes coloquiales del usuario (campo `sencillo` en cada bloque de texto) y su visto bueno del interruptor.
