@@ -57,6 +57,8 @@ article{max-width:700px;width:100%;margin:0 auto;min-width:0}
 .crumbs svg.i{width:16px;height:16px;transform:rotate(180deg)}
 article h1{font:700 clamp(28px,5vw,38px)/1.12 var(--display);letter-spacing:-.02em;margin-top:var(--s2)}
 .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3);font-size:14px;color:var(--muted)}
+.registro{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.reg-aviso{margin-top:var(--s2);font-size:14px;color:var(--muted)}
 .src{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:999px;background:var(--surface);font-weight:600;font-size:13px;box-shadow:var(--shadow)}
 .src::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .src.amp::before{background:var(--accent)}
@@ -182,7 +184,6 @@ dialog.sheet .toc{display:block}
   .compare th,.compare td{padding:10px}
   .next-prev{grid-template-columns:1fr}
   .np.next{text-align:left}
-  .tools{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--s4));margin-right:calc(-1 * var(--s4));padding:2px var(--s4) var(--s1);scrollbar-width:none}
   .tool{flex:none}
   :root{--read:17px}
 }
