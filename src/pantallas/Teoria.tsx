@@ -14,6 +14,7 @@ import { Icono } from '../ui/Iconos.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { Md as MdPlano } from '../ui/Md.tsx';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 import { Idea } from '../ui/TablaMd.tsx';
 
@@ -125,6 +126,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const urlVolver = volver && volver.startsWith('/') && !volver.startsWith('//') ? volver : null;
   const sitio = localizar(datos.paquetes, apartado);
   const [sencillo, setSencillo] = useState(false);
+  const [sinFragmento, setSinFragmento] = useState(false);
   const [foco, setFoco] = useState(sesion.foco);
   const [tam, setTam] = useState(() => {
     try { return Number(localStorage.getItem('tam-letra') ?? 0) >= 1 ? 1 : 0; } catch { return 0; }
@@ -187,7 +189,13 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
 
   // «¿Por qué?» desde un juego: salta al fragmento donde se explica el concepto y lo resalta unos segundos
   const conceptoUrl = q.get('c') ?? '';
+  const actividadUrl = q.get('a') ?? '';
+  const conceptoPanel = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === conceptoUrl);
+  const actividadPanel = datos.paquetes.flatMap(p => p.actividades).find(x => x.id === actividadUrl);
+  const explPanel = actividadPanel && 'explicacion' in actividadPanel && typeof actividadPanel.explicacion === 'string' ? actividadPanel.explicacion : '';
+  const defPanel = (conceptoPanel?.definicion ?? '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '');
   useEffect(() => {
+    setSinFragmento(false);
     if (!resaltar) return;
     let frag: Element | null = null;
     let fin = 0;
@@ -207,7 +215,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
         const n = norm(resaltar);
         frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && norm(e.textContent ?? '').includes(n)) ?? null;
       }
-      if (!frag) { avisar('No he encontrado el fragmento exacto en este apartado.'); return; }
+      if (!frag) { if (conceptoUrl) setSinFragmento(true); else avisar('No he encontrado el fragmento exacto en este apartado.'); return; }
       const caja = frag.closest('details.more');
       if (caja instanceof HTMLDetailsElement) caja.open = true;
       frag.classList.add('frag-resaltado');
@@ -312,6 +320,14 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
             <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
+          {sinFragmento && conceptoPanel && (
+            <aside class="porque-panel" aria-label={`Sobre ${conceptoPanel.termino}`}>
+              <p class="porque-t">Sobre «{conceptoPanel.termino}»</p>
+              <p><b>Definición.</b> {defPanel}</p>
+              {explPanel && <p><b>Explicación de la pregunta.</b> <MdPlano md={explPanel} /></p>}
+              <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>
+            </aside>
+          )}
           <div class="prose" ref={prosa}>
             {pistaSubrayar && <p class="pista" role="note">Selecciona cualquier frase para subrayarla. <button onClick={cerrarPista}>Entendido</button></p>}
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <Idea md={i} texto={x => <Md md={x} glosario={glosario} />} />)}

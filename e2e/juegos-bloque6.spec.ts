@@ -62,14 +62,15 @@ test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ p
     const c = new URL(href, 'http://x').searchParams.get('c') ?? '';
     const termino = new URL(href, 'http://x').searchParams.get('resaltar') ?? '';
     // Esperado según el contenido real: si el texto del apartado nombra el término, DEBE resaltarse (el aviso no vale);
-    // si no lo nombra (hay conceptos sin texto en su apartado), DEBE salir el aviso y ningún resaltado.
+    // si no lo nombra (hay conceptos sin texto en su apartado), DEBE salir el recuadro con la definición y ningún resaltado.
     await expect(page.locator('.prose')).toBeVisible();
     const hayTexto = await page.evaluate((t) => {
       const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       return norm(document.querySelector('.prose')?.textContent ?? '').includes(norm(t));
     }, termino);
     if (!hayTexto) {
-      await expect(page.locator('.avisos'), href).toContainText('No he encontrado', { timeout: 4000 });
+      await expect(page.locator('.porque-panel'), href).toBeVisible({ timeout: 4000 });
+      await expect(page.locator('.avisos')).not.toContainText('No he encontrado');
       await expect(page.locator('.frag-resaltado'), href).toHaveCount(0);
       continue;
     }
