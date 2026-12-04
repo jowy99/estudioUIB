@@ -93,6 +93,12 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     void registrar('sesion', { juego: tipo, aciertos: resultados.filter(Boolean).length, total: resultados.length, ...(temas ? { temas } : {}) });
   }, [acabada]);
 
+  const saltoRef = useRef<number | undefined>(undefined);
+  // El salto automático de contrarreloj se cancela al salir o al acabar la partida
+  useEffect(() => {
+    if (acabada) window.clearTimeout(saltoRef.current);
+  }, [acabada]);
+  useEffect(() => () => window.clearTimeout(saltoRef.current), []);
   const responder = (r: unknown) => {
     if (!actual || elegida !== null || acabada) return;
     const ok = corregir(actual.actividad, r);
@@ -100,7 +106,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     setResultados(rs => [...rs, ok]);
     const conf = !ok && actual.actividad.tipo === 'test' ? datos.paquetes.flatMap(p => p.conceptos).find(c => c.termino.toLowerCase() === String(r).toLowerCase())?.id : undefined;
     void registrar('respuesta', { actividad: actual.actividad.id, conceptos: actual.actividad.conceptos, acierto: ok, ...(conf ? { confundido: conf } : {}) });
-    if (reloj) setTimeout(siguiente, ok ? 350 : 700);   // en contrarreloj no hay hoja de corrección
+    if (reloj) saltoRef.current = window.setTimeout(siguiente, ok ? 350 : 700);   // en contrarreloj no hay hoja de corrección
   };
   function siguiente() {
     setDefs(false);
