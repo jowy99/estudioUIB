@@ -1,5 +1,5 @@
 # Bloque 6 · Errores y mejoras de funcionamiento (usuario, 4-12-2026)
-Estado (4-12-2026, sesión 1): puntos 1, 2, 3 y 7 HECHOS y probados en la rama fix/juegos-bloque-6 (sin push, sin merge); faltan 4 y 5 (sesión 1) y 6 (sesión 2). Lista literal del usuario; cada punto se diagnostica antes de dictar (causa por números/código, prueba que falle antes).
+Estado (4-12-2026, sesión 1): puntos 1, 2, 3 y 7 HECHOS, probados y commiteados en la rama fix/juegos-bloque-6 (3 commits, sin push, sin merge); faltan 4 y 5 (sesión 1) y 6 (sesión 2). Lista literal del usuario; cada punto se diagnostica antes de dictar (causa por números/código, prueba que falle antes).
 
 1. Juegos con el interruptor de definiciones: si lo activa y responde, al pasar a la siguiente pregunta las definiciones siguen activas. Debe reiniciarse a apagado en cada pregunta.
 2. Juegos (p. ej. test): no da tiempo a ver cuál era la respuesta correcta tras responder.
@@ -24,5 +24,16 @@ Antes de empezar: el usuario dice que el bloque 5 lo mirará cuando esté en fun
 - Punto 3: `elegidas[]` por pregunta; «← Anterior» abre la anterior ya respondida, solo lectura.
 - Punto 7: decisión del usuario: salta al PÁRRAFO del término (`?resaltar=<término>&c=<id>`), lo resalta 6 s (`.frag-resaltado`); si no hay fragmento, aviso. Antes fallaba en 2 de 4 casos (acentos con índices NFD, primera aparición cualquiera).
 - Pruebas: `e2e/juegos-bloque6.spec.ts` (4 pruebas, rojas antes y verdes después).
-- Sin hacer aún: Clasifica, Huecos, Ordena, Explica, Enlazar conservan el panel `.fb` modal (el usuario habló de «juegos, p. ej. test»: preguntar si quiere lo mismo en ellos).
+- Clasifica y Huecos: medido que la capa tapaba todo (6/6 y 4/4 elementos); ahora tarjeta `.corr` bajo los elementos y barra `.gnav` solo con «Siguiente →» (sin «Anterior»). Ordenar no tiene actividades: no se pudo medir ni tocar. Explica/Enlazar no usan el panel `.fb`.
 - Para ejecutar `pantallas.mjs` en este repo: `PW=<carpeta con node_modules/playwright enlazado>` (el repo solo tiene `@playwright/test`).
+
+## Pendiente para la próxima sesión (pedido por el usuario, 4-12-2026)
+Abrir con `/orquestador sigue`. Hacer, en este orden, además de los puntos 4, 5 (y 6 en la sesión 2):
+1. **Sin verificar de la sesión 1**:
+   - `pantallas.mjs` en `/jugar` (test, Clasifica, Huecos): R-01 da falsos positivos porque preguntas y orden de opciones son aleatorios en cada carga. Solo se pudo pasar en `/jugar?tipo=vf&ids=t8-vf1` (1 fallo: R-01 a 320 px «estudio de 3.º geip · uib», que ya existía en `/juegos`; falla en TODA la app, por revisar aparte).
+   - Ordenar: sin actividades, no medido (si se añade contenido, medir que la corrección no tapa nada).
+   - Nada visto en pantalla por el usuario: preparar lo que deba mirar (corrección bajo las opciones, «Anterior», salto al fragmento en Teoría).
+   - Cierre de bloque visual: `--anchos 375,768,1920`, claro y oscuro, también en Teoría con `?resaltar=…&c=…`.
+2. **Decisión pendiente**: ¿añadir un parámetro para fijar la semilla del orden (preguntas y opciones) en `/jugar`, solo para pruebas, de modo que `pantallas.mjs` pueda pasar R-01 en test, Clasifica y Huecos? Preguntarlo en el cuadro de opciones.
+3. **Entorno**: la API de desarrollo se arrancó con datos vacíos (`BROT_DATOS=<scratchpad>/datos-api`) porque `.datos-dev` llegó al límite de 2000 espacios (cada pasada de pruebas crea uno). Reiniciarla con `pnpm api` para volver a `.datos-dev` y decidir con el usuario si se limpia `.datos-dev` (no se ha borrado nada). Las pruebas deberían usar una carpeta de datos propia.
+4. Siguen pidiendo permiso: merge del PR #9, limpieza del bloque 5 y cualquier push (la rama fix/juegos-bloque-6 sale de `desarrollo`; PR a `desarrollo` cuando el usuario lo pida).
