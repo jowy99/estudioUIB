@@ -2,7 +2,7 @@
 Actualizado: 2026-12-03 · lotes 2 y 3 del repaso commiteados (sin push)
 
 ## Al retomar con `/orquestador sigue` (haz esto, en orden, sin preguntar qué hacer)
-0. **Bloque 6 en curso (4-12-2026)**: puntos 1-5 y 7 HECHOS y probados (el 5 = número del Mudo a 22 px en móvil, ver «Sesión 5» al final de `docs/BLOQUE-6.md`). Siguen: entorno, cierre visual, e2e completo y revisión; el punto 6 (coloquial/técnico) en otra sesión.
+0. **Bloque 6 CERRADO (4-12-2026, sesión 8, ver `docs/BLOQUE-6.md`)**. Siguen solo: push/PR con permiso del usuario y punto 6 (interruptor coloquial/técnico; esperan sus apuntes).
 0b. (HECHO en las sesiones 6 y 7, ver `docs/BLOQUE-6.md`) Antes era: arreglar los hallazgos de la revisión (grave: Intro en `Partida.tsx:118` avanza aunque el foco esté en «← Anterior»/«Definiciones»/✕). Lista completa y orden en «ORDEN DE LA PRÓXIMA SESIÓN (sesión 6)» al final de `docs/BLOQUE-6.md`.
 1. **Verificar sin pedir permiso**: `git status`/`git log`; servidores dev (vite 5199, API 8787; reiniciar API si da 503); `pantallas.mjs` en `/asignatura/ce1` (falta tras L5) y `/juegos`; medir a 402 px; typecheck + vitest + e2e por el agente `tests-y-logs`; `--anchos 375,768,1920` (se cae con «Target closed»: probar de una ruta en una ruta).
 2. **Plantear en el cuadro de opciones** (`AskUserQuestion`) solo lo de abajo que siga abierto: (a) texto exacto de «Atrás» en Esquema/Mapa: «← Teoría» fijo o «← <nombre del tema>»; (b) ¿lo del lote 4 está bien visto por ti?; (c) permiso de push; (d) privacidad de exámenes hechos.
