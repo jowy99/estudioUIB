@@ -88,3 +88,19 @@ Orden propuesto: (a) botones + atrás + volver (pequeños, dictados), (b) compar
 - Botones «Esquema del tema» / «Mapa conceptual» (`.vista-btn`, Teoría, índice lateral y móvil): borde 1,5px, icono (`i-esquema`, `i-mapa`), 44 px, padding 8/16 igual en reposo y hover. «Volver a» del mapa (`.es-subir`): dos líneas, mismo estilo.
 - Probado: `e2e/esquema-atras.spec.ts` 6 de 6 (fallaba 6 de 6 antes); tsc limpio; `pantallas.mjs` en /teoria/t4-1-2 ya sin I-01 (quedan 503 de la API, timeout y R-01 del pie/índice: ruido o excepciones aceptadas). Sin ver por el usuario; /esquema/t4 sin medir limpio (503 de la API: reiniciar API).
 - Falta: (b) comparativo del Mapa conceptual (antes/después, hecho por claude-local) y (c) implementar el elegido; medir a 402 px (`--anchos` sigue cayéndose); e2e completo al cerrar.
+
+## Bloque 5 (b) HECHO · 3-12-2026 noche (sesión nueva con `/orquestador sigue`)
+- Usuario (3-12): lote 4 y Bloque 5 (a) VISTOS y bien. Push: NO todavía.
+- Propuesta del Mapa en worktree `../estudio-uib-mapa` (rama `feature/mapa-conceptual` desde 8cf9475, SIN commit), vite en :5201 (antes = :5199, HEAD actual). claude-local L7 (1 intento; diff +12 -2 `Esquema.tsx`, +17 -4 `esquema.css`, revisado): nombres enteros (sin `line-clamp`), radial ≥768 px más ancho que alto (aspect 16/10, nodos `clamp(150px,22%,210px)`, centro `clamp(160px,24%,240px)`), más de 8 hijos → nube de botones; <768 px árbol vertical (`.es-arbolmapa`/`.es-ramas`/`.es-rama`, estado `movil` con `matchMedia`).
+- Comparativo: `../estudio-uib-mapa/propuestas/mapa/index.html` (claude-local L8, 1 intento; 8 marcos a 1100, 768, 390 y 320 px; servir con `python3 -m http.server 4180` desde esa carpeta). Medido `pantallas.mjs` en `/esquema/t4?vista=mapa` (:5201): sin I-01 ni A-01; quedan R-01 del pie (excepción aceptada), 503 intermitentes de `/api/cuentas` y timeout (ruido, la API responde 401 sin clave) y señal de solape con la barra inferior fija. NO visto por el usuario; sin medir a 402 px ni con subtema/apartado abiertos (hay que pulsar los nodos).
+- Usuario (3-12 noche): le gusta el Mapa nuevo.
+
+## Bloque 5 (c) HECHO · 3-12-2026 noche
+- Commit `a468a7b` en la rama `feature/mapa-conceptual` (worktree `../estudio-uib-mapa`), sin push ni PR. Incluye `e2e/mapa-nombres.spec.ts` (hecha por Claude; falla 2/2 a 390 y 1280 sin el arreglo, pasa 5/5 a 320/390/768/1280/1920).
+- Probado: typecheck limpio, vitest 246, e2e 772 verdes (542 omitidos a propósito), `pantallas.mjs` en `/esquema/t4?vista=mapa` a 320/402/1280: 0 I-01 y 0 A-01 (quedan R-01 del pie, excepción aceptada, y 429/503 del entorno).
+- NO hecho (hacerlo en la sesión nueva, en este orden):
+  1. Ver el Mapa con subtema y apartado abiertos (pulsar nodos) y con >8 hijos (nube), a 320, 402, 768 y 1280, en Chromium y WebKit, claro y oscuro, por números (solapes, desbordes, nombres enteros); arreglar lo que salga con encargos cortos a claude-local.
+  2. Padding lateral de `.es-nodo` en el radial: 14 px (la sonda no lo marca); decidir con el usuario si sube a 16.
+  3. `--anchos 375,768,1920` completo (se cae con «Target closed»: una ruta cada vez) y e2e completo al cerrar el bloque 5.
+  4. Permiso de push del usuario → PR `feature/mapa-conceptual` → `desarrollo` (Conventional Commits, squash) y los 6 commits previos de `desarrollo`. Sin permiso, nada de push.
+  5. Al acabar: cerrar vite 5199/5200/5201, `git worktree remove` de `estudio-uib-mapa` y `estudio-uib-antes`, borrar `propuestas/mapa` y `propuestas/repaso-lotes`. Ahora están vivos los tres vite (5199, 5200, 5201) y la API 8787.
