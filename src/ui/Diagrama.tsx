@@ -14,14 +14,17 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   const [jugando, setJugando] = useState(!!juego);
   const [retoIdx, setRetoIdx] = useState(0);
   const [retoLista, setRetoLista] = useState<readonly string[]>([]);
-  const [feedback, setFeedback] = useState<'ok' | 'mal' | null>(null);
-  const punteroRef = useRef({ x: 0, y: 0 });
+  const [hechas, setHechas] = useState<readonly string[]>([]);
+  const [tipo, setTipo] = useState<'' | 'acierto' | 'fallo'>('');
+  const [mal, setMal] = useState<string | null>(null);
+  const [msg, setMsg] = useState('');
   const [globo, setGlobo] = useState<{ texto: string; x: number; y: number } | null>(null);
 
   // Contadores del juego en refs para evitar problemas de closure en setTimeout
-  const aciertosRef = useRef(0);
-  const aPrimeraRef = useRef(0);
+  const primeraRef = useRef<Set<string>>(new Set());
   const fallidoRef = useRef<Set<string>>(new Set());
+  const temporizadorRef = useRef<number | undefined>(undefined);
+  const retoRef = useRef<HTMLDivElement>(null);
 
   const lienzoRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<HTMLDivElement>(null);
@@ -37,10 +40,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     setJugando(false);
     setRetoIdx(0);
     setRetoLista([]);
-    aciertosRef.current = 0;
-    aPrimeraRef.current = 0;
-    fallidoRef.current = new Set();
-    setFeedback(null);
+    reiniciarReto();
     setGlobo(null);
     partesRef.current.clear();
     viewBoxRef.current = null;
@@ -76,15 +76,17 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     }
 
     // Añadir atributos ARIA a cada parte
-    const partes = div.querySelectorAll('[data-parte]');
-    partes.forEach(el => {
-      const id = el.getAttribute('data-parte');
-      if (!id) return;
-      const info = mapa.get(id);
-      el.setAttribute('tabindex', '0');
-      el.setAttribute('role', 'button');
-      el.setAttribute('aria-label', info?.nombre ?? '');
-    });
+    if (!juego) {
+      const partes = div.querySelectorAll('[data-parte]');
+      partes.forEach(el => {
+        const id = el.getAttribute('data-parte');
+        if (!id) return;
+        const info = mapa.get(id);
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', info?.nombre ?? '');
+      });
+    }
   }, [svg]);
 
   // Guardar preferencia de nombres
@@ -98,6 +100,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     if (!div) return;
 
     const onMove = (e: PointerEvent) => {
+      if (juego) return;
       if (e.pointerType !== 'mouse') return;
       const target = e.target as HTMLElement;
       const parteEl = target.closest('[data-parte]');
@@ -142,6 +145,13 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   }, [jugando]);
 
   // --- Juego ---
+  const reiniciarReto = (): void => {
+    primeraRef.current = new Set();
+    fallidoRef.current = new Set();
+    window.clearTimeout(temporizadorRef.current);
+    setHechas([]); setTipo(''); setMal(null); setMsg('');
+  };
+
   const iniciarJuego = () => {
     const ids = d.partes.map(p => p.id);
     for (let i = ids.length - 1; i > 0; i--) {
@@ -150,54 +160,53 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     }
     setRetoLista(ids);
     setRetoIdx(0);
-    aciertosRef.current = 0;
-    aPrimeraRef.current = 0;
-    fallidoRef.current = new Set();
     setJugando(true);
     setSel(null);
-    setFeedback(null);
+    reiniciarReto();
   };
 
   const salirJuego = () => {
     setJugando(false);
     setRetoIdx(0);
     setRetoLista([]);
-    aciertosRef.current = 0;
-    aPrimeraRef.current = 0;
-    fallidoRef.current = new Set();
-    setFeedback(null);
+    reiniciarReto();
   };
 
-  const manejarTocParteJuego = useCallback((id: string) => {
-    if (!jugando || feedback) return;
-    const esperado = retoLista[retoIdx];
-    if (!esperado) return;
+  const numeroDe = (id: string): number => d.partes.findIndex(p => p.id === id) + 1;
+  const nombreDe = (id: string): string => partesRef.current.get(id)?.nombre ?? '';
 
-    // Marca la parte tocada (verde o temblor) durante 600 ms
-    const el = svgRef.current?.querySelector(`[data-parte="${id}"]`);
-    const clase = id === esperado ? 'ok' : 'mal';
-    el?.classList.add(clase);
-    setTimeout(() => el?.classList.remove(clase), 600);
-
-    if (id === esperado) {
-      aciertosRef.current++;
-      if (!fallidoRef.current.has(id)) aPrimeraRef.current++;
-      setFeedback('ok');
-      setTimeout(() => {
-        setFeedback(null);
-        setRetoIdx(i => i + 1);   // al pasar del último, juegoTerminado
-      }, 600);
+  const confirmar = (id: string): void => {
+    if (!jugando || tipo === 'acierto') return;
+    const o = retoLista[retoIdx];
+    if (!o) return;
+    if (id === o) {
+      const h = hechas.includes(o) ? hechas : [...hechas, o];
+      if (!fallidoRef.current.has(o)) primeraRef.current.add(o);
+      setHechas(h);
+      setTipo('acierto');
+      setMal(null);
+      setMsg(h.length === retoLista.length
+        ? `¡Completado! ${primeraRef.current.size} de ${retoLista.length} a la primera.`
+        : `¡Correcto! Es ${nombreDe(o)}.`);
+      retoRef.current?.scrollIntoView({ block: 'nearest' });
     } else {
-      fallidoRef.current.add(id);
-      setFeedback('mal');
-      const info = partesRef.current.get(id);
-      if (info) {
-        setGlobo({ texto: info.nombre, x: Math.min(punteroRef.current.x + 14, innerWidth - 140), y: punteroRef.current.y + 14 });
-        setTimeout(() => setGlobo(null), 1000);
-      }
-      setTimeout(() => setFeedback(null), 600);
+      fallidoRef.current.add(o);
+      setTipo('fallo');
+      setMal(id);
+      setMsg(`No es «${nombreDe(id)}», prueba otra vez`);
+      window.clearTimeout(temporizadorRef.current);
+      temporizadorRef.current = window.setTimeout(() => setMal(null), 700);
     }
-  }, [jugando, feedback, retoLista, retoIdx]);
+  };
+
+  const ir = (delta: number): void => {
+    const i = Math.min(retoLista.length - 1, Math.max(0, retoIdx + delta));
+    const o = retoLista[i];
+    setRetoIdx(i);
+    setMal(null);
+    if (o && hechas.includes(o)) { setTipo('acierto'); setMsg(`Ya la encontraste: es ${nombreDe(o)}.`); }
+    else { setTipo(''); setMsg(''); }
+  };
 
   // Manejador de clic en parte (selección y juego)
   useEffect(() => {
@@ -205,17 +214,13 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     if (!div) return;
 
     const onClick = (e: MouseEvent) => {
-      punteroRef.current = { x: e.clientX, y: e.clientY };
+      if (jugando) return;
       const target = e.target as HTMLElement;
       const parteEl = target.closest('[data-parte]');
       if (parteEl) {
         const id = parteEl.getAttribute('data-parte');
         if (!id) return;
-        if (jugando) {
-          manejarTocParteJuego(id);
-        } else {
-          seleccionar(id);
-        }
+        seleccionar(id);
       } else if (!jugando && sel) {
         setSel(null);
       }
@@ -229,11 +234,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
           e.preventDefault();
           const id = parteEl.getAttribute('data-parte');
           if (!id) return;
-          if (jugando) {
-            manejarTocParteJuego(id);
-          } else {
-            seleccionar(id);
-          }
+          if (!jugando) seleccionar(id);
         }
       }
       if (e.key === 'Escape') {
@@ -250,7 +251,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
       div.removeEventListener('click', onClick);
       div.removeEventListener('keydown', onKeyDown);
     };
-  }, [sel, jugando, seleccionar, manejarTocParteJuego]);
+  }, [sel, jugando, seleccionar]);
 
   useEffect(() => {
     svgRef.current?.querySelectorAll('[data-parte]').forEach(g => {
@@ -259,7 +260,57 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   }, [sel, svg]);
 
   const retoActual = jugando ? retoLista[retoIdx] : null;
-  const juegoTerminado = jugando && retoIdx >= retoLista.length;
+  const juegoTerminado = jugando && retoLista.length > 0 && hechas.length === retoLista.length;
+
+  // Números del juego: capa <g id="nums"> dentro del SVG, con medidas constantes en píxeles
+  useEffect(() => {
+    const svgEl = svgRef.current?.querySelector('svg');
+    if (!svgEl || !jugando) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const pintar = (): void => {
+      svgEl.querySelector('#nums')?.remove();
+      const ancho = svgEl.getBoundingClientRect().width;
+      const vbAncho = svgEl.viewBox.baseVal.width;
+      if (ancho === 0 || vbAncho === 0) return;
+      const k = vbAncho / ancho;
+      const capa = document.createElementNS(NS, 'g');
+      capa.setAttribute('id', 'nums');
+      d.partes.forEach((p, i) => {
+        const hecha = hechas.includes(p.id);
+        const esReto = p.id === retoActual;
+        if (!hecha && !esReto) return;
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'num vis' + (esReto && !hecha ? ' res' : '') + (hecha ? ' hecho' : ''));
+        g.setAttribute('data-n', String(i + 1));
+        g.setAttribute('aria-hidden', 'true');
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('class', 'circ');
+        c.setAttribute('cx', String(p.x));
+        c.setAttribute('cy', String(p.y));
+        c.setAttribute('r', String(11 * k));
+        c.style.strokeWidth = String(2 * k);
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', String(p.x));
+        t.setAttribute('y', String(p.y));
+        t.style.fontSize = `${12 * k}px`;
+        t.textContent = String(i + 1);
+        g.append(c, t);
+        capa.append(g);
+      });
+      svgEl.append(capa);
+    };
+    svgEl.querySelectorAll('[data-parte]').forEach(el => {
+      el.classList.toggle('res', el.getAttribute('data-parte') === retoActual);
+    });
+    pintar();
+    const ro = new ResizeObserver(pintar);
+    ro.observe(svgEl);
+    return () => {
+      ro.disconnect();
+      svgEl.querySelector('#nums')?.remove();
+      svgEl.querySelectorAll('[data-parte].res').forEach(el => el.classList.remove('res'));
+    };
+  }, [svg, jugando, retoActual, hechas]);
 
   // --- Etiquetas ---
   const etiquetas = nombres && !jugando && viewBoxRef.current
@@ -273,25 +324,36 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   const claseFig = ['diagrama'];
   if (sel) claseFig.push('con-sel');
   if (jugando) claseFig.push('jugando');
+  if (jugando && retoActual) claseFig.push('hay-res');
 
   return (
     <>
       <figure class={claseFig.join(' ')}>
         <div class="dg-cab">
           <p class="dg-titulo">{d.titulo}</p>
-          <label class="dg-sw">
-            <input type="checkbox" role="switch" checked={nombres} onChange={e => setNombres((e.target as HTMLInputElement).checked)} />
-            Nombres
-          </label>
+          {!jugando && (
+            <label class="dg-sw">
+              <input type="checkbox" role="switch" checked={nombres} onChange={e => setNombres((e.target as HTMLInputElement).checked)} />
+              Nombres
+            </label>
+          )}
           {juego && <button class="dg-btn" type="button" onClick={jugando ? salirJuego : iniciarJuego}>
             {jugando ? 'Salir del juego' : 'Encuentra la parte'}
           </button>}
         </div>
 
         {jugando && retoActual && (
-          <p class="dg-reto" aria-live="polite">
-            Toca: <b>{partesRef.current.get(retoActual)?.nombre ?? ''}</b> · {retoIdx + 1} de {d.partes.length}
-          </p>
+          <div class={'dg-reto' + (tipo ? ' ' + tipo : '')} ref={retoRef}>
+            <span class="dg-reto-q">¿Qué parte es este número?</span>
+            <b class="dg-reto-nombre">Número {numeroDe(retoActual)}</b>
+            <span class="dg-reto-n">{retoIdx + 1} de {retoLista.length}</span>
+            <span class="dg-reto-msg" aria-live="polite">{msg || 'Toca su nombre en la lista'}</span>
+            <span class="dg-reto-bar"><i style={{ '--p': `${(hechas.length / retoLista.length) * 100}%` }} /></span>
+            <div class="dg-reto-nav">
+              <button type="button" class="dg-ant" disabled={retoIdx === 0} onClick={() => ir(-1)}>← Anterior</button>
+              <button type="button" class="dg-sig" disabled={tipo !== 'acierto' || retoIdx >= retoLista.length - 1} onClick={() => ir(1)}>Siguiente →</button>
+            </div>
+          </div>
         )}
 
         <div class="dg-lienzo" ref={lienzoRef}>
@@ -308,6 +370,23 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
             </span>
           ))}
         </div>
+
+        {jugando && (
+          <>
+            <h4 class="dg-lista-t">Partes · {hechas.length} de {retoLista.length} encontradas</h4>
+            <ol class="dg-lista">
+              {[...d.partes].sort((a, b) => a.nombre.localeCompare(b.nombre, 'ca')).map(p => (
+                <li key={p.id}>
+                  <button type="button" class={(hechas.includes(p.id) ? 'hecho ' : '') + (mal === p.id ? 'err' : '')} onClick={() => confirmar(p.id)}>
+                    <span class="ch" aria-hidden="true">{hechas.includes(p.id) ? numeroDe(p.id) : ''}</span>
+                    <span class="nm">{p.nombre}</span>
+                    <span class="tick" aria-hidden="true">{hechas.includes(p.id) ? '✓' : ''}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
 
           <div class="dg-chips" role="group" aria-label="Partes">
             {d.partes.map(p => (
@@ -337,8 +416,6 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
             {!sel && !jugando && !juegoTerminado && <span>Toca una parte del dibujo o elige un nombre.</span>}
             {juegoTerminado && (
               <>
-                <h4>¡Hecho!</h4>
-                <p>{aPrimeraRef.current} de {d.partes.length} a la primera.</p>
                 <button class="dg-btn" type="button" onClick={iniciarJuego}>Otra vez</button>
                 {juego ? <button class="dg-btn" type="button" onClick={juego.alSalir}>Volver a los dibujos</button>
                   : <button class="dg-btn" type="button" onClick={salirJuego}>Salir</button>}
