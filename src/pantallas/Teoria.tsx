@@ -216,7 +216,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       fin = window.setTimeout(() => puesto.classList.remove('frag-resaltado'), 6000);
     }, 120);
     return () => { clearTimeout(t); clearTimeout(fin); frag?.classList.remove('frag-resaltado'); };
-  }, [apartado, resaltar, conceptoUrl]);
+  }, [apartado, resaltar, conceptoUrl, sencillo, reducedMotion]);
 
   useEffect(() => {
     scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
