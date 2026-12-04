@@ -160,8 +160,8 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
                         indeterminate={subs.some(s => elegidos.has(s.id)) && !subs.every(s => elegidos.has(s.id))}
                         onChange={e => setElegidos(e.currentTarget.checked ? new Set(subs.map(s => s.id)) : new Set())} />Todo el tema</label>}
                       {subs.length > 0 && <div class="tema-vistas">
-                        <a href={`/esquema/${t.id}`} onClick={alPulsarEnlace}>Esquema</a>
-                        <a href={`/esquema/${t.id}?vista=mapa`} onClick={alPulsarEnlace}>Mapa conceptual</a>
+                        <a href={`/esquema/${t.id}?desde=asignatura`} onClick={alPulsarEnlace}>Esquema</a>
+                        <a href={`/esquema/${t.id}?vista=mapa&desde=asignatura`} onClick={alPulsarEnlace}>Mapa conceptual</a>
                       </div>}
                       {subs.length
                         ? <ul class="tiles">{subs.map((s, i) => tesela(s, i))}</ul>

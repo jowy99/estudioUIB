@@ -2,7 +2,7 @@
 // Esquema: subtemas → apartados → conceptos, plegables. Mapa: un nodo en el centro y sus hijos alrededor;
 // tocar un hijo lo pone en el centro (tema → subtema → apartado → conceptos) y tocar un concepto muestra su definición.
 import './esquema.css';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Concepto } from '../contenido/esquema.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
@@ -19,12 +19,23 @@ export function Esquema({ datos, tema }: { datos: Datos; tema: string }): preact
   const p = datos.paquetes.find(x => x.temas.some(t => t.id === tema));
   const ar = p ? arbol(p, tema) : null;
   const [vista, setVista] = useState<'esquema' | 'mapa'>(() => new URLSearchParams(location.search).get('vista') === 'mapa' ? 'mapa' : 'esquema');
+  const [movil, setMovil] = useState(() => matchMedia('(max-width: 767px)').matches);
+  useEffect(() => {
+    const m = matchMedia('(max-width: 767px)');
+    const f = () => setMovil(m.matches);
+    m.addEventListener('change', f);
+    return () => m.removeEventListener('change', f);
+  }, []);
+  const desde = new URLSearchParams(location.search).get('desde') ?? '';
   const [foco, setFoco] = useState<Foco>({ nivel: 'tema' });
   const [def, setDef] = useState<Concepto | null>(null);
   if (!p || !ar) return <Estado tipo="404" titulo="Este tema no existe" texto="Puede que haya cambiado al actualizar los apuntes." acciones={[{ texto: 'Ver asignaturas', href: '/estudiar', principal: true }]} />;
 
+  const ids = ar.subtemas.flatMap(s => s.apartados.map(a => a.id));
+  const apartado = ids.includes(desde) ? desde : (ids[0] ?? '');
+  const vaAsignatura = desde === 'asignatura' || !apartado;
   const estilo = { '--c': p.asignatura.color.claro, '--cd': p.asignatura.color.oscuro } as Record<string, string>;
-  const cambiar = (v: 'esquema' | 'mapa') => { setVista(v); history.replaceState(null, '', `${location.pathname}${v === 'mapa' ? '?vista=mapa' : ''}`); };
+  const cambiar = (v: 'esquema' | 'mapa') => { setVista(v); const q = new URLSearchParams(); if (v === 'mapa') q.set('vista', 'mapa'); if (desde) q.set('desde', desde); history.replaceState(null, '', location.pathname + (q.size ? `?${q}` : '')); };
 
   // ── Mapa: centro e hijos según el foco ──
   const centro = foco.nivel === 'tema' ? `${ar.tema.numero}. ${ar.tema.titulo}` : foco.nivel === 'subtema' ? `${foco.s.numero}. ${foco.s.titulo}` : `${foco.a.numero} ${foco.a.titulo}`;
@@ -39,7 +50,7 @@ export function Esquema({ datos, tema }: { datos: Datos; tema: string }): preact
 
   return (
     <div class="p-esquema" style={estilo}>
-      <a class="volver" href={`/asignatura/${p.asignatura.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{p.asignatura.nombreCorto}</a>
+      <a class="volver" href={vaAsignatura ? `/asignatura/${p.asignatura.id}` : `/teoria/${apartado}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{vaAsignatura ? p.asignatura.nombreCorto : ar.tema.titulo}</a>
       <h1 class="es-h1">{ar.tema.numero}. {ar.tema.titulo}</h1>
       <div class="segmentos es-pestanas" role="tablist" aria-label="Vista">
         <button role="tab" aria-selected={vista === 'esquema'} onClick={() => cambiar('esquema')}>Esquema</button>
@@ -67,10 +78,13 @@ export function Esquema({ datos, tema }: { datos: Datos; tema: string }): preact
       ) : (
         <section class="es-mapa-caja" aria-label="Mapa conceptual">
           <nav class="es-migas" aria-label="Dónde estás">
-            {foco.nivel !== 'tema' && <button class="es-subir" onClick={subir}><Icono id="i-arrow" clase="es-izq" />{foco.nivel === 'apartado' ? foco.s.titulo : ar.tema.titulo}</button>}
+            {foco.nivel !== 'tema' && <button class="es-subir" onClick={subir}><Icono id="i-arrow" clase="es-izq" /><span class="es-subir-t"><small>Volver a</small><b>{foco.nivel === 'apartado' ? foco.s.titulo : ar.tema.titulo}</b></span></button>}
             <span class="es-pista">{foco.nivel === 'apartado' ? 'Toca un concepto para ver su definición' : 'Toca un nodo para abrirlo'}</span>
           </nav>
-          {hijos.length > (innerWidth < 600 ? 8 : 14) ? <div class="es-nube">
+          {movil ? (<div class="es-arbolmapa">
+            <div class={`es-nodo es-centro es-${foco.nivel}`}>{centro}</div>
+            {hijos.length ? <ul class="es-ramas">{hijos.map(h => <li><button class={`es-nodo es-rama${h.concepto ? ' es-concepto' : ''}${def?.id === h.clave ? ' on' : ''}`} onClick={h.ir}><span>{h.texto}</span>{h.sub && <small>{h.sub}</small>}</button></li>)}</ul> : <p class="es-vacio">Aquí todavía no hay conceptos enlazados.</p>}
+          </div>) : hijos.length > 8 ? <div class="es-nube">
             <div class={`es-nodo es-centro es-${foco.nivel}`}>{centro}</div>
             <div class="es-nube-hijos">{hijos.map(h => <button class={`es-nodo${h.concepto ? ' es-concepto' : ''}${def?.id === h.clave ? ' on' : ''}`} onClick={h.ir}><span>{h.texto}</span>{h.sub && <small>{h.sub}</small>}</button>)}</div>
           </div> : <div class="es-mapa">

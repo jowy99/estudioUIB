@@ -18,7 +18,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .logo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pill{margin:0 auto;display:flex;gap:2px;padding:var(--s1);border-radius:999px;border:1px solid rgb(255 255 255/.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),var(--shadow)}
 [data-theme="dark"] .pill{border-color:rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),var(--shadow)}
-.pill a{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--muted);transition:background var(--t),color var(--t);position:relative;z-index:1}
+.pill a{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 var(--s4);border-radius:999px;font-weight:600;font-size:14.5px;color:var(--muted);transition:background var(--t),color var(--t);position:relative;z-index:1}
 .pill a svg.i{width:18px;height:18px}
 .pill a:hover{color:var(--fg);background:var(--surface-2)}
 .pill a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);anchor-name:--tab-d}
@@ -96,7 +96,7 @@ a.card:active,[role="button"].card:active{transform:scale(.98)}
 a.card:focus-visible,[role="button"].card:focus-visible{outline:none}
 .eyebrow{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
 .eyebrow svg.i{width:16px;height:16px}
-.btn{min-height:48px;padding:0 var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
+.btn{min-height:48px;padding:var(--s2) var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
 .btn.primary{background:var(--accent);color:var(--on-accent)}
 .btn.soft{background:var(--accent-soft);color:var(--accent)}
 .btn.primary:hover{transform:translateY(-1px)}

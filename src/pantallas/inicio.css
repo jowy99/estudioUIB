@@ -24,6 +24,7 @@
 .days li.rest{box-shadow:none;border:1.5px dashed var(--line)}
 .days li.today{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
 .note{font-size:13px;color:var(--muted);margin-top:var(--s2)}
+#errores .note{margin-bottom:var(--s4)}
 .go{display:inline-flex;align-items:center;gap:var(--s1);font-weight:700;font-size:14.5px;color:var(--accent);margin-top:var(--s2)}
 .go svg.i{width:16px;height:16px}
 #examen{display:flex;flex-direction:column;align-items:stretch;gap:var(--s2)}
@@ -65,7 +66,7 @@
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-top:var(--s5)}
 .rep-min{display:flex;gap:var(--s2);padding-top:var(--s4)}
 .rep-min .btn{flex:1;justify-content:center;padding-inline:0}
-.btn{min-height:48px;padding:0 var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
+.btn{min-height:48px;padding:var(--s2) var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
 .btn.primary{background:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{transform:translateY(-1px)}
 .chip{min-height:44px;padding:0 var(--s4);border-radius:999px;background:var(--surface-2);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;transition:background var(--t),color var(--t)}

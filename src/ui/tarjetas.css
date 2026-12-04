@@ -48,7 +48,7 @@
 
   .tj {
     position: relative;
-    display: block;
+    display: grid;
     width: 100%;
     min-height: 150px;
     padding: 0;
@@ -62,8 +62,7 @@
   }
 
   .tj-cara {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
