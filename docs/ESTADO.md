@@ -126,3 +126,8 @@ Orden propuesto: (a) botones + atrás + volver (pequeños, dictados), (b) compar
 - `feature/registro-coloquial-tecnico` subida y PR #11 abierto hacia `desarrollo` (https://github.com/jowy99/estudioUIB/pull/11), apilado sobre #10. Orden de fusión decidido: #9, #10, #11 (squash); conflicto previsto solo en `docs/ESTADO.md`.
 - Servidores dev (vite 5199, API 8787) cerrados. Worktree `/private/tmp/estudio-uib-preview` se queda (4 CSS sin commit del usuario; decisión suya).
 - Pendiente solo del usuario: pasar los apuntes coloquiales (campo `sencillo` por bloque de texto) y fusionar/pedirme fusionar los PR.
+## Bloque 5 CERRADO · 3-12-2026 noche
+- Usuario: padding lateral de los nodos del Mapa a 16 px (hecho, claude-local L9, +2 −2 en `esquema.css`, commit `bdf22a9`); pidió push y PR el mismo día.
+- Probado: mapa con subtema, apartado (nube de 27 nodos) y concepto abiertos, Chromium y WebKit, claro y oscuro, a 320/375/402/768/1280/1920 px (script propio): 0 desbordes, cortados, solapes, nodos fuera ni <44 px; padding 16 (el centro lleva 14 a propósito). `pantallas.mjs` solo se pudo pasar a los anchos por defecto (sin I-01 ni A-01; 503 de la API y R-01 del pie, ruido conocido): con `--anchos` sigue cayéndose. typecheck limpio, vitest 246, e2e 772 verdes (542 omitidos a propósito).
+- Sin ver por el usuario: Mapa con subtema/apartado abiertos; iPhone real.
+- Queda: revisar el PR; limpieza tras fusionar (vite 5199/5200/5201, `git worktree remove` de `estudio-uib-mapa` y `estudio-uib-antes`, borrar `propuestas/mapa` y `propuestas/repaso-lotes`); pruebas con varias asignaturas (lorem ipsum); navbar/theme-color en iPhone real; privacidad de exámenes hechos.
