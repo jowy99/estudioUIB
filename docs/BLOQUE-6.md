@@ -107,3 +107,11 @@ Abrir con `/orquestador sigue`. Confirmar estimación al empezar y hacer, en ord
 4. Hallazgo 6: AUTORIZADO por el usuario (4-12, cuadro de opciones) borrar la clave vieja `brot-ver-definiciones`.
 5. Limpieza AUTORIZADA por el usuario (4-12, cuadro de opciones): cerrar vite 5199/5200/5201, `git worktree remove` de `estudio-uib-mapa` y `estudio-uib-antes` (antes comprobar que no tienen cambios sin commit) y borrar `propuestas/`.
 6. NO hacer: push ni PR (el usuario dijo sin push). Punto 6 coloquial/técnico: solo preparar el interruptor; el contenido espera los apuntes del usuario.
+
+## Sesión 7 · 4-12-2026 (hallazgos 2-5 HECHOS, 4 commits, sin push)
+- 2 `8afae1a`: prueba «¿Por qué?» exige resaltado si el apartado nombra el término y aviso si no; falla con el efecto roto (comprobado) y pasa 3/3 con el código real.
+- 3 `d95b18c`: dependencias `sencillo`/`reducedMotion` del efecto. Sin prueba que falle antes: ningún paquete tiene bloques `sencillo`. La 2.ª mitad (aviso desde glosario/búsqueda) no ocurre: solo Partida y Clasifica generan `?resaltar=`.
+- 4 `afc40d3`: «Anterior» + fallo ya no ocurre (`Diagrama.tsx:179`, `tipo==='acierto'` sale antes); solo se cancela el temporizador al desmontar. Sin prueba posible.
+- 5 (commit de Partida): `saltoRef` cancelado al acabar/salir. Sin prueba observable (setState sobre desmontado no se ve). tsc limpio; 18 e2e verdes a 390 y 1280.
+- DECISIÓN ABIERTA: 65 de 159 pares (concepto, apartado) no tienen el término en el texto de su apartado: «¿Por qué?» solo avisa «No he encontrado…». ¿Ocultar el enlace o escribir el texto?
+- Pendiente de la sesión 7: puntos 2-5 de la orden (entorno, cierre visual, e2e completo, revisión de Diagrama.tsx, borrar clave vieja, limpieza). Sesión nueva.
