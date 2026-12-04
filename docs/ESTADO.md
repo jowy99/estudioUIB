@@ -121,3 +121,8 @@ Orden propuesto: (a) botones + atrás + volver (pequeños, dictados), (b) compar
 - Hallazgo arreglado: a ≤639 px `.tools` era una tira con scroll y sangrado negativo y «Concentración» se salía de la zona a 320 px; ahora salta de línea. `e2e/registro.spec.ts` «caben dentro del artículo» falló a 320 antes y pasa; `pantallas.mjs` pasa de 42 a 34 fallos y desaparecen los «se sale de la zona» (quedan timeout, 429 de la API y R-01 del pie/índice, excepciones aceptadas).
 - Verificado lo que faltaba: con un apartado que SÍ tiene `sencillo` (inyectado en el fragmento compilado por la propia prueba) se ve el coloquial por defecto, Técnico enseña el original y se recuerda. typecheck, vitest 249 y e2e 1044 pasados / 0 fallos / 549 omitidos.
 - Falta: los apuntes coloquiales del usuario (campo `sencillo` en cada bloque de texto) y su visto bueno del interruptor con iconos.
+
+## PR #11 · 4-12-2026 (autorizado por el usuario)
+- `feature/registro-coloquial-tecnico` subida y PR #11 abierto hacia `desarrollo` (https://github.com/jowy99/estudioUIB/pull/11), apilado sobre #10. Orden de fusión decidido: #9, #10, #11 (squash); conflicto previsto solo en `docs/ESTADO.md`.
+- Servidores dev (vite 5199, API 8787) cerrados. Worktree `/private/tmp/estudio-uib-preview` se queda (4 CSS sin commit del usuario; decisión suya).
+- Pendiente solo del usuario: pasar los apuntes coloquiales (campo `sencillo` por bloque de texto) y fusionar/pedirme fusionar los PR.
