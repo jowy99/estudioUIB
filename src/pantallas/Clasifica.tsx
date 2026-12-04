@@ -8,7 +8,7 @@ import { conceptosDe } from '../estudio/conceptosDe.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades, barajar } from '../estudio/juego.ts';
+import { actividades, azarDe, barajar } from '../estudio/juego.ts';
 import { navegar, alPulsarEnlace } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Resultado } from '../ui/Resultado.tsx';
@@ -21,14 +21,15 @@ export const COLORES_GRUPO = ['#5b63c7', '#c2571b', '#2e7d32', '#8e3d8a', '#a87a
 export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
   const q = new URLSearchParams(location.search);
   const temas = q.get('temas')?.split(',').filter(Boolean);
-  const [act] = useState<Clasificar | undefined>(() => barajar(actividades(datos.paquetes, temas ? { temas } : {}).filter((a): a is Clasificar => a.tipo === 'clasificar'))[0]);
-  const [orden] = useState(() => act ? barajar(act.elementos.map((_, k) => k)) : []);
+  const azar = useState(() => azarDe(new URLSearchParams(location.search)))[0];
+  const [act] = useState<Clasificar | undefined>(() => barajar(actividades(datos.paquetes, temas ? { temas } : {}).filter((a): a is Clasificar => a.tipo === 'clasificar'), azar)[0]);
+  const [orden] = useState(() => act ? barajar(act.elementos.map((_, k) => k), azar) : []);
   const [i, setI] = useState(0);
   const [elegida, setElegida] = useState<string | null>(null);
   const [aciertos, setAciertos] = useState<boolean[]>([]);
   const volver = '/juegos/clasificar';
-  const [defs, setDefs] = useState(() => { try { return localStorage.getItem('brot-ver-definiciones') === '1'; } catch { return false; } });
-  const toggleDefs = () => setDefs(d => { const n = !d; try { localStorage.setItem('brot-ver-definiciones', n ? '1' : '0'); } catch {} return n; });
+  const [defs, setDefs] = useState(false);
+  const toggleDefs = () => setDefs(d => !d);
 
   const acabado = act ? aciertos.length === orden.length && elegida === null : false;
   useEffect(() => {
@@ -51,7 +52,7 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
     setElegida(id);
     setAciertos(a => [...a, id === el.categoria]);
   }
-  function siguiente() { setElegida(null); setI(n => Math.min(n + 1, orden.length - 1)); }
+  function siguiente() { setDefs(false); setElegida(null); setI(n => Math.min(n + 1, orden.length - 1)); }
 
   const cpt = datos.paquetes.flatMap(p => p.conceptos).find(c => c.id === act.conceptos[0]);
   const salir = () => navegar(volver);
@@ -81,13 +82,16 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
             disabled={elegida !== null} onClick={() => elegir(c.id)}>{c.nombre}</button>
         ))}
       </div>
-      <div class={`fb${elegida !== null ? ' show' : ''}${ok === true ? ' ok' : ok === false ? ' bad' : ''}`} role="region" aria-label="Corrección">
-        <div class="fb-in">
+      {elegida !== null && (
+        <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
           <h2>{ok ? '¡Correcto!' : `Es de «${act.categorias.find(c => c.id === el.categoria)?.nombre ?? ''}»`}</h2>
           {el.explicacion && <p><Md md={el.explicacion} /></p>}
-          <div class="fb-actions"><a class="linkish" href={`/teoria/${cpt?.apartado ?? act.apartado}${cpt ? `?resaltar=${encodeURIComponent(cpt.termino)}` : ''}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a><button class="btn primary" onClick={siguiente}>{i + 1 >= orden.length ? 'Ver resultados' : 'Siguiente'}</button></div>
+          <span class="fb-links"><a class="linkish" href={`/teoria/${cpt?.apartado ?? act.apartado}${cpt ? `?resaltar=${encodeURIComponent(cpt.termino)}&c=${encodeURIComponent(cpt.id)}&a=${encodeURIComponent(act.id)}` : ''}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a></span>
         </div>
-      </div>
+      )}
+      <nav class="gnav" aria-label="Preguntas">
+        <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{i + 1 >= orden.length ? 'Ver resultados' : 'Siguiente →'}</button>
+      </nav>
     </div>
   );
 }

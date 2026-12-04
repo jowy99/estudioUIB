@@ -4,17 +4,17 @@ import { expect, test } from '@playwright/test';
 test('test: responder muestra la corrección y queda en «Tu semana»', async ({ page }) => {
   await page.goto('/jugar?tipo=test&n=3');
   await page.locator('.opts .opt').first().click();
-  await expect(page.locator('.fb.show')).toBeVisible();
+  await expect(page.locator('.corr')).toBeVisible();
   // Navegación dentro de la app (como al tocar un enlace), no recarga
   await page.evaluate(() => { history.pushState(null, '', '/semana'); dispatchEvent(new PopStateEvent('popstate')); });
-  await expect(page.locator('.se-cifras .card').nth(2)).toContainText('1');
+  await expect(page.locator('.se-cifras .card').nth(2).locator('b')).toHaveText('1');
 });
 
 test('repaso: ofrece preguntas y se puede responder', async ({ page }) => {
   await page.goto('/repaso/5');
   await expect(page.locator('.qtext')).toBeVisible();
   await page.locator('.opts .opt').first().click();
-  await expect(page.locator('.fb.show')).toBeVisible();
+  await expect(page.locator('.corr')).toBeVisible();
 });
 
 test('examen: entregar en blanco pide confirmación y da nota', async ({ page }) => {

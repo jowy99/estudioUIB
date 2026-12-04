@@ -54,6 +54,14 @@ export function conSemilla(semilla: number): () => number {
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
+/** Azar de una pantalla de juego: con `?semilla=N` es reproducible (solo pruebas); sin ella, `Math.random`. */
+export function azarDe(q: URLSearchParams): () => number {
+  const v = q.get('semilla');
+  if (v === null || v.trim() === '') return Math.random;
+  const n = Number(v);
+  return Number.isFinite(n) ? conSemilla(n) : Math.random;
+}
+
 /** Texto que se pregunta en cada tipo de actividad (en «caso», la situación y la pregunta). */
 export function enunciado(a: Actividad): string {
   switch (a.tipo) {

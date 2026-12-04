@@ -2,6 +2,8 @@
 Actualizado: 2026-12-03 · lotes 2 y 3 del repaso commiteados (sin push)
 
 ## Al retomar con `/orquestador sigue` (haz esto, en orden, sin preguntar qué hacer)
+0. **Bloque 6 CERRADO (4-12-2026, sesión 8, ver `docs/BLOQUE-6.md`)**. Siguen solo: push/PR con permiso del usuario y punto 6 (interruptor coloquial/técnico; esperan sus apuntes).
+0b. (HECHO en las sesiones 6 y 7, ver `docs/BLOQUE-6.md`) Antes era: arreglar los hallazgos de la revisión (grave: Intro en `Partida.tsx:118` avanza aunque el foco esté en «← Anterior»/«Definiciones»/✕). Lista completa y orden en «ORDEN DE LA PRÓXIMA SESIÓN (sesión 6)» al final de `docs/BLOQUE-6.md`.
 1. **Verificar sin pedir permiso**: `git status`/`git log`; servidores dev (vite 5199, API 8787; reiniciar API si da 503); `pantallas.mjs` en `/asignatura/ce1` (falta tras L5) y `/juegos`; medir a 402 px; typecheck + vitest + e2e por el agente `tests-y-logs`; `--anchos 375,768,1920` (se cae con «Target closed»: probar de una ruta en una ruta).
 2. **Plantear en el cuadro de opciones** (`AskUserQuestion`) solo lo de abajo que siga abierto: (a) texto exacto de «Atrás» en Esquema/Mapa: «← Teoría» fijo o «← <nombre del tema>»; (b) ¿lo del lote 4 está bien visto por ti?; (c) permiso de push; (d) privacidad de exámenes hechos.
 3. **Seguir** con el Bloque 5, paso (a), por encargos cortos a claude-local, cada uno medido con `pantallas.mjs` antes (falla) y después (sin fallo).
@@ -105,6 +107,11 @@ Orden propuesto: (a) botones + atrás + volver (pequeños, dictados), (b) compar
   4. Permiso de push del usuario → PR `feature/mapa-conceptual` → `desarrollo` (Conventional Commits, squash) y los 6 commits previos de `desarrollo`. Sin permiso, nada de push.
   5. Al acabar: cerrar vite 5199/5200/5201, `git worktree remove` de `estudio-uib-mapa` y `estudio-uib-antes`, borrar `propuestas/mapa` y `propuestas/repaso-lotes`. Ahora están vivos los tres vite (5199, 5200, 5201) y la API 8787.
 
+## Push y PR · 4-12-2026 (autorizado por el usuario en el cuadro de opciones)
+- PR #9 `feature/mapa-conceptual` → `desarrollo` (ya abierto, MERGEABLE) y PR #10 `fix/juegos-bloque-6` → `desarrollo` (https://github.com/jowy99/estudioUIB/pull/10). Squash merge, Conventional Commits.
+- Conflicto previsto solo en `docs/ESTADO.md` (comprobado con `git merge-tree`): al fusionar el segundo, resolver conservando ambos.
+- Los CI de los PR no mostraban comprobaciones al abrirlos (`statusCheckRollup` vacío en #9): mirarlos antes de fusionar.
+- API 8787 cerrada. Sigue abierto el punto 6 (interruptor coloquial/técnico), esperando los apuntes del usuario. Worktree sobrante `/private/tmp/estudio-uib-preview` (rama `preview-cambios`): preguntar antes de quitarlo.
 ## Bloque 5 CERRADO · 3-12-2026 noche
 - Usuario: padding lateral de los nodos del Mapa a 16 px (hecho, claude-local L9, +2 −2 en `esquema.css`, commit `bdf22a9`); pidió push y PR el mismo día.
 - Probado: mapa con subtema, apartado (nube de 27 nodos) y concepto abiertos, Chromium y WebKit, claro y oscuro, a 320/375/402/768/1280/1920 px (script propio): 0 desbordes, cortados, solapes, nodos fuera ni <44 px; padding 16 (el centro lleva 14 a propósito). `pantallas.mjs` solo se pudo pasar a los anchos por defecto (sin I-01 ni A-01; 503 de la API y R-01 del pie, ruido conocido): con `--anchos` sigue cayéndose. typecheck limpio, vitest 246, e2e 772 verdes (542 omitidos a propósito).

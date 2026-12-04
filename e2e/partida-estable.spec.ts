@@ -18,7 +18,7 @@ for (const ruta of ['/jugar?tipo=test', '/jugar?tipo=vf', '/repaso/5']) {
     expect(await page.evaluate(() => (window as unknown as { __qc: number }).__qc)).toBe(1);
     await page.locator('button.opt').first().click();
     await page.waitForTimeout(1200);
-    await expect(page.locator('.fb.show')).toBeVisible();
+    await expect(page.locator('.corr')).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { __qc: number }).__qc)).toBe(1);
   });
 }

@@ -29,3 +29,6 @@ addEventListener('vite:preloadError', () => {
   location.reload();
 });
 addEventListener('load', () => setTimeout(() => { try { sessionStorage.removeItem('brot-recarga-chunk'); } catch { /* nada */ } }, 10000));
+
+// La preferencia antigua «brot-ver-definiciones» ya no se usa: se borra una vez
+try { localStorage.removeItem('brot-ver-definiciones'); } catch { /* sin localStorage */ }

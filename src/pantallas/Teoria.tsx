@@ -14,6 +14,7 @@ import { Icono } from '../ui/Iconos.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { Md as MdPlano } from '../ui/Md.tsx';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 import { Idea } from '../ui/TablaMd.tsx';
 
@@ -27,7 +28,7 @@ const sesion = { conc: false, foco: false, seg: 25 * 60, pausado: false, fase: '
 function Md({ md, glosario }: { md: string; glosario: Abrir }) {
   return <>{trocear(md).map(t => {
     let el: preact.ComponentChild = t.texto;
-    if (t.concepto) { const id = t.concepto; el = <button class="term" type="button" onClick={e => glosario(id, e.currentTarget)}>{t.texto}</button>; }
+    if (t.concepto) { const id = t.concepto; el = <button class="term" type="button" data-concepto={id} onClick={e => glosario(id, e.currentTarget)}>{t.texto}</button>; }
     if (t.cursiva) el = <em>{el}</em>;
     if (t.negrita) el = <strong>{el}</strong>;
     return el;
@@ -125,6 +126,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const urlVolver = volver && volver.startsWith('/') && !volver.startsWith('//') ? volver : null;
   const sitio = localizar(datos.paquetes, apartado);
   const [sencillo, setSencillo] = useState(false);
+  const [sinFragmento, setSinFragmento] = useState(false);
   const [foco, setFoco] = useState(sesion.foco);
   const [tam, setTam] = useState(() => {
     try { return Number(localStorage.getItem('tam-letra') ?? 0) >= 1 ? 1 : 0; } catch { return 0; }
@@ -185,33 +187,44 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     return () => removeEventListener('scroll', handler);
   }, [apartado, retomar]);
 
-  // Resaltar término desde URL
+  // «¿Por qué?» desde un juego: salta al fragmento donde se explica el concepto y lo resalta unos segundos
+  const conceptoUrl = q.get('c') ?? '';
+  const actividadUrl = q.get('a') ?? '';
+  const conceptoPanel = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === conceptoUrl);
+  const actividadPanel = datos.paquetes.flatMap(p => p.actividades).find(x => x.id === actividadUrl);
+  const explPanel = actividadPanel && 'explicacion' in actividadPanel && typeof actividadPanel.explicacion === 'string' ? actividadPanel.explicacion : '';
+  const defPanel = (conceptoPanel?.definicion ?? '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '');
   useEffect(() => {
-    if (!resaltar || !prosa.current) return;
+    setSinFragmento(false);
+    if (!resaltar) return;
+    let frag: Element | null = null;
+    let fin = 0;
     const t = setTimeout(() => {
-      const node = prosa.current;
-      if (!node) return;
-      const needle = resaltar.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-      let el: Text | null = null;
-      while (el = walker.nextNode() as Text) {
-        if (el.textContent?.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(needle)) {
-          const idx = el.textContent.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().indexOf(needle);
-          if (idx >= 0) {
-            const range = document.createRange();
-            range.setStart(el, idx);
-            range.setEnd(el, idx + resaltar.length);
-            const mark = document.createElement('mark');
-            mark.className = 'resaltado';
-            range.surroundContents(mark);
-            mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          }
-          break;
-        }
+      const raiz = prosa.current;
+      if (!raiz) return;
+      const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      const BLOQUE = 'p, li, td';
+      const oculto = (e: Element) => !!e.closest(sencillo ? 'p.full' : 'p.simple');
+      const candidatos = (sel: string) => Array.from(raiz.querySelectorAll(sel)).filter(e => !oculto(e));
+      const bloqueDe = (e: Element): Element => e.closest(BLOQUE) ?? e;
+      if (conceptoUrl) {
+        const m = candidatos('.term').find(e => e.getAttribute('data-concepto') === conceptoUrl);
+        if (m) frag = bloqueDe(m);
       }
-    }, 50);
-    return () => clearTimeout(t);
-  }, [apartado, resaltar]);
+      if (!frag) {
+        const n = norm(resaltar);
+        frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && norm(e.textContent ?? '').includes(n)) ?? null;
+      }
+      if (!frag) { if (conceptoUrl) setSinFragmento(true); else avisar('No he encontrado el fragmento exacto en este apartado.'); return; }
+      const caja = frag.closest('details.more');
+      if (caja instanceof HTMLDetailsElement) caja.open = true;
+      frag.classList.add('frag-resaltado');
+      frag.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+      const puesto = frag;
+      fin = window.setTimeout(() => puesto.classList.remove('frag-resaltado'), 6000);
+    }, 120);
+    return () => { clearTimeout(t); clearTimeout(fin); frag?.classList.remove('frag-resaltado'); };
+  }, [apartado, resaltar, conceptoUrl, sencillo, reducedMotion]);
 
   useEffect(() => {
     scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -307,6 +320,14 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
             <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
+          {sinFragmento && conceptoPanel && (
+            <aside class="porque-panel" aria-label={`Sobre ${conceptoPanel.termino}`}>
+              <p class="porque-t">Sobre «{conceptoPanel.termino}»</p>
+              <p><b>Definición.</b> {defPanel}</p>
+              {explPanel && <p><b>Explicación de la pregunta.</b> <MdPlano md={explPanel} /></p>}
+              <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>
+            </aside>
+          )}
           <div class="prose" ref={prosa}>
             {pistaSubrayar && <p class="pista" role="note">Selecciona cualquier frase para subrayarla. <button onClick={cerrarPista}>Entendido</button></p>}
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <Idea md={i} texto={x => <Md md={x} glosario={glosario} />} />)}
