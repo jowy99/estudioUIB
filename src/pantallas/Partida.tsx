@@ -7,7 +7,7 @@ import { borrarPartida, clavePartida, guardarPartida, leerPartida, marcarReanuda
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades, barajar, corregir, enunciado, partida, type Pregunta } from '../estudio/juego.ts';
+import { actividades, azarDe, barajar, corregir, enunciado, partida, type Pregunta } from '../estudio/juego.ts';
 import { sesionRepaso } from '../estudio/repaso.ts';
 import { copiar, preguntaActividad } from '../estudio/claude.ts';
 import { localizar } from '../contenido/util.ts';
@@ -44,8 +44,9 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   // La partida se prepara una sola vez (aunque los datos se recarguen al registrar respuestas)
   const [preguntas] = useState<Pregunta[]>(() => {
     if (guardada) return guardada.preguntas;
-    if (minutos) return sesionRepaso(actividades(datos.paquetes), datos.eventos, minutos)
-      .map(a => a.tipo === 'test' ? { actividad: a, opciones: barajar([a.correcta, ...a.distractores]) } : { actividad: a });
+    const azar = azarDe(q);
+    if (minutos) return sesionRepaso(actividades(datos.paquetes), datos.eventos, minutos, new Date(), azar)
+      .map(a => a.tipo === 'test' ? { actividad: a, opciones: barajar([a.correcta, ...a.distractores], azar) } : { actividad: a });
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const errores = erroresPendientes(datos.eventos);
     let acts = actividades(datos.paquetes, temas ? { temas } : {});
@@ -59,7 +60,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     const apartado = q.get('apartado');
     if (apartado) acts = acts.filter(a => a.apartado === apartado);
     const n = reloj ? 200 : Number(q.get('n') ?? 10) || 10;
-    return partida(acts, reloj ? 'vf' : tipo === 'vf' ? 'vf' : 'test', n, q.get('errores') ? errores : []);
+    return partida(acts, reloj ? 'vf' : tipo === 'vf' ? 'vf' : 'test', n, q.get('errores') ? errores : [], azar);
   });
 
   const [i, setI] = useState(guardada?.i ?? 0);

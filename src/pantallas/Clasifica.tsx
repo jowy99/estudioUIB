@@ -8,7 +8,7 @@ import { conceptosDe } from '../estudio/conceptosDe.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades, barajar } from '../estudio/juego.ts';
+import { actividades, azarDe, barajar } from '../estudio/juego.ts';
 import { navegar, alPulsarEnlace } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Resultado } from '../ui/Resultado.tsx';
@@ -21,8 +21,9 @@ export const COLORES_GRUPO = ['#5b63c7', '#c2571b', '#2e7d32', '#8e3d8a', '#a87a
 export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
   const q = new URLSearchParams(location.search);
   const temas = q.get('temas')?.split(',').filter(Boolean);
-  const [act] = useState<Clasificar | undefined>(() => barajar(actividades(datos.paquetes, temas ? { temas } : {}).filter((a): a is Clasificar => a.tipo === 'clasificar'))[0]);
-  const [orden] = useState(() => act ? barajar(act.elementos.map((_, k) => k)) : []);
+  const azar = useState(() => azarDe(new URLSearchParams(location.search)))[0];
+  const [act] = useState<Clasificar | undefined>(() => barajar(actividades(datos.paquetes, temas ? { temas } : {}).filter((a): a is Clasificar => a.tipo === 'clasificar'), azar)[0]);
+  const [orden] = useState(() => act ? barajar(act.elementos.map((_, k) => k), azar) : []);
   const [i, setI] = useState(0);
   const [elegida, setElegida] = useState<string | null>(null);
   const [aciertos, setAciertos] = useState<boolean[]>([]);

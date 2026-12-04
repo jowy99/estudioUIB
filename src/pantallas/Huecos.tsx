@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { huecos, type Hueco } from '../estudio/huecos.ts';
-import { barajar } from '../estudio/juego.ts';
+import { azarDe, barajar } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
@@ -17,8 +17,9 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
   const [preguntas] = useState<Pregunta[]>(() => {
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const n = Number(q.get('n') ?? 10) || 10;
-    return barajar(huecos(datos.paquetes, temas)).slice(0, n)
-      .map(h => ({ ...h, chips: barajar([h.correcta, ...barajar(h.opciones.slice(1)).slice(0, 3)]) }));
+    const azar = azarDe(q);
+    return barajar(huecos(datos.paquetes, temas), azar).slice(0, n)
+      .map(h => ({ ...h, chips: barajar([h.correcta, ...barajar(h.opciones.slice(1), azar).slice(0, 3)], azar) }));
   });
   const [i, setI] = useState(0);
   const [puesta, setPuesta] = useState<string | null>(null);     // palabra colocada en el hueco
