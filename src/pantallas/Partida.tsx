@@ -28,9 +28,9 @@ type Guardada = { preguntas: Pregunta[]; i: number; elegidas?: unknown[]; elegid
 /** `minutos`: repaso espaciado (mezcla test y V/F: primero lo que toca hoy y luego preguntas nuevas). */
 export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }): preact.JSX.Element {
   /** «¿Por qué?»: al apartado donde se explica el concepto, con su término resaltado. */
-  const porQue = (a: { apartado: string; conceptos: string[] }) => {
+  const porQue = (a: { id: string; apartado: string; conceptos: string[] }) => {
     const c = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === a.conceptos[0]);
-    const ruta = `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}&c=${encodeURIComponent(c.id)}` : ''}`;
+    const ruta = `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}&c=${encodeURIComponent(c.id)}&a=${encodeURIComponent(a.id)}` : ''}`;
     return `${ruta}${ruta.includes('?') ? '&' : '?'}volver=${encodeURIComponent(urlDeVuelta())}`;
   };
   const q = new URLSearchParams(location.search);

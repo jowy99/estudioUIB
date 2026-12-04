@@ -86,7 +86,7 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
         <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
           <h2>{ok ? '¡Correcto!' : `Es de «${act.categorias.find(c => c.id === el.categoria)?.nombre ?? ''}»`}</h2>
           {el.explicacion && <p><Md md={el.explicacion} /></p>}
-          <span class="fb-links"><a class="linkish" href={`/teoria/${cpt?.apartado ?? act.apartado}${cpt ? `?resaltar=${encodeURIComponent(cpt.termino)}&c=${encodeURIComponent(cpt.id)}` : ''}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a></span>
+          <span class="fb-links"><a class="linkish" href={`/teoria/${cpt?.apartado ?? act.apartado}${cpt ? `?resaltar=${encodeURIComponent(cpt.termino)}&c=${encodeURIComponent(cpt.id)}&a=${encodeURIComponent(act.id)}` : ''}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a></span>
         </div>
       )}
       <nav class="gnav" aria-label="Preguntas">
