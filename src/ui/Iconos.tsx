@@ -16,6 +16,8 @@ export function Sprite(): JSX.Element {
       <symbol id="i-search" viewBox="0 0 24 24"><circle class="d" fill="currentColor" fill-opacity=".22" stroke="none" cx="10.5" cy="10.5" r="6.5"/><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20.5 20.5"/></symbol>
       <symbol id="i-esquema" viewBox="0 0 24 24"><path d="M4 6h16M8 12h12M12 18h8"/></symbol>
       <symbol id="i-mapa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.6 6.6 10.2 10.2M17.4 6.6 13.8 10.2M6.6 17.4 10.2 13.8M17.4 17.4 13.8 13.8"/></symbol>
+      <symbol id="i-coloquial" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 3.5V16H4z"/></symbol>
+      <symbol id="i-tecnico" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></symbol>
       <symbol id="g-test" viewBox="0 0 24 24"><circle class="d" fill="currentColor" fill-opacity=".22" stroke="none" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></symbol>
       <symbol id="g-vf" viewBox="0 0 24 24"><rect class="d" fill="currentColor" fill-opacity=".22" stroke="none" x="3" y="5" width="9" height="14" rx="3"/><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v14M5.5 12.2l1.6 1.6 2.7-3M15 10l3 4M18 10l-3 4"/></symbol>
       <symbol id="g-crono" viewBox="0 0 24 24"><circle class="d" fill="currentColor" fill-opacity=".22" stroke="none" cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="7.5"/><path d="M10 2.5h4M12 2.5V6M12 13.5V9.5M12 13.5l2.6 2M18.4 6.6l1.4-1.4"/></symbol>

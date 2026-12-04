@@ -317,8 +317,8 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <h1>{etiqueta(a)}</h1>
           <div class="meta-row"><span>Apartado {n} de {s.apartados.length} · {Math.max(1, Math.round(palabras(a.bloques) / 200))} min</span><span class="src">{ORIGEN[a.origen]}</span></div>
           <div class="registro" role="group" aria-label="Registro del texto">
-            <button class="tool" aria-pressed={registro === 'coloquial'} onClick={() => cambiarRegistro('coloquial')}>Coloquial</button>
-            <button class="tool" aria-pressed={registro === 'tecnico'} onClick={() => cambiarRegistro('tecnico')}>Técnico</button>
+            <button class="tool" aria-pressed={registro === 'coloquial'} onClick={() => cambiarRegistro('coloquial')}><Icono id="i-coloquial" />Coloquial</button>
+            <button class="tool" aria-pressed={registro === 'tecnico'} onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Técnico</button>
           </div>
           {registro === 'coloquial' && !tieneSencillo && <p class="reg-aviso" role="note">Todavía sin versión coloquial: se muestra la técnica.</p>}
           <p class="vistas-movil"><a class="vista-btn" href={`/esquema/${t.id}?desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-esquema" />Esquema del tema</a><a class="vista-btn" href={`/esquema/${t.id}?vista=mapa&desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-mapa" />Mapa conceptual</a></p>

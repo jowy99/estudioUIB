@@ -184,7 +184,6 @@ dialog.sheet .toc{display:block}
   .compare th,.compare td{padding:10px}
   .next-prev{grid-template-columns:1fr}
   .np.next{text-align:left}
-  .tools{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--s4));margin-right:calc(-1 * var(--s4));padding:2px var(--s4) var(--s1);scrollbar-width:none}
   .tool{flex:none}
   :root{--read:17px}
 }

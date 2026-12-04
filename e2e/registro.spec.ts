@@ -38,3 +38,48 @@ test('medidas: botones de 40 px con 16 px laterales y sin desbordar', async ({ p
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('con versión coloquial: se ve por defecto, Técnico enseña el texto original y se recuerda', async ({ page }) => {
+  // Ningún paquete real trae `sencillo` todavía: se inyecta en el primer bloque de texto del fragmento compilado.
+  await page.route(u => /\/assets\/paquete-.*\.js$/.test(u.pathname), async ruta => {
+    const resp = await ruta.fetch();
+    const cuerpo = await resp.text();
+    expect(cuerpo).toContain('tipo:`texto`,md:`');
+    await ruta.fulfill({ response: resp, body: cuerpo.replace('tipo:`texto`,md:`', 'tipo:`texto`,sencillo:`VERSION COLOQUIAL DE PRUEBA`,md:`') });
+  });
+  await page.goto('/teoria/t4-1-1');
+  const grupo = page.getByRole('group', { name: 'Registro del texto' });
+  await expect(page.locator('.reg-aviso')).toHaveCount(0);
+  await expect(page.locator('p.simple', { hasText: 'VERSION COLOQUIAL DE PRUEBA' })).toBeVisible();
+  await expect(page.locator('p.full').first()).toBeHidden();
+  await grupo.getByRole('button', { name: 'Técnico' }).click();
+  await expect(page.locator('p.simple', { hasText: 'VERSION COLOQUIAL DE PRUEBA' })).toBeHidden();
+  await expect(page.locator('p.full').first()).toBeVisible();
+  await page.reload();
+  await expect(page.locator('p.full').first()).toBeVisible();
+  await page.getByRole('group', { name: 'Registro del texto' }).getByRole('button', { name: 'Coloquial' }).click();
+  await expect(page.locator('p.simple', { hasText: 'VERSION COLOQUIAL DE PRUEBA' })).toBeVisible();
+});
+
+test('cada botón lleva su icono', async ({ page }) => {
+  await page.goto(RUTA);
+  const botones = page.getByRole('group', { name: 'Registro del texto' }).getByRole('button');
+  await expect(botones.nth(0).locator('svg.i use')).toHaveAttribute('href', '#i-coloquial');
+  await expect(botones.nth(1).locator('svg.i use')).toHaveAttribute('href', '#i-tecnico');
+});
+
+test('las herramientas y el interruptor caben dentro del artículo', async ({ page }) => {
+  await page.goto(RUTA);
+  const art = (await page.locator('article').boundingBox())!;
+  const botones = page.locator('article .tools .tool, article .registro .tool');
+  const n = await botones.count();
+  let vistos = 0;
+  for (let i = 0; i < n; i++) {
+    if (!(await botones.nth(i).isVisible())) continue;   // «Aa» solo existe en escritorio con ratón
+    vistos++;
+    const b = (await botones.nth(i).boundingBox())!;
+    expect(b.x, `botón ${i} a la izquierda`).toBeGreaterThanOrEqual(art.x - 0.5);
+    expect(b.x + b.width, `botón ${i} a la derecha`).toBeLessThanOrEqual(art.x + art.width + 0.5);
+  }
+  expect(vistos).toBeGreaterThanOrEqual(4);
+});
