@@ -30,7 +30,6 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   const lienzoRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<HTMLDivElement>(null);
   const partesRef = useRef<Map<string, { nombre: string; x: number; y: number; info: string }>>(new Map());
-  const manejadoresRef = useRef<(() => void)[]>([]);
   const viewBoxRef = useRef<{ w: number; h: number } | null>(null);
   const [, setVbListo] = useState(false);   // fuerza repintar las etiquetas al conocer el viewBox
 
@@ -46,9 +45,6 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     setGlobo(null);
     partesRef.current.clear();
     viewBoxRef.current = null;
-    manejadoresRef.current.forEach(fn => fn());
-    manejadoresRef.current = [];
-
     cargarSvg(d.archivo).then(t => { if (t) setSvg(t); else { setSvg(''); setFalloSvg(true); } }).catch(() => { setSvg(''); setFalloSvg(true); });
   }, [d.archivo, d.partes]);
 
@@ -136,7 +132,6 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
       div.removeEventListener('pointerleave', ocultar);
       window.removeEventListener('scroll', ocultar, { capture: true });
     };
-    manejadoresRef.current.push(quitar);
     return quitar;
   }, [svg]);
 
@@ -258,8 +253,6 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
 
     div.addEventListener('click', onClick);
     div.addEventListener('keydown', onKeyDown);
-    manejadoresRef.current.push(() => div.removeEventListener('click', onClick));
-    manejadoresRef.current.push(() => div.removeEventListener('keydown', onKeyDown));
     return () => {
       div.removeEventListener('click', onClick);
       div.removeEventListener('keydown', onKeyDown);
