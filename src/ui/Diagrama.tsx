@@ -17,6 +17,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   const [hechas, setHechas] = useState<readonly string[]>([]);
   const [tipo, setTipo] = useState<'' | 'acierto' | 'fallo'>('');
   const [mal, setMal] = useState<string | null>(null);
+  const [falloSvg, setFalloSvg] = useState(false);
   const [msg, setMsg] = useState('');
   const [globo, setGlobo] = useState<{ texto: string; x: number; y: number } | null>(null);
 
@@ -36,6 +37,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   // Cargar SVG y resetear estado
   useEffect(() => {
     setSvg(null);
+    setFalloSvg(false);
     setSel(null);
     setJugando(false);
     setRetoIdx(0);
@@ -47,7 +49,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     manejadoresRef.current.forEach(fn => fn());
     manejadoresRef.current = [];
 
-    cargarSvg(d.archivo).then(setSvg).catch(() => setSvg(''));
+    cargarSvg(d.archivo).then(t => { if (t) setSvg(t); else { setSvg(''); setFalloSvg(true); } }).catch(() => { setSvg(''); setFalloSvg(true); });
   }, [d.archivo, d.partes]);
 
   // Iniciar juego automáticamente al montar
@@ -360,7 +362,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
         )}
 
         <div class="dg-lienzo" ref={lienzoRef}>
-          {!svg && <p class="dg-cargando">Cargando dibujo…</p>}
+          {!svg && <p class="dg-cargando" role="status">{falloSvg ? 'No se pudo cargar el dibujo.' : 'Cargando dibujo…'}</p>}
           <div class="dg-svg" ref={svgRef} dangerouslySetInnerHTML={{ __html: svg ?? '' }} />
 
           {etiquetas.map(p => (
