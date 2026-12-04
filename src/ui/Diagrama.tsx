@@ -174,6 +174,14 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     reiniciarReto();
   };
 
+  // Escape sale del juego aunque el foco no esté dentro del dibujo
+  useEffect(() => {
+    if (!jugando) return;
+    const alEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') salirJuego(); };
+    window.addEventListener('keydown', alEscape);
+    return () => window.removeEventListener('keydown', alEscape);
+  }, [jugando]);
+
   const numeroDe = (id: string): number => d.partes.findIndex(p => p.id === id) + 1;
   const nombreDe = (id: string): string => partesRef.current.get(id)?.nombre ?? '';
 
