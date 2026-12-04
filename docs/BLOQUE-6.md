@@ -98,3 +98,12 @@ Siguen pendientes además: entorno (API con `pnpm api` y datos propios), cierre 
 ## Sesión 6 · 4-12-2026 (`/orquestador sigue`)
 - Hallazgo 1 (Intro con el foco en «← Anterior»/«Definiciones»/✕) HECHO: `Partida.tsx:118`, claude-local L30 (1 intento, +4 −1, diff revisado). Prueba nueva `e2e/partida-intro.spec.ts`: falla 9/9 sin el arreglo (2 ejecuciones) y pasa 18/18 con él; con `juegos-bloque6` y `partida-estable`, 81 verdes; `tsc` limpio. Matiz: sin esperar a que el oyente se renueve tras responder, la prueba es carrera (a veces pasa sin arreglo); por eso espera 200 ms.
 - Siguen los hallazgos 2-6 de la lista de arriba (siguiente: el 2, la prueba «¿Por qué?» que puede pasar con la función rota).
+
+## ORDEN DE LA PRÓXIMA SESIÓN (sesión 7) · el usuario pidió «todo lo pendiente» (4-12-2026)
+Abrir con `/orquestador sigue`. Confirmar estimación al empezar y hacer, en orden:
+1. Hallazgos 2, 3, 4 y 5 de la sesión 6 (reproducir/medir, prueba e2e que falle antes, encargo corto a claude-local, commit pequeño).
+2. Entorno (API con `pnpm api` y datos propios), cierre visual `--anchos 375,768,1920` (una ruta cada vez), Teoría con `?resaltar=` y Ordenar.
+3. e2e completo + vitest + tsc (agente `tests-y-logs`); revisión a fondo de `Diagrama.tsx` y de las specs sin revisar, por un revisor distinto del que implementó.
+4. Hallazgo 6: AUTORIZADO por el usuario (4-12, cuadro de opciones) borrar la clave vieja `brot-ver-definiciones`.
+5. Limpieza AUTORIZADA por el usuario (4-12, cuadro de opciones): cerrar vite 5199/5200/5201, `git worktree remove` de `estudio-uib-mapa` y `estudio-uib-antes` (antes comprobar que no tienen cambios sin commit) y borrar `propuestas/`.
+6. NO hacer: push ni PR (el usuario dijo sin push). Punto 6 coloquial/técnico: solo preparar el interruptor; el contenido espera los apuntes del usuario.
