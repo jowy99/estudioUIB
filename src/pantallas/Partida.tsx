@@ -115,7 +115,10 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (!actual || acabada) return;
-      if (e.key === 'Enter' && elegida !== null && !reloj) { e.preventDefault(); siguiente(); return; }
+      if (e.key === 'Enter' && elegida !== null && !reloj) {
+        if (e.target instanceof Element && e.target.closest('button, a, input, summary, select')) return;
+        e.preventDefault(); siguiente(); return;
+      }
       if (actual.actividad.tipo === 'vf') { if (/^[v1]$/i.test(e.key)) responder(true); if (/^[f2]$/i.test(e.key)) responder(false); return; }
       const n = Number(e.key); if (n >= 1 && n <= (actual.opciones?.length ?? 0)) responder(actual.opciones![n - 1]);
     };
