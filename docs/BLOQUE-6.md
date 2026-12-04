@@ -94,3 +94,7 @@ Abrir con `/orquestador sigue`. Son hipótesis del revisor; solo el 1 está comp
 6. (decidir con el usuario) `brot-ver-definiciones` ya no se lee ni se borra: quien lo tuviera guardado pierde la preferencia. Parece intencionado (punto 1 del bloque); preguntar si se borra la clave vieja.
 Sin revisar por el revisor: CSS y specs `aviso-escritorio`, `partida-estable`, `recorridos`, `mudo-numero`, `parte-juego`; conviene revisión a fondo de `Diagrama.tsx` al cerrar el bloque.
 Siguen pendientes además: entorno (API con `pnpm api` y datos propios), cierre visual `--anchos 375,768,1920` y Teoría con `?resaltar=`, Ordenar, e2e completo, limpieza de `propuestas/`, vite 5199/5200/5201 y worktrees (con permiso), punto 6 coloquial/técnico, push (con permiso).
+
+## Sesión 6 · 4-12-2026 (`/orquestador sigue`)
+- Hallazgo 1 (Intro con el foco en «← Anterior»/«Definiciones»/✕) HECHO: `Partida.tsx:118`, claude-local L30 (1 intento, +4 −1, diff revisado). Prueba nueva `e2e/partida-intro.spec.ts`: falla 9/9 sin el arreglo (2 ejecuciones) y pasa 18/18 con él; con `juegos-bloque6` y `partida-estable`, 81 verdes; `tsc` limpio. Matiz: sin esperar a que el oyente se renueve tras responder, la prueba es carrera (a veces pasa sin arreglo); por eso espera 200 ms.
+- Siguen los hallazgos 2-6 de la lista de arriba (siguiente: el 2, la prueba «¿Por qué?» que puede pasar con la función rota).
