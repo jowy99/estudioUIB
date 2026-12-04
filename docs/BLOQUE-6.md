@@ -123,3 +123,11 @@ Abrir con `/orquestador sigue`. Confirmar estimación al empezar y hacer, en ord
 - Limpieza hecha: vite 5200/5201 cerrados, worktrees `estudio-uib-antes` y `estudio-uib-mapa` quitados (la rama `feature/mapa-conceptual` sigue, sin push ni PR), `propuestas/` vacía. Siguen vivos vite 5199 y API 8787 para que el usuario vea el recuadro; cerrarlos al terminar.
 - Cierre visual a 375/768/1920 hecho en 9 rutas: sin I-01 ni A-01; solo R-01 del pie e índice de Teoría (excepciones aceptadas) y 429 de la API (ruido).
 - SIGUE (sesión nueva): el usuario ve el recuadro y el resto del bloque; push y PR (`feature/mapa-conceptual` y `fix/juegos-bloque-6` → `desarrollo`) solo con su permiso; punto 6 coloquial/técnico (solo el interruptor, esperan sus apuntes).
+
+## Sesión 8 · 4-12-2026 (cierre del bloque 6, 3 commits, sin push)
+- Usuario: recuadro «Sobre «término»» visto y bien; pidió hacer las 3 tareas de baja prioridad.
+- `4d1bfa0` specs `parte-juego` (ratón real, solo 1280) y `recorridos` (`<b>` exacto «1»); el test del círculo del número era inestable (1-3 de 7 fallos) y pasa 6/6. Sin ver fallar «no da pistas» con el globo roto.
+- Escape sale del juego con el foco fuera del dibujo (listener en `window` mientras `jugando`); `e2e/escape-juego.spec.ts` falló 9/9 antes y pasa.
+- Quitado `manejadoresRef` (sin prueba que falle antes: no se ve desde fuera).
+- Final: tsc limpio, vitest 249/249, e2e 990 pasados, 0 fallos, 549 omitidos (omisiones por proyecto/ancho, intencionadas). Vite 5199 cerrado.
+- SIGUE: push y PR (`feature/mapa-conceptual`, `fix/juegos-bloque-6` → `desarrollo`) solo con permiso; punto 6 coloquial/técnico (solo interruptor, esperan apuntes).
