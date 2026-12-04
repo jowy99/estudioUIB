@@ -2,7 +2,7 @@
   "formato": 1,
   "generado": {
     "por": "importación del T4 + actividades de 5Regnes recolocadas",
-    "fecha": "2026-12-01",
+    "fecha": "2026-12-04",
     "fuentes": [
       "fuentes/22123/T4_Els_grans_grups_d_organismes_CA.md"
     ]
@@ -4244,22 +4244,22 @@
           "id": "membrana",
           "nombre": "Membrana plasmàtica",
           "info": "Bicapa lipídica amb proteïnes que delimita la cèl·lula, regula l'intercanvi de substàncies i participa en la comunicació. En procariotes és un lloc clau per generar gradients i, en molts, per a la respiració. *(Totes les cèl·lules.)*",
-          "x": 404,
+          "x": 398,
           "y": 150
         },
         {
           "id": "citoplasma",
           "nombre": "Citoplasma",
           "info": "Contingut cel·lular dins la membrana, format pel citosol i diverses estructures. Hi tenen lloc molts processos metabòlics. *(Totes les cèl·lules.)*",
-          "x": 110,
-          "y": 232
+          "x": 108,
+          "y": 235
         },
         {
           "id": "nucli",
           "nombre": "Nucli",
           "info": "Allotja i organitza el genoma nuclear; està envoltat per un embolcall nuclear. Matís: algunes cèl·lules especialitzades, com els glòbuls vermells madurs dels mamífers, no en tenen. *(Cèl·lules eucariotes.)*",
-          "x": 150,
-          "y": 119
+          "x": 153,
+          "y": 121
         },
         {
           "id": "nucleol",
@@ -4272,8 +4272,8 @@
           "id": "mitocondri",
           "nombre": "Mitocondri",
           "info": "Fa gran part de la respiració aeròbica: obté energia (ATP) de la matèria orgànica. Prové d'un bacteri incorporat per endosimbiosi i té ADN propi. *(La majoria de cèl·lules eucariotes (animals, vegetals, fongs).)*",
-          "x": 117,
-          "y": 99
+          "x": 114,
+          "y": 97
         },
         {
           "id": "rer",
@@ -4286,15 +4286,15 @@
           "id": "rel",
           "nombre": "Reticle endoplasmàtic llis",
           "info": "Sintetitza lípids, participa en la detoxificació i emmagatzema calci. La funció varia segons la cèl·lula. *(Cèl·lules eucariotes.)*",
-          "x": 130,
-          "y": 199
+          "x": 132,
+          "y": 196
         },
         {
           "id": "golgi",
           "nombre": "Aparell de Golgi",
           "info": "Modifica, classifica i distribueix substàncies. Forma part de la via secretora. *(Cèl·lules eucariotes.)*",
-          "x": 318,
-          "y": 232
+          "x": 313,
+          "y": 239
         },
         {
           "id": "lisosoma",
@@ -4314,8 +4314,8 @@
           "id": "citoesquelet",
           "nombre": "Citoesquelet",
           "info": "Xarxa de microtúbuls i filaments de proteïnes que dona forma, permet el transport intern, la divisió i el moviment. *(Cèl·lules eucariotes.)*",
-          "x": 335,
-          "y": 209
+          "x": 340,
+          "y": 202
         },
         {
           "id": "ribosomes",
@@ -4336,7 +4336,7 @@
           "nombre": "Paret de cel·lulosa",
           "info": "Externa a la membrana; la paret primària, rica en cel·lulosa, hemicel·luloses i pectines, resisteix la pressió interna. Algunes cèl·lules formen una paret secundària lignificada. *(Cèl·lules vegetals (i moltes algues verdes).)*",
           "x": 290,
-          "y": 18
+          "y": 22
         },
         {
           "id": "membrana",
@@ -4370,15 +4370,15 @@
           "id": "nucli",
           "nombre": "Nucli",
           "info": "Allotja i organitza el genoma nuclear; està envoltat per un embolcall nuclear. Matís: algunes cèl·lules especialitzades, com els glòbuls vermells madurs dels mamífers, no en tenen. *(Cèl·lules eucariotes.)*",
-          "x": 312,
-          "y": 114
+          "x": 308,
+          "y": 112
         },
         {
           "id": "nucleol",
           "nombre": "Nuclèol",
           "info": "Participa en la síntesi d'ARN ribosòmic i el muntatge de les subunitats dels ribosomes. És una regió del nucli, no un orgànul delimitat per membrana. *(Dins el nucli de les eucariotes.)*",
-          "x": 332,
-          "y": 83
+          "x": 336,
+          "y": 77
         },
         {
           "id": "mitocondri",
@@ -4392,7 +4392,7 @@
           "nombre": "Aparell de Golgi",
           "info": "Modifica, classifica i distribueix substàncies. Forma part de la via secretora. *(Cèl·lules eucariotes.)*",
           "x": 309,
-          "y": 149
+          "y": 157
         },
         {
           "id": "rer",
@@ -4405,7 +4405,7 @@
           "id": "plasmodesmes",
           "nombre": "Plasmodesmes",
           "info": "Canals que travessen les parets i connecten el citoplasma de cèl·lules veïnes, facilitant la comunicació. *(Cèl·lules vegetals.)*",
-          "x": 10,
+          "x": 22,
           "y": 109
         }
       ]
@@ -4503,50 +4503,50 @@
           "id": "petals",
           "nombre": "Pètals (corol·la)",
           "info": "Peces que formen la **corol·la**. Sovint tenen colors o olors que atrauen pol·linitzadors.",
-          "x": 305,
-          "y": 125
+          "x": 308,
+          "y": 126
         },
         {
           "id": "filament",
           "nombre": "Filament",
           "info": "Part de l'**estam** (òrgan masculí) que sosté l'antera.",
-          "x": 258,
-          "y": 140
+          "x": 257,
+          "y": 145
         },
         {
           "id": "antera",
           "nombre": "Antera",
           "info": "Part de l'**estam** on es formen els **grans de pol·len**.",
-          "x": 270,
-          "y": 107
+          "x": 269,
+          "y": 101
         },
         {
           "id": "estigma",
           "nombre": "Estigma",
           "info": "Part del **pistil** (òrgan femení): superfície que rep el pol·len.",
           "x": 210,
-          "y": 90
+          "y": 87
         },
         {
           "id": "estil",
           "nombre": "Estil",
           "info": "Uneix l'estigma amb l'ovari; per dins hi pot créixer el tub pol·línic.",
           "x": 210,
-          "y": 130
+          "y": 133
         },
         {
           "id": "ovari",
           "nombre": "Ovari",
           "info": "Part del **pistil** que conté els òvuls. Després de la fecundació es transforma habitualment en el **fruit**.",
-          "x": 185,
-          "y": 187
+          "x": 180,
+          "y": 184
         },
         {
           "id": "ovuls",
           "nombre": "Òvuls",
           "info": "Contenen el gametòfit femení; després de la fecundació es transformen habitualment en **llavors**.",
-          "x": 215,
-          "y": 202
+          "x": 220,
+          "y": 205
         }
       ]
     },
