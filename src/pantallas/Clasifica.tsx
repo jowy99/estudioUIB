@@ -27,8 +27,8 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
   const [elegida, setElegida] = useState<string | null>(null);
   const [aciertos, setAciertos] = useState<boolean[]>([]);
   const volver = '/juegos/clasificar';
-  const [defs, setDefs] = useState(() => { try { return localStorage.getItem('brot-ver-definiciones') === '1'; } catch { return false; } });
-  const toggleDefs = () => setDefs(d => { const n = !d; try { localStorage.setItem('brot-ver-definiciones', n ? '1' : '0'); } catch {} return n; });
+  const [defs, setDefs] = useState(false);
+  const toggleDefs = () => setDefs(d => !d);
 
   const acabado = act ? aciertos.length === orden.length && elegida === null : false;
   useEffect(() => {
@@ -51,7 +51,7 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
     setElegida(id);
     setAciertos(a => [...a, id === el.categoria]);
   }
-  function siguiente() { setElegida(null); setI(n => Math.min(n + 1, orden.length - 1)); }
+  function siguiente() { setDefs(false); setElegida(null); setI(n => Math.min(n + 1, orden.length - 1)); }
 
   const cpt = datos.paquetes.flatMap(p => p.conceptos).find(c => c.id === act.conceptos[0]);
   const salir = () => navegar(volver);
@@ -81,13 +81,16 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
             disabled={elegida !== null} onClick={() => elegir(c.id)}>{c.nombre}</button>
         ))}
       </div>
-      <div class={`fb${elegida !== null ? ' show' : ''}${ok === true ? ' ok' : ok === false ? ' bad' : ''}`} role="region" aria-label="Corrección">
-        <div class="fb-in">
+      {elegida !== null && (
+        <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
           <h2>{ok ? '¡Correcto!' : `Es de «${act.categorias.find(c => c.id === el.categoria)?.nombre ?? ''}»`}</h2>
           {el.explicacion && <p><Md md={el.explicacion} /></p>}
-          <div class="fb-actions"><a class="linkish" href={`/teoria/${cpt?.apartado ?? act.apartado}${cpt ? `?resaltar=${encodeURIComponent(cpt.termino)}` : ''}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a><button class="btn primary" onClick={siguiente}>{i + 1 >= orden.length ? 'Ver resultados' : 'Siguiente'}</button></div>
+          <span class="fb-links"><a class="linkish" href={`/teoria/${cpt?.apartado ?? act.apartado}${cpt ? `?resaltar=${encodeURIComponent(cpt.termino)}&c=${encodeURIComponent(cpt.id)}` : ''}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a></span>
         </div>
-      </div>
+      )}
+      <nav class="gnav" aria-label="Preguntas">
+        <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{i + 1 >= orden.length ? 'Ver resultados' : 'Siguiente →'}</button>
+      </nav>
     </div>
   );
 }

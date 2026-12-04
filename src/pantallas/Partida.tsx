@@ -23,14 +23,14 @@ const COLOR: Record<string, [string, string]> = { repaso: ['#6d5dd3', '#c4bbff']
 /** Texto con el Markdown permitido, sin enlaces de glosario (en juego no se abre la definición). */
 const explicacion = (a: Actividad) => a.tipo === 'vf' || a.tipo === 'test' ? a.explicacion : '';
 
-type Guardada = { preguntas: Pregunta[]; i: number; elegida: unknown; resultados: boolean[]; quedan: number };
+type Guardada = { preguntas: Pregunta[]; i: number; elegidas?: unknown[]; elegida?: unknown; resultados: boolean[]; quedan: number };
 
 /** `minutos`: repaso espaciado (mezcla test y V/F: primero lo que toca hoy y luego preguntas nuevas). */
 export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }): preact.JSX.Element {
   /** «¿Por qué?»: al apartado donde se explica el concepto, con su término resaltado. */
   const porQue = (a: { apartado: string; conceptos: string[] }) => {
     const c = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === a.conceptos[0]);
-    const ruta = `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}` : ''}`;
+    const ruta = `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}&c=${encodeURIComponent(c.id)}` : ''}`;
     return `${ruta}${ruta.includes('?') ? '&' : '?'}volver=${encodeURIComponent(urlDeVuelta())}`;
   };
   const q = new URLSearchParams(location.search);
@@ -63,17 +63,19 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   });
 
   const [i, setI] = useState(guardada?.i ?? 0);
-  const [elegida, setElegida] = useState<unknown>(guardada?.elegida ?? null);        // respuesta de la pregunta actual
+  // Respuestas dadas, por número de pregunta (para poder volver a verlas)
+  const [elegidas, setElegidas] = useState<unknown[]>(() => guardada?.elegidas ?? (guardada && guardada.elegida != null ? Object.assign([] as unknown[], { [guardada.i]: guardada.elegida }) : []));
+  const elegida: unknown = elegidas[i] ?? null;                                    // respuesta de la pregunta que se ve
   const [resultados, setResultados] = useState<boolean[]>(guardada?.resultados ?? []);
   const [acabada, setAcabada] = useState(false);
   const [quedan, setQuedan] = useState(guardada?.quedan ?? SEGUNDOS);
   useEffect(() => { marcarReanudable(); }, []);
   useEffect(() => {
     if (acabada) borrarPartida(clave);
-    else guardarPartida(clave, { preguntas, i, elegida, resultados, quedan } satisfies Guardada);
-  }, [i, elegida, resultados, quedan, acabada]);
-  const [defs, setDefs] = useState(() => { try { return localStorage.getItem('brot-ver-definiciones') === '1'; } catch { return false; } });
-  const toggleDefs = () => setDefs(d => { const n = !d; try { localStorage.setItem('brot-ver-definiciones', n ? '1' : '0'); } catch {} return n; });
+    else guardarPartida(clave, { preguntas, i, elegidas, resultados, quedan } satisfies Guardada);
+  }, [i, elegidas, resultados, quedan, acabada]);
+  const [defs, setDefs] = useState(false);
+  const toggleDefs = () => setDefs(d => !d);
   const inicio = useRef(Date.now());
   const actual = preguntas[i];
 
@@ -93,15 +95,19 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   const responder = (r: unknown) => {
     if (!actual || elegida !== null || acabada) return;
     const ok = corregir(actual.actividad, r);
-    setElegida(r);
+    setElegidas(es => { const n = [...es]; n[i] = r; return n; });
     setResultados(rs => [...rs, ok]);
     const conf = !ok && actual.actividad.tipo === 'test' ? datos.paquetes.flatMap(p => p.conceptos).find(c => c.termino.toLowerCase() === String(r).toLowerCase())?.id : undefined;
     void registrar('respuesta', { actividad: actual.actividad.id, conceptos: actual.actividad.conceptos, acierto: ok, ...(conf ? { confundido: conf } : {}) });
     if (reloj) setTimeout(siguiente, ok ? 350 : 700);   // en contrarreloj no hay hoja de corrección
   };
   function siguiente() {
-    setElegida(null);
+    setDefs(false);
     setI(n => { if (n + 1 >= preguntas.length) { setAcabada(true); return n; } return n + 1; });
+  }
+  function anterior() {
+    setDefs(false);
+    setI(n => Math.max(0, n - 1));
   }
 
   // Teclado: 1-4 (o V/F) para responder, Intro para seguir
@@ -155,6 +161,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   const a = actual!.actividad;
   const ok = elegida !== null ? corregir(a, elegida) : null;
   const claseOpcion = (valor: unknown) => elegida === null ? 'opt' : corregir(a, valor) ? 'opt right' : valor === elegida ? 'opt wrong' : 'opt dim';
+  const ultima = i + 1 >= preguntas.length;
   return (
     <div class="p-juego" style={estilo}>
       <div class="ghead">
@@ -178,24 +185,25 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
         {defs && (
           <div class="g-defs">{conceptosDe(a, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = c.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
         )}
-      </section>
-      {!reloj && (
-        <div class={`fb${elegida !== null ? ' show' : ''}${ok === true ? ' ok' : ok === false ? ' bad' : ''}`} role="region" aria-label="Corrección">
-          <div class="fb-in">
+        {!reloj && elegida !== null && (
+          <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
             <h2>{ok ? '¡Correcto!' : 'No es esta'}</h2>
             <p><Md md={explicacion(a)} /></p>
-            <div class="fb-actions">
-              <span class="fb-links">
-                <a class="linkish" href={porQue(a)} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a>
-                <button class="linkish" onClick={() => {
-                  const l = localizar(datos.paquetes, a.apartado);
-                  void copiar(preguntaActividad(a, l?.p.asignatura.nombre ?? '', l ? `${l.a.numero} ${l.a.titulo}` : '', l?.p.asignatura.idioma ?? 'es', elegida === null ? undefined : typeof elegida === 'boolean' ? (elegida ? 'Verdadero' : 'Falso') : String(elegida))).then(ok => avisar(ok ? 'Pregunta copiada: pégala en claude.ai' : 'No se pudo copiar', ok ? 'ok' : 'error'));
-                }}><Icono id="i-notes" /><span>Copiar pregunta para Claude</span></button>
-              </span>
-              <button class="btn primary" onClick={siguiente}>{i + 1 >= preguntas.length ? 'Ver resultados' : 'Siguiente'}<Icono id="i-arrow" /></button>
-            </div>
+            <span class="fb-links">
+              <a class="linkish" href={porQue(a)} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a>
+              <button class="linkish" onClick={() => {
+                const l = localizar(datos.paquetes, a.apartado);
+                void copiar(preguntaActividad(a, l?.p.asignatura.nombre ?? '', l ? `${l.a.numero} ${l.a.titulo}` : '', l?.p.asignatura.idioma ?? 'es', elegida === null ? undefined : typeof elegida === 'boolean' ? (elegida ? 'Verdadero' : 'Falso') : String(elegida))).then(ok => avisar(ok ? 'Pregunta copiada: pégala en claude.ai' : 'No se pudo copiar', ok ? 'ok' : 'error'));
+              }}><Icono id="i-notes" /><span>Copiar pregunta para Claude</span></button>
+            </span>
           </div>
-        </div>
+        )}
+      </section>
+      {!reloj && (
+        <nav class="gnav" aria-label="Preguntas">
+          <button class="btn soft" disabled={i === 0} onClick={anterior}>← Anterior</button>
+          <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{ultima ? 'Ver resultados' : 'Siguiente →'}</button>
+        </nav>
       )}
     </div>
   );
