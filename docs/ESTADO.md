@@ -106,3 +106,9 @@ Orden propuesto: (a) botones + atrás + volver (pequeños, dictados), (b) compar
   3. `--anchos 375,768,1920` completo (se cae con «Target closed»: una ruta cada vez) y e2e completo al cerrar el bloque 5.
   4. Permiso de push del usuario → PR `feature/mapa-conceptual` → `desarrollo` (Conventional Commits, squash) y los 6 commits previos de `desarrollo`. Sin permiso, nada de push.
   5. Al acabar: cerrar vite 5199/5200/5201, `git worktree remove` de `estudio-uib-mapa` y `estudio-uib-antes`, borrar `propuestas/mapa` y `propuestas/repaso-lotes`. Ahora están vivos los tres vite (5199, 5200, 5201) y la API 8787.
+
+## Push y PR · 4-12-2026 (autorizado por el usuario en el cuadro de opciones)
+- PR #9 `feature/mapa-conceptual` → `desarrollo` (ya abierto, MERGEABLE) y PR #10 `fix/juegos-bloque-6` → `desarrollo` (https://github.com/jowy99/estudioUIB/pull/10). Squash merge, Conventional Commits.
+- Conflicto previsto solo en `docs/ESTADO.md` (comprobado con `git merge-tree`): al fusionar el segundo, resolver conservando ambos.
+- Los CI de los PR no mostraban comprobaciones al abrirlos (`statusCheckRollup` vacío en #9): mirarlos antes de fusionar.
+- API 8787 cerrada. Sigue abierto el punto 6 (interruptor coloquial/técnico), esperando los apuntes del usuario. Worktree sobrante `/private/tmp/estudio-uib-preview` (rama `preview-cambios`): preguntar antes de quitarlo.
