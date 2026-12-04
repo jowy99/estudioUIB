@@ -208,6 +208,9 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     else { setTipo(''); setMsg(''); }
   };
 
+  // Al desmontar, el temporizador del fallo no debe seguir vivo
+  useEffect(() => () => window.clearTimeout(temporizadorRef.current), []);
+
   // Manejador de clic en parte (selección y juego)
   useEffect(() => {
     const div = svgRef.current;
