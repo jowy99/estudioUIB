@@ -48,24 +48,50 @@ test('«← Anterior» abre la pregunta anterior ya respondida, solo para verla'
 });
 
 test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(150_000);
   let probadas = 0;
-  for (let k = 0; k < 6; k++) {
+  for (let k = 0; k < 12; k++) {
     await empezar(page);
     await page.locator('button.opt').first().click();
     const enlace = page.locator('a.linkish', { hasText: 'Por qué' }).first();
     await expect(enlace).toBeVisible();
     const href = (await enlace.getAttribute('href')) ?? '';
     if (!new URL(href, 'http://x').searchParams.has('resaltar')) continue;
-    probadas++;
     await enlace.click();
     await expect(page).toHaveURL(/\/teoria\//);
-    await expect.poll(() => page.evaluate(() => {
-      const f = document.querySelector('.frag-resaltado');
-      if (!f) return !!document.querySelector('.avisos')?.textContent?.includes('fragmento');
-      const b = f.getBoundingClientRect();
-      return b.top >= 0 && b.top < innerHeight && getComputedStyle(f).backgroundColor !== 'rgba(0, 0, 0, 0)';
-    }), { timeout: 6000, message: href }).toBe(true);
+    const c = new URL(href, 'http://x').searchParams.get('c') ?? '';
+    const termino = new URL(href, 'http://x').searchParams.get('resaltar') ?? '';
+    // Esperado según el contenido real: si el texto del apartado nombra el término, DEBE resaltarse (el aviso no vale);
+    // si no lo nombra (hay conceptos sin texto en su apartado), DEBE salir el aviso y ningún resaltado.
+    await expect(page.locator('.prose')).toBeVisible();
+    const hayTexto = await page.evaluate((t) => {
+      const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      return norm(document.querySelector('.prose')?.textContent ?? '').includes(norm(t));
+    }, termino);
+    if (!hayTexto) {
+      await expect(page.locator('.avisos'), href).toContainText('No he encontrado', { timeout: 4000 });
+      await expect(page.locator('.frag-resaltado'), href).toHaveCount(0);
+      continue;
+    }
+    probadas++;
+    await expect(page.locator('.frag-resaltado'), href).toHaveCount(1, { timeout: 6000 });
+    await expect(page.locator('.avisos')).not.toContainText('No he encontrado');
+    const r = await page.evaluate(({ id, t }) => {
+      const f = document.querySelector('.frag-resaltado')!;
+      const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const marcados = id ? [...document.querySelectorAll(`.term[data-concepto="${CSS.escape(id)}"]`)] : [];
+      return {
+        fondo: getComputedStyle(f).backgroundColor,
+        hayTerm: marcados.length > 0,
+        conTerm: marcados.some(e => f.contains(e)),
+        conTexto: norm(f.textContent ?? '').includes(norm(t)),
+      };
+    }, { id: c, t: termino });
+    await expect.poll(() => page.evaluate(() => { const b = document.querySelector('.frag-resaltado')!.getBoundingClientRect(); return b.top >= 0 && b.top < innerHeight; }), { timeout: 4000, message: href }).toBe(true);
+    expect(r.fondo, href).not.toBe('rgba(0, 0, 0, 0)');
+    // Si la teoría marca ese concepto con un .term, el resaltado debe ser SU bloque; si no, el que contiene el término.
+    if (r.hayTerm) expect(r.conTerm, `?c=${c}: el resaltado debe contener su .term`).toBe(true);
+    else expect(r.conTexto, `«${termino}» debe estar en el fragmento resaltado`).toBe(true);
   }
   expect(probadas).toBeGreaterThan(0);
 });
