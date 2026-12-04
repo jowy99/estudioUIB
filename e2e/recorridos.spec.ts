@@ -7,7 +7,7 @@ test('test: responder muestra la corrección y queda en «Tu semana»', async ({
   await expect(page.locator('.corr')).toBeVisible();
   // Navegación dentro de la app (como al tocar un enlace), no recarga
   await page.evaluate(() => { history.pushState(null, '', '/semana'); dispatchEvent(new PopStateEvent('popstate')); });
-  await expect(page.locator('.se-cifras .card').nth(2)).toContainText('1');
+  await expect(page.locator('.se-cifras .card').nth(2).locator('b')).toHaveText('1');
 });
 
 test('repaso: ofrece preguntas y se puede responder', async ({ page }) => {

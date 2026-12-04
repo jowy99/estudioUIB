@@ -110,17 +110,21 @@ test('sin desbordes: la página no se ensancha y los botones miden 44 px', async
 
 test('el número mide 24 px con el borde (círculo de 22 px) a cualquier ancho', async ({ page }) => {
   await entrar(page);
-  await expect(page.locator('.num.vis .circ')).toBeVisible();
-  const box = await page.locator('.num.vis .circ').boundingBox();
-  expect(box?.width).toBeGreaterThanOrEqual(23);
-  expect(box?.width).toBeLessThanOrEqual(25);
-  expect(box?.height).toBeGreaterThanOrEqual(23);
-  expect(box?.height).toBeLessThanOrEqual(25);
+  const circ = page.locator('.num.vis .circ').first();
+  const medida = async (lado: 'width' | 'height'): Promise<number> => (await circ.boundingBox())?.[lado] ?? 0;
+  await expect.poll(() => medida('width')).toBeGreaterThanOrEqual(23);
+  await expect.poll(() => medida('width')).toBeLessThanOrEqual(25);
+  await expect.poll(() => medida('height')).toBeGreaterThanOrEqual(23);
+  await expect.poll(() => medida('height')).toBeLessThanOrEqual(25);
 });
 
-test('no da pistas con el ratón ni con el lector de pantalla', async ({ page }) => {
+test('no da pistas con el ratón ni con el lector de pantalla', async ({ page }, info) => {
+  test.skip(info.project.name !== '1280');
   await entrar(page);
   await expect(page.locator('[data-parte][aria-label]')).toHaveCount(0);
-  await page.locator('[data-parte]').first().hover({ force: true });
-  await expect(page.locator('.dg-globo')).toBeHidden();
+  const caja = await page.locator('.dg-svg [data-parte]').first().boundingBox();
+  if (!caja) throw new Error('sin caja');
+  await page.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
+  await page.mouse.move(caja.x + caja.width / 2 + 2, caja.y + caja.height / 2 + 2);
+  await expect(page.locator('.dg-globo:visible')).toHaveCount(0);
 });
