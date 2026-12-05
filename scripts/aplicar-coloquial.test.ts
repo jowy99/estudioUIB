@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aplicar, secciones } from './aplicar-coloquial.ts';
+import { aplicar, reponerEnlaces, secciones } from './aplicar-coloquial.ts';
 
 describe('secciones', () => {
   it('devuelve los párrafos filtrados y descarta lista, tabla y ---', () => {
@@ -148,5 +148,56 @@ Párrafo uno.
 
     expect(resultado.aplicados).toEqual([]);
     expect(resultado.errores).toEqual(['SIN SECCIÓN t4-9-9']);
+  });
+});
+
+describe('bloques que no son texto y subapartados', () => {
+  const md = [
+    '## 5. Regne',
+    '### 5.4. Espermatòfits',
+    '',
+    'Intro del apartado.',
+    '',
+    '#### 5.4.1. Gimnospermes',
+    '',
+    'Texto de gimnospermes.',
+    '',
+    '```text',
+    'ARRELS',
+    '',
+    'FULLES',
+    '```',
+    '',
+    '#### 5.4.2. Angiospermes',
+    '',
+    'Texto de angiospermes.',
+    '',
+    '**Idea central:** resumen que es otro tipo de bloque.',
+  ].join('\n');
+
+  it('descarta el código y «Idea central» y suma los subapartados al apartado padre', () => {
+    const s = secciones(md);
+    expect([...s.keys()]).toEqual(['t4-5-4']);
+    expect(s.get('t4-5-4')).toEqual(['Intro del apartado.', '**5.4.1. Gimnospermes**', 'Texto de gimnospermes.', '**5.4.2. Angiospermes**', 'Texto de angiospermes.']);
+  });
+});
+
+describe('tema sin subapartados', () => {
+  it('un encabezado de tema sin apartados debajo es el apartado N-1 (t4-8-1)', () => {
+    const md = ['## 7. Comparació', '### 7.1. Relacions', '', 'Texto 7.1.', '', '## 8. Precisió', '', 'Texto del 8.', ''].join('\n');
+    const s = secciones(md);
+    expect(s.get('t4-7-1')).toEqual(['Texto 7.1.']);
+    expect(s.get('t4-8-1')).toEqual(['Texto del 8.']);
+    expect(s.has('t4-7-1-1')).toBe(false);
+  });
+});
+
+describe('enlaces del glosario', () => {
+  it('repone en el coloquial la primera aparición literal de cada término enlazado en el técnico', () => {
+    const tecnico = 'La **[[procariota|célula procariota]]** carece de [[nucleoide|nucleoide]].';
+    const coloquial = 'Una célula procariota es simple. La célula procariota no tiene núcleo.';
+    const r = reponerEnlaces(tecnico, coloquial);
+    expect(r.texto).toBe('Una [[procariota|célula procariota]] es simple. La célula procariota no tiene núcleo.');
+    expect(r.sinHallar).toEqual(['nucleoide']);
   });
 });
