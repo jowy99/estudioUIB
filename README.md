@@ -199,7 +199,11 @@ El despliegue del servidor existente se documenta en [docs/despliegue.md](docs/d
 
 Los flujos versionados funcionan así:
 
-- [Comprobar](.github/workflows/comprobar.yml): tipos, pruebas y compilación en subidas a `desarrollo` y `main`, y en pull requests dirigidas a `desarrollo` o `main`.
+- [Comprobar](.github/workflows/comprobar.yml): tipos, pruebas, compilación y pruebas de interfaz (Playwright, Chromium) en subidas a `desarrollo` y `main`, y en pull requests dirigidas a `desarrollo` o `main`.
 - [Desplegar](.github/workflows/desplegar.yml): despliegue con subidas a `main` o ejecución manual, mediante el runner propio.
 
-La rama predeterminada revisada es `master`, mientras que estos flujos y la documentación de despliegue utilizan `main`. Un cambio en `master` no activa por sí solo esos disparadores de subida.
+La rama predeterminada es `main`, que es la que despliega. El trabajo se integra en `desarrollo` y de ahí pasa a `main` mediante pull request.
+
+## Licencia
+
+El código se distribuye bajo licencia MIT (ver [LICENSE](LICENSE)). La licencia **no cubre** los materiales de estudio de `contenido/` y `fuentes/`, que proceden de la UIB y conservan los derechos de sus autores.
