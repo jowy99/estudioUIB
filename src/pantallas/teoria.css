@@ -98,7 +98,7 @@ mark{color:inherit;border-radius:3px;padding:0 1px;background:var(--hl-y)}
 mark.g{background:var(--hl-g)} mark.p{background:var(--hl-p)}
 mark[data-note]{position:relative}
 mark[data-note]::after{content:"";display:inline-block;width:8px;height:8px;margin-left:3px;border-radius:50%;background:var(--accent);vertical-align:super}
-.frag-resaltado{background:color-mix(in srgb,#ffd84d 38%,var(--surface));box-shadow:-6px 0 0 #e0a800;border-radius:6px;scroll-margin-top:96px;animation:resalta 1.2s ease-out 3}
+.frag-resaltado{background:color-mix(in srgb,#ffd84d 38%,var(--surface));box-shadow:-6px 0 0 #e0a800;border-radius:6px;scroll-margin-top:96px;animation:resalta 1.2s ease-out 3;padding:var(--s2) var(--s3);margin-inline:calc(-1 * var(--s3))}
 @keyframes resalta{50%{box-shadow:-6px 0 0 #e0a800,0 0 0 8px color-mix(in srgb,#ffd84d 45%,transparent)}}
 @media (prefers-reduced-motion:reduce){.frag-resaltado{animation:none}}
 .porque-panel{margin:0 0 var(--s4);padding:var(--s4);border-left:4px solid var(--accent);border-radius:var(--r-lg);background:var(--accent-soft);color:var(--fg);font-size:15px;line-height:1.5}
