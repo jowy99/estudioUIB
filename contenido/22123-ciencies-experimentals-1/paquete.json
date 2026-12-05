@@ -44,31 +44,38 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "**Organisme unicel·lular.** Està format per una sola cèl·lula, que duu a terme les funcions vitals de nutrició, relació i reproducció. Un bacteri o un parameci en són exemples. Un organisme unicel·lular no és necessàriament simple en el seu funcionament: pot disposar de mecanismes complexos de moviment, captació d'aliment i resposta als estímuls."
+                  "md": "**Organisme unicel·lular.** Està format per una sola cèl·lula, que duu a terme les funcions vitals de nutrició, relació i reproducció. Un bacteri o un parameci en són exemples. Un organisme unicel·lular no és necessàriament simple en el seu funcionament: pot disposar de mecanismes complexos de moviment, captació d'aliment i resposta als estímuls.",
+                  "sencillo": "**Organisme unicel·lular.** És un ésser viu format per una sola cèl·lula. Aquesta cèl·lula s'encarrega de totes les funcions vitals: nodrir-se, relacionar-se amb l'entorn i reproduir-se. Un bacteri o un parameci en són exemples. Tenir una sola cèl·lula no vol dir funcionar d'una manera senzilla: aquests organismes poden tenir mecanismes complexos per moure's, captar aliment i respondre als estímuls, és a dir, als canvis que detecten al seu voltant."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Organisme pluricel·lular.** Està format per moltes cèl·lules que cooperen. En plantes i animals, aquestes cèl·lules poden especialitzar-se i formar teixits i òrgans. També hi ha algues i fongs pluricel·lulars, tot i que la seva organització no sempre segueix el model de teixits i òrgans propi de plantes i animals."
+                  "md": "**Organisme pluricel·lular.** Està format per moltes cèl·lules que cooperen. En plantes i animals, aquestes cèl·lules poden especialitzar-se i formar teixits i òrgans. També hi ha algues i fongs pluricel·lulars, tot i que la seva organització no sempre segueix el model de teixits i òrgans propi de plantes i animals.",
+                  "sencillo": "**Organisme pluricel·lular.** És un ésser viu format per moltes cèl·lules que treballen conjuntament. En les plantes i els animals, les cèl·lules poden especialitzar-se en tasques diferents i formar **teixits**, conjunts de cèl·lules organitzades, i **òrgans**, formats per teixits que fan una funció determinada. També hi ha algues i fongs pluricel·lulars, però el seu cos no sempre s'organitza en teixits i òrgans com el de les plantes i els animals."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Cèl·lula [[procariota|procariota]].** No presenta un nucli delimitat per una membrana. El seu ADN es troba en una regió anomenada *nucleoide*. Disposa de membrana plasmàtica, citoplasma i ribosomes, però no d'orgànuls membranosos com els mitocondris o els cloroplasts. Els bacteris i els arqueus tenen organització procariota."
+                  "md": "**Cèl·lula [[procariota|procariota]].** No presenta un nucli delimitat per una membrana. El seu ADN es troba en una regió anomenada *nucleoide*. Disposa de membrana plasmàtica, citoplasma i ribosomes, però no d'orgànuls membranosos com els mitocondris o els cloroplasts. Els bacteris i els arqueus tenen organització procariota.",
+                  "sencillo": "**Cèl·lula procariota.** No té un nucli envoltat per una membrana. L'**ADN**, que conté la informació genètica, es troba en una zona anomenada *nucleoide*. La cèl·lula té **membrana plasmàtica**, que en delimita l'interior i regula l'intercanvi de substàncies; **citoplasma**, el medi intern on hi ha els components cel·lulars; i **ribosomes**, que fabriquen proteïnes. En canvi, no té **orgànuls membranosos**, compartiments interns envoltats per membranes, com els mitocondris o els cloroplasts. Els bacteris i els arqueus tenen cèl·lules procariotes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Cèl·lula [[eucariota|eucariota]].** Té el material genètic organitzat, habitualment, dins un nucli delimitat per una membrana. Presenta orgànuls membranosos, com els mitocondris, i, en els organismes fotosintètics corresponents, cloroplasts. Protoctists, fongs, plantes i animals són eucariotes."
+                  "md": "**Cèl·lula [[eucariota|eucariota]].** Té el material genètic organitzat, habitualment, dins un nucli delimitat per una membrana. Presenta orgànuls membranosos, com els mitocondris, i, en els organismes fotosintètics corresponents, cloroplasts. Protoctists, fongs, plantes i animals són eucariotes.",
+                  "sencillo": "**Cèl·lula eucariota.** Té el material genètic organitzat, habitualment, dins un nucli envoltat per una membrana. També té orgànuls membranosos, com els **mitocondris**, que intervenen en l'obtenció d'energia utilitzable. Els eucariotes que fan fotosíntesi també tenen **cloroplasts**, els orgànuls on es fa la fotosíntesi, el procés que aprofita la llum per fabricar matèria orgànica. Els protoctists, els fongs, les plantes i els animals són eucariotes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Nutrició autòtrofa.** L'organisme fabrica matèria orgànica a partir de substàncies inorgàniques, com el diòxid de carboni. Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*. Per tant, «[[autotrof|autòtrof]]» no vol dir sempre «fotosintètic»."
+                  "md": "**Nutrició autòtrofa.** L'organisme fabrica matèria orgànica a partir de substàncies inorgàniques, com el diòxid de carboni. Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*. Per tant, «[[autotrof|autòtrof]]» no vol dir sempre «fotosintètic».",
+                  "sencillo": "**Nutrició autòtrofa.** L'organisme fabrica **matèria orgànica**, com els sucres, a partir de substàncies **inorgàniques**, com el diòxid de carboni. Si fa servir l'energia de la llum, parlem de *fotoautotròfia*. Si fa servir l'energia de reaccions químiques, parlem de *quimioautotròfia*. Per tant, ser autòtrof no implica sempre fer la fotosíntesi."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Nutrició heteròtrofa.** L'organisme obté la matèria orgànica que necessita a partir de compostos orgànics ja elaborats per altres éssers vius o presents al medi. La pot ingerir, com fan molts animals i protozous, o absorbir després de digerir-la externament, com fan molts fongs."
+                  "md": "**Nutrició heteròtrofa.** L'organisme obté la matèria orgànica que necessita a partir de compostos orgànics ja elaborats per altres éssers vius o presents al medi. La pot ingerir, com fan molts animals i protozous, o absorbir després de digerir-la externament, com fan molts fongs.",
+                  "sencillo": "**Nutrició heteròtrofa.** L'organisme obté la matèria orgànica que necessita a partir de compostos orgànics que altres éssers vius ja han fabricat o que es troben al medi. La pot **ingerir**, és a dir, introduir-la dins el cos o la cèl·lula, com fan molts animals i protozous. També la pot **absorbir**, fent entrar substàncies a través de la seva superfície després d'haver-les digerit a l'exterior, com fan molts fongs."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**[[paret-cellular|Paret cel·lular]].** Capa externa que proporciona protecció i suport a moltes cèl·lules. La seva composició varia: en plantes és principalment de cel·lulosa; en fongs, habitualment de [[quitina|quitina]]; i en la majoria dels bacteris, de peptidoglicà. Les cèl·lules animals no tenen paret cel·lular."
+                  "md": "**[[paret-cellular|Paret cel·lular]].** Capa externa que proporciona protecció i suport a moltes cèl·lules. La seva composició varia: en plantes és principalment de cel·lulosa; en fongs, habitualment de [[quitina|quitina]]; i en la majoria dels bacteris, de peptidoglicà. Les cèl·lules animals no tenen paret cel·lular.",
+                  "sencillo": "**Paret cel·lular.** És una capa externa que dona protecció i suport a moltes cèl·lules. El material que la forma varia segons el grup: en les plantes és sobretot **cel·lulosa**; en els fongs, habitualment **quitina**; i en la majoria dels bacteris, **peptidoglicà**. Aquests noms corresponen a materials estructurals diferents: tots poden contribuir a formar una paret, però no són la mateixa substància. Les cèl·lules animals no tenen paret cel·lular."
                 },
                 {
                   "tipo": "diagrama",
@@ -144,11 +151,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **eubacteris** dels apunts corresponen, de manera general, al domini actual **Bacteria**. Habiten pràcticament tots els ambients: sòls, aigües dolces i marines, superfícies, aliments i organismes vius. Alguns necessiten oxigen per obtenir energia; d'altres viuen sense oxigen, i n'hi ha que poden adaptar-se a totes dues situacions."
+                  "md": "Els **eubacteris** dels apunts corresponen, de manera general, al domini actual **Bacteria**. Habiten pràcticament tots els ambients: sòls, aigües dolces i marines, superfícies, aliments i organismes vius. Alguns necessiten oxigen per obtenir energia; d'altres viuen sense oxigen, i n'hi ha que poden adaptar-se a totes dues situacions.",
+                  "sencillo": "Els **eubacteris** dels apunts corresponen, en termes generals, al domini actual **Bacteria**. Viuen pràcticament a tot arreu: al sòl, a l'aigua dolça i marina, sobre superfícies, als aliments i dins o sobre altres éssers vius. Alguns necessiten oxigen per obtenir energia; d'altres viuen sense oxigen, i alguns poden adaptar-se a totes dues situacions."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Pel que fa a la forma, és habitual distingir:"
+                  "md": "Pel que fa a la forma, és habitual distingir:",
+                  "sencillo": "Segons la forma de les cèl·lules, és habitual distingir:"
                 },
                 {
                   "tipo": "lista",
@@ -161,15 +170,18 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "La majoria tenen una paret formada per **peptidoglicà**, un component característic dels bacteris. Aquesta paret no s'ha de confondre amb la paret de cel·lulosa de les plantes ni amb la de [[quitina|quitina]] dels fongs. Entre les excepcions hi ha els micoplasmes, que no presenten [[paret-cellular|paret cel·lular]]."
+                  "md": "La majoria tenen una paret formada per **peptidoglicà**, un component característic dels bacteris. Aquesta paret no s'ha de confondre amb la paret de cel·lulosa de les plantes ni amb la de [[quitina|quitina]] dels fongs. Entre les excepcions hi ha els micoplasmes, que no presenten [[paret-cellular|paret cel·lular]].",
+                  "sencillo": "La majoria tenen una paret de **peptidoglicà**, un material característic dels bacteris. Aquesta paret és diferent de la de cel·lulosa de les plantes i de la de quitina dels fongs. Hi ha excepcions: els **micoplasmes**, per exemple, són bacteris sense paret cel·lular."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els bacteris mostren una gran diversitat nutricional. Molts són **heteròtrofs** i aprofiten matèria orgànica del medi; d'altres són **autòtrofs**. Per exemple, els cianobacteris realitzen [[fotosintesi|fotosíntesi]] oxigènica, mentre que determinats bacteris obtenen energia a partir de transformacions de compostos inorgànics. Això explica que no es pugui atribuir una sola forma de nutrició a totes les moneres."
+                  "md": "Els bacteris mostren una gran diversitat nutricional. Molts són **heteròtrofs** i aprofiten matèria orgànica del medi; d'altres són **autòtrofs**. Per exemple, els cianobacteris realitzen [[fotosintesi|fotosíntesi]] oxigènica, mentre que determinats bacteris obtenen energia a partir de transformacions de compostos inorgànics. Això explica que no es pugui atribuir una sola forma de nutrició a totes les moneres.",
+                  "sencillo": "Els bacteris tenen maneres molt diverses de nodrir-se. Molts són **heteròtrofs** i aprofiten la matèria orgànica del medi; d'altres són **autòtrofs** i la fabriquen a partir de substàncies inorgàniques. Els **cianobacteris**, per exemple, són bacteris que fan **fotosíntesi oxigènica**, és a dir, una fotosíntesi que allibera oxigen. Altres bacteris obtenen energia transformant compostos inorgànics. Per això, no podem dir que totes les moneres tinguin una mateixa forma de nutrició."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La seva importància és considerable: participen en la descomposició de restes orgàniques, en els cicles de nutrients i en relacions de [[simbiosi|simbiosi]] amb animals i plantes. També intervenen en processos alimentaris, com la fermentació làctica. Algunes espècies són patògenes, però no és correcte considerar que tots els bacteris provoquen malalties."
+                  "md": "La seva importància és considerable: participen en la descomposició de restes orgàniques, en els cicles de nutrients i en relacions de [[simbiosi|simbiosi]] amb animals i plantes. També intervenen en processos alimentaris, com la fermentació làctica. Algunes espècies són patògenes, però no és correcte considerar que tots els bacteris provoquen malalties.",
+                  "sencillo": "Els bacteris tenen funcions molt importants. Descomponen restes orgàniques i participen en els **cicles de nutrients**, els processos pels quals els nutrients circulen i es reutilitzen en els ecosistemes. També poden establir relacions de **simbiosi**, associacions estretes i duradores amb altres organismes, com animals i plantes. A més, intervenen en processos alimentaris com la **fermentació làctica**, una transformació de substàncies com els sucres en què es produeix àcid làctic. Algunes espècies són **patògenes**, és a dir, poden causar malalties, però això no passa amb tots els bacteris."
                 }
               ],
               "esencial": [],
@@ -183,11 +195,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **arqueobacteris**, anomenats actualment **arqueus** (*Archaea*), també tenen cèl·lules procariotes, però es diferencien dels bacteris en característiques bioquímiques i genètiques importants. Per exemple, els lípids de les seves membranes tenen una estructura química diferent i les seves parets, quan n'hi ha, no contenen el peptidoglicà típic dels bacteris."
+                  "md": "Els **arqueobacteris**, anomenats actualment **arqueus** (*Archaea*), també tenen cèl·lules procariotes, però es diferencien dels bacteris en característiques bioquímiques i genètiques importants. Per exemple, els lípids de les seves membranes tenen una estructura química diferent i les seves parets, quan n'hi ha, no contenen el peptidoglicà típic dels bacteris.",
+                  "sencillo": "Els **arqueobacteris**, que actualment anomenem **arqueus** (*Archaea*), també tenen cèl·lules procariotes. Tot i així, presenten diferències importants respecte dels bacteris, tant en les substàncies i reaccions químiques de les cèl·lules com en les característiques genètiques. Per exemple, els **lípids**, un tipus de molècules que formen part de les membranes, tenen una estructura química diferent. A més, quan els arqueus tenen paret cel·lular, aquesta no conté el peptidoglicà típic dels bacteris."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Alguns arqueus habiten ambients extrems, fet que explica l'expressió dels apunts «condicions extremes». Es poden trobar en ambients de salinitat molt elevada, temperatures elevades o condicions sense oxigen. Un exemple són els **arqueus metanògens**, que produeixen metà com a resultat del seu metabolisme en ambients anaerobis, com els sediments o el tracte digestiu d'alguns animals. Tanmateix, **no tots els arqueus viuen en condicions extremes**: també són abundants en oceans, sòls i altres hàbitats ordinaris."
+                  "md": "Alguns arqueus habiten ambients extrems, fet que explica l'expressió dels apunts «condicions extremes». Es poden trobar en ambients de salinitat molt elevada, temperatures elevades o condicions sense oxigen. Un exemple són els **arqueus metanògens**, que produeixen metà com a resultat del seu metabolisme en ambients anaerobis, com els sediments o el tracte digestiu d'alguns animals. Tanmateix, **no tots els arqueus viuen en condicions extremes**: també són abundants en oceans, sòls i altres hàbitats ordinaris.",
+                  "sencillo": "Alguns arqueus viuen en ambients extrems, cosa que explica l'expressió dels apunts «condicions extremes». Es poden trobar en llocs amb molta sal, amb temperatures elevades o sense oxigen. Un exemple són els **arqueus metanògens**: produeixen metà, un gas, com a resultat del seu metabolisme en ambients **anaerobis**, és a dir, sense oxigen. Aquests ambients poden ser els sediments o el tracte digestiu d'alguns animals. Ara bé, **no tots els arqueus viuen en condicions extremes**: també n'hi ha molts als oceans, als sòls i en altres hàbitats habituals."
                 }
               ],
               "esencial": [],
