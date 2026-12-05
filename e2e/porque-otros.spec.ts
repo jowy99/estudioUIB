@@ -50,11 +50,6 @@ test('Examen · Para revisar enlaza a la teoría', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   await page.goto('/examen?n=10');
   await page.locator('.opt').first().waitFor({ state: 'attached' });
-  const total = await page.locator('.opts').count();
-  for (let i = 0; i < total; i++) {
-    await page.locator('.opt').first().click();
-    if (i < total - 1) await page.locator('button:has-text("Siguiente")').click();
-  }
   const btnEntregar = page.locator('button:has-text("Entregar")');
   await btnEntregar.first().click();
   const dialog = page.locator('[role="dialog"]');
@@ -62,7 +57,7 @@ test('Examen · Para revisar enlaza a la teoría', async ({ page }) => {
     await page.locator('button:has-text("Entregar igualmente")').click();
   }
   const hayRevisar = await page.locator('h2:has-text("Para revisar")').isVisible({ timeout: 5000 }).catch(() => false);
-  if (!hayRevisar) test.skip();
+  expect(hayRevisar).toBe(true);
   await page.locator('.missed details summary').first().click();
   const link = page.locator('.missed details:visible a.linkish', { hasText: 'Ver la teoría' }).first();
   const href = await link.getAttribute('href') ?? '';
@@ -71,6 +66,41 @@ test('Examen · Para revisar enlaza a la teoría', async ({ page }) => {
   await expect(page.locator('.prose')).toBeVisible();
   expect(href).toMatch(/^\/teoria\//);
   expect(href).toContain('a=');
+  await expect(page.locator('.avisos')).not.toContainText('No he encontrado');
+  await sinDesborde(page);
+});
+
+test('RevisionExamen · examen hecho enlaza a la teoría (responde todo con la 1.ª opción: con 20 preguntas es casi imposible no fallar)', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
+  await page.goto('/examen?n=20');
+  await page.locator('.opt').first().waitFor({ state: 'attached' });
+  // El examen muestra una pregunta cada vez: se recorre entera con la 1.ª opción.
+  for (let i = 0; i < 20; i++) {
+    await page.locator('.opt').first().click();
+    const sig = page.locator('button:has-text("Siguiente")');
+    if ((await sig.count()) === 0) break;
+    await sig.click();
+  }
+  await page.locator('button:has-text("Entregar")').first().click();
+  const dialog = page.locator('[role="dialog"]');
+  if (await dialog.isVisible({ timeout: 3000 }).catch(() => false)) {
+    await page.locator('button:has-text("Entregar igualmente")').click();
+  }
+  await expect(page.locator('h2:has-text("Para revisar")')).toBeVisible({ timeout: 5000 });
+  // Navegación dentro de la app (sin recargar): así el examen ya está guardado cuando se abre el historial.
+  await page.getByRole('link', { name: 'Volver a Exámenes' }).click();
+  await page.locator('button.ex-hist-b').first().click();
+  const rev = page.locator('dialog.ex-rev');
+  await expect(rev).toBeVisible();
+  await rev.locator('details summary').first().click();
+  const link = rev.locator('details[open] a.linkish', { hasText: 'Ver la teoría' }).first();
+  const href = await link.getAttribute('href') ?? '';
+  expect(href).toMatch(/^\/teoria\//);
+  expect(href).toContain('a=');
+  await link.click();
+  await expect(page).toHaveURL(/\/teoria\//);
+  await expect(page.locator('.prose')).toBeVisible();
   await expect(page.locator('.avisos')).not.toContainText('No he encontrado');
   await sinDesborde(page);
 });
