@@ -3,7 +3,17 @@ import { expect, test } from '@playwright/test';
 
 const RUTA = '/teoria/t4-1-2'; // sin versión coloquial en los datos actuales
 
+// El T4 ya trae coloquial en todos sus bloques: para probar el aviso se quita `sencillo` del fragmento compilado.
+async function sinColoquial(page: import('@playwright/test').Page): Promise<void> {
+  await page.route(u => /\/assets\/paquete-.*\.js$/.test(u.pathname), async ruta => {
+    const resp = await ruta.fetch();
+    const cuerpo = await resp.text();
+    await ruta.fulfill({ response: resp, body: cuerpo.replace(/sencillo:`(?:[^`\\]|\\.)*`,?/g, '') });
+  });
+}
+
 test('por defecto coloquial; sin versión coloquial avisa y muestra el técnico', async ({ page }) => {
+  await sinColoquial(page);
   await page.goto(RUTA);
   const grupo = page.getByRole('group', { name: 'Registro del texto' });
   await expect(grupo).toBeVisible();
@@ -15,8 +25,10 @@ test('por defecto coloquial; sin versión coloquial avisa y muestra el técnico'
 });
 
 test('elegir Técnico quita el aviso y se recuerda al recargar', async ({ page }) => {
+  await sinColoquial(page);
   await page.goto(RUTA);
   const grupo = page.getByRole('group', { name: 'Registro del texto' });
+  await expect(page.locator('.reg-aviso')).toBeVisible();
   await grupo.getByRole('button', { name: 'Técnico' }).click();
   await expect(grupo.getByRole('button', { name: 'Técnico' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.reg-aviso')).toHaveCount(0);
@@ -40,25 +52,20 @@ test('medidas: botones de 40 px con 16 px laterales y sin desbordar', async ({ p
 });
 
 test('con versión coloquial: se ve por defecto, Técnico enseña el texto original y se recuerda', async ({ page }) => {
-  // Ningún paquete real trae `sencillo` todavía: se inyecta en el primer bloque de texto del fragmento compilado.
-  await page.route(u => /\/assets\/paquete-.*\.js$/.test(u.pathname), async ruta => {
-    const resp = await ruta.fetch();
-    const cuerpo = await resp.text();
-    expect(cuerpo).toContain('tipo:`texto`,md:`');
-    await ruta.fulfill({ response: resp, body: cuerpo.replace('tipo:`texto`,md:`', 'tipo:`texto`,sencillo:`VERSION COLOQUIAL DE PRUEBA`,md:`') });
-  });
   await page.goto('/teoria/t4-1-1');
   const grupo = page.getByRole('group', { name: 'Registro del texto' });
+  const coloquial = page.locator('p.simple', { hasText: "Té una sola cèl·lula, que s'encarrega de totes les funcions vitals" });
+  const tecnico = page.locator('p.full', { hasText: 'Està format per una sola cèl·lula' });
   await expect(page.locator('.reg-aviso')).toHaveCount(0);
-  await expect(page.locator('p.simple', { hasText: 'VERSION COLOQUIAL DE PRUEBA' })).toBeVisible();
-  await expect(page.locator('p.full').first()).toBeHidden();
+  await expect(coloquial).toBeVisible();
+  await expect(tecnico).toBeHidden();
   await grupo.getByRole('button', { name: 'Técnico' }).click();
-  await expect(page.locator('p.simple', { hasText: 'VERSION COLOQUIAL DE PRUEBA' })).toBeHidden();
-  await expect(page.locator('p.full').first()).toBeVisible();
+  await expect(coloquial).toBeHidden();
+  await expect(tecnico).toBeVisible();
   await page.reload();
-  await expect(page.locator('p.full').first()).toBeVisible();
+  await expect(tecnico).toBeVisible();
   await page.getByRole('group', { name: 'Registro del texto' }).getByRole('button', { name: 'Coloquial' }).click();
-  await expect(page.locator('p.simple', { hasText: 'VERSION COLOQUIAL DE PRUEBA' })).toBeVisible();
+  await expect(coloquial).toBeVisible();
 });
 
 test('cada botón lleva su icono', async ({ page }) => {
@@ -82,4 +89,14 @@ test('las herramientas y el interruptor caben dentro del artículo', async ({ pa
     expect(b.x + b.width, `botón ${i} a la derecha`).toBeLessThanOrEqual(art.x + art.width + 0.5);
   }
   expect(vistos).toBeGreaterThanOrEqual(4);
+});
+
+test('«¿Por qué?» en coloquial sin la palabra: avisa y «Verlo en técnico» resalta el término', async ({ page }) => {
+  await page.goto('/teoria/t4-3-4?c=eucariota&resaltar=eucariota');
+  const panel = page.locator('.porque-panel');
+  await expect(panel).toContainText('En la versión coloquial no aparece esta palabra');
+  await expect(page.locator('.frag-resaltado')).toHaveCount(0);
+  await panel.getByRole('button', { name: 'Verlo en técnico' }).click();
+  await expect(page.locator('.frag-resaltado')).toHaveCount(1, { timeout: 6000 });
+  await expect(page.getByRole('group', { name: 'Registro del texto' }).getByRole('button', { name: 'Técnico' })).toHaveAttribute('aria-pressed', 'true');
 });

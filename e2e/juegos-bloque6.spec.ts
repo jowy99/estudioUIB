@@ -66,7 +66,11 @@ test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ p
     await expect(page.locator('.prose')).toBeVisible();
     const hayTexto = await page.evaluate((t) => {
       const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      return norm(document.querySelector('.prose')?.textContent ?? '').includes(norm(t));
+      // Solo cuenta el registro visible (coloquial o técnico): el otro está oculto y la app no resalta en él.
+      const prosa = document.querySelector('.prose')?.cloneNode(true) as HTMLElement | undefined;
+      const oculto = document.querySelector('article')?.classList.contains('is-simple') ? 'p.full' : 'p.simple';
+      prosa?.querySelectorAll(oculto).forEach(e => e.remove());
+      return norm(prosa?.textContent ?? '').includes(norm(t));
     }, termino);
     if (!hayTexto) {
       await expect(page.locator('.porque-panel'), href).toBeVisible({ timeout: 4000 });
