@@ -44,31 +44,38 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "**Organisme unicel·lular.** Està format per una sola cèl·lula, que duu a terme les funcions vitals de nutrició, relació i reproducció. Un bacteri o un parameci en són exemples. Un organisme unicel·lular no és necessàriament simple en el seu funcionament: pot disposar de mecanismes complexos de moviment, captació d'aliment i resposta als estímuls."
+                  "md": "**Organisme unicel·lular.** Està format per una sola cèl·lula, que duu a terme les funcions vitals de nutrició, relació i reproducció. Un bacteri o un parameci en són exemples. Un organisme unicel·lular no és necessàriament simple en el seu funcionament: pot disposar de mecanismes complexos de moviment, captació d'aliment i resposta als estímuls.",
+                  "sencillo": "**Organisme unicel·lular.** Té una sola cèl·lula, que s'encarrega de totes les funcions vitals: nodrir-se, relacionar-se amb l'entorn i reproduir-se. Un bacteri o un parameci en són exemples. Tenir una sola cèl·lula no vol dir funcionar d'una manera senzilla. Pot tenir mecanismes complexos per moure's, captar aliment i respondre als estímuls, els canvis que detecta."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Organisme pluricel·lular.** Està format per moltes cèl·lules que cooperen. En plantes i animals, aquestes cèl·lules poden especialitzar-se i formar teixits i òrgans. També hi ha algues i fongs pluricel·lulars, tot i que la seva organització no sempre segueix el model de teixits i òrgans propi de plantes i animals."
+                  "md": "**Organisme pluricel·lular.** Està format per moltes cèl·lules que cooperen. En plantes i animals, aquestes cèl·lules poden especialitzar-se i formar teixits i òrgans. També hi ha algues i fongs pluricel·lulars, tot i que la seva organització no sempre segueix el model de teixits i òrgans propi de plantes i animals.",
+                  "sencillo": "**Organisme pluricel·lular.** Té moltes cèl·lules que treballen juntes. En les plantes i els animals, poden especialitzar-se en tasques diferents i formar teixits, grups de cèl·lules que treballen juntes, i òrgans, que reuneixen teixits per fer una funció. També hi ha algues i fongs pluricel·lulars, però el seu cos no sempre s'organitza com el de les plantes i els animals."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Cèl·lula [[procariota|procariota]].** No presenta un nucli delimitat per una membrana. El seu ADN es troba en una regió anomenada *nucleoide*. Disposa de membrana plasmàtica, citoplasma i ribosomes, però no d'orgànuls membranosos com els mitocondris o els cloroplasts. Els bacteris i els arqueus tenen organització procariota."
+                  "md": "**Cèl·lula [[procariota|procariota]].** No presenta un nucli delimitat per una membrana. El seu ADN es troba en una regió anomenada *nucleoide*. Disposa de membrana plasmàtica, citoplasma i ribosomes, però no d'orgànuls membranosos com els mitocondris o els cloroplasts. Els bacteris i els arqueus tenen organització procariota.",
+                  "sencillo": "**Cèl·lula [[procariota|procariota]].** No té un nucli envoltat per una membrana. L'ADN, que conté la informació genètica, es troba en una zona anomenada *nucleoide*. Té membrana plasmàtica, que regula què entra i surt; citoplasma, el medi interior; i ribosomes, que fabriquen proteïnes. En canvi, no té orgànuls membranosos, compartiments interns envoltats per membranes, com els mitocondris o els cloroplasts. Els bacteris i els arqueus tenen cèl·lules procariotes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Cèl·lula [[eucariota|eucariota]].** Té el material genètic organitzat, habitualment, dins un nucli delimitat per una membrana. Presenta orgànuls membranosos, com els mitocondris, i, en els organismes fotosintètics corresponents, cloroplasts. Protoctists, fongs, plantes i animals són eucariotes."
+                  "md": "**Cèl·lula [[eucariota|eucariota]].** Té el material genètic organitzat, habitualment, dins un nucli delimitat per una membrana. Presenta orgànuls membranosos, com els mitocondris, i, en els organismes fotosintètics corresponents, cloroplasts. Protoctists, fongs, plantes i animals són eucariotes.",
+                  "sencillo": "**Cèl·lula [[eucariota|eucariota]].** Habitualment té el material genètic dins un nucli envoltat per una membrana. També té orgànuls membranosos, com els mitocondris, que ajuden a obtenir energia utilitzable. Els eucariotes que fan fotosíntesi també tenen cloroplasts, on aprofiten la llum per fer aquest procés. Els protoctists, els fongs, les plantes i els animals són eucariotes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Nutrició autòtrofa.** L'organisme fabrica matèria orgànica a partir de substàncies inorgàniques, com el diòxid de carboni. Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*. Per tant, «[[autotrof|autòtrof]]» no vol dir sempre «fotosintètic»."
+                  "md": "**Nutrició autòtrofa.** L'organisme fabrica matèria orgànica a partir de substàncies inorgàniques, com el diòxid de carboni. Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*. Per tant, «[[autotrof|autòtrof]]» no vol dir sempre «fotosintètic».",
+                  "sencillo": "**Nutrició [[autotrof|autòtrof]]a.** L'organisme fabrica matèria orgànica, com els sucres, a partir de substàncies inorgàniques, com el diòxid de carboni. Si fa servir l'energia de la llum, parlem de *fotoautotròfia*. Si fa servir l'energia de reaccions químiques, parlem de *quimioautotròfia*. Per tant, «autòtrof» no vol dir sempre «fotosintètic»."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Nutrició heteròtrofa.** L'organisme obté la matèria orgànica que necessita a partir de compostos orgànics ja elaborats per altres éssers vius o presents al medi. La pot ingerir, com fan molts animals i protozous, o absorbir després de digerir-la externament, com fan molts fongs."
+                  "md": "**Nutrició heteròtrofa.** L'organisme obté la matèria orgànica que necessita a partir de compostos orgànics ja elaborats per altres éssers vius o presents al medi. La pot ingerir, com fan molts animals i protozous, o absorbir després de digerir-la externament, com fan molts fongs.",
+                  "sencillo": "**Nutrició heteròtrofa.** L'organisme obté la matèria orgànica que necessita a partir de compostos orgànics ja fets per altres éssers vius o presents a l'entorn. La pot ingerir, és a dir, fer-la entrar dins seu, com molts animals i protozous. També la pot absorbir després de digerir-la a l'exterior, com fan molts fongs."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**[[paret-cellular|Paret cel·lular]].** Capa externa que proporciona protecció i suport a moltes cèl·lules. La seva composició varia: en plantes és principalment de cel·lulosa; en fongs, habitualment de [[quitina|quitina]]; i en la majoria dels bacteris, de peptidoglicà. Les cèl·lules animals no tenen paret cel·lular."
+                  "md": "**[[paret-cellular|Paret cel·lular]].** Capa externa que proporciona protecció i suport a moltes cèl·lules. La seva composició varia: en plantes és principalment de cel·lulosa; en fongs, habitualment de [[quitina|quitina]]; i en la majoria dels bacteris, de peptidoglicà. Les cèl·lules animals no tenen paret cel·lular.",
+                  "sencillo": "**[[paret-cellular|Paret cel·lular]].** És una capa externa que protegeix moltes cèl·lules i els dona suport. El material que la forma varia: en les plantes és sobretot cel·lulosa; en els fongs, habitualment [[quitina|quitina]]; i en la majoria dels bacteris, peptidoglicà. Són materials estructurals diferents. Les cèl·lules animals no tenen paret cel·lular."
                 },
                 {
                   "tipo": "diagrama",
@@ -94,11 +101,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "En la classificació molecular habitual es distingeixen els dominis **Bacteria, Archaea i Eukarya**. Els dos primers inclouen organismes procariotes; el tercer, organismes eucariotes. Això implica que el regne tradicional de les *moneres* reuneix dos grans llinatges diferents: bacteris i arqueus. El terme *protoctists* també agrupa llinatges eucariotes diversos i no equival a un únic grup natural. Els regnes dels fongs i dels animals, i el grup de les plantes terrestres tractat aquí, tenen una delimitació evolutiva més definida."
+                  "md": "En la classificació molecular habitual es distingeixen els dominis **Bacteria, Archaea i Eukarya**. Els dos primers inclouen organismes procariotes; el tercer, organismes eucariotes. Això implica que el regne tradicional de les *moneres* reuneix dos grans llinatges diferents: bacteris i arqueus. El terme *protoctists* també agrupa llinatges eucariotes diversos i no equival a un únic grup natural. Els regnes dels fongs i dels animals, i el grup de les plantes terrestres tractat aquí, tenen una delimitació evolutiva més definida.",
+                  "sencillo": "Quan es comparen les molècules dels organismes, la classificació habitual distingeix tres dominis, agrupacions més àmplies que els regnes: **Bacteria, Archaea i Eukarya**. Els dos primers inclouen procariotes; el tercer, eucariotes. Per tant, el regne tradicional de les *moneres* reuneix dues grans branques evolutives diferents: bacteris i arqueus. El nom *protoctists* també agrupa eucariotes de branques diverses; no és un únic grup natural dins l'arbre evolutiu. En canvi, els fongs, els animals i les plantes terrestres tractades aquí tenen uns límits evolutius més ben definits."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Criteri d'estudi:** en aquest document es manté l'ordre dels cinc regnes de la fotografia. Les precisions sobre classificació actual només apareixen quan són necessàries per evitar aprendre una afirmació incorrecta."
+                  "md": "**Criteri d'estudi:** en aquest document es manté l'ordre dels cinc regnes de la fotografia. Les precisions sobre classificació actual només apareixen quan són necessàries per evitar aprendre una afirmació incorrecta.",
+                  "sencillo": "**Criteri d'estudi:** mantenim l'ordre dels cinc regnes de la fotografia. Només aclarim qüestions de la classificació actual quan cal per evitar aprendre una afirmació incorrecta."
                 }
               ],
               "esencial": [],
@@ -122,11 +131,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Les moneres, en el sistema clàssic, inclouen els organismes de tipus [[procariota|procariota]]. Habitualment són unicel·lulars, encara que poden formar colònies, filaments o agrupacions. Com que no tenen nucli, l'ADN no queda separat del citoplasma per una membrana nuclear. Tampoc no tenen mitocondris, reticle endoplasmàtic ni aparell de Golgi. En canvi, **sí que tenen ribosomes**, responsables de fabricar proteïnes."
+                  "md": "Les moneres, en el sistema clàssic, inclouen els organismes de tipus [[procariota|procariota]]. Habitualment són unicel·lulars, encara que poden formar colònies, filaments o agrupacions. Com que no tenen nucli, l'ADN no queda separat del citoplasma per una membrana nuclear. Tampoc no tenen mitocondris, reticle endoplasmàtic ni aparell de Golgi. En canvi, **sí que tenen ribosomes**, responsables de fabricar proteïnes.",
+                  "sencillo": "En la classificació clàssica, les moneres són els organismes amb cèl·lules procariotes. Solen tenir una sola cèl·lula, tot i que poden formar colònies, filaments o altres agrupacions. Com que no tenen nucli, cap membrana nuclear separa l'ADN del citoplasma. Tampoc no tenen mitocondris, reticle endoplasmàtic ni aparell de Golgi; aquests dos últims són compartiments membranosos de les cèl·lules eucariotes. En canvi, **sí que tenen ribosomes**, que fabriquen proteïnes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La membrana plasmàtica controla el pas de substàncies i és essencial per als processos metabòlics. Molts procariotes presenten una [[paret-cellular|paret cel·lular]] que els dona forma i protecció, però **no tots en tenen**. Alguns també disposen de càpsula, flagels o estructures d'adhesió. Es reprodueixen principalment per **fissió binària**: una cèl·lula duplica el seu ADN i es divideix en dues cèl·lules filles. Aquest procés és una reproducció asexual i no és una mitosi."
+                  "md": "La membrana plasmàtica controla el pas de substàncies i és essencial per als processos metabòlics. Molts procariotes presenten una [[paret-cellular|paret cel·lular]] que els dona forma i protecció, però **no tots en tenen**. Alguns també disposen de càpsula, flagels o estructures d'adhesió. Es reprodueixen principalment per **fissió binària**: una cèl·lula duplica el seu ADN i es divideix en dues cèl·lules filles. Aquest procés és una reproducció asexual i no és una mitosi.",
+                  "sencillo": "La membrana plasmàtica controla el pas de substàncies i és clau per al metabolisme, el conjunt de reaccions químiques de la cèl·lula. Molts procariotes tenen una paret que els dona forma i protecció, però **no tots en tenen**. Alguns també tenen càpsula, una coberta addicional; flagels, prolongacions per moure's; o estructures per adherir-se. Es reprodueixen sobretot per **fissió binària**: dupliquen l'ADN i es divideixen en dues cèl·lules filles. És reproducció asexual, sense unió de cèl·lules reproductores, i no una mitosi, que és una divisió del nucli eucariota."
                 },
                 {
                   "tipo": "diagrama",
@@ -144,11 +155,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **eubacteris** dels apunts corresponen, de manera general, al domini actual **Bacteria**. Habiten pràcticament tots els ambients: sòls, aigües dolces i marines, superfícies, aliments i organismes vius. Alguns necessiten oxigen per obtenir energia; d'altres viuen sense oxigen, i n'hi ha que poden adaptar-se a totes dues situacions."
+                  "md": "Els **eubacteris** dels apunts corresponen, de manera general, al domini actual **Bacteria**. Habiten pràcticament tots els ambients: sòls, aigües dolces i marines, superfícies, aliments i organismes vius. Alguns necessiten oxigen per obtenir energia; d'altres viuen sense oxigen, i n'hi ha que poden adaptar-se a totes dues situacions.",
+                  "sencillo": "Els **eubacteris** dels apunts corresponen, en general, al domini actual **Bacteria**. Viuen pràcticament a tot arreu: al sòl, a l'aigua dolça i marina, sobre superfícies, als aliments i en altres éssers vius. Alguns necessiten oxigen per obtenir energia; d'altres viuen sense oxigen, i alguns s'adapten a totes dues situacions."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Pel que fa a la forma, és habitual distingir:"
+                  "md": "Pel que fa a la forma, és habitual distingir:",
+                  "sencillo": "Segons la forma de les cèl·lules, solem distingir:"
                 },
                 {
                   "tipo": "lista",
@@ -161,15 +174,18 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "La majoria tenen una paret formada per **peptidoglicà**, un component característic dels bacteris. Aquesta paret no s'ha de confondre amb la paret de cel·lulosa de les plantes ni amb la de [[quitina|quitina]] dels fongs. Entre les excepcions hi ha els micoplasmes, que no presenten [[paret-cellular|paret cel·lular]]."
+                  "md": "La majoria tenen una paret formada per **peptidoglicà**, un component característic dels bacteris. Aquesta paret no s'ha de confondre amb la paret de cel·lulosa de les plantes ni amb la de [[quitina|quitina]] dels fongs. Entre les excepcions hi ha els micoplasmes, que no presenten [[paret-cellular|paret cel·lular]].",
+                  "sencillo": "La majoria tenen una paret de **peptidoglicà**, un material característic dels bacteris. És diferent de la cel·lulosa de la paret de les plantes i de la [[quitina|quitina]] de la dels fongs. Hi ha excepcions: els micoplasmes, per exemple, no tenen [[paret-cellular|paret cel·lular]]."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els bacteris mostren una gran diversitat nutricional. Molts són **heteròtrofs** i aprofiten matèria orgànica del medi; d'altres són **autòtrofs**. Per exemple, els cianobacteris realitzen [[fotosintesi|fotosíntesi]] oxigènica, mentre que determinats bacteris obtenen energia a partir de transformacions de compostos inorgànics. Això explica que no es pugui atribuir una sola forma de nutrició a totes les moneres."
+                  "md": "Els bacteris mostren una gran diversitat nutricional. Molts són **heteròtrofs** i aprofiten matèria orgànica del medi; d'altres són **autòtrofs**. Per exemple, els cianobacteris realitzen [[fotosintesi|fotosíntesi]] oxigènica, mentre que determinats bacteris obtenen energia a partir de transformacions de compostos inorgànics. Això explica que no es pugui atribuir una sola forma de nutrició a totes les moneres.",
+                  "sencillo": "Els bacteris tenen maneres molt diverses de nodrir-se. Molts són **heteròtrofs** i aprofiten matèria orgànica de l'entorn; d'altres són **autòtrofs**. Per exemple, els cianobacteris fan [[fotosintesi|fotosíntesi]] oxigènica, que allibera oxigen. Altres bacteris obtenen energia transformant compostos inorgànics. Per això, no podem dir que totes les moneres tinguin una mateixa forma de nutrició."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La seva importància és considerable: participen en la descomposició de restes orgàniques, en els cicles de nutrients i en relacions de [[simbiosi|simbiosi]] amb animals i plantes. També intervenen en processos alimentaris, com la fermentació làctica. Algunes espècies són patògenes, però no és correcte considerar que tots els bacteris provoquen malalties."
+                  "md": "La seva importància és considerable: participen en la descomposició de restes orgàniques, en els cicles de nutrients i en relacions de [[simbiosi|simbiosi]] amb animals i plantes. També intervenen en processos alimentaris, com la fermentació làctica. Algunes espècies són patògenes, però no és correcte considerar que tots els bacteris provoquen malalties.",
+                  "sencillo": "Els bacteris són molt importants: descomponen restes orgàniques, participen en els cicles de nutrients, que permeten reutilitzar-los, i formen [[simbiosi|simbiosi]]s, associacions estretes i duradores amb animals i plantes. També intervenen en processos alimentaris com la fermentació làctica, una transformació de substàncies com els sucres que produeix àcid làctic. Algunes espècies són patògenes, és a dir, causen malalties. Però no tots els bacteris en provoquen."
                 }
               ],
               "esencial": [],
@@ -183,11 +199,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **arqueobacteris**, anomenats actualment **arqueus** (*Archaea*), també tenen cèl·lules procariotes, però es diferencien dels bacteris en característiques bioquímiques i genètiques importants. Per exemple, els lípids de les seves membranes tenen una estructura química diferent i les seves parets, quan n'hi ha, no contenen el peptidoglicà típic dels bacteris."
+                  "md": "Els **arqueobacteris**, anomenats actualment **arqueus** (*Archaea*), també tenen cèl·lules procariotes, però es diferencien dels bacteris en característiques bioquímiques i genètiques importants. Per exemple, els lípids de les seves membranes tenen una estructura química diferent i les seves parets, quan n'hi ha, no contenen el peptidoglicà típic dels bacteris.",
+                  "sencillo": "Els **arqueobacteris**, que avui anomenem **arqueus** (*Archaea*), també tenen cèl·lules procariotes. Tot i així, es diferencien dels bacteris en aspectes importants de la química cel·lular i la genètica. Per exemple, els lípids, molècules que formen part de les membranes, tenen una estructura química diferent. A més, quan tenen paret, aquesta no conté el peptidoglicà típic dels bacteris."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Alguns arqueus habiten ambients extrems, fet que explica l'expressió dels apunts «condicions extremes». Es poden trobar en ambients de salinitat molt elevada, temperatures elevades o condicions sense oxigen. Un exemple són els **arqueus metanògens**, que produeixen metà com a resultat del seu metabolisme en ambients anaerobis, com els sediments o el tracte digestiu d'alguns animals. Tanmateix, **no tots els arqueus viuen en condicions extremes**: també són abundants en oceans, sòls i altres hàbitats ordinaris."
+                  "md": "Alguns arqueus habiten ambients extrems, fet que explica l'expressió dels apunts «condicions extremes». Es poden trobar en ambients de salinitat molt elevada, temperatures elevades o condicions sense oxigen. Un exemple són els **arqueus metanògens**, que produeixen metà com a resultat del seu metabolisme en ambients anaerobis, com els sediments o el tracte digestiu d'alguns animals. Tanmateix, **no tots els arqueus viuen en condicions extremes**: també són abundants en oceans, sòls i altres hàbitats ordinaris.",
+                  "sencillo": "Alguns arqueus viuen en ambients extrems, cosa que explica l'expressió dels apunts «condicions extremes»: llocs amb molta sal, amb temperatures elevades o sense oxigen. Els **arqueus metanògens**, per exemple, produeixen metà amb el seu metabolisme en ambients anaerobis, és a dir, sense oxigen. Es troben, entre altres llocs, als sediments o al tracte digestiu d'alguns animals. Ara bé, **no tots els arqueus viuen en condicions extremes**: també n'hi ha molts als oceans, als sòls i en altres hàbitats habituals."
                 }
               ],
               "esencial": [],
@@ -285,11 +303,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **protoctists** són un conjunt tradicionalment utilitzat per estudiar eucariotes que no s'incloïen entre els animals, les plantes terrestres ni els fongs. La seva diversitat és molt elevada: hi ha espècies unicel·lulars, colonials i pluricel·lulars; organismes microscòpics i d'altres visibles a simple vista; espècies autòtrofes, heteròtrofes i fins i tot algunes capaces de combinar estratègies nutricionals."
+                  "md": "Els **protoctists** són un conjunt tradicionalment utilitzat per estudiar eucariotes que no s'incloïen entre els animals, les plantes terrestres ni els fongs. La seva diversitat és molt elevada: hi ha espècies unicel·lulars, colonials i pluricel·lulars; organismes microscòpics i d'altres visibles a simple vista; espècies autòtrofes, heteròtrofes i fins i tot algunes capaces de combinar estratègies nutricionals.",
+                  "sencillo": "Els **protoctists** són una agrupació tradicional d'eucariotes que no s'incloïen entre els animals, les plantes terrestres ni els fongs. N'hi ha de moltes menes: alguns tenen una sola cèl·lula; d'altres viuen en colònies, i d'altres són pluricel·lulars. Alguns són microscòpics i d'altres es veuen a simple vista. També hi ha autòtrofs, heteròtrofs i fins i tot organismes que poden combinar diferents maneres de nodrir-se."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Tenen cèl·lules eucariotes, amb nucli i orgànuls. Alguns presenten cilis, flagels o pseudopodis per desplaçar-se. Altres viuen fixats al substrat. La reproducció pot ser asexual —per exemple, mitjançant divisió cel·lular— i, en nombroses espècies, també sexual. És important entendre que **la mobilitat no és universal** ni constitueix el tret que defineix tots els protoctists."
+                  "md": "Tenen cèl·lules eucariotes, amb nucli i orgànuls. Alguns presenten cilis, flagels o pseudopodis per desplaçar-se. Altres viuen fixats al substrat. La reproducció pot ser asexual —per exemple, mitjançant divisió cel·lular— i, en nombroses espècies, també sexual. És important entendre que **la mobilitat no és universal** ni constitueix el tret que defineix tots els protoctists.",
+                  "sencillo": "Tenen cèl·lules eucariotes, amb nucli i orgànuls. Alguns es mouen amb cilis, prolongacions curtes; flagels, prolongacions més llargues; o pseudopodis, extensions temporals del citoplasma. Altres viuen fixats al substrat, la superfície on es troben. Poden reproduir-se asexualment, per exemple dividint la cèl·lula, i moltes espècies també sexualment. Per tant, **la mobilitat no és universal** ni és el tret que defineix tots els protoctists."
                 }
               ],
               "esencial": [],
@@ -303,27 +323,33 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El terme **protozous** designa tradicionalment eucariotes principalment unicel·lulars i heteròtrofs. Es consideraven «pseudoanimals» perquè molts ingereixen aliment i presenten desplaçament actiu, però això no significa que siguin animals. No formen teixits ni òrgans animals i constitueixen diversos llinatges evolutius."
+                  "md": "El terme **protozous** designa tradicionalment eucariotes principalment unicel·lulars i heteròtrofs. Es consideraven «pseudoanimals» perquè molts ingereixen aliment i presenten desplaçament actiu, però això no significa que siguin animals. No formen teixits ni òrgans animals i constitueixen diversos llinatges evolutius.",
+                  "sencillo": "Tradicionalment, anomenem **protozous** uns eucariotes que són sobretot unicel·lulars i heteròtrofs. Es descrivien com a «pseudoanimals» perquè molts ingereixen aliment i es mouen activament. Però això no els converteix en animals: no formen teixits ni òrgans animals i pertanyen a diverses branques evolutives."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Molts protozous viuen en aigües dolces o marines, sòls humits i ambients associats a altres organismes. S'alimenten de bacteris, algues microscòpiques, partícules orgàniques o altres microorganismes. En alguns casos incorporen l'aliment per **fagocitosi**, és a dir, envoltant-lo amb la membrana plasmàtica i formant una vesícula digestiva a l'interior de la cèl·lula."
+                  "md": "Molts protozous viuen en aigües dolces o marines, sòls humits i ambients associats a altres organismes. S'alimenten de bacteris, algues microscòpiques, partícules orgàniques o altres microorganismes. En alguns casos incorporen l'aliment per **fagocitosi**, és a dir, envoltant-lo amb la membrana plasmàtica i formant una vesícula digestiva a l'interior de la cèl·lula.",
+                  "sencillo": "Molts viuen en aigües dolces o marines, en sòls humits o associats a altres éssers vius. Mengen bacteris, algues microscòpiques, partícules orgàniques o altres microorganismes. Alguns capturen l'aliment per **fagocitosi**: la membrana plasmàtica l'envolta, com si l'abracés, i el fa entrar dins una vesícula digestiva, una petita bossa de la cèl·lula on es digereix."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Dins els exemples dels apunts destaquen:"
+                  "md": "Dins els exemples dels apunts destaquen:",
+                  "sencillo": "Entre els exemples dels apunts destaquen:"
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Amebes.** Són organismes que poden modificar la seva forma i emetre **pseudopodis**, prolongacions temporals del citoplasma que utilitzen per desplaçar-se i capturar aliment. *Amoeba proteus* és un exemple habitual en l'ensenyament de la biologia. La forma ameboide no indica necessàriament que totes les amebes pertanyin a un únic grup taxonòmic."
+                  "md": "**Amebes.** Són organismes que poden modificar la seva forma i emetre **pseudopodis**, prolongacions temporals del citoplasma que utilitzen per desplaçar-se i capturar aliment. *Amoeba proteus* és un exemple habitual en l'ensenyament de la biologia. La forma ameboide no indica necessàriament que totes les amebes pertanyin a un únic grup taxonòmic.",
+                  "sencillo": "**Amebes.** Poden canviar de forma i formar **pseudopodis**, extensions temporals del citoplasma que els serveixen per moure's i capturar aliment. *Amoeba proteus* és un exemple habitual en l'ensenyament de la biologia. Tenir una forma ameboide, semblant a la d'una ameba, no vol dir que totes pertanyin a un mateix grup taxonòmic, dins la classificació dels éssers vius."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Ciliats.** Tenen nombrosos **cilis**, prolongacions curtes que baten coordinadament i faciliten el moviment o el desplaçament de partícules d'aliment. Un exemple és el **parameci** (*Paramecium*), que viu en medis aquàtics i presenta una organització cel·lular complexa, amb vacúols digestius i vacúols contràctils que contribueixen a regular l'aigua interna."
+                  "md": "**Ciliats.** Tenen nombrosos **cilis**, prolongacions curtes que baten coordinadament i faciliten el moviment o el desplaçament de partícules d'aliment. Un exemple és el **parameci** (*Paramecium*), que viu en medis aquàtics i presenta una organització cel·lular complexa, amb vacúols digestius i vacúols contràctils que contribueixen a regular l'aigua interna.",
+                  "sencillo": "**Ciliats.** Tenen molts **cilis**, petites prolongacions que es mouen de manera coordinada. Els ajuden a desplaçar-se o a moure partícules d'aliment. Un exemple és el **parameci** (*Paramecium*), que viu en medis aquàtics. Tot i tenir una sola cèl·lula, s'organitza de manera complexa: té vacúols digestius, compartiments on digereix l'aliment, i vacúols contràctils, que ajuden a regular l'aigua interna."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Alguns protozous es multipliquen asexualment per divisió i altres presenten processos sexuals o d'intercanvi de material genètic. No tots tenen el mateix tipus de cicle vital."
+                  "md": "Alguns protozous es multipliquen asexualment per divisió i altres presenten processos sexuals o d'intercanvi de material genètic. No tots tenen el mateix tipus de cicle vital.",
+                  "sencillo": "Alguns protozous es multipliquen asexualment per divisió. D'altres també tenen processos sexuals o intercanvien material genètic. No tots tenen el mateix cicle vital, és a dir, no passen per les mateixes etapes de vida i reproducció."
                 }
               ],
               "esencial": [],
@@ -337,19 +363,23 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Les **algues** agrupen organismes fotosintètics molt diversos. N'hi ha d'unicel·lulars —com certes algues verdes microscòpiques i les diatomees— i de pluricel·lulars, com moltes algues marines. Els cloroplasts contenen pigments que capten energia lluminosa; la **clorofil·la** és fonamental, encara que també hi pot haver altres pigments responsables dels colors verds, bruns o vermells."
+                  "md": "Les **algues** agrupen organismes fotosintètics molt diversos. N'hi ha d'unicel·lulars —com certes algues verdes microscòpiques i les diatomees— i de pluricel·lulars, com moltes algues marines. Els cloroplasts contenen pigments que capten energia lluminosa; la **clorofil·la** és fonamental, encara que també hi pot haver altres pigments responsables dels colors verds, bruns o vermells.",
+                  "sencillo": "Les **algues** són organismes fotosintètics molt diversos. N'hi ha d'unicel·lulars, com algunes algues verdes microscòpiques i les diatomees, i de pluricel·lulars, com moltes algues marines. Els cloroplasts contenen pigments, substàncies que capten l'energia de la llum. La **clorofil·la** és fonamental, però també hi pot haver altres pigments que expliquen els colors verds, bruns o vermells."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Per fer la [[fotosintesi|fotosíntesi]], les algues utilitzen llum, diòxid de carboni i aigua per formar matèria orgànica. En els grups que fan fotosíntesi oxigènica, s'allibera oxigen. Les algues microscòpiques del plàncton constitueixen una part molt important dels productors primaris dels ecosistemes aquàtics."
+                  "md": "Per fer la [[fotosintesi|fotosíntesi]], les algues utilitzen llum, diòxid de carboni i aigua per formar matèria orgànica. En els grups que fan fotosíntesi oxigènica, s'allibera oxigen. Les algues microscòpiques del plàncton constitueixen una part molt important dels productors primaris dels ecosistemes aquàtics.",
+                  "sencillo": "Per fer la [[fotosintesi|fotosíntesi]], les algues utilitzen llum, diòxid de carboni i aigua per fabricar matèria orgànica. Els grups que fan fotosíntesi oxigènica alliberen oxigen. Les algues microscòpiques del plàncton, que es deixen portar sobretot pels corrents, són una part molt important dels productors primaris aquàtics: fabriquen matèria orgànica a partir de substàncies inorgàniques."
                 },
                 {
                   "tipo": "texto",
-                  "md": "A diferència de les plantes terrestres dels apunts, les algues pluricel·lulars no solen tenir **arrels, tiges i fulles veritables** amb els teixits conductors característics de les plantes vasculars, encara que algunes presentin estructures que recorden aquests òrgans. La [[paret-cellular|paret cel·lular]] és freqüent en molts grups d'algues, però no és idèntica en totes."
+                  "md": "A diferència de les plantes terrestres dels apunts, les algues pluricel·lulars no solen tenir **arrels, tiges i fulles veritables** amb els teixits conductors característics de les plantes vasculars, encara que algunes presentin estructures que recorden aquests òrgans. La [[paret-cellular|paret cel·lular]] és freqüent en molts grups d'algues, però no és idèntica en totes.",
+                  "sencillo": "A diferència de les plantes terrestres dels apunts, les algues pluricel·lulars no solen tenir **arrels, tiges i fulles veritables** amb els teixits conductors de les plantes vasculars, encarregats del transport intern de substàncies. Algunes sí que tenen estructures semblants a aquests òrgans, però no són equivalents. Molts grups d'algues tenen [[paret-cellular|paret cel·lular]], tot i que no és igual en tots."
                 },
                 {
                   "tipo": "texto",
-                  "md": "L'expressió «pseudoplantes» és una analogia didàctica per al seu metabolisme fotosintètic; **no** significa que les algues formin un únic grup evolutiu ni que totes quedin separades de les plantes en les classificacions actuals. Algunes algues verdes estan especialment emparentades amb les plantes terrestres."
+                  "md": "L'expressió «pseudoplantes» és una analogia didàctica per al seu metabolisme fotosintètic; **no** significa que les algues formin un únic grup evolutiu ni que totes quedin separades de les plantes en les classificacions actuals. Algunes algues verdes estan especialment emparentades amb les plantes terrestres.",
+                  "sencillo": "Dir-ne «pseudoplantes» és una comparació per ajudar a entendre que fan la fotosíntesi. Això **no** vol dir que totes formin una única branca evolutiva ni que, en les classificacions actuals, totes quedin separades de les plantes. De fet, algunes algues verdes tenen un parentiu especialment proper amb les plantes terrestres."
                 }
               ],
               "esencial": [],
@@ -363,15 +393,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **mixomicets** recorden els fongs perquè, durant el cicle vital, poden formar estructures productores d'espores. Tanmateix, els mixomicets típics no són fongs veritables: s'inclouen dins el llinatge [[eucariota|eucariota]] dels **amebozous** (*Amoebozoa*)."
+                  "md": "Els **mixomicets** recorden els fongs perquè, durant el cicle vital, poden formar estructures productores d'espores. Tanmateix, els mixomicets típics no són fongs veritables: s'inclouen dins el llinatge [[eucariota|eucariota]] dels **amebozous** (*Amoebozoa*).",
+                  "sencillo": "Els **mixomicets** recorden els fongs perquè, en alguna etapa de la vida, poden formar estructures que produeixen espores, unitats cel·lulars de reproducció o dispersió. Però els mixomicets típics no són fongs veritables: formen part dels **amebozous** (*Amoebozoa*), una branca evolutiva d'eucariotes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La seva fase alimentària té un comportament **ameboide**: es mou sobre superfícies humides i captura microorganismes, especialment bacteris, i partícules orgàniques. Alguns desenvolupen un **plasmodi**, massa de citoplasma amb molts nuclis que no està dividida en cèl·lules individuals per parets internes. Quan les condicions canvien, poden formar cossos fructífers que produeixen espores; aquestes afavoreixen la dispersió i l'inici de nous cicles vitals."
+                  "md": "La seva fase alimentària té un comportament **ameboide**: es mou sobre superfícies humides i captura microorganismes, especialment bacteris, i partícules orgàniques. Alguns desenvolupen un **plasmodi**, massa de citoplasma amb molts nuclis que no està dividida en cèl·lules individuals per parets internes. Quan les condicions canvien, poden formar cossos fructífers que produeixen espores; aquestes afavoreixen la dispersió i l'inici de nous cicles vitals.",
+                  "sencillo": "Quan s'alimenten, tenen un comportament **ameboide**: es mouen per superfícies humides i capturen microorganismes, sobretot bacteris, i partícules orgàniques. Alguns formen un **plasmodi**, una massa de citoplasma amb molts nuclis, sense parets internes que la divideixin en cèl·lules individuals. Quan les condicions canvien, poden formar cossos fructífers, estructures reproductores que produeixen espores. Les espores els permeten dispersar-se i començar nous cicles vitals."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els mixomicets són freqüents en fusta en descomposició, fullaraca i sòls humits. Contribueixen a les xarxes alimentàries microbianes. Un exemple és *Physarum polycephalum*, conegut pel seu plasmodi capaç de desplaçar-se i explorar l'entorn."
+                  "md": "Els mixomicets són freqüents en fusta en descomposició, fullaraca i sòls humits. Contribueixen a les xarxes alimentàries microbianes. Un exemple és *Physarum polycephalum*, conegut pel seu plasmodi capaç de desplaçar-se i explorar l'entorn.",
+                  "sencillo": "Sovint trobem mixomicets a la fusta en descomposició, a la fullaraca i als sòls humits. Participen en les xarxes alimentàries microbianes, les relacions d'alimentació entre microorganismes. Un exemple és *Physarum polycephalum*, conegut pel seu plasmodi, que es pot moure i explorar l'entorn."
                 }
               ],
               "esencial": [],
@@ -449,11 +482,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **fongs** són organismes eucariotes heteròtrofs. No tenen cloroplasts i no fabriquen els nutrients orgànics mitjançant la [[fotosintesi|fotosíntesi]]. Molts són pluricel·lulars i tenen el cos format per filaments microscòpics anomenats **hifes**; el conjunt d'hifes és el **[[miceli|miceli]]**. Altres, com molts llevats, són unicel·lulars."
+                  "md": "Els **fongs** són organismes eucariotes heteròtrofs. No tenen cloroplasts i no fabriquen els nutrients orgànics mitjançant la [[fotosintesi|fotosíntesi]]. Molts són pluricel·lulars i tenen el cos format per filaments microscòpics anomenats **hifes**; el conjunt d'hifes és el **[[miceli|miceli]]**. Altres, com molts llevats, són unicel·lulars.",
+                  "sencillo": "Els **fongs** tenen cèl·lules amb nucli (eucariotes) i obtenen matèria orgànica ja feta (heteròtrofs). No tenen cloroplasts ni fabriquen nutrients orgànics amb la [[fotosintesi|fotosíntesi]]. Molts tenen moltes cèl·lules, és a dir, són pluricel·lulars. El seu cos està fet de filaments microscòpics, les **hifes**. Tots aquests filaments junts formen el **[[miceli|miceli]]**. Altres fongs, com molts llevats, són unicel·lulars: tenen una sola cèl·lula."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les cèl·lules dels fongs presenten habitualment una **[[paret-cellular|paret cel·lular]] rica en [[quitina|quitina]]**. Aquest material els proporciona resistència i protegeix la membrana. No s'ha de confondre amb la cel·lulosa de les plantes. A diferència dels animals, que en general ingereixen aliments, molts fongs obtenen nutrients per **absorció** després de digerir la matèria orgànica externament."
+                  "md": "Les cèl·lules dels fongs presenten habitualment una **[[paret-cellular|paret cel·lular]] rica en [[quitina|quitina]]**. Aquest material els proporciona resistència i protegeix la membrana. No s'ha de confondre amb la cel·lulosa de les plantes. A diferència dels animals, que en general ingereixen aliments, molts fongs obtenen nutrients per **absorció** després de digerir la matèria orgànica externament.",
+                  "sencillo": "Les cèl·lules dels fongs solen tenir una **[[paret-cellular|paret cel·lular]] rica en [[quitina|quitina]]**. Aquest material els dona resistència i protegeix la membrana. És diferent de la cel·lulosa de les plantes. Els animals, en general, ingereixen l'aliment. Molts fongs, en canvi, el digereixen a fora i després en capten els nutrients per **absorció**, fent-los passar a través de la membrana."
                 },
                 {
                   "tipo": "diagrama",
@@ -471,11 +506,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La **digestió extracel·lular** consisteix a secretar enzims al medi que fragmenten molècules orgàniques grans —com polisacàrids, proteïnes o altres compostos— en substàncies més petites. Aquestes substàncies poden travessar després la membrana i ser assimilades per les cèl·lules del fong."
+                  "md": "La **digestió extracel·lular** consisteix a secretar enzims al medi que fragmenten molècules orgàniques grans —com polisacàrids, proteïnes o altres compostos— en substàncies més petites. Aquestes substàncies poden travessar després la membrana i ser assimilades per les cèl·lules del fong.",
+                  "sencillo": "La **digestió extracel·lular** passa fora de les cèl·lules. El fong hi allibera enzims, que actuen com unes tisores: tallen molècules orgàniques grans en peces més petites. Ho fan amb polisacàrids (cadenes de sucres), proteïnes i altres compostos. Aquestes peces poden travessar la membrana i les cèl·lules del fong les poden aprofitar."
                 },
                 {
                   "tipo": "texto",
-                  "md": "D'acord amb la font de nutrients, podem diferenciar:"
+                  "md": "D'acord amb la font de nutrients, podem diferenciar:",
+                  "sencillo": "Segons d'on treuen els nutrients, podem distingir:"
                 },
                 {
                   "tipo": "lista",
@@ -498,11 +535,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La reproducció dels fongs pot ser **asexual** o **sexual**, segons el grup i les condicions. En la reproducció asexual són freqüents la formació d'espores, la fragmentació del [[miceli|miceli]] i, en alguns llevats, la **gemmació**, en què es desenvolupa una nova cèl·lula a partir d'una protuberància de la cèl·lula mare."
+                  "md": "La reproducció dels fongs pot ser **asexual** o **sexual**, segons el grup i les condicions. En la reproducció asexual són freqüents la formació d'espores, la fragmentació del [[miceli|miceli]] i, en alguns llevats, la **gemmació**, en què es desenvolupa una nova cèl·lula a partir d'una protuberància de la cèl·lula mare.",
+                  "sencillo": "Els fongs es poden reproduir de manera **asexual** o **sexual**, segons el grup i les condicions. En la reproducció asexual és habitual que formin espores o que es trenqui el [[miceli|miceli]] i els fragments originin nous individus. Alguns llevats fan **gemmació**: a la cèl·lula mare li surt un petit brot que creix fins a formar una nova cèl·lula."
                 },
                 {
                   "tipo": "texto",
-                  "md": "En la reproducció sexual, dues cèl·lules o estructures compatibles participen en processos de fusió i recombinació genètica, que finalment poden donar lloc a espores sexuals. Una **[[espora|espora]]** és una unitat de reproducció o dispersió; no equival necessàriament a una llavor. Els bolets visibles de molts fongs són estructures reproductores, mentre que la major part del miceli pot romandre dins el substrat."
+                  "md": "En la reproducció sexual, dues cèl·lules o estructures compatibles participen en processos de fusió i recombinació genètica, que finalment poden donar lloc a espores sexuals. Una **[[espora|espora]]** és una unitat de reproducció o dispersió; no equival necessàriament a una llavor. Els bolets visibles de molts fongs són estructures reproductores, mentre que la major part del miceli pot romandre dins el substrat.",
+                  "sencillo": "En la reproducció sexual, dues cèl·lules o estructures compatibles intervenen en processos de fusió i recombinació genètica, que reorganitzen el material genètic. Al final es poden formar espores sexuals. Una **[[espora|espora]]** serveix per reproduir-se o dispersar-se; no és necessàriament el mateix que una llavor. Els bolets que veiem en molts fongs són les estructures reproductores. Bona part del miceli pot quedar dins el substrat, el material on creix el fong."
                 }
               ],
               "esencial": [],
@@ -516,11 +555,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **zigomicets** són un grup de la classificació tradicional en què s'incloïen diverses floridures de creixement ràpid. Algunes presenten hifes sense septes regulars, és a dir, filaments amb citoplasma continu i nombrosos nuclis. Un exemple típic és *Rhizopus stolonifer*, conegut per desenvolupar una floridura fosca sobre certs aliments, com el pa."
+                  "md": "Els **zigomicets** són un grup de la classificació tradicional en què s'incloïen diverses floridures de creixement ràpid. Algunes presenten hifes sense septes regulars, és a dir, filaments amb citoplasma continu i nombrosos nuclis. Un exemple típic és *Rhizopus stolonifer*, conegut per desenvolupar una floridura fosca sobre certs aliments, com el pa.",
+                  "sencillo": "Els **zigomicets** eren un grup tradicional que reunia diverses floridures que creixen de pressa. Algunes tenen hifes sense separacions internes regulars, anomenades septes. Així, el citoplasma és continu i conté molts nuclis. Un exemple és *Rhizopus stolonifer*, que forma una floridura fosca sobre alguns aliments, com el pa."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Aquestes floridures descomponen matèria orgànica i poden formar espores asexuals en esporangis; en determinades circumstàncies, algunes produeixen estructures sexuals de resistència. **Precisió taxonòmica:** *Zygomycota* ja no es considera un únic fílum natural en les classificacions modernes; els organismes que s'hi incloïen s'han distribuït en diversos llinatges. La denominació *zigomicets* es conserva aquí per reconèixer el grup dels apunts."
+                  "md": "Aquestes floridures descomponen matèria orgànica i poden formar espores asexuals en esporangis; en determinades circumstàncies, algunes produeixen estructures sexuals de resistència. **Precisió taxonòmica:** *Zygomycota* ja no es considera un únic fílum natural en les classificacions modernes; els organismes que s'hi incloïen s'han distribuït en diversos llinatges. La denominació *zigomicets* es conserva aquí per reconèixer el grup dels apunts.",
+                  "sencillo": "Aquestes floridures descomponen matèria orgànica. Poden formar espores asexuals en esporangis, unes estructures que les produeixen. En certes condicions, algunes també formen estructures sexuals de resistència. **Precisió taxonòmica:** avui *Zygomycota* ja no es considera un únic fílum natural, és a dir, un gran grup que representi una sola branca evolutiva. Els seus organismes s'han repartit entre diversos llinatges o branques. Aquí mantenim *zigomicets* per reconèixer el grup dels apunts."
                 }
               ],
               "esencial": [],
@@ -534,11 +575,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El nom **deuteromicets**, o «fongs imperfectes», es feia servir per agrupar fongs dels quals no es coneixia una fase de reproducció sexual. Per això, no era un grup definit per un avantpassat comú, sinó per una manca d'informació sobre el cicle vital. Molts d'aquests fongs es reprodueixen asexualment mitjançant espores anomenades **conidis**."
+                  "md": "El nom **deuteromicets**, o «fongs imperfectes», es feia servir per agrupar fongs dels quals no es coneixia una fase de reproducció sexual. Per això, no era un grup definit per un avantpassat comú, sinó per una manca d'informació sobre el cicle vital. Molts d'aquests fongs es reprodueixen asexualment mitjançant espores anomenades **conidis**.",
+                  "sencillo": "El nom **deuteromicets**, o «fongs imperfectes», agrupava fongs dels quals no es coneixia la fase sexual. Per tant, s'ajuntaven perquè faltava informació sobre el seu cicle de vida, no perquè el grup es definís per un avantpassat comú. Molts es reprodueixen asexualment amb espores anomenades **conidis**."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Amb les anàlisis genètiques s'ha pogut situar una gran part d'aquests organismes entre els **ascomicets** i alguns entre els **basidiomicets**. Així, *Deuteromycota* no és avui un fílum acceptat com a agrupació evolutiva. Les floridures del gènere *Penicillium*, històricament incloses sovint entre els fongs de reproducció asexual, s'assignen als ascomicets."
+                  "md": "Amb les anàlisis genètiques s'ha pogut situar una gran part d'aquests organismes entre els **ascomicets** i alguns entre els **basidiomicets**. Així, *Deuteromycota* no és avui un fílum acceptat com a agrupació evolutiva. Les floridures del gènere *Penicillium*, històricament incloses sovint entre els fongs de reproducció asexual, s'assignen als ascomicets.",
+                  "sencillo": "L'estudi dels gens ha permès situar bona part d'aquests fongs entre els **ascomicets** i alguns entre els **basidiomicets**. Per això, avui *Deuteromycota* no s'accepta com un fílum que representi un grup evolutiu. Les floridures del gènere *Penicillium*, sovint incloses abans entre els fongs de reproducció asexual, ara es classifiquen com a ascomicets."
                 }
               ],
               "esencial": [],
@@ -552,15 +595,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **ascomicets** (*Ascomycota*) formen un grup molt divers de fongs. La característica sexual que els dona nom és la producció d'**ascòspores** dins unes estructures anomenades **ascs**. Inclouen llevats unicel·lulars, floridures filamentoses i fongs que formen cossos fructífers, com algunes tòfones."
+                  "md": "Els **ascomicets** (*Ascomycota*) formen un grup molt divers de fongs. La característica sexual que els dona nom és la producció d'**ascòspores** dins unes estructures anomenades **ascs**. Inclouen llevats unicel·lulars, floridures filamentoses i fongs que formen cossos fructífers, com algunes tòfones.",
+                  "sencillo": "Els **ascomicets** (*Ascomycota*) són fongs molt diversos. El nom ve d'un tret de la reproducció sexual: formen espores, les **ascòspores**, dins unes estructures anomenades **ascs**. El grup inclou llevats d'una sola cèl·lula, floridures fetes de filaments i fongs amb cossos fructífers, estructures reproductores com les d'algunes tòfones."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Llevats.** Són fongs unicel·lulars que poden reproduir-se per gemmació o per altres tipus de divisió, segons l'espècie. *Saccharomyces cerevisiae* s'utilitza en processos de fermentació: transforma sucres i pot produir diòxid de carboni i etanol en condicions determinades. El diòxid de carboni fa augmentar el volum de la massa del pa. El fet de ser unicel·lular no fa que un llevat sigui un bacteri: és un [[eucariota|eucariota]]."
+                  "md": "**Llevats.** Són fongs unicel·lulars que poden reproduir-se per gemmació o per altres tipus de divisió, segons l'espècie. *Saccharomyces cerevisiae* s'utilitza en processos de fermentació: transforma sucres i pot produir diòxid de carboni i etanol en condicions determinades. El diòxid de carboni fa augmentar el volum de la massa del pa. El fet de ser unicel·lular no fa que un llevat sigui un bacteri: és un [[eucariota|eucariota]].",
+                  "sencillo": "**Llevats.** Són fongs d'una sola cèl·lula. Segons l'espècie, es reprodueixen per gemmació o per altres tipus de divisió. *Saccharomyces cerevisiae* es fa servir en la fermentació: transforma sucres i, en certes condicions, pot produir diòxid de carboni i etanol, un alcohol. El diòxid de carboni fa pujar la massa del pa. Tenir una sola cèl·lula no converteix un llevat en un bacteri: és un [[eucariota|eucariota]]."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Exemples dels apunts.** *Candida albicans* és un llevat ascomicet que pot formar part de la microbiota humana i causar infeccions oportunistes en certes circumstàncies. El gènere *Penicillium* inclou floridures ascomicetes; algunes espècies s'utilitzen en la maduració de formatges i altres han tingut una gran importància en la producció d'antibiòtics. Per tant, és correcte relacionar **ascomicets, llevats, *Candida* i *Penicillium***, sempre que no s'afirmi que tots els ascomicets són llevats."
+                  "md": "**Exemples dels apunts.** *Candida albicans* és un llevat ascomicet que pot formar part de la microbiota humana i causar infeccions oportunistes en certes circumstàncies. El gènere *Penicillium* inclou floridures ascomicetes; algunes espècies s'utilitzen en la maduració de formatges i altres han tingut una gran importància en la producció d'antibiòtics. Per tant, és correcte relacionar **ascomicets, llevats, *Candida* i *Penicillium***, sempre que no s'afirmi que tots els ascomicets són llevats.",
+                  "sencillo": "**Exemples dels apunts.** *Candida albicans* és un llevat ascomicet que pot viure habitualment al cos humà com a part de la microbiota. En certes circumstàncies pot aprofitar les condicions i causar infeccions oportunistes. El gènere *Penicillium* inclou floridures ascomicetes. Algunes s'utilitzen per madurar formatges i altres han estat molt importants per produir antibiòtics. Podem relacionar **ascomicets, llevats, *Candida* i *Penicillium***, però sense dir que tots els ascomicets són llevats."
                 }
               ],
               "esencial": [],
@@ -574,11 +620,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **basidiomicets** (*Basidiomycota*) produeixen habitualment les espores sexuals, anomenades **basidiòspores**, en cèl·lules especialitzades denominades **basidis**. Moltes espècies formen **bolets**, estructures reproductores visibles. El [[miceli|miceli]] es desenvolupa al sòl, a la fusta o en altres substrats i pot persistir molt més temps que el bolet."
+                  "md": "Els **basidiomicets** (*Basidiomycota*) produeixen habitualment les espores sexuals, anomenades **basidiòspores**, en cèl·lules especialitzades denominades **basidis**. Moltes espècies formen **bolets**, estructures reproductores visibles. El [[miceli|miceli]] es desenvolupa al sòl, a la fusta o en altres substrats i pot persistir molt més temps que el bolet.",
+                  "sencillo": "Els **basidiomicets** (*Basidiomycota*) solen formar les espores sexuals, les **basidiòspores**, en cèl·lules especialitzades anomenades **basidis**. Molts fan **bolets**, les estructures reproductores que veiem. El [[miceli|miceli]] creix al sòl, a la fusta o en altres substrats, i pot durar molt més que el bolet."
                 },
                 {
                   "tipo": "texto",
-                  "md": "El xampinyó (*Agaricus bisporus*) i el rovelló (*Lactarius deliciosus*) són exemples coneguts. Aquest grup també inclou fongs que no produeixen el típic bolet amb peu i barret. Hi ha basidiomicets sapròtrofs, paràsits i simbionts. Moltes espècies forestals formen micorrizes amb les arrels dels arbres."
+                  "md": "El xampinyó (*Agaricus bisporus*) i el rovelló (*Lactarius deliciosus*) són exemples coneguts. Aquest grup també inclou fongs que no produeixen el típic bolet amb peu i barret. Hi ha basidiomicets sapròtrofs, paràsits i simbionts. Moltes espècies forestals formen micorrizes amb les arrels dels arbres.",
+                  "sencillo": "El xampinyó (*Agaricus bisporus*) i el rovelló (*Lactarius deliciosus*) en són exemples coneguts. Però també hi ha fongs d'aquest grup que no fan el típic bolet amb peu i barret. N'hi ha de sapròtrofs, paràsits i simbionts. Moltes espècies dels boscos formen micorrizes amb les arrels dels arbres."
                 },
                 {
                   "tipo": "diagrama",
@@ -596,11 +644,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **líquens** són associacions estables, generalment entre un **fong** i un organisme que fa la [[fotosintesi|fotosíntesi]], habitualment una **[[alga|alga]] verda** o un **cianobacteri**. El soci fotosintètic proporciona compostos orgànics produïts a partir de la llum; el fong forma bona part de l'estructura del [[liquen|liquen]], reté aigua, aporta protecció i contribueix a obtenir nutrients minerals. La relació pot ser més complexa que un simple intercanvi entre dos organismes."
+                  "md": "Els **líquens** són associacions estables, generalment entre un **fong** i un organisme que fa la [[fotosintesi|fotosíntesi]], habitualment una **[[alga|alga]] verda** o un **cianobacteri**. El soci fotosintètic proporciona compostos orgànics produïts a partir de la llum; el fong forma bona part de l'estructura del [[liquen|liquen]], reté aigua, aporta protecció i contribueix a obtenir nutrients minerals. La relació pot ser més complexa que un simple intercanvi entre dos organismes.",
+                  "sencillo": "Els **líquens** són associacions estables, generalment entre un **fong** i un organisme que fa la [[fotosintesi|fotosíntesi]]: habitualment una **[[alga|alga]] verda** o un **cianobacteri**, un bacteri fotosintètic. Aquest soci aporta compostos orgànics fabricats amb l'energia de la llum. El fong forma bona part del [[liquen|liquen]], reté aigua, el protegeix i ajuda a obtenir minerals. La relació pot ser més complexa que un simple intercanvi entre dos organismes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Alguns líquens creixen sobre roques, escorces o sòls i poden afavorir l'alteració superficial de les roques mitjançant processos físics i químics. **No és correcte afirmar literalment que el fong «digereix la roca» com si fos un aliment orgànic**: la roca no és la font dels sucres que alimenten el conjunt. Els líquens poden ser pioners en la colonització de substrats exposats i són sensibles a determinats canvis ambientals."
+                  "md": "Alguns líquens creixen sobre roques, escorces o sòls i poden afavorir l'alteració superficial de les roques mitjançant processos físics i químics. **No és correcte afirmar literalment que el fong «digereix la roca» com si fos un aliment orgànic**: la roca no és la font dels sucres que alimenten el conjunt. Els líquens poden ser pioners en la colonització de substrats exposats i són sensibles a determinats canvis ambientals.",
+                  "sencillo": "Alguns líquens creixen sobre roques, escorces o sòls. Poden ajudar a modificar la superfície de les roques amb processos físics i químics. **No és correcte afirmar literalment que el fong «digereix la roca» com si fos un aliment orgànic**: els sucres que alimenten el conjunt no venen de la roca. Els líquens poden ser dels primers a colonitzar substrats exposats i són sensibles a determinats canvis del medi."
                 }
               ],
               "esencial": [],
@@ -690,15 +740,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Les **plantes** estudiades en aquest tema són organismes eucariotes i pluricel·lulars. La majoria fan **[[fotosintesi|fotosíntesi]]** gràcies als cloroplasts, que contenen pigments com la clorofil·la. Les seves cèl·lules tenen habitualment una **paret de cel·lulosa**, un gran vacúol i altres orgànuls propis de les cèl·lules eucariotes. El midó és una forma freqüent d'emmagatzematge de reserves energètiques."
+                  "md": "Les **plantes** estudiades en aquest tema són organismes eucariotes i pluricel·lulars. La majoria fan **[[fotosintesi|fotosíntesi]]** gràcies als cloroplasts, que contenen pigments com la clorofil·la. Les seves cèl·lules tenen habitualment una **paret de cel·lulosa**, un gran vacúol i altres orgànuls propis de les cèl·lules eucariotes. El midó és una forma freqüent d'emmagatzematge de reserves energètiques.",
+                  "sencillo": "Les **plantes** d'aquest tema són eucariotes i pluricel·lulars: tenen moltes cèl·lules amb l'organització pròpia dels eucariotes. La majoria fan **[[fotosintesi|fotosíntesi]]** als cloroplasts, que contenen pigments com la clorofil·la per captar la llum. Les cèl·lules solen tenir una **paret de cel·lulosa**, un gran vacúol —un compartiment on s'acumulen aigua i altres substàncies— i altres orgànuls eucariotes. Sovint guarden reserves d'energia en forma de midó."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les plantes no necessiten ingerir aliments: en condicions habituals, obtenen del medi **aigua, sals minerals i diòxid de carboni** i utilitzen l'energia de la llum per sintetitzar molècules orgàniques. Això no vol dir que puguin créixer sense nutrients minerals: necessiten elements com el nitrogen, el fòsfor, el potassi o el magnesi per construir i mantenir les seves estructures."
+                  "md": "Les plantes no necessiten ingerir aliments: en condicions habituals, obtenen del medi **aigua, sals minerals i diòxid de carboni** i utilitzen l'energia de la llum per sintetitzar molècules orgàniques. Això no vol dir que puguin créixer sense nutrients minerals: necessiten elements com el nitrogen, el fòsfor, el potassi o el magnesi per construir i mantenir les seves estructures.",
+                  "sencillo": "Les plantes no necessiten ingerir aliments. Normalment agafen del medi **aigua, sals minerals i diòxid de carboni**. Amb l'energia de la llum, fabriquen molècules orgàniques. Però també necessiten nutrients minerals per créixer: el nitrogen, el fòsfor, el potassi i el magnesi, per exemple, els permeten construir i mantenir les seves estructures."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les plantes també **respiren**, tant de dia com de nit. Mitjançant la respiració cel·lular degraden compostos orgànics i obtenen energia utilitzable per a les funcions vitals. Fotosíntesi i respiració no són sinònims: la primera permet emmagatzemar energia en substàncies orgàniques, mentre que la segona permet obtenir-ne energia per al funcionament cel·lular."
+                  "md": "Les plantes també **respiren**, tant de dia com de nit. Mitjançant la respiració cel·lular degraden compostos orgànics i obtenen energia utilitzable per a les funcions vitals. Fotosíntesi i respiració no són sinònims: la primera permet emmagatzemar energia en substàncies orgàniques, mentre que la segona permet obtenir-ne energia per al funcionament cel·lular.",
+                  "sencillo": "Les plantes també **respiren**, de dia i de nit. En la respiració cel·lular, descomponen compostos orgànics per obtenir energia que puguin fer servir en les funcions vitals. La fotosíntesi i la respiració fan feines diferents: la primera guarda energia en substàncies orgàniques; la segona en treu energia útil per fer funcionar les cèl·lules."
                 },
                 {
                   "tipo": "diagrama",
@@ -716,19 +769,23 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **briòfits**, entre els quals hi ha les **molses**, són plantes terrestres generalment petites i relacionades amb ambients humits. No disposen d'un sistema vascular de **[[xilema|xilema]] i [[floema|floema]] veritables** com el de les plantes vasculars. Per això, el transport intern de substàncies depèn en gran part de processos cel·lulars i de distàncies relativament curtes."
+                  "md": "Els **briòfits**, entre els quals hi ha les **molses**, són plantes terrestres generalment petites i relacionades amb ambients humits. No disposen d'un sistema vascular de **[[xilema|xilema]] i [[floema|floema]] veritables** com el de les plantes vasculars. Per això, el transport intern de substàncies depèn en gran part de processos cel·lulars i de distàncies relativament curtes.",
+                  "sencillo": "Els **briòfits**, com les **molses**, són plantes terrestres generalment petites que solen viure en llocs humits. No tenen un sistema de **[[xilema|xilema]] i [[floema|floema]] veritables**, els teixits que fan circular substàncies per les plantes vasculars. Pensa-hi com una xarxa de conductes. Com que els briòfits no tenen aquesta xarxa, el transport intern depèn sobretot de processos cel·lulars i recorre distàncies relativament curtes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "No tenen **arrels, tiges ni fulles veritables** en el mateix sentit anatòmic que les falgueres o les plantes amb llavor. Poden tenir **rizoides**, que els ajuden a fixar-se al substrat, i estructures que recorden una tija i unes fulles. Absorbeixen bona part de l'aigua a través de la seva superfície, encara que l'organització concreta varia segons el grup."
+                  "md": "No tenen **arrels, tiges ni fulles veritables** en el mateix sentit anatòmic que les falgueres o les plantes amb llavor. Poden tenir **rizoides**, que els ajuden a fixar-se al substrat, i estructures que recorden una tija i unes fulles. Absorbeixen bona part de l'aigua a través de la seva superfície, encara que l'organització concreta varia segons el grup.",
+                  "sencillo": "No tenen **arrels, tiges ni fulles veritables** amb la mateixa estructura interna que les falgueres o les plantes amb llavor. Poden tenir **rizoides**, estructures que els fixen a la superfície on creixen, i parts que s'assemblen a una tija i unes fulles. Absorbeixen bona part de l'aigua per la superfície del cos, tot i que l'organització varia segons el grup."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els briòfits **no produeixen flors ni llavors**. La reproducció sexual implica gàmetes masculins flagel·lats que necessiten una pel·lícula d'aigua per arribar al [[gameta|gàmeta]] femení. Aquesta dependència de l'aigua explica per què solen prosperar en indrets humits, encara que moltes molses poden resistir períodes de dessecació."
+                  "md": "Els briòfits **no produeixen flors ni llavors**. La reproducció sexual implica gàmetes masculins flagel·lats que necessiten una pel·lícula d'aigua per arribar al [[gameta|gàmeta]] femení. Aquesta dependència de l'aigua explica per què solen prosperar en indrets humits, encara que moltes molses poden resistir períodes de dessecació.",
+                  "sencillo": "Els briòfits **no produeixen flors ni llavors**. En la reproducció sexual, els gàmetes masculins, les cèl·lules reproductores masculines, tenen flagels i necessiten una capa fina d'aigua per arribar al [[gameta|gàmeta]] femení. Per això solen créixer bé en llocs humits. Tot i així, moltes molses aguanten períodes en què s'assequen."
                 },
                 {
                   "tipo": "texto",
-                  "md": "En el seu cicle biològic es produeix una **alternança de generacions**: una fase *gametofítica*, que produeix gàmetes, i una fase *esporofítica*, que produeix espores per meiosi. En les molses, el **[[gametofit|gametòfit]]** és la fase verda més evident, i l'[[esporofit|esporòfit]] acostuma a créixer unit a aquesta fase."
+                  "md": "En el seu cicle biològic es produeix una **alternança de generacions**: una fase *gametofítica*, que produeix gàmetes, i una fase *esporofítica*, que produeix espores per meiosi. En les molses, el **[[gametofit|gametòfit]]** és la fase verda més evident, i l'[[esporofit|esporòfit]] acostuma a créixer unit a aquesta fase.",
+                  "sencillo": "El seu cicle de vida té una **alternança de generacions**: s'hi van succeint dues fases. La fase *gametofítica* produeix gàmetes. La fase *esporofítica* produeix espores per meiosi, una divisió cel·lular que redueix a la meitat els jocs de cromosomes. En les molses, el **[[gametofit|gametòfit]]** és la fase verda que més veiem. L'[[esporofit|esporòfit]] sol créixer unit a aquesta fase."
                 }
               ],
               "esencial": [],
@@ -742,19 +799,23 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **pteridòfits** dels apunts inclouen les **falgueres** i altres plantes vasculars que no produeixen llavors. A diferència dels briòfits, tenen **teixits conductors** diferenciats i òrgans com **arrels, tiges i fulles**. Això els permet assolir dimensions més grans i transportar aigua i substàncies dissoltes entre diferents parts del cos vegetal."
+                  "md": "Els **pteridòfits** dels apunts inclouen les **falgueres** i altres plantes vasculars que no produeixen llavors. A diferència dels briòfits, tenen **teixits conductors** diferenciats i òrgans com **arrels, tiges i fulles**. Això els permet assolir dimensions més grans i transportar aigua i substàncies dissoltes entre diferents parts del cos vegetal.",
+                  "sencillo": "Els **pteridòfits** dels apunts inclouen les **falgueres** i altres plantes vasculars sense llavor. A diferència dels briòfits, tenen **teixits conductors** diferenciats, especialitzats a transportar substàncies, i **arrels, tiges i fulles**. Això els permet arribar a mides més grans i portar aigua i substàncies dissoltes d'una part de la planta a una altra."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les falgueres es reprodueixen per **espores**, no per llavors. En moltes espècies, les espores es produeixen en estructures agrupades en **sorus**, habitualment situats al revers de les frondes o fulles. Quan una [[espora|espora]] germina en condicions adequades, pot originar un **[[gametofit|gametòfit]]** petit, sovint anomenat *protal·lus*, que produeix els gàmetes."
+                  "md": "Les falgueres es reprodueixen per **espores**, no per llavors. En moltes espècies, les espores es produeixen en estructures agrupades en **sorus**, habitualment situats al revers de les frondes o fulles. Quan una [[espora|espora]] germina en condicions adequades, pot originar un **[[gametofit|gametòfit]]** petit, sovint anomenat *protal·lus*, que produeix els gàmetes.",
+                  "sencillo": "Les falgueres es reprodueixen per **espores**, no per llavors. En moltes espècies, les estructures que fabriquen les espores s'agrupen en **sorus**, habitualment a la cara de sota de les fulles, també anomenades frondes. Quan una [[espora|espora]] germina en les condicions adequades, pot formar un **[[gametofit|gametòfit]]** petit, sovint anomenat *protal·lus*. Aquesta fase produeix els gàmetes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Igual que en els briòfits, la **[[fecundacio|fecundació]]** de les falgueres habituals requereix aigua líquida perquè els gàmetes masculins flagel·lats puguin desplaçar-se fins al [[gameta|gàmeta]] femení. Però això no significa que tota la planta hagi de viure submergida: moltes falgueres creixen en terra ferma. En aquest grup, la fase més gran i visible del cicle és l'**[[esporofit|esporòfit]]**, a diferència del que passa en les molses."
+                  "md": "Igual que en els briòfits, la **[[fecundacio|fecundació]]** de les falgueres habituals requereix aigua líquida perquè els gàmetes masculins flagel·lats puguin desplaçar-se fins al [[gameta|gàmeta]] femení. Però això no significa que tota la planta hagi de viure submergida: moltes falgueres creixen en terra ferma. En aquest grup, la fase més gran i visible del cicle és l'**[[esporofit|esporòfit]]**, a diferència del que passa en les molses.",
+                  "sencillo": "Com en els briòfits, la **[[fecundacio|fecundació]]** de les falgueres habituals necessita aigua líquida: els gàmetes masculins amb flagels s'hi desplacen fins al femení. Això no vol dir que tota la planta hagi de viure sota l'aigua. Moltes falgueres creixen en terra ferma. La fase més gran i visible és l'**[[esporofit|esporòfit]]**, a diferència del que passa en les molses."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La denominació *pteridòfits* és útil dins l'esquema tradicional de la fotografia, tot i que en la classificació actual se'n distingeixen diversos llinatges de plantes vasculars sense llavor."
+                  "md": "La denominació *pteridòfits* és útil dins l'esquema tradicional de la fotografia, tot i que en la classificació actual se'n distingeixen diversos llinatges de plantes vasculars sense llavor.",
+                  "sencillo": "El nom *pteridòfits* ens serveix per seguir l'esquema tradicional de la fotografia. La classificació actual, però, distingeix diverses branques evolutives de plantes vasculars sense llavor."
                 }
               ],
               "esencial": [],
@@ -768,39 +829,48 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **espermatòfits** són plantes vasculars que es reprodueixen mitjançant **llavors**. Comprenen dos grups principals presents als apunts: les **gimnospermes** i les **angiospermes**. La llavor conté un embrió, teixits o reserves nutritives i una coberta protectora. Aquesta estructura contribueix a protegir l'embrió i en facilita la dispersió i la supervivència fins a la germinació."
+                  "md": "Els **espermatòfits** són plantes vasculars que es reprodueixen mitjançant **llavors**. Comprenen dos grups principals presents als apunts: les **gimnospermes** i les **angiospermes**. La llavor conté un embrió, teixits o reserves nutritives i una coberta protectora. Aquesta estructura contribueix a protegir l'embrió i en facilita la dispersió i la supervivència fins a la germinació.",
+                  "sencillo": "Els **espermatòfits** són plantes vasculars que es reprodueixen amb **llavors**. Els dos grans grups dels apunts són les **gimnospermes** i les **angiospermes**. La llavor conté un embrió, la nova planta en les primeres fases, teixits o reserves nutritives i una coberta protectora. És com un paquet amb protecció i provisions: protegeix l'embrió, l'ajuda a dispersar-se i li permet sobreviure fins a la germinació."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les plantes amb llavor produeixen **pol·len**, que transporta els elements reproductors masculins fins a les estructures femenines. La [[fecundacio|fecundació]] no exigeix que un espermatozoide flagel·lat nedi des del medi exterior fins a l'òvul, com passa en molses i moltes falgueres. No s'ha de confondre, però, aquesta autonomia reproductiva respecte de l'aigua externa amb una manca de necessitat d'aigua per viure."
+                  "md": "Les plantes amb llavor produeixen **pol·len**, que transporta els elements reproductors masculins fins a les estructures femenines. La [[fecundacio|fecundació]] no exigeix que un espermatozoide flagel·lat nedi des del medi exterior fins a l'òvul, com passa en molses i moltes falgueres. No s'ha de confondre, però, aquesta autonomia reproductiva respecte de l'aigua externa amb una manca de necessitat d'aigua per viure.",
+                  "sencillo": "Les plantes amb llavor produeixen **pol·len**, que porta els elements reproductors masculins fins a les estructures femenines. Així, la [[fecundacio|fecundació]] no depèn que un espermatozoide amb flagel nedi per l'aigua del medi exterior fins a l'òvul, com passa en molses i moltes falgueres. Ara bé, això no vol dir que aquestes plantes puguin viure sense aigua."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**5.4.1. Gimnospermes**"
+                  "md": "**5.4.1. Gimnospermes**",
+                  "sencillo": "**5.4.1. Gimnospermes**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les **gimnospermes** són espermatòfits que produeixen **llavors no tancades dins un fruit**. Les seves estructures reproductores són sovint **cons o estròbils**, com les pinyes dels pins. El nom *gimnosperma* fa referència a aquesta disposició de les llavors, anomenades tradicionalment «nues»."
+                  "md": "Les **gimnospermes** són espermatòfits que produeixen **llavors no tancades dins un fruit**. Les seves estructures reproductores són sovint **cons o estròbils**, com les pinyes dels pins. El nom *gimnosperma* fa referència a aquesta disposició de les llavors, anomenades tradicionalment «nues».",
+                  "sencillo": "Les **gimnospermes** són plantes amb **llavors no tancades dins un fruit**. Sovint tenen estructures reproductores anomenades **cons o estròbils**, com les pinyes dels pins. El nom *gimnosperma* fa referència a aquestes llavors que tradicionalment s'anomenen «nues»."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Entre els exemples més coneguts hi ha els **pins** i els **avets**, que són coníferes. Moltes coníferes presenten fulles aciculars o escamoses, sovint adaptades a reduir la pèrdua d'aigua. El pol·len es pot dispersar pel vent i arribar a les estructures reproductores femenines, on es pot produir la fecundació i el desenvolupament de la llavor."
+                  "md": "Entre els exemples més coneguts hi ha els **pins** i els **avets**, que són coníferes. Moltes coníferes presenten fulles aciculars o escamoses, sovint adaptades a reduir la pèrdua d'aigua. El pol·len es pot dispersar pel vent i arribar a les estructures reproductores femenines, on es pot produir la fecundació i el desenvolupament de la llavor.",
+                  "sencillo": "Els **pins** i els **avets** en són exemples coneguts i són coníferes. Moltes tenen fulles en forma d'agulla, anomenades aciculars, o semblants a petites escates. Aquestes formes sovint ajuden a perdre menys aigua. El vent pot portar el pol·len fins a les estructures reproductores femenines. Allà es pot produir la fecundació i desenvolupar-se la llavor."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les gimnospermes **no formen fruits** i no tenen flors en el sentit botànic propi de les angiospermes. Les seves pinyes no són fruits, encara que puguin contenir llavors i facilitar-ne la dispersió."
+                  "md": "Les gimnospermes **no formen fruits** i no tenen flors en el sentit botànic propi de les angiospermes. Les seves pinyes no són fruits, encara que puguin contenir llavors i facilitar-ne la dispersió.",
+                  "sencillo": "Les gimnospermes **no formen fruits** ni tenen flors en el sentit botànic propi de les angiospermes. Les pinyes poden contenir llavors i ajudar a dispersar-les, però no són fruits."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**5.4.2. Angiospermes**"
+                  "md": "**5.4.2. Angiospermes**",
+                  "sencillo": "**5.4.2. Angiospermes**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les **angiospermes** són les plantes que produeixen **flors** i en què els **òvuls es troben dins l'[[ovari|ovari]]**. Després de la fecundació, els òvuls es transformen habitualment en **llavors** i l'ovari participa en la formació del **fruit**. El fruit protegeix les llavors i sovint n'afavoreix la dispersió per animals, vent o aigua."
+                  "md": "Les **angiospermes** són les plantes que produeixen **flors** i en què els **òvuls es troben dins l'[[ovari|ovari]]**. Després de la fecundació, els òvuls es transformen habitualment en **llavors** i l'ovari participa en la formació del **fruit**. El fruit protegeix les llavors i sovint n'afavoreix la dispersió per animals, vent o aigua.",
+                  "sencillo": "Les **angiospermes** fan **flors** i els seus **òvuls es troben dins l'[[ovari|ovari]]**. Els òvuls són les estructures que habitualment es convertiran en **llavors** després de la fecundació. L'ovari, que els conté, participa en la formació del **fruit**. El fruit protegeix les llavors i sovint ajuda a dispersar-les amb la intervenció d'animals, del vent o de l'aigua."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Inclouen una gran diversitat de plantes herbàcies, arbustos i arbres, com els ametllers, les roselles, les gramínies i els tarongers. Les flors presenten una gran diversitat de formes, colors i mides, relacionada sovint amb els mecanismes de [[pollinitzacio|pol·linització]]. Algunes depenen d'animals pol·linitzadors, mentre que d'altres dispersen el pol·len mitjançant el vent."
+                  "md": "Inclouen una gran diversitat de plantes herbàcies, arbustos i arbres, com els ametllers, les roselles, les gramínies i els tarongers. Les flors presenten una gran diversitat de formes, colors i mides, relacionada sovint amb els mecanismes de [[pollinitzacio|pol·linització]]. Algunes depenen d'animals pol·linitzadors, mentre que d'altres dispersen el pol·len mitjançant el vent.",
+                  "sencillo": "Hi trobem plantes herbàcies, arbustos i arbres, com els ametllers, les roselles, les gramínies i els tarongers. Les flors tenen formes, colors i mides molt variats. Sovint això té a veure amb com es pol·linitzen, és a dir, amb com hi arriba el pol·len. En algunes plantes el transporten animals pol·linitzadors; en d'altres, el vent."
                 }
               ],
               "esencial": [],
@@ -878,15 +948,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "En una planta vascular típica, les **arrels** absorbeixen **aigua i ions minerals** de la solució del sòl. L'aigua entra a les cèl·lules principalment per **osmosi**, moviment d'aigua a través de membranes relacionat amb les diferències de potencial hídric. Els ions minerals travessen les membranes per mecanismes de transport específics, que poden requerir energia."
+                  "md": "En una planta vascular típica, les **arrels** absorbeixen **aigua i ions minerals** de la solució del sòl. L'aigua entra a les cèl·lules principalment per **osmosi**, moviment d'aigua a través de membranes relacionat amb les diferències de potencial hídric. Els ions minerals travessen les membranes per mecanismes de transport específics, que poden requerir energia.",
+                  "sencillo": "En una planta vascular típica, les **arrels** absorbeixen **aigua i ions minerals** de la solució del sòl: l'aigua que hi ha al sòl amb substàncies dissoltes. Els ions són partícules amb càrrega elèctrica. L'aigua entra a les cèl·lules sobretot per **osmosi**: travessa membranes a causa de diferències de potencial hídric, que expressa la tendència de l'aigua a moure's d'un lloc a un altre. Els ions travessen les membranes per mecanismes de transport específics, que poden necessitar energia."
                 },
                 {
                   "tipo": "texto",
-                  "md": "L'aigua i els minerals absorbits s'incorporen al **[[xilema|xilema]]**, que els transporta principalment de les arrels cap a les parts aèries. L'evaporació d'aigua per les fulles, anomenada **transpiració**, contribueix al moviment ascendent de la columna d'aigua. La cohesió entre molècules d'aigua ajuda a mantenir aquesta columna dins els conductes."
+                  "md": "L'aigua i els minerals absorbits s'incorporen al **[[xilema|xilema]]**, que els transporta principalment de les arrels cap a les parts aèries. L'evaporació d'aigua per les fulles, anomenada **transpiració**, contribueix al moviment ascendent de la columna d'aigua. La cohesió entre molècules d'aigua ajuda a mantenir aquesta columna dins els conductes.",
+                  "sencillo": "L'aigua i els minerals absorbits entren al **[[xilema|xilema]]**, que els porta principalment de les arrels cap a les parts de la planta que són fora de terra. La **transpiració**, la pèrdua d'aigua per evaporació a les fulles, ajuda a fer pujar la columna d'aigua. Les molècules d'aigua s'atreuen entre si: aquesta cohesió ajuda a mantenir la columna dins dels conductes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les fulles incorporen **diòxid de carboni (CO₂)** de l'atmosfera principalment pels **estomes**, porus de l'epidermis que regulen l'intercanvi gasós. El diòxid de carboni no és absorbit normalment del sòl per les arrels en el procés que mostra l'esquema dels apunts."
+                  "md": "Les fulles incorporen **diòxid de carboni (CO₂)** de l'atmosfera principalment pels **estomes**, porus de l'epidermis que regulen l'intercanvi gasós. El diòxid de carboni no és absorbit normalment del sòl per les arrels en el procés que mostra l'esquema dels apunts.",
+                  "sencillo": "Les fulles agafen **diòxid de carboni (CO₂)** de l'aire sobretot pels **estomes**. Són petits porus de l'epidermis, la capa de la superfície, que regulen l'intercanvi de gasos. En el procés de l'esquema dels apunts, el CO₂ no s'absorbeix normalment del sòl a través de les arrels."
                 }
               ],
               "esencial": [],
@@ -900,7 +973,8 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La **[[fotosintesi|fotosíntesi]]** transforma energia lluminosa en energia química emmagatzemada en compostos orgànics. Té lloc als **cloroplasts** de les cèl·lules fotosintètiques. Es pot comprendre en dues etapes relacionades:"
+                  "md": "La **[[fotosintesi|fotosíntesi]]** transforma energia lluminosa en energia química emmagatzemada en compostos orgànics. Té lloc als **cloroplasts** de les cèl·lules fotosintètiques. Es pot comprendre en dues etapes relacionades:",
+                  "sencillo": "La **[[fotosintesi|fotosíntesi]]** converteix l'energia de la llum en energia química guardada en compostos orgànics. Passa als **cloroplasts** de les cèl·lules que fan la fotosíntesi. Per entendre-la, podem distingir dues etapes relacionades:"
                 },
                 {
                   "tipo": "lista",
@@ -912,19 +986,23 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "Com a representació global simplificada de la fotosíntesi oxigènica, es pot escriure:"
+                  "md": "Com a representació global simplificada de la fotosíntesi oxigènica, es pot escriure:",
+                  "sencillo": "Podem representar la fotosíntesi oxigènica, la que allibera oxigen, amb aquesta equació global simplificada:"
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6 CO₂ + 6 H₂O + energia lluminosa → C₆H₁₂O₆ + 6 O₂**"
+                  "md": "**6 CO₂ + 6 H₂O + energia lluminosa → C₆H₁₂O₆ + 6 O₂**",
+                  "sencillo": "**6 CO₂ + 6 H₂O + energia lluminosa → C₆H₁₂O₆ + 6 O₂**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Aquesta equació és un **balanç global didàctic**, no la descripció d'una única reacció química. Els **minerals del sòl** són imprescindibles per fabricar nombroses molècules i estructures cel·lulars, però no substitueixen el CO₂ com a font principal del carboni incorporat als sucres."
+                  "md": "Aquesta equació és un **balanç global didàctic**, no la descripció d'una única reacció química. Els **minerals del sòl** són imprescindibles per fabricar nombroses molècules i estructures cel·lulars, però no substitueixen el CO₂ com a font principal del carboni incorporat als sucres.",
+                  "sencillo": "L'equació és un **balanç global didàctic**: ens ajuda a veure el conjunt del procés. No representa una sola reacció química que passi tota de cop. Els **minerals del sòl** són imprescindibles per fabricar moltes molècules i estructures cel·lulars. Però la font principal del carboni dels sucres continua sent el CO₂."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La **respiració cel·lular** és diferent de la fotosíntesi. En la respiració aeròbica, els compostos orgànics s'oxiden amb oxigen per produir ATP, una molècula que proporciona energia utilitzable a les cèl·lules; també es formen CO₂ i aigua. Les plantes fotosintètiques respiren contínuament, tot i que la fotosíntesi requereix llum."
+                  "md": "La **respiració cel·lular** és diferent de la fotosíntesi. En la respiració aeròbica, els compostos orgànics s'oxiden amb oxigen per produir ATP, una molècula que proporciona energia utilitzable a les cèl·lules; també es formen CO₂ i aigua. Les plantes fotosintètiques respiren contínuament, tot i que la fotosíntesi requereix llum.",
+                  "sencillo": "La **respiració cel·lular** és un procés diferent. En la respiració aeròbica es fan servir compostos orgànics i oxigen. Els compostos orgànics s'oxiden: cedeixen electrons en reaccions que permeten produir ATP. L'ATP és una molècula que dona energia utilitzable a les cèl·lules. També es formen CO₂ i aigua. Les plantes fotosintètiques respiren contínuament. Per fer la fotosíntesi, en canvi, necessiten llum."
                 }
               ],
               "esencial": [],
@@ -938,19 +1016,23 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els dos principals teixits conductors de les plantes vasculars són:"
+                  "md": "Els dos principals teixits conductors de les plantes vasculars són:",
+                  "sencillo": "Les plantes vasculars tenen dos grans tipus de teixits conductors:"
                 },
                 {
                   "tipo": "texto",
-                  "md": "**[[xilema|Xilema]].** Transporta sobretot **aigua i sals minerals** des de les arrels cap a les fulles i altres òrgans. Aquest conjunt de substàncies rep el nom tradicional de **[[saba-bruta|saba bruta]]**. El xilema està format, entre altres elements, per cèl·lules conductores especialitzades; moltes són mortes quan assoleixen la maduresa funcional."
+                  "md": "**[[xilema|Xilema]].** Transporta sobretot **aigua i sals minerals** des de les arrels cap a les fulles i altres òrgans. Aquest conjunt de substàncies rep el nom tradicional de **[[saba-bruta|saba bruta]]**. El xilema està format, entre altres elements, per cèl·lules conductores especialitzades; moltes són mortes quan assoleixen la maduresa funcional.",
+                  "sencillo": "**[[xilema|Xilema]].** Porta sobretot **aigua i sals minerals** de les arrels cap a les fulles i altres òrgans. Aquest conjunt de substàncies s'anomena tradicionalment **[[saba-bruta|saba bruta]]**. El xilema inclou cèl·lules especialitzades en el transport. Moltes són mortes quan han madurat i fan aquesta funció."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**[[floema|Floema]].** Transporta **sucres**, especialment sacarosa, i altres substàncies orgàniques des de les zones productores o d'emmagatzematge fins a les zones que les necessiten. Aquest transport s'associa al concepte de **[[saba-elaborada|saba elaborada]]**. La direcció del moviment no és necessàriament sempre descendent: depèn dels òrgans que actuen com a fonts i dels que actuen com a destinacions."
+                  "md": "**[[floema|Floema]].** Transporta **sucres**, especialment sacarosa, i altres substàncies orgàniques des de les zones productores o d'emmagatzematge fins a les zones que les necessiten. Aquest transport s'associa al concepte de **[[saba-elaborada|saba elaborada]]**. La direcció del moviment no és necessàriament sempre descendent: depèn dels òrgans que actuen com a fonts i dels que actuen com a destinacions.",
+                  "sencillo": "**[[floema|Floema]].** Porta **sucres**, sobretot sacarosa, un tipus de sucre, i altres substàncies orgàniques. Els trasllada des dels llocs on es produeixen o es guarden fins a les parts que els necessiten. Aquest transport correspon a la **[[saba-elaborada|saba elaborada]]**. No sempre va de dalt a baix: depèn de quins òrgans són les fonts, que aporten les substàncies, i de quins són les destinacions, que les reben."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Esquema correcte del procés dels apunts:**"
+                  "md": "**Esquema correcte del procés dels apunts:**",
+                  "sencillo": "**Esquema correcte del procés dels apunts:**"
                 },
                 {
                   "tipo": "esquema",
@@ -958,7 +1040,8 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Aclariment necessari:** a la fotografia, les indicacions de *xilema* i *floema* apareixen col·locades de manera intercanviada respecte dels materials que transporten. En el text d'estudi s'ha mantingut la distinció científica correcta: **xilema = saba bruta; floema = saba elaborada**."
+                  "md": "**Aclariment necessari:** a la fotografia, les indicacions de *xilema* i *floema* apareixen col·locades de manera intercanviada respecte dels materials que transporten. En el text d'estudi s'ha mantingut la distinció científica correcta: **xilema = saba bruta; floema = saba elaborada**.",
+                  "sencillo": "**Aclariment necessari:** a la fotografia, els noms *xilema* i *floema* apareixen intercanviats respecte de les substàncies que transporten. En aquest text d'estudi es manté la correspondència científica correcta: **xilema = saba bruta; floema = saba elaborada**."
                 },
                 {
                   "tipo": "diagrama",
@@ -976,27 +1059,33 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El dibuix dels apunts representa una flor amb **pedicel, sèpals, pètals, estams i pistil**, i identifica les parts principals de l'estam i del pistil."
+                  "md": "El dibuix dels apunts representa una flor amb **pedicel, sèpals, pètals, estams i pistil**, i identifica les parts principals de l'estam i del pistil.",
+                  "sencillo": "El dibuix dels apunts mostra una flor amb **pedicel, sèpals, pètals, estams i pistil**. També hi assenyala les parts principals de l'estam i del pistil."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Pedicel.** Petit eix que uneix la flor amb la tija o amb la inflorescència. Sosté les peces florals."
+                  "md": "**Pedicel.** Petit eix que uneix la flor amb la tija o amb la inflorescència. Sosté les peces florals.",
+                  "sencillo": "**Pedicel.** És el petit eix que uneix la flor a la tija o a la inflorescència, una agrupació de flors. Sosté les peces de la flor."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Sèpals.** Peces que formen habitualment el **calze**. Solen protegir la flor quan encara és un botó floral, tot i que en moltes espècies poden tenir altres formes i funcions."
+                  "md": "**Sèpals.** Peces que formen habitualment el **calze**. Solen protegir la flor quan encara és un botó floral, tot i que en moltes espècies poden tenir altres formes i funcions.",
+                  "sencillo": "**Sèpals.** Són les peces que solen formar el **calze**. Normalment protegeixen la flor quan encara és un botó floral, abans d'obrir-se. En moltes espècies, però, poden tenir altres formes i funcions."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Pètals.** Peces que formen habitualment la **corol·la**. Sovint tenen colors, olors o estructures que afavoreixen l'atracció de pol·linitzadors. No totes les flors tenen pètals vistosos ni totes depenen d'animals per a la [[pollinitzacio|pol·linització]]."
+                  "md": "**Pètals.** Peces que formen habitualment la **corol·la**. Sovint tenen colors, olors o estructures que afavoreixen l'atracció de pol·linitzadors. No totes les flors tenen pètals vistosos ni totes depenen d'animals per a la [[pollinitzacio|pol·linització]].",
+                  "sencillo": "**Pètals.** Són les peces que solen formar la **corol·la**. Sovint tenen colors, olors o estructures que atrauen els pol·linitzadors. Però no totes les flors tenen pètals vistosos ni totes depenen d'animals per a la [[pollinitzacio|pol·linització]]."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Estam.** Estructura reproductora masculina de la flor. Normalment consta d'un **filament** i una **[[antera|antera]]**. A l'antera es formen els **grans de pol·len**, que contenen el [[gametofit|gametòfit]] masculí molt reduït. Cal distingir el gra de pol·len del [[gameta|gàmeta]] masculí que acabarà intervenint en la [[fecundacio|fecundació]]."
+                  "md": "**Estam.** Estructura reproductora masculina de la flor. Normalment consta d'un **filament** i una **[[antera|antera]]**. A l'antera es formen els **grans de pol·len**, que contenen el [[gametofit|gametòfit]] masculí molt reduït. Cal distingir el gra de pol·len del [[gameta|gàmeta]] masculí que acabarà intervenint en la [[fecundacio|fecundació]].",
+                  "sencillo": "**Estam.** És l'estructura reproductora masculina de la flor. Normalment té un **filament**, que fa de suport, i una **[[antera|antera]]**. A l'antera es formen els **grans de pol·len**, que contenen el [[gametofit|gametòfit]] masculí molt reduït. Cal distingir el gra de pol·len del [[gameta|gàmeta]] masculí que acabarà participant en la [[fecundacio|fecundació]]."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Pistil.** Denominació habitual de l'estructura reproductora femenina representada al dibuix, formada per un o més **carpels**. Hi distingim:"
+                  "md": "**Pistil.** Denominació habitual de l'estructura reproductora femenina representada al dibuix, formada per un o més **carpels**. Hi distingim:",
+                  "sencillo": "**Pistil.** És el nom habitual de l'estructura reproductora femenina del dibuix. Està formada per un o més **carpels**, les peces reproductores femenines de la flor. Hi distingim:"
                 },
                 {
                   "tipo": "lista",
@@ -1024,15 +1113,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La **[[pollinitzacio|pol·linització]]** és el transport del pol·len des de l'[[antera|antera]] fins a un [[estigma|estigma]] compatible. Aquest transport pot ser facilitat pel vent, per animals o per altres agents. Pol·linització i [[fecundacio|fecundació]] **no són el mateix**: la pol·linització és el trasllat del pol·len; la fecundació és la fusió dels gàmetes."
+                  "md": "La **[[pollinitzacio|pol·linització]]** és el transport del pol·len des de l'[[antera|antera]] fins a un [[estigma|estigma]] compatible. Aquest transport pot ser facilitat pel vent, per animals o per altres agents. Pol·linització i [[fecundacio|fecundació]] **no són el mateix**: la pol·linització és el trasllat del pol·len; la fecundació és la fusió dels gàmetes.",
+                  "sencillo": "La **[[pollinitzacio|pol·linització]]** és el transport del pol·len des de l'[[antera|antera]] fins a un [[estigma|estigma]] compatible. El poden portar el vent, els animals o altres agents. La pol·linització i la [[fecundacio|fecundació]] **no són el mateix**: la primera trasllada el pol·len; la segona uneix els gàmetes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Quan el gra de pol·len compatible arriba a l'estigma, pot germinar i formar un **tub pol·línic** que avança per l'estil cap a l'òvul. A les angiospermes té lloc una **doble fecundació**: un [[gameta|gàmeta]] masculí es fusiona amb l'oosfera i origina el zigot, mentre que l'altre participa en la formació de l'endosperma, teixit que habitualment contribueix a nodrir l'embrió."
+                  "md": "Quan el gra de pol·len compatible arriba a l'estigma, pot germinar i formar un **tub pol·línic** que avança per l'estil cap a l'òvul. A les angiospermes té lloc una **doble fecundació**: un [[gameta|gàmeta]] masculí es fusiona amb l'oosfera i origina el zigot, mentre que l'altre participa en la formació de l'endosperma, teixit que habitualment contribueix a nodrir l'embrió.",
+                  "sencillo": "Quan un gra de pol·len compatible arriba a l'estigma, pot germinar i formar un **tub pol·línic**, que creix per l'estil cap a l'òvul. A les angiospermes es produeix una **doble fecundació**. Un [[gameta|gàmeta]] masculí s'uneix a l'oosfera, el gàmeta femení, i forma el zigot, la primera cèl·lula del nou organisme. L'altre participa en la formació de l'endosperma, un teixit que habitualment ajuda a alimentar l'embrió."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Després de la fecundació, l'òvul es desenvolupa com a **llavor** i l'[[ovari|ovari]] origina, habitualment, la part principal del **fruit**. El fruit facilita sovint la protecció o dispersió de les llavors. La germinació d'una llavor requereix condicions adequades d'aigua, temperatura i oxigen, entre altres factors que depenen de l'espècie."
+                  "md": "Després de la fecundació, l'òvul es desenvolupa com a **llavor** i l'[[ovari|ovari]] origina, habitualment, la part principal del **fruit**. El fruit facilita sovint la protecció o dispersió de les llavors. La germinació d'una llavor requereix condicions adequades d'aigua, temperatura i oxigen, entre altres factors que depenen de l'espècie.",
+                  "sencillo": "Després de la fecundació, l'òvul es desenvolupa i forma la **llavor**. L'[[ovari|ovari]], habitualment, origina la part principal del **fruit**. El fruit sovint protegeix les llavors o n'afavoreix la dispersió. Per germinar, una llavor necessita condicions adequades d'aigua, temperatura i oxigen, a més d'altres factors que depenen de l'espècie."
                 },
                 {
                   "tipo": "idea",
@@ -1060,15 +1152,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **animals** són organismes eucariotes i pluricel·lulars amb **nutrició heteròtrofa**. Les seves cèl·lules no tenen [[paret-cellular|paret cel·lular]] de cel·lulosa ni de [[quitina|quitina]]; en canvi, estan unides i coordinades per mecanismes d'adhesió, comunicació i una matriu extracel·lular de composició variable. En molts animals les cèl·lules s'organitzen en **teixits**, que formen òrgans i sistemes especialitzats."
+                  "md": "Els **animals** són organismes eucariotes i pluricel·lulars amb **nutrició heteròtrofa**. Les seves cèl·lules no tenen [[paret-cellular|paret cel·lular]] de cel·lulosa ni de [[quitina|quitina]]; en canvi, estan unides i coordinades per mecanismes d'adhesió, comunicació i una matriu extracel·lular de composició variable. En molts animals les cèl·lules s'organitzen en **teixits**, que formen òrgans i sistemes especialitzats.",
+                  "sencillo": "Els **animals** estan formats per moltes cèl·lules eucariotes i tenen **nutrició heteròtrofa**: necessiten matèria orgànica ja elaborada. Les seves cèl·lules no tenen paret de cel·lulosa ni de [[quitina|quitina]]. Es mantenen unides, es comuniquen i es coordinen. Entre elles hi ha materials de composició diversa, que formen l'anomenada matriu extracel·lular. En molts animals, les cèl·lules s'agrupen en **teixits**. Aquests formen òrgans i sistemes que s'encarreguen de tasques concretes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els animals obtenen la matèria orgànica d'altres organismes o de restes orgàniques. La majoria presenten **ingestió**, digestió i absorció de nutrients, però l'organització digestiva varia: des d'esponges que capturen partícules i les digereixen principalment dins les cèl·lules fins a vertebrats amb un tub digestiu complex."
+                  "md": "Els animals obtenen la matèria orgànica d'altres organismes o de restes orgàniques. La majoria presenten **ingestió**, digestió i absorció de nutrients, però l'organització digestiva varia: des d'esponges que capturen partícules i les digereixen principalment dins les cèl·lules fins a vertebrats amb un tub digestiu complex.",
+                  "sencillo": "Els animals obtenen la matèria orgànica d'altres éssers vius o de les seves restes. La majoria fan **ingestió**, és a dir, introdueixen aliment al cos. Després el digereixen i n'absorbeixen els nutrients. Però no tots ho fan igual: les esponges capturen partícules i les digereixen sobretot dins les cèl·lules; els vertebrats poden tenir un tub digestiu complex."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La mobilitat és freqüent en algun moment del cicle vital. Una esponja adulta, per exemple, viu fixada al substrat, però pot tenir larves mòbils. Molts animals es reprodueixen sexualment i desenvolupen un **embrió** després de la [[fecundacio|fecundació]], encara que també existeixen formes de reproducció asexual en determinats grups."
+                  "md": "La mobilitat és freqüent en algun moment del cicle vital. Una esponja adulta, per exemple, viu fixada al substrat, però pot tenir larves mòbils. Molts animals es reprodueixen sexualment i desenvolupen un **embrió** després de la [[fecundacio|fecundació]], encara que també existeixen formes de reproducció asexual en determinats grups.",
+                  "sencillo": "Molts animals es mouen en algun moment de la vida. Una esponja adulta, per exemple, viu fixada a una superfície, però pot tenir larves que es desplacen. Molts es reprodueixen sexualment i, després de la [[fecundacio|fecundació]], comencen a desenvolupar un **embrió**, l'organisme en les primeres etapes de formació. En alguns grups també hi ha reproducció asexual."
                 }
               ],
               "esencial": [],
@@ -1082,7 +1177,8 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La distinció entre **invertebrats** i **vertebrats** és pràctica per descriure el tipus d'organització corporal, però no representa dues branques equivalents de l'evolució. Els **invertebrats** són els animals que no tenen columna vertebral. Inclouen grups molt diferents entre si, com les esponges, els mol·luscs, els artròpodes i els equinoderms. Els **vertebrats** constitueixen un llinatge dins els cordats i tenen un esquelet intern amb estructures relacionades amb la columna vertebral i el crani."
+                  "md": "La distinció entre **invertebrats** i **vertebrats** és pràctica per descriure el tipus d'organització corporal, però no representa dues branques equivalents de l'evolució. Els **invertebrats** són els animals que no tenen columna vertebral. Inclouen grups molt diferents entre si, com les esponges, els mol·luscs, els artròpodes i els equinoderms. Els **vertebrats** constitueixen un llinatge dins els cordats i tenen un esquelet intern amb estructures relacionades amb la columna vertebral i el crani.",
+                  "sencillo": "Separar els animals en **invertebrats** i **vertebrats** ajuda a descriure com tenen organitzat el cos. Però no són dues branques equivalents de l'evolució. Els **invertebrats** no tenen columna vertebral. Aquest nom agrupa animals molt diferents, com esponges, mol·luscs, artròpodes i equinoderms. Els **vertebrats**, en canvi, formen una branca evolutiva dins dels cordats. Tenen un esquelet intern amb estructures relacionades amb la columna vertebral i el crani."
                 }
               ],
               "esencial": [],
@@ -1096,15 +1192,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **porífers** són animals aquàtics, sobretot marins, coneguts com a **esponges**. El seu cos presenta nombrosos **porus** pels quals entra l'aigua. El moviment de l'aigua és generat en gran part per cèl·lules flagel·lades anomenades **coanòcits**. Aquest corrent aporta oxigen i partícules nutritives i facilita l'eliminació de residus."
+                  "md": "Els **porífers** són animals aquàtics, sobretot marins, coneguts com a **esponges**. El seu cos presenta nombrosos **porus** pels quals entra l'aigua. El moviment de l'aigua és generat en gran part per cèl·lules flagel·lades anomenades **coanòcits**. Aquest corrent aporta oxigen i partícules nutritives i facilita l'eliminació de residus.",
+                  "sencillo": "Els **porífers**, coneguts com a **esponges**, viuen a l'aigua, sobretot al mar. Tenen molts **porus**, petits forats per on entra l'aigua. Bona part d'aquest moviment el provoquen els **coanòcits**, cèl·lules amb un flagel, una prolongació que es mou. El corrent porta oxigen i partícules d'aliment a l'esponja i ajuda a treure'n els residus."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les esponges no tenen òrgans ni teixits veritables comparables als de la majoria dels altres animals. Les partícules alimentàries són capturades per cèl·lules i la digestió és principalment **intracel·lular**. El seu cos pot estar reforçat per **espícules** minerals o per fibres orgàniques d'**espongina**, segons el grup."
+                  "md": "Les esponges no tenen òrgans ni teixits veritables comparables als de la majoria dels altres animals. Les partícules alimentàries són capturades per cèl·lules i la digestió és principalment **intracel·lular**. El seu cos pot estar reforçat per **espícules** minerals o per fibres orgàniques d'**espongina**, segons el grup.",
+                  "sencillo": "Les esponges no tenen òrgans ni teixits veritables com els de la majoria dels altres animals. Les cèl·lules capturen les partícules d'aliment i les digereixen sobretot al seu interior: és una digestió **intracel·lular**. Segons el grup, el cos pot estar reforçat per **espícules**, petites peces minerals, o per fibres orgàniques d'**espongina**."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les esponges adultes són majoritàriament **sèssils**, és a dir, viuen fixades. Es poden reproduir sexualment, amb larves que permeten la dispersió, i asexualment, per gemmació o fragmentació en algunes espècies. Com a filtradores, tenen una funció important en els ecosistemes aquàtics."
+                  "md": "Les esponges adultes són majoritàriament **sèssils**, és a dir, viuen fixades. Es poden reproduir sexualment, amb larves que permeten la dispersió, i asexualment, per gemmació o fragmentació en algunes espècies. Com a filtradores, tenen una funció important en els ecosistemes aquàtics.",
+                  "sencillo": "La majoria de les esponges adultes són **sèssils**: viuen fixades. Es reprodueixen sexualment, amb larves que es dispersen. Algunes també ho fan asexualment: per gemmació, formant brots, o per fragmentació, a partir de fragments. Com a filtradores, tenen una funció important en els ecosistemes aquàtics."
                 }
               ],
               "esencial": [],
@@ -1118,15 +1217,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **cnidaris** inclouen les **meduses**, molts **pòlips**, les **anemones de mar** i els **coralls**. Presenten una organització corporal habitualment de simetria radial i una **cavitat gastrovascular** amb una sola obertura principal que serveix per ingerir aliment i eliminar residus."
+                  "md": "Els **cnidaris** inclouen les **meduses**, molts **pòlips**, les **anemones de mar** i els **coralls**. Presenten una organització corporal habitualment de simetria radial i una **cavitat gastrovascular** amb una sola obertura principal que serveix per ingerir aliment i eliminar residus.",
+                  "sencillo": "Els **cnidaris** inclouen les **meduses**, molts **pòlips**, les **anemones de mar** i els **coralls**. Solen tenir simetria radial: el cos s'organitza al voltant d'un eix. La **cavitat gastrovascular**, on es digereix l'aliment, té una sola obertura principal per on entren aliments i surten residus."
                 },
                 {
                   "tipo": "texto",
-                  "md": "El tret més característic és la presència de **cnidòcits**, cèl·lules especialitzades en la captura de preses o la defensa. Moltes contenen estructures urticants anomenades **nematocists**. Els tentacles permeten acostar les preses a la boca."
+                  "md": "El tret més característic és la presència de **cnidòcits**, cèl·lules especialitzades en la captura de preses o la defensa. Moltes contenen estructures urticants anomenades **nematocists**. Els tentacles permeten acostar les preses a la boca.",
+                  "sencillo": "El que més els caracteritza són els **cnidòcits**, cèl·lules que serveixen per capturar preses o defensar-se. Moltes tenen **nematocists**, estructures urticants, capaces de produir una picada. Els tentacles els ajuden a acostar les preses a la boca."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Es poden distingir dues formes corporals freqüents:"
+                  "md": "Es poden distingir dues formes corporals freqüents:",
+                  "sencillo": "Hi ha dues formes de cos freqüents:"
                 },
                 {
                   "tipo": "lista",
@@ -1138,7 +1240,8 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "Algunes espècies alternen fases de pòlip i medusa, però d'altres no presenten totes dues fases. Molts coralls viuen en colònies de pòlips i poden formar estructures calcàries que contribueixen als esculls."
+                  "md": "Algunes espècies alternen fases de pòlip i medusa, però d'altres no presenten totes dues fases. Molts coralls viuen en colònies de pòlips i poden formar estructures calcàries que contribueixen als esculls.",
+                  "sencillo": "Algunes espècies passen per una fase de pòlip i una de medusa; d'altres no tenen totes dues. Molts coralls viuen en colònies de pòlips. Poden formar estructures calcàries, amb compostos de calci, que ajuden a construir els esculls."
                 }
               ],
               "esencial": [],
@@ -1152,15 +1255,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **platihelmints** tenen el cos aplanat dorsoventralment, és a dir, comprimit entre la cara dorsal i la ventral. Presenten **simetria bilateral** i no disposen d'una cavitat corporal general revestida completament de mesoderma, motiu pel qual tradicionalment es descriuen com a **acelomats**."
+                  "md": "Els **platihelmints** tenen el cos aplanat dorsoventralment, és a dir, comprimit entre la cara dorsal i la ventral. Presenten **simetria bilateral** i no disposen d'una cavitat corporal general revestida completament de mesoderma, motiu pel qual tradicionalment es descriuen com a **acelomats**.",
+                  "sencillo": "Els **platihelmints** tenen el cos aplanat dorsoventralment: és prim entre la cara dorsal, la de l'esquena, i la ventral, la del ventre. Tenen **simetria bilateral**, amb una meitat dreta i una d'esquerra que segueixen el mateix patró. Tradicionalment s'anomenen **acelomats** perquè no tenen un celoma: una cavitat corporal general revestida completament de mesoderma, un teixit embrionari."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Inclouen formes de vida lliure, com les **planàries**, i formes paràsites, com les **tènies**. Les planàries solen tenir un sistema digestiu ramificat amb una sola obertura, i algunes tenen una notable capacitat de regeneració. Les tènies, en canvi, són paràsits intestinals que absorbeixen nutrients a través de la superfície corporal i **no tenen aparell digestiu propi**."
+                  "md": "Inclouen formes de vida lliure, com les **planàries**, i formes paràsites, com les **tènies**. Les planàries solen tenir un sistema digestiu ramificat amb una sola obertura, i algunes tenen una notable capacitat de regeneració. Les tènies, en canvi, són paràsits intestinals que absorbeixen nutrients a través de la superfície corporal i **no tenen aparell digestiu propi**.",
+                  "sencillo": "N'hi ha de vida lliure, com les **planàries**, i de paràsits, com les **tènies**. Les planàries solen tenir un sistema digestiu ramificat amb una sola obertura. Algunes poden regenerar parts del cos amb molta eficàcia. Les tènies viuen com a paràsits a l'intestí: absorbeixen nutrients per la superfície del cos i **no tenen aparell digestiu propi**."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La **tènia**, esmentada als apunts, és un exemple útil per entendre l'adaptació al parasitisme: el seu cos presenta estructures de fixació a l'hoste i segments relacionats amb la reproducció. L'absència d'un tub digestiu en les tènies no s'ha d'atribuir a tots els platihelmints."
+                  "md": "La **tènia**, esmentada als apunts, és un exemple útil per entendre l'adaptació al parasitisme: el seu cos presenta estructures de fixació a l'hoste i segments relacionats amb la reproducció. L'absència d'un tub digestiu en les tènies no s'ha d'atribuir a tots els platihelmints.",
+                  "sencillo": "La **tènia**, que surt als apunts, ajuda a entendre l'adaptació al parasitisme. Té estructures per fixar-se a l'hoste, l'organisme on viu, i segments del cos relacionats amb la reproducció. Que les tènies no tinguin tub digestiu no vol dir que passi el mateix amb tots els platihelmints."
                 }
               ],
               "esencial": [],
@@ -1174,35 +1280,43 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **mol·luscs** tenen, en la seva organització corporal bàsica, una **massa visceral** que conté òrgans, un **mantell** que recobreix part del cos i un **peu muscular**. En moltes espècies, el mantell secreta una closca calcària, però aquesta closca pot estar reduïda, ser interna o faltar en algunes formes."
+                  "md": "Els **mol·luscs** tenen, en la seva organització corporal bàsica, una **massa visceral** que conté òrgans, un **mantell** que recobreix part del cos i un **peu muscular**. En moltes espècies, el mantell secreta una closca calcària, però aquesta closca pot estar reduïda, ser interna o faltar en algunes formes.",
+                  "sencillo": "El cos dels **mol·luscs** té un model bàsic amb una **massa visceral**, que conté òrgans; un **mantell**, que recobreix part del cos, i un **peu muscular**. En moltes espècies, el mantell produeix una closca calcària, amb compostos de calci. Però la closca pot estar reduïda, quedar dins del cos o no existir."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els apunts diferencien tres grups:"
+                  "md": "Els apunts diferencien tres grups:",
+                  "sencillo": "Els apunts diferencien tres grups:"
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.6.1. Gasteròpodes**"
+                  "md": "**6.6.1. Gasteròpodes**",
+                  "sencillo": "**6.6.1. Gasteròpodes**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Inclouen els **cargols** i els **llimacs**. Habitualment tenen un peu muscular que permet el desplaçament sobre el substrat. Molts cargols presenten una closca externa enrotllada; els llimacs terrestres en tenen una de molt reduïda o no en tenen d'externa. Moltes espècies utilitzen una **ràdula**, estructura amb petites dents que serveix per raspar o manipular l'aliment. N'hi ha de terrestres, d'aigua dolça i de marins."
+                  "md": "Inclouen els **cargols** i els **llimacs**. Habitualment tenen un peu muscular que permet el desplaçament sobre el substrat. Molts cargols presenten una closca externa enrotllada; els llimacs terrestres en tenen una de molt reduïda o no en tenen d'externa. Moltes espècies utilitzen una **ràdula**, estructura amb petites dents que serveix per raspar o manipular l'aliment. N'hi ha de terrestres, d'aigua dolça i de marins.",
+                  "sencillo": "Hi trobem els **cargols** i els **llimacs**. Solen tenir un peu muscular que els permet moure's per la superfície on viuen. Molts cargols tenen una closca externa enrotllada. Els llimacs terrestres en tenen una de molt reduïda o no en tenen d'externa. Moltes espècies fan servir una **ràdula**, una estructura amb petites dents per raspar o manipular l'aliment. N'hi ha de terrestres, d'aigua dolça i de marins."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.6.2. Bivalves**"
+                  "md": "**6.6.2. Bivalves**",
+                  "sencillo": "**6.6.2. Bivalves**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Inclouen els **musclos**, les **cloïsses** i les **ostres**. El seu cos sol estar protegit per una closca formada per **dues valves** articulades. No tenen una ràdula típica i moltes espècies s'alimenten filtrant partícules suspeses a l'aigua mitjançant les brànquies. El peu els pot servir per excavar o fixar-se, segons l'espècie."
+                  "md": "Inclouen els **musclos**, les **cloïsses** i les **ostres**. El seu cos sol estar protegit per una closca formada per **dues valves** articulades. No tenen una ràdula típica i moltes espècies s'alimenten filtrant partícules suspeses a l'aigua mitjançant les brànquies. El peu els pot servir per excavar o fixar-se, segons l'espècie.",
+                  "sencillo": "Hi trobem els **musclos**, les **cloïsses** i les **ostres**. El cos sol estar protegit per una closca de **dues valves**, dues peces unides per una articulació. No tenen una ràdula típica. Moltes espècies filtren les partícules d'aliment suspeses a l'aigua amb les brànquies, que també els permeten intercanviar gasos amb l'aigua. Segons l'espècie, el peu els serveix per excavar o fixar-se."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.6.3. Cefalòpodes**"
+                  "md": "**6.6.3. Cefalòpodes**",
+                  "sencillo": "**6.6.3. Cefalòpodes**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Inclouen els **pops**, els **calamars** i les **sípies**. Presenten un sistema nerviós i uns òrgans sensorials molt desenvolupats dins el conjunt dels mol·luscs. El peu s'ha modificat en **braços o tentacles** i en estructures que participen en la propulsió. Molts poden moure's expulsant aigua a pressió per un sifó. La closca externa és absent en els pops i modificada o interna en moltes altres espècies; el nàutil constitueix una excepció coneguda amb closca externa."
+                  "md": "Inclouen els **pops**, els **calamars** i les **sípies**. Presenten un sistema nerviós i uns òrgans sensorials molt desenvolupats dins el conjunt dels mol·luscs. El peu s'ha modificat en **braços o tentacles** i en estructures que participen en la propulsió. Molts poden moure's expulsant aigua a pressió per un sifó. La closca externa és absent en els pops i modificada o interna en moltes altres espècies; el nàutil constitueix una excepció coneguda amb closca externa.",
+                  "sencillo": "Hi trobem els **pops**, els **calamars** i les **sípies**. Dins dels mol·luscs, tenen un sistema nerviós i uns òrgans dels sentits molt desenvolupats. El peu s'ha transformat en **braços o tentacles** i en estructures que els ajuden a impulsar-se. Molts es mouen expulsant aigua a pressió per un sifó, un conducte de sortida. Els pops no tenen closca externa. En moltes altres espècies, la closca està modificada o és interna. El nàutil és una excepció coneguda: conserva una closca externa."
                 }
               ],
               "esencial": [],
@@ -1216,15 +1330,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **anèl·lids** són animals amb el cos format per **segments repetits**, característica anomenada **metameria**. La segmentació afavoreix una organització flexible del moviment, perquè diferents parts del cos poden contreure's coordinadament."
+                  "md": "Els **anèl·lids** són animals amb el cos format per **segments repetits**, característica anomenada **metameria**. La segmentació afavoreix una organització flexible del moviment, perquè diferents parts del cos poden contreure's coordinadament.",
+                  "sencillo": "Els **anèl·lids** tenen el cos format per **segments repetits**, una característica que s'anomena **metameria**. Aquesta divisió facilita un moviment flexible: diferents parts del cos es poden contreure de manera coordinada."
                 },
                 {
                   "tipo": "texto",
-                  "md": "El **cuc de terra** és l'exemple dels apunts. Viu al sòl, on ingereix matèria orgànica barrejada amb partícules del terreny. La seva activitat contribueix a remoure i airejar el sòl. Disposa d'un tub digestiu complet i d'un sistema circulatori. Intercanvia gasos principalment a través de la **pell humida**, per la qual cosa la dessecació li resulta perjudicial."
+                  "md": "El **cuc de terra** és l'exemple dels apunts. Viu al sòl, on ingereix matèria orgànica barrejada amb partícules del terreny. La seva activitat contribueix a remoure i airejar el sòl. Disposa d'un tub digestiu complet i d'un sistema circulatori. Intercanvia gasos principalment a través de la **pell humida**, per la qual cosa la dessecació li resulta perjudicial.",
+                  "sencillo": "L'exemple dels apunts és el **cuc de terra**. Viu al sòl i menja matèria orgànica barrejada amb partícules de terra. La seva activitat ajuda a remoure i airejar el sòl. Té un tub digestiu complet, amb boca i anus, i un sistema circulatori. Intercanvia gasos sobretot a través de la **pell humida**. Per això, assecar-se li resulta perjudicial."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Altres anèl·lids viuen en ambients marins o d'aigua dolça, i alguns presenten estructures de locomoció o respiració diferents. Les **sangoneres** també pertanyen als anèl·lids, encara que tenen un aspecte extern diferent dels cucs de terra."
+                  "md": "Altres anèl·lids viuen en ambients marins o d'aigua dolça, i alguns presenten estructures de locomoció o respiració diferents. Les **sangoneres** també pertanyen als anèl·lids, encara que tenen un aspecte extern diferent dels cucs de terra.",
+                  "sencillo": "Altres anèl·lids viuen al mar o en aigua dolça. Alguns tenen estructures diferents per moure's o respirar. Les **sangoneres** també són anèl·lids, tot i que per fora són diferents dels cucs de terra."
                 }
               ],
               "esencial": [],
@@ -1238,47 +1355,58 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **artròpodes** constitueixen un grup molt divers d'animals caracteritzats per un **exoesquelet** amb [[quitina|quitina]], un cos segmentat i **apèndixs articulats**. L'exoesquelet aporta protecció i punts d'inserció muscular, però limita el creixement continu. Per augmentar de mida han de dur a terme la **muda** o **ècdisi**, en què se substitueix l'exoesquelet antic."
+                  "md": "Els **artròpodes** constitueixen un grup molt divers d'animals caracteritzats per un **exoesquelet** amb [[quitina|quitina]], un cos segmentat i **apèndixs articulats**. L'exoesquelet aporta protecció i punts d'inserció muscular, però limita el creixement continu. Per augmentar de mida han de dur a terme la **muda** o **ècdisi**, en què se substitueix l'exoesquelet antic.",
+                  "sencillo": "Els **artròpodes** són un grup molt divers. Tenen un **exoesquelet**, un esquelet extern amb [[quitina|quitina]]; el cos dividit en segments, i **apèndixs articulats**, com potes amb unions que permeten moure-les. L'exoesquelet els protegeix i ofereix punts on s'uneixen els músculs, però impedeix créixer de manera contínua. Per fer-se més grans han de fer la **muda** o **ècdisi**: substituir l'exoesquelet antic."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Segons el medi i el grup, respiren mitjançant **brànquies**, **tràquees** o **pulmons en llibre**, entre altres estructures. Els apunts distingeixen quatre grans agrupacions descriptives:"
+                  "md": "Segons el medi i el grup, respiren mitjançant **brànquies**, **tràquees** o **pulmons en llibre**, entre altres estructures. Els apunts distingeixen quatre grans agrupacions descriptives:",
+                  "sencillo": "Segons el medi i el grup, respiren amb **brànquies**, **tràquees** (conductes d'aire) o **pulmons en llibre** (làmines apilades), entre altres estructures. Els apunts distingeixen quatre grans agrupacions descriptives:"
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.8.1. Crustacis**"
+                  "md": "**6.8.1. Crustacis**",
+                  "sencillo": "**6.8.1. Crustacis**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "S'hi inclouen molts animals aquàtics, com els **crancs**, les **gambes** i els **llagostins**, però també crustacis terrestres, com els porquets de Sant Antoni. Molts presenten **dos parells d'antenes** i respiració branquial, tot i que la forma corporal varia molt. La coberta externa d'alguns crustacis incorpora sals de calci que n'augmenten la rigidesa."
+                  "md": "S'hi inclouen molts animals aquàtics, com els **crancs**, les **gambes** i els **llagostins**, però també crustacis terrestres, com els porquets de Sant Antoni. Molts presenten **dos parells d'antenes** i respiració branquial, tot i que la forma corporal varia molt. La coberta externa d'alguns crustacis incorpora sals de calci que n'augmenten la rigidesa.",
+                  "sencillo": "Molts crustacis viuen a l'aigua, com els **crancs**, les **gambes** i els **llagostins**. Però també n'hi ha de terrestres, com els porquets de Sant Antoni. Molts tenen **dos parells d'antenes** i respiren per brànquies, tot i que la forma del cos varia molt. La coberta externa d'alguns conté sals de calci que la fan més rígida."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.8.2. Aràcnids**"
+                  "md": "**6.8.2. Aràcnids**",
+                  "sencillo": "**6.8.2. Aràcnids**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Inclouen les **aranyes**, els **escorpins**, els **àcars** i les **paparres**. Les aranyes i els escorpins adults tenen habitualment **quatre parells de potes locomotores**, és a dir, vuit potes. No tenen antenes. El cos presenta generalment dues regions principals, el prosoma i l'opistosoma, tot i que en alguns grups aquesta divisió és menys visible. Les aranyes poden utilitzar seda per fabricar estructures de captura, protecció o dispersió."
+                  "md": "Inclouen les **aranyes**, els **escorpins**, els **àcars** i les **paparres**. Les aranyes i els escorpins adults tenen habitualment **quatre parells de potes locomotores**, és a dir, vuit potes. No tenen antenes. El cos presenta generalment dues regions principals, el prosoma i l'opistosoma, tot i que en alguns grups aquesta divisió és menys visible. Les aranyes poden utilitzar seda per fabricar estructures de captura, protecció o dispersió.",
+                  "sencillo": "Hi trobem les **aranyes**, els **escorpins**, els **àcars** i les **paparres**. Les aranyes i els escorpins adults solen tenir **quatre parells de potes locomotores**, és a dir, vuit potes per moure's. No tenen antenes. El cos sol tenir dues parts principals: el prosoma, al davant, i l'opistosoma, al darrere. En alguns grups, aquesta separació es veu menys. Les aranyes poden fabricar seda i fer-la servir per capturar preses, protegir-se o dispersar-se."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.8.3. Miriàpodes**"
+                  "md": "**6.8.3. Miriàpodes**",
+                  "sencillo": "**6.8.3. Miriàpodes**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els **miriàpodes** inclouen els **centpeus** i els **milpeus**. Tenen el cos allargat i format per nombrosos segments amb potes. Els centpeus tenen habitualment **un parell de potes per segment portador de potes** i molts són depredadors; els milpeus tenen habitualment **dos parells de potes per diplosegment** i sovint s'alimenten de matèria vegetal en descomposició. Els noms comuns no indiquen un recompte exacte de cent o mil potes."
+                  "md": "Els **miriàpodes** inclouen els **centpeus** i els **milpeus**. Tenen el cos allargat i format per nombrosos segments amb potes. Els centpeus tenen habitualment **un parell de potes per segment portador de potes** i molts són depredadors; els milpeus tenen habitualment **dos parells de potes per diplosegment** i sovint s'alimenten de matèria vegetal en descomposició. Els noms comuns no indiquen un recompte exacte de cent o mil potes.",
+                  "sencillo": "Els **miriàpodes** inclouen els **centpeus** i els **milpeus**. Tenen el cos allargat, amb molts segments amb potes. Els centpeus solen tenir **un parell de potes per segment portador de potes**, i molts cacen altres animals. Els milpeus solen tenir **dos parells de potes per diplosegment**, una unitat formada per dos segments fusionats, i sovint mengen restes vegetals en descomposició. Els noms no volen dir que tinguin exactament cent o mil potes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.8.4. Insectes**"
+                  "md": "**6.8.4. Insectes**",
+                  "sencillo": "**6.8.4. Insectes**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els **insectes** tenen el cos dividit, en el model habitual, en **cap, tòrax i abdomen**. Els adults presenten **tres parells de potes**, és a dir, sis potes, i un parell d'antenes. Moltes espècies tenen ales, però no totes. Inclouen **formigues**, **abelles**, **papallones**, **escarabats** i **mosques**."
+                  "md": "Els **insectes** tenen el cos dividit, en el model habitual, en **cap, tòrax i abdomen**. Els adults presenten **tres parells de potes**, és a dir, sis potes, i un parell d'antenes. Moltes espècies tenen ales, però no totes. Inclouen **formigues**, **abelles**, **papallones**, **escarabats** i **mosques**.",
+                  "sencillo": "En el model habitual dels **insectes**, el cos es divideix en **cap, tòrax i abdomen**. Els adults tenen **tres parells de potes**, és a dir, sis potes, i un parell d'antenes. Moltes espècies tenen ales, però no totes. En aquest grup hi ha **formigues**, **abelles**, **papallones**, **escarabats** i **mosques**."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les seves fases de desenvolupament poden incloure una **[[metamorfosi|metamorfosi]]**. En la metamorfosi completa, per exemple, se succeeixen ou, larva, pupa i adult; en altres insectes el canvi de forma es produeix de manera gradual i no hi ha pupa. Els insectes són importants com a pol·linitzadors, consumidors, preses d'altres animals i descomponedors, segons l'espècie."
+                  "md": "Les seves fases de desenvolupament poden incloure una **[[metamorfosi|metamorfosi]]**. En la metamorfosi completa, per exemple, se succeeixen ou, larva, pupa i adult; en altres insectes el canvi de forma es produeix de manera gradual i no hi ha pupa. Els insectes són importants com a pol·linitzadors, consumidors, preses d'altres animals i descomponedors, segons l'espècie.",
+                  "sencillo": "Durant el desenvolupament poden passar per una **[[metamorfosi|metamorfosi]]**, una transformació de la forma del cos. En la metamorfosi completa, per exemple, passen per ou, larva, pupa —l'etapa de transformació entre larva i adult— i adult. En altres insectes, el canvi és gradual i no hi ha pupa. Segons l'espècie, els insectes tenen funcions importants com a pol·linitzadors, consumidors, preses d'altres animals i descomponedors."
                 }
               ],
               "esencial": [],
@@ -1336,7 +1464,8 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Precisió evolutiva:** les quatre agrupacions són útils per reconèixer els animals dels apunts. En classificacions filogenètiques modernes, els insectes es consideren emparentats estretament amb grups de crustacis; això no altera les característiques morfològiques bàsiques que es comparen aquí."
+                  "md": "**Precisió evolutiva:** les quatre agrupacions són útils per reconèixer els animals dels apunts. En classificacions filogenètiques modernes, els insectes es consideren emparentats estretament amb grups de crustacis; això no altera les característiques morfològiques bàsiques que es comparen aquí.",
+                  "sencillo": "**Precisió evolutiva:** aquestes quatre agrupacions ajuden a reconèixer els animals dels apunts. Les classificacions filogenètiques actuals, que es basen en el parentiu evolutiu, situen els insectes molt a prop de grups de crustacis. Aquest parentiu no canvia els trets bàsics de la forma del cos que comparem aquí."
                 }
               ],
               "esencial": [],
@@ -1350,15 +1479,18 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **equinoderms** són animals **exclusivament marins**. Inclouen els **eriçons de mar**, les **estrelles de mar** i els **cogombres de mar**, tal com figura als apunts. Presenten un **endoesquelet** format per peces calcàries situades dins la paret corporal."
+                  "md": "Els **equinoderms** són animals **exclusivament marins**. Inclouen els **eriçons de mar**, les **estrelles de mar** i els **cogombres de mar**, tal com figura als apunts. Presenten un **endoesquelet** format per peces calcàries situades dins la paret corporal.",
+                  "sencillo": "Els **equinoderms** són animals **exclusivament marins**: només viuen al mar. Inclouen els **eriçons de mar**, les **estrelles de mar** i els **cogombres de mar**, tal com recullen els apunts. Tenen un **endoesquelet**, un esquelet intern de peces calcàries situades dins la paret del cos."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els adults de molts equinoderms mostren una simetria radial organitzada al voltant de cinc sectors o múltiples de cinc, mentre que les larves presenten habitualment **simetria bilateral**. Disposen d'un **sistema ambulacral**, conjunt de conductes plens de líquid relacionat amb els **peus ambulacrals**, que intervenen en el moviment, la fixació, la captació d'aliment o l'intercanvi gasós, segons el grup."
+                  "md": "Els adults de molts equinoderms mostren una simetria radial organitzada al voltant de cinc sectors o múltiples de cinc, mentre que les larves presenten habitualment **simetria bilateral**. Disposen d'un **sistema ambulacral**, conjunt de conductes plens de líquid relacionat amb els **peus ambulacrals**, que intervenen en el moviment, la fixació, la captació d'aliment o l'intercanvi gasós, segons el grup.",
+                  "sencillo": "Molts adults tenen simetria radial: el cos s'organitza al voltant de cinc sectors o de múltiples de cinc. Les larves, en canvi, solen tenir **simetria bilateral**. Tenen un **sistema ambulacral**, un conjunt de conductes plens de líquid relacionat amb els **peus ambulacrals**, petites prolongacions del cos. Segons el grup, aquests peus serveixen per moure's, fixar-se, captar aliment o intercanviar gasos."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les estrelles de mar poden tenir diversos braços i, en moltes espècies, regenerar parts perdudes. Els eriçons tenen espines mòbils i un cos compacte; els cogombres de mar tenen el cos allargat. Aquest grup permet entendre que **ser invertebrat no significa no tenir esquelet**: els equinoderms no tenen columna vertebral, però sí un esquelet intern."
+                  "md": "Les estrelles de mar poden tenir diversos braços i, en moltes espècies, regenerar parts perdudes. Els eriçons tenen espines mòbils i un cos compacte; els cogombres de mar tenen el cos allargat. Aquest grup permet entendre que **ser invertebrat no significa no tenir esquelet**: els equinoderms no tenen columna vertebral, però sí un esquelet intern.",
+                  "sencillo": "Les estrelles de mar poden tenir diversos braços i, en moltes espècies, recuperar parts perdudes. Els eriçons tenen espines mòbils i un cos compacte; els cogombres de mar tenen el cos allargat. Aquest grup mostra que **ser invertebrat no significa no tenir esquelet**: no tenen columna vertebral, però sí un esquelet intern."
                 }
               ],
               "esencial": [],
@@ -1372,7 +1504,8 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els **cordats** (*Chordata*) tenen, almenys en alguna etapa del desenvolupament, diverses característiques compartides:"
+                  "md": "Els **cordats** (*Chordata*) tenen, almenys en alguna etapa del desenvolupament, diverses característiques compartides:",
+                  "sencillo": "Els **cordats** (*Chordata*) comparteixen diversos trets que apareixen almenys en alguna etapa del seu desenvolupament:"
                 },
                 {
                   "tipo": "lista",
@@ -1386,7 +1519,8 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els **vertebrats** són un grup dins els cordats i presenten crani i estructures esquelètiques associades a la columna vertebral, amb particularitats segons el llinatge. **No tots els cordats són vertebrats**: els tunicats i els cefalocordats, com l'amfiox, també són cordats."
+                  "md": "Els **vertebrats** són un grup dins els cordats i presenten crani i estructures esquelètiques associades a la columna vertebral, amb particularitats segons el llinatge. **No tots els cordats són vertebrats**: els tunicats i els cefalocordats, com l'amfiox, també són cordats.",
+                  "sencillo": "Els **vertebrats** són un grup dins dels cordats. Tenen crani i estructures esquelètiques associades a la columna vertebral, amb particularitats segons la branca evolutiva. **No tots els cordats són vertebrats**: els tunicats i els cefalocordats, com l'amfiox, també són cordats."
                 }
               ],
               "esencial": [],
@@ -1400,63 +1534,78 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "**6.12.1. Peixos**"
+                  "md": "**6.12.1. Peixos**",
+                  "sencillo": "**6.12.1. Peixos**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "El terme **peixos** reuneix tradicionalment vertebrats aquàtics que es desplacen habitualment mitjançant **aletes** i respiren principalment per **brànquies**. Inclou animals d'esquelet cartilaginós, com molts taurons i rajades, i d'esquelet ossi, com les sardines i les orades."
+                  "md": "El terme **peixos** reuneix tradicionalment vertebrats aquàtics que es desplacen habitualment mitjançant **aletes** i respiren principalment per **brànquies**. Inclou animals d'esquelet cartilaginós, com molts taurons i rajades, i d'esquelet ossi, com les sardines i les orades.",
+                  "sencillo": "El nom **peixos** agrupa tradicionalment vertebrats aquàtics que se solen moure amb **aletes** i respiren sobretot per **brànquies**. Alguns tenen l'esquelet de cartílag, com molts taurons i rajades. D'altres el tenen d'os, com les sardines i les orades."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La seva temperatura corporal sovint varia en relació amb la del medi, encara que hi ha excepcions fisiològiques. La [[fecundacio|fecundació]] pot ser externa o interna segons l'espècie, i el desenvolupament pot ser ovípar, ovovivípar —denominació que s'ha de concretar segons l'espècie— o vivípar. Alguns peixos tenen adaptacions que permeten respirar aire. El terme *peixos* és pràctic, però no correspon a un únic grup natural si s'exclouen els vertebrats terrestres descendents de determinats peixos ancestrals."
+                  "md": "La seva temperatura corporal sovint varia en relació amb la del medi, encara que hi ha excepcions fisiològiques. La [[fecundacio|fecundació]] pot ser externa o interna segons l'espècie, i el desenvolupament pot ser ovípar, ovovivípar —denominació que s'ha de concretar segons l'espècie— o vivípar. Alguns peixos tenen adaptacions que permeten respirar aire. El terme *peixos* és pràctic, però no correspon a un únic grup natural si s'exclouen els vertebrats terrestres descendents de determinats peixos ancestrals.",
+                  "sencillo": "La temperatura del cos sovint varia segons la del medi, tot i que hi ha excepcions en el funcionament de l'organisme. Segons l'espècie, la [[fecundacio|fecundació]] és externa o interna. Poden ser ovípars, amb ous que es desenvolupen fora de la mare; ovovivípars, amb embrions que viuen de les reserves d'ous retinguts dins la mare, o vivípars, amb desenvolupament embrionari intern i naixement de cries vives. El terme «ovovivípar» s'ha de concretar segons l'espècie. Alguns poden respirar aire gràcies a adaptacions. El nom *peixos* és pràctic, però no forma un únic grup natural si en deixem fora els vertebrats terrestres descendents de determinats peixos ancestrals."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.12.2. Aus**"
+                  "md": "**6.12.2. Aus**",
+                  "sencillo": "**6.12.2. Aus**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Les **aus** tenen el cos recobert de **plomes**, extremitats anteriors transformades en ales —encara que no totes volen—, bec i un sistema respiratori pulmonar amb **sacs aeris** que milloren la ventilació. Són animals **endoterms**, és a dir, generen calor metabòlica que contribueix a mantenir la temperatura corporal."
+                  "md": "Les **aus** tenen el cos recobert de **plomes**, extremitats anteriors transformades en ales —encara que no totes volen—, bec i un sistema respiratori pulmonar amb **sacs aeris** que milloren la ventilació. Són animals **endoterms**, és a dir, generen calor metabòlica que contribueix a mantenir la temperatura corporal.",
+                  "sencillo": "Les **aus** tenen el cos cobert de **plomes**, bec i les extremitats anteriors transformades en ales, tot i que no totes volen. Respiren amb pulmons i tenen **sacs aeris**, estructures que milloren la ventilació. Són animals **endoterms**: les reaccions químiques del cos produeixen calor que ajuda a mantenir la temperatura corporal."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Es reprodueixen mitjançant fecundació interna i ponen **ous amb closca**. La forma del bec, les potes i les ales es relaciona amb l'alimentació i el medi. Els pardals, les àguiles, els pingüins i els estruços mostren adaptacions molt diferents. Des d'un punt de vista evolutiu, les aus pertanyen al llinatge dels **rèptils**; la separació clàssica entre «rèptils» i «aus» es manté aquí perquè és la dels apunts."
+                  "md": "Es reprodueixen mitjançant fecundació interna i ponen **ous amb closca**. La forma del bec, les potes i les ales es relaciona amb l'alimentació i el medi. Els pardals, les àguiles, els pingüins i els estruços mostren adaptacions molt diferents. Des d'un punt de vista evolutiu, les aus pertanyen al llinatge dels **rèptils**; la separació clàssica entre «rèptils» i «aus» es manté aquí perquè és la dels apunts.",
+                  "sencillo": "Tenen fecundació interna i ponen **ous amb closca**. La forma del bec, les potes i les ales té a veure amb l'alimentació i el medi on viuen. Els pardals, les àguiles, els pingüins i els estruços tenen adaptacions molt diferents. Evolutivament, les aus pertanyen a la branca dels **rèptils**. Aquí mantenim la separació clàssica entre «rèptils» i «aus» perquè és la dels apunts."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.12.3. Rèptils**"
+                  "md": "**6.12.3. Rèptils**",
+                  "sencillo": "**6.12.3. Rèptils**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els **rèptils**, en el sentit tradicional utilitzat als apunts, inclouen **serps, sargantanes, tortugues i cocodrils**. Tenen la pell amb una cobertura queratinitzada que ajuda a limitar la pèrdua d'aigua i respiren mitjançant **pulmons**. En general són ectoterms: la seva temperatura corporal depèn en gran part de fonts externes de calor i de la regulació conductual."
+                  "md": "Els **rèptils**, en el sentit tradicional utilitzat als apunts, inclouen **serps, sargantanes, tortugues i cocodrils**. Tenen la pell amb una cobertura queratinitzada que ajuda a limitar la pèrdua d'aigua i respiren mitjançant **pulmons**. En general són ectoterms: la seva temperatura corporal depèn en gran part de fonts externes de calor i de la regulació conductual.",
+                  "sencillo": "Els **rèptils**, en el sentit tradicional dels apunts, inclouen **serps, sargantanes, tortugues i cocodrils**. Tenen la pell amb una cobertura queratinitzada, és a dir, amb queratina, que ajuda a perdre menys aigua. Respiren amb **pulmons**. En general són ectoterms: la temperatura del cos depèn sobretot de fonts externes de calor i del que fan per regular-la."
                 },
                 {
                   "tipo": "texto",
-                  "md": "Presenten fecundació interna i, en moltes espècies, **ous amniòtics**, amb membranes que protegeixen l'embrió. També hi ha espècies vivípares. L'expressió «rèptils de sang freda» és poc precisa, perquè la seva temperatura varia i poden regular-la mitjançant el comportament. Si s'exclouen les aus, el grup tradicional dels rèptils no inclou tots els descendents del seu avantpassat comú."
+                  "md": "Presenten fecundació interna i, en moltes espècies, **ous amniòtics**, amb membranes que protegeixen l'embrió. També hi ha espècies vivípares. L'expressió «rèptils de sang freda» és poc precisa, perquè la seva temperatura varia i poden regular-la mitjançant el comportament. Si s'exclouen les aus, el grup tradicional dels rèptils no inclou tots els descendents del seu avantpassat comú.",
+                  "sencillo": "Tenen fecundació interna i moltes espècies produeixen **ous amniòtics**, amb membranes que protegeixen l'embrió. També hi ha espècies vivípares. Dir que són «de sang freda» és poc precís: la seva temperatura varia i la poden regular amb el comportament. Si n'excloem les aus, el grup tradicional dels rèptils deixa fora una part dels descendents del seu avantpassat comú."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.12.4. Amfibis**"
+                  "md": "**6.12.4. Amfibis**",
+                  "sencillo": "**6.12.4. Amfibis**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els **amfibis** inclouen **granotes, gripaus, salamandres i tritons**. Molts tenen la pell fina i permeable, una característica que facilita l'intercanvi de gasos però augmenta la sensibilitat a la dessecació. La respiració pot implicar **pulmons**, **pell** i, en fases larvàries o en determinades espècies, **brànquies**."
+                  "md": "Els **amfibis** inclouen **granotes, gripaus, salamandres i tritons**. Molts tenen la pell fina i permeable, una característica que facilita l'intercanvi de gasos però augmenta la sensibilitat a la dessecació. La respiració pot implicar **pulmons**, **pell** i, en fases larvàries o en determinades espècies, **brànquies**.",
+                  "sencillo": "Els **amfibis** inclouen **granotes, gripaus, salamandres i tritons**. Molts tenen la pell fina i permeable: deixa passar substàncies. Això facilita l'intercanvi de gasos, però també fa que els afecti més la pèrdua d'aigua. Poden respirar amb **pulmons**, a través de la **pell** i, en fases larvàries o en determinades espècies, amb **brànquies**."
                 },
                 {
                   "tipo": "texto",
-                  "md": "En moltes granotes, els ous es desenvolupen a l'aigua; en surten **capgrossos** amb característiques aquàtiques, que posteriorment fan la **[[metamorfosi|metamorfosi]]** fins a adquirir la forma adulta. No obstant això, hi ha amfibis amb desenvolupament directe o altres estratègies reproductives. Aquesta diversitat impedeix afirmar que tots passen obligatòriament per un capgròs aquàtic."
+                  "md": "En moltes granotes, els ous es desenvolupen a l'aigua; en surten **capgrossos** amb característiques aquàtiques, que posteriorment fan la **[[metamorfosi|metamorfosi]]** fins a adquirir la forma adulta. No obstant això, hi ha amfibis amb desenvolupament directe o altres estratègies reproductives. Aquesta diversitat impedeix afirmar que tots passen obligatòriament per un capgròs aquàtic.",
+                  "sencillo": "En moltes granotes, els ous es desenvolupen a l'aigua. En surten **capgrossos** amb característiques aquàtiques, que després passen per la **[[metamorfosi|metamorfosi]]** fins a tenir la forma adulta. Però també hi ha amfibis amb desenvolupament directe, sense una fase larvària separada com aquesta, o amb altres estratègies reproductives. Per tant, no tots han de passar obligatòriament per un capgròs aquàtic."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6.12.5. Mamífers**"
+                  "md": "**6.12.5. Mamífers**",
+                  "sencillo": "**6.12.5. Mamífers**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "Els **mamífers** són vertebrats caracteritzats per la presència de **glàndules mamàries**, que produeixen llet per alimentar les cries, i per tenir **pèl** almenys en alguna etapa del desenvolupament. Generalment són endoterms i tenen respiració pulmonar."
+                  "md": "Els **mamífers** són vertebrats caracteritzats per la presència de **glàndules mamàries**, que produeixen llet per alimentar les cries, i per tenir **pèl** almenys en alguna etapa del desenvolupament. Generalment són endoterms i tenen respiració pulmonar.",
+                  "sencillo": "Els **mamífers** són vertebrats que tenen **glàndules mamàries**, que produeixen llet per alimentar les cries, i **pèl** almenys en alguna etapa del desenvolupament. Generalment són endoterms, produeixen calor dins del cos, i respiren amb pulmons."
                 },
                 {
                   "tipo": "texto",
-                  "md": "La majoria són **vivípars** i desenvolupen l'embrió dins el cos matern; en molts hi ha una placenta que participa en l'intercanvi de substàncies. Tanmateix, alguns mamífers, com l'**ornitorrinc**, són **ovípars**. Els humans, els gossos, els ratpenats i els dofins són mamífers, tot i que ocupen ambients molt diferents. El fet que els dofins visquin a l'aigua no els converteix en peixos: respiren aire amb pulmons i alleten les cries."
+                  "md": "La majoria són **vivípars** i desenvolupen l'embrió dins el cos matern; en molts hi ha una placenta que participa en l'intercanvi de substàncies. Tanmateix, alguns mamífers, com l'**ornitorrinc**, són **ovípars**. Els humans, els gossos, els ratpenats i els dofins són mamífers, tot i que ocupen ambients molt diferents. El fet que els dofins visquin a l'aigua no els converteix en peixos: respiren aire amb pulmons i alleten les cries.",
+                  "sencillo": "La majoria són **vivípars**: l'embrió es desenvolupa dins del cos matern. En molts hi ha una placenta que participa en l'intercanvi de substàncies. Però alguns mamífers, com l'**ornitorrinc**, són **ovípars**: ponen ous. Els humans, els gossos, els ratpenats i els dofins són mamífers, tot i viure en ambients molt diferents. Viure a l'aigua no converteix els dofins en peixos: respiren aire amb pulmons i alimenten les cries amb llet."
                 }
               ],
               "esencial": [],
@@ -1624,27 +1773,33 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "**[[procariota|Procariota]] no vol dir «sense estructures».** Bacteris i arqueus tenen membrana, ribosomes, ADN i sistemes metabòlics complexos, encara que no disposin de nucli ni d'orgànuls membranosos propis de les cèl·lules eucariotes."
+                  "md": "**[[procariota|Procariota]] no vol dir «sense estructures».** Bacteris i arqueus tenen membrana, ribosomes, ADN i sistemes metabòlics complexos, encara que no disposin de nucli ni d'orgànuls membranosos propis de les cèl·lules eucariotes.",
+                  "sencillo": "**[[procariota|Procariota]] no vol dir «sense estructures».** Els bacteris i els arqueus tenen membrana, ribosomes, ADN i sistemes metabòlics complexos, les reaccions que els fan funcionar. El que no tenen és un nucli ni els orgànuls envoltats de membrana propis dels eucariotes."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**[[eucariota|Eucariota]] no vol dir «pluricel·lular».** Un parameci i un llevat són eucariotes unicel·lulars; una molsa i un cuc de terra són eucariotes pluricel·lulars."
+                  "md": "**[[eucariota|Eucariota]] no vol dir «pluricel·lular».** Un parameci i un llevat són eucariotes unicel·lulars; una molsa i un cuc de terra són eucariotes pluricel·lulars.",
+                  "sencillo": "**[[eucariota|Eucariota]] no vol dir «pluricel·lular».** Un parameci i un llevat són eucariotes d'una sola cèl·lula. Una molsa i un cuc de terra són eucariotes amb moltes cèl·lules."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Pluricel·lular no vol dir «animal o planta».** Hi ha algues i fongs pluricel·lulars. Cal valorar també el tipus de nutrició i l'organització del cos."
+                  "md": "**Pluricel·lular no vol dir «animal o planta».** Hi ha algues i fongs pluricel·lulars. Cal valorar també el tipus de nutrició i l'organització del cos.",
+                  "sencillo": "**Pluricel·lular no vol dir «animal o planta».** També hi ha algues i fongs amb moltes cèl·lules. Per distingir-los, cal mirar com s'alimenten i com tenen organitzat el cos."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Tots els autòtrofs no són plantes.** També hi ha algues i bacteris autòtrofs. Així mateix, un animal o un fong no es defineix només per no fer la [[fotosintesi|fotosíntesi]]: importen l'estructura cel·lular i les relacions evolutives."
+                  "md": "**Tots els autòtrofs no són plantes.** També hi ha algues i bacteris autòtrofs. Així mateix, un animal o un fong no es defineix només per no fer la [[fotosintesi|fotosíntesi]]: importen l'estructura cel·lular i les relacions evolutives.",
+                  "sencillo": "**No tots els autòtrofs són plantes.** També hi ha algues i bacteris que fabriquen matèria orgànica a partir de substàncies inorgàniques. Tampoc n'hi ha prou de saber que un organisme no fa la [[fotosintesi|fotosíntesi]] per dir que és un animal o un fong. Compten l'estructura cel·lular i el parentiu evolutiu."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Espores i llavors no són equivalents.** Les espores dels briòfits i les falgueres són cèl·lules reproductores que poden originar una nova fase del cicle. Les llavors dels espermatòfits contenen un embrió pluricel·lular i estructures de protecció i reserva."
+                  "md": "**Espores i llavors no són equivalents.** Les espores dels briòfits i les falgueres són cèl·lules reproductores que poden originar una nova fase del cicle. Les llavors dels espermatòfits contenen un embrió pluricel·lular i estructures de protecció i reserva.",
+                  "sencillo": "**Espores i llavors no són equivalents.** Les espores dels briòfits i les falgueres són cèl·lules reproductores que poden iniciar una nova fase del cicle. Les llavors dels espermatòfits contenen un embrió de moltes cèl·lules, amb estructures que el protegeixen i li aporten reserves."
                 },
                 {
                   "tipo": "texto",
-                  "md": "**La digestió no és igual en tots els heteròtrofs.** Els fongs solen secretar enzims i absorbir productes de digestió externa; moltes cèl·lules de protozous capturen aliment per fagocitosi; els animals poden tenir digestió intracel·lular, extracel·lular o combinacions, segons el grup."
+                  "md": "**La digestió no és igual en tots els heteròtrofs.** Els fongs solen secretar enzims i absorbir productes de digestió externa; moltes cèl·lules de protozous capturen aliment per fagocitosi; els animals poden tenir digestió intracel·lular, extracel·lular o combinacions, segons el grup.",
+                  "sencillo": "**La digestió no és igual en tots els heteròtrofs.** Els fongs solen alliberar enzims a fora i absorbir el que han digerit. Moltes cèl·lules de protozous capturen aliment per fagocitosi, envoltant-lo amb la membrana. En els animals, segons el grup, la digestió pot passar dins les cèl·lules (intracel·lular), fora (extracel·lular) o de totes dues maneres."
                 }
               ],
               "esencial": [],
@@ -1666,7 +1821,8 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Aquesta secció identifica únicament els punts de la fotografia que requereixen una formulació més precisa. **No substitueix l'organització original del temari.**"
+                  "md": "Aquesta secció identifica únicament els punts de la fotografia que requereixen una formulació més precisa. **No substitueix l'organització original del temari.**",
+                  "sencillo": "Aquí aclarim només les idees de la fotografia que cal explicar amb més precisió. **No substitueix l'organització original del temari.**"
                 },
                 {
                   "tipo": "tabla",

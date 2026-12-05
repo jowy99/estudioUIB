@@ -333,7 +333,9 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
               <p class="porque-t">Sobre «{conceptoPanel.termino}»</p>
               <p><b>Definición.</b> {defPanel}</p>
               {explPanel && <p><b>Explicación de la pregunta.</b> <MdPlano md={explPanel} /></p>}
-              <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>
+              {sencillo
+                ? <><p>En la versión coloquial no aparece esta palabra.</p><button class="tool" onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Verlo en técnico</button></>
+                : <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>}
             </aside>
           )}
           <div class="prose" ref={prosa}>
