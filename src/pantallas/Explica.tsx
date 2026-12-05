@@ -10,6 +10,7 @@ import { registrar } from '../datos/db.ts';
 import { barajar, conceptos } from '../estudio/juego.ts';
 import { navegar } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Resultado } from '../ui/Resultado.tsx';
 
 const COMPROBAR = ['Usé palabras que entendería un niño', 'Puse un ejemplo de la vida diaria', 'Dije para qué sirve o por qué importa'];
@@ -45,7 +46,7 @@ export function Explica({ datos }: { datos: Datos }): preact.JSX.Element {
   return (
     <div class="p-juego p-clasifica" style={estilo}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={() => navegar(volver)}>✕</button>
+        <Cerrar onClick={() => navegar(volver)} />
         <div class="segs" aria-hidden="true">{lista.map((_, k) => <i class={k < resultados.length ? (resultados[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>
         <span class="count" aria-live="polite">{i + 1}/{lista.length}</span>
       </div>

@@ -10,6 +10,7 @@ import { apartar, cabe, type Caja } from '../estudio/etiquetas.ts';
 import { barajar } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 
 
@@ -101,7 +102,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
   return (
     <div class="p-juego p-clasifica" style={estilo}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={() => navegar(volver)}>✕</button>
+        <Cerrar onClick={() => navegar(volver)} />
         <b class="mu-titulo">{d.titulo}</b>
         <span class="count" aria-live="polite">{terminado ? `${primera}/${total}` : `${paso}/${total}`}</span>
       </div>

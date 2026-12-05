@@ -5,6 +5,7 @@ import type { Datos } from '../datos/useDatos.ts';
 import { navegar } from '../router.ts';
 import { Diagrama } from '../ui/Diagrama.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 
 function Md({ md }: { md: string }) {
   return <>{trocear(md).map(t => {
@@ -22,7 +23,7 @@ export function Parte({ datos }: { datos: Datos }): preact.JSX.Element {
   if (!d) return <Estado tipo="vacio" titulo="No encuentro ese dibujo" texto="Elige otro en Encuentra la parte." acciones={[{ texto: 'Ver dibujos', href: '/juegos/parte', principal: true }]} />;
   return (
     <div class="p-juego" style={{ '--c': '#0b7a75', '--cd': '#7fd3cc' }}>
-      <div class="ghead"><button class="iconbtn" aria-label="Salir del juego" onClick={salir}>✕</button><span class="count">{d.titulo}</span></div>
+      <div class="ghead"><Cerrar onClick={salir} /><span class="count">{d.titulo}</span></div>
       <Diagrama d={d} md={t => <Md md={t} />} juego={{ alSalir: salir }} />
     </div>
   );

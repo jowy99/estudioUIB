@@ -7,6 +7,7 @@ import { registrar } from '../datos/db.ts';
 import { barajar, conceptos } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 
 const POR_RONDA = 5;
 const sinMarcas = (s: string) => s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*+/g, '');
@@ -108,7 +109,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
   return (
     <div class="p-juego p-relaciona" style={{ '--c': '#2e7d32', '--cd': '#86cc90' }}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={() => navegar('/juegos/relaciona')}>✕</button>
+        <Cerrar onClick={() => navegar('/juegos/relaciona')} />
         <div class="segs" aria-hidden="true">{rondas.map((_, k) => <i class={k < vista ? 'ok' : k === vista ? 'cur' : ''} />)}</div>
         <span class="count">Ronda {vista + 1}/{rondas.length}</span>
       </div>

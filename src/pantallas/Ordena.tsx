@@ -9,6 +9,7 @@ import { registrar } from '../datos/db.ts';
 import { actividades, barajar, corregir } from '../estudio/juego.ts';
 import { navegar } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Resultado } from '../ui/Resultado.tsx';
 
 type Ordenar = Extract<Actividad, { tipo: 'ordenar' }>;
@@ -51,7 +52,7 @@ export function Ordena({ datos }: { datos: Datos }): preact.JSX.Element {
   return (
     <div class="p-juego p-clasifica" style={estilo}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={() => navegar(volver)}>✕</button>
+        <Cerrar onClick={() => navegar(volver)} />
         <div class="segs" aria-hidden="true">{lista.map((_, k) => <i class={k < resultados.length ? (resultados[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>
         <span class="count" aria-live="polite">{i + 1}/{lista.length}</span>
       </div>

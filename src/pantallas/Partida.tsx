@@ -15,6 +15,7 @@ import { erroresPendientes } from '../estudio/resumen.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Estado } from '../ui/Estado.tsx';
 
 const SEGUNDOS = 60;
@@ -175,7 +176,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   return (
     <div class="p-juego" style={estilo}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={salir}>✕</button>
+        <Cerrar onClick={salir} />
         <label class="g-def"><input type="checkbox" role="switch" checked={defs} onChange={toggleDefs} />Definiciones</label>
         {reloj ? <span class="count" aria-live="polite"><b>{quedan}s</b> · {aciertos} aciertos</span>
           : <div class="segs" aria-hidden="true">{preguntas.map((_, k) => <i class={k < resultados.length ? (resultados[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>}
