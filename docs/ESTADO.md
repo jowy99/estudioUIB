@@ -8,7 +8,7 @@ CI/ramas: `main` es la predeterminada y despliega; dev→main se fusiona con MER
 
 ## PRÓXIMA SESIÓN · #23/#24 (actualizado 5-12 noche, sesión 2)
 HECHO y verificado: tsc, validar y vitest 268 verdes; e2e completo 1205 verdes (0 fallos). Corregido: `juegos-bloque6` (con pasaje el resaltado es el pasaje), e2e nueva de `RevisionExamen` (falla antes: el enlace viejo no llevaba `a=`, deducido del código, no ejecutado), test de Examen sin salto. `.frag-resaltado` con padding (I-01; `pantallas.mjs` solo deja R-01, excepción aceptada). Push y PR (`Closes #23, #24`) y comentarios en los issues: AUTORIZADOS por el usuario.
-PENDIENTE del usuario: «Necesito verlo» para (a) los 52 pasajes de `docs/pasajes-sugeridos.md` (a ojo, t8-q7 y t8-q10 no parecen responder a la pregunta) y (b) qué hacer con las 43 restantes. No visto en pantalla por mí: panel «Sobre esta pregunta» (solo por números). Después #25.
+**5-12:** el usuario da por BUENOS los 52 pasajes de `docs/pasajes-sugeridos.md` sin revisarlos uno a uno (las 43 restantes siguen con el panel). Aviso dado: t8-q7, t8-q10, t8-q8, t8-q25 y t8-q38 tienen un pasaje que no responde bien; si se ven mal en la app, se quitan del JSON (`docs/pasajes.json`). No visto en pantalla por mí: panel «Sobre esta pregunta» (solo por números). Después #25.
 
 ## Al retomar con `/orquestador sigue` (haz esto, en orden, sin preguntar qué hacer)
 0. **Bloque 6 CERRADO (4-12-2026, sesión 8, ver `docs/BLOQUE-6.md`)**. Siguen solo: push/PR con permiso del usuario y punto 6 (interruptor coloquial/técnico; esperan sus apuntes).
