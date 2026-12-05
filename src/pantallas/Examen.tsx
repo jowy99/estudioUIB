@@ -7,6 +7,7 @@ import type { Actividad } from '../contenido/esquema.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
+import { destinoPorQue } from '../estudio/porque.ts';
 import { actividades, enunciado } from '../estudio/juego.ts';
 import { calificar, duracion, prepararExamen, REGLAS, type PreguntaExamen, type Reglas, type RespuestaExamen } from '../estudio/simulacro.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
@@ -102,7 +103,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
               <p class="yours">Tu respuesta: <Md md={textoRespuesta(p.actividad, rs[k])} /></p>
               <p class="good">Correcta: <Md md={correcta(p.actividad)} /></p>
               {(p.actividad.tipo === 'test' || p.actividad.tipo === 'vf') && <p><Md md={p.actividad.explicacion} /></p>}
-              <a class="linkish" href={`/teoria/${p.actividad.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></div></details>)}
+              <a class="linkish" href={destinoPorQue(p.actividad, datos.paquetes.flatMap(k => k.conceptos))} onClick={alPulsarEnlace}><Icono id="i-study" />Ver la teoría</a></div></details>)}
           </div></div>}
           <section class="inf" aria-labelledby="inf-t"><h2 id="inf-t">Por temas</h2>
             {inf.temas.map(t => { const pct = Math.round(t.aciertos / t.total * 100); return (

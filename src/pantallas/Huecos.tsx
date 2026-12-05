@@ -9,6 +9,7 @@ import { azarDe, barajar } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
+import { destinoPorQue } from '../estudio/porque.ts';
 
 interface Pregunta extends Hueco { chips: string[] }
 
@@ -103,7 +104,7 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
           <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
             <h2>{ok ? '¡Correcto!' : 'No es esta'}</h2>
             <p>{p.antes}<b>{p.correcta}</b>{p.despues}</p>
-            <span class="fb-links"><a class="linkish" href={`/teoria/${p.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a></span>
+            <span class="fb-links"><a class="linkish" href={destinoPorQue({ id: p.id, apartado: p.apartado, conceptos: [p.concepto] }, datos.paquetes.flatMap(k => k.conceptos))} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a></span>
           </div>
         )}
       </section>
