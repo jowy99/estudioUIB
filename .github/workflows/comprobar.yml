@@ -5,7 +5,7 @@ on:
   push:
     branches: [desarrollo, main]
   pull_request:
-    branches: [main]
+    branches: [desarrollo, main]
 permissions:
   contents: read
 jobs:
