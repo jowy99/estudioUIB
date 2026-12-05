@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('botones Esquema/Mapa de Teoría: mismo ancho y alto, en fila desde 380 px y apilados debajo', async ({ page }, info) => {
+test('botones Esquema/Mapa de Teoría: mismo ancho y alto, en fila desde 430 px y apilados debajo', async ({ page }, info) => {
   await page.goto('/teoria/t4-1-2');
   const enlaces = page.locator('.vistas-movil a');
   await enlaces.first().waitFor({ state: 'attached' });
@@ -11,7 +11,7 @@ test('botones Esquema/Mapa de Teoría: mismo ancho y alto, en fila desde 380 px 
   expect(Math.round(a.width)).toBe(Math.round(b.width));
   expect(Math.round(a.height)).toBe(44);
   expect(Math.round(b.height)).toBe(44);
-  if (ancho >= 380) expect(Math.abs(a.y - b.y)).toBeLessThan(1);
+  if (ancho >= 430) expect(Math.abs(a.y - b.y)).toBeLessThan(1);
   else expect(b.y).toBeGreaterThan(a.y + 40);
   void info;
 });
