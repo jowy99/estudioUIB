@@ -1,5 +1,6 @@
 # Estado · Correcciones UI/UX (lista del usuario, 2-12-2026)
-Actualizado: 2026-12-03 · lotes 2 y 3 del repaso commiteados (sin push)
+Actualizado: 2026-12-05 · PR #12 (coloquial T4 + «Verlo en técnico») y #13 (interruptor segmentado, opción C) FUSIONADOS en `desarrollo` (squash; #13 tuvo conflicto en `e2e/registro.spec.ts`, resuelto conservando ambos tests; tsc y registro.spec 16/16 a 390 y 1280; e2e completo y vitest sin repetir tras la fusión).
+**Checkpoint 5-12:** coloquial del T4 REVISADO y APROBADO por el usuario (5-12). `desarrollo` local y `origin/desarrollo` han divergido (6 commits locales de repaso UI/UX vs squash #9-#13): reconciliar sin reescribir historial, con permiso. Worktree de revisión `../estudio-uib-coloquial` (vite 5201, API 8787): cerrar y `git worktree remove` al acabar. Después: coloquial de otros temas (mismo prompt + `scripts/aplicar-coloquial.ts`).
 
 ## Al retomar con `/orquestador sigue` (haz esto, en orden, sin preguntar qué hacer)
 1. **Verificar sin pedir permiso**: `git status`/`git log`; servidores dev (vite 5199, API 8787; reiniciar API si da 503); `pantallas.mjs` en `/asignatura/ce1` (falta tras L5) y `/juegos`; medir a 402 px; typecheck + vitest + e2e por el agente `tests-y-logs`; `--anchos 375,768,1920` (se cae con «Target closed»: probar de una ruta en una ruta).
