@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Concepto } from '../contenido/esquema.ts';
-import { destinoPorQue } from './porque.ts';
+import { destinoPorQue, pasajePlano } from './porque.ts';
 
 const c = (id: string, termino: string, apartado?: string) => ({ id, termino, definicion: `def ${termino}`, apartado }) as unknown as Concepto;
 
@@ -28,5 +28,19 @@ describe('destinoPorQue', () => {
   it('con volver', () => {
     const r = destinoPorQue({ id: 'q5', apartado: 'a6', conceptos: [] }, [], '/jugar?tipo=test&reanudar=1');
     expect(r).toBe('/teoria/a6?a=q5&volver=%2Fjugar%3Ftipo%3Dtest%26reanudar%3D1');
+  });
+});
+
+describe('pasajePlano', () => {
+  it('quita negritas', () => {
+    expect(pasajePlano('**Ciliats.** Tenen **cilis**, prolongacions')).toBe('Ciliats. Tenen cilis, prolongacions');
+  });
+
+  it('quita enlaces con alias', () => {
+    expect(pasajePlano('Els [[fotosíntesi|la fotosíntesis]] i [[nucli]]')).toBe('Els la fotosíntesis i nucli');
+  });
+
+  it('sin marcas deja el texto igual', () => {
+    expect(pasajePlano('Sense marcas.')).toBe('Sense marcas.');
   });
 });

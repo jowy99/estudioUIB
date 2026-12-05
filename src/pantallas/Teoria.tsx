@@ -9,6 +9,7 @@ import { BarraSeleccion, TusNotas, useMarcas } from './TeoriaMarcas.tsx';
 import { copiar, preguntaApartado } from '../estudio/claude.ts';
 import { apartadosLeidos } from '../datos/eventos.ts';
 import { alPulsarEnlace } from '../router.ts';
+import { pasajePlano } from '../estudio/porque.ts';
 import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
@@ -214,7 +215,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       const candidatos = (sel: string) => Array.from(raiz.querySelectorAll(sel)).filter(e => !oculto(e));
       const bloqueDe = (e: Element): Element => e.closest(BLOQUE) ?? e;
       if (!frag && pasajeUrl) {
-        frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && colapsar(norm(e.textContent ?? '')).includes(colapsar(norm(pasajeUrl)))) ?? null;
+        frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && colapsar(norm(e.textContent ?? '')).includes(colapsar(norm(pasajePlano(pasajeUrl))))) ?? null;
       }
       if (!frag && conceptoUrl) {
         const m = candidatos('.term').find(e => e.getAttribute('data-concepto') === conceptoUrl);

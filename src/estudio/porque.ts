@@ -18,3 +18,11 @@ export function destinoPorQue(origen: OrigenPorQue, conceptos: Concepto[], volve
   if (volver) q.push(`volver=${encodeURIComponent(volver)}`);
   return `/teoria/${c?.apartado ?? origen.apartado}?${q.join('&')}`;
 }
+
+/** Texto visible de un pasaje escrito en Markdown: sin negritas, cursivas ni corchetes de enlace. */
+export function pasajePlano(s: string): string {
+  return s
+    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
+    .replace(/\[\[([^\]]+)\]\]/g, '$1')
+    .replace(/\*+/g, '');
+}
