@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Paquete } from '../contenido/esquema.ts';
-import { actividades, conSemilla, corregir, disponibles, nota, partida } from './juego.ts';
+import { actividades, azarDe, conSemilla, corregir, disponibles, nota, partida } from './juego.ts';
 
 const test = (id: string, apartado: string, estado = 'aprobado') => ({ tipo: 'test', id, apartado, conceptos: ['c1'], dificultad: 2, origen: 'original', estado, pregunta: `¿${id}?`, correcta: 'sí', distractores: ['no', 'quizá'], explicacion: 'x' });
 const vf = (id: string, apartado: string) => ({ tipo: 'vf', id, apartado, conceptos: [], dificultad: 2, origen: 'original', estado: 'aprobado', afirmacion: id, verdadera: true, explicacion: 'x' });
@@ -43,5 +43,23 @@ describe('juego', () => {
     expect(nota(8, 2, 10)).toBe(7.5);
     expect(nota(10, 0, 10)).toBe(10);
     expect(nota(0, 10, 10)).toBe(0);
+  });
+});
+
+describe('azarDe', () => {
+  it('con la misma semilla da la misma secuencia', () => {
+    const a = azarDe(new URLSearchParams('semilla=7'));
+    const b = azarDe(new URLSearchParams('semilla=7'));
+    expect([a(), a(), a()]).toEqual([b(), b(), b()]);
+  });
+  it('con semillas distintas da secuencias distintas', () => {
+    const a = azarDe(new URLSearchParams('semilla=7'));
+    const b = azarDe(new URLSearchParams('semilla=8'));
+    expect([a(), a(), a()]).not.toEqual([b(), b(), b()]);
+  });
+  it('sin semilla o con una no numérica usa Math.random', () => {
+    expect(azarDe(new URLSearchParams(''))).toBe(Math.random);
+    expect(azarDe(new URLSearchParams('semilla='))).toBe(Math.random);
+    expect(azarDe(new URLSearchParams('semilla=abc'))).toBe(Math.random);
   });
 });

@@ -3,6 +3,8 @@ Actualizado: 2026-12-05 · PR #12 (coloquial T4 + «Verlo en técnico») y #13 (
 **Checkpoint 5-12:** coloquial del T4 REVISADO y APROBADO por el usuario (5-12). `desarrollo` local y `origin/desarrollo` han divergido (6 commits locales de repaso UI/UX vs squash #9-#13): reconciliar sin reescribir historial, con permiso. Worktree de revisión `../estudio-uib-coloquial` (vite 5201, API 8787): cerrar y `git worktree remove` al acabar. Después: coloquial de otros temas (mismo prompt + `scripts/aplicar-coloquial.ts`).
 
 ## Al retomar con `/orquestador sigue` (haz esto, en orden, sin preguntar qué hacer)
+0. **Bloque 6 CERRADO (4-12-2026, sesión 8, ver `docs/BLOQUE-6.md`)**. Siguen solo: push/PR con permiso del usuario y punto 6 (interruptor coloquial/técnico; esperan sus apuntes).
+0b. (HECHO en las sesiones 6 y 7, ver `docs/BLOQUE-6.md`) Antes era: arreglar los hallazgos de la revisión (grave: Intro en `Partida.tsx:118` avanza aunque el foco esté en «← Anterior»/«Definiciones»/✕). Lista completa y orden en «ORDEN DE LA PRÓXIMA SESIÓN (sesión 6)» al final de `docs/BLOQUE-6.md`.
 1. **Verificar sin pedir permiso**: `git status`/`git log`; servidores dev (vite 5199, API 8787; reiniciar API si da 503); `pantallas.mjs` en `/asignatura/ce1` (falta tras L5) y `/juegos`; medir a 402 px; typecheck + vitest + e2e por el agente `tests-y-logs`; `--anchos 375,768,1920` (se cae con «Target closed»: probar de una ruta en una ruta).
 2. **Plantear en el cuadro de opciones** (`AskUserQuestion`) solo lo de abajo que siga abierto: (a) texto exacto de «Atrás» en Esquema/Mapa: «← Teoría» fijo o «← <nombre del tema>»; (b) ¿lo del lote 4 está bien visto por ti?; (c) permiso de push; (d) privacidad de exámenes hechos.
 3. **Seguir** con el Bloque 5, paso (a), por encargos cortos a claude-local, cada uno medido con `pantallas.mjs` antes (falla) y después (sin fallo).
@@ -89,3 +91,51 @@ Orden propuesto: (a) botones + atrás + volver (pequeños, dictados), (b) compar
 - Botones «Esquema del tema» / «Mapa conceptual» (`.vista-btn`, Teoría, índice lateral y móvil): borde 1,5px, icono (`i-esquema`, `i-mapa`), 44 px, padding 8/16 igual en reposo y hover. «Volver a» del mapa (`.es-subir`): dos líneas, mismo estilo.
 - Probado: `e2e/esquema-atras.spec.ts` 6 de 6 (fallaba 6 de 6 antes); tsc limpio; `pantallas.mjs` en /teoria/t4-1-2 ya sin I-01 (quedan 503 de la API, timeout y R-01 del pie/índice: ruido o excepciones aceptadas). Sin ver por el usuario; /esquema/t4 sin medir limpio (503 de la API: reiniciar API).
 - Falta: (b) comparativo del Mapa conceptual (antes/después, hecho por claude-local) y (c) implementar el elegido; medir a 402 px (`--anchos` sigue cayéndose); e2e completo al cerrar.
+
+## Bloque 5 (b) HECHO · 3-12-2026 noche (sesión nueva con `/orquestador sigue`)
+- Usuario (3-12): lote 4 y Bloque 5 (a) VISTOS y bien. Push: NO todavía.
+- Propuesta del Mapa en worktree `../estudio-uib-mapa` (rama `feature/mapa-conceptual` desde 8cf9475, SIN commit), vite en :5201 (antes = :5199, HEAD actual). claude-local L7 (1 intento; diff +12 -2 `Esquema.tsx`, +17 -4 `esquema.css`, revisado): nombres enteros (sin `line-clamp`), radial ≥768 px más ancho que alto (aspect 16/10, nodos `clamp(150px,22%,210px)`, centro `clamp(160px,24%,240px)`), más de 8 hijos → nube de botones; <768 px árbol vertical (`.es-arbolmapa`/`.es-ramas`/`.es-rama`, estado `movil` con `matchMedia`).
+- Comparativo: `../estudio-uib-mapa/propuestas/mapa/index.html` (claude-local L8, 1 intento; 8 marcos a 1100, 768, 390 y 320 px; servir con `python3 -m http.server 4180` desde esa carpeta). Medido `pantallas.mjs` en `/esquema/t4?vista=mapa` (:5201): sin I-01 ni A-01; quedan R-01 del pie (excepción aceptada), 503 intermitentes de `/api/cuentas` y timeout (ruido, la API responde 401 sin clave) y señal de solape con la barra inferior fija. NO visto por el usuario; sin medir a 402 px ni con subtema/apartado abiertos (hay que pulsar los nodos).
+- Usuario (3-12 noche): le gusta el Mapa nuevo.
+
+## Bloque 5 (c) HECHO · 3-12-2026 noche
+- Commit `a468a7b` en la rama `feature/mapa-conceptual` (worktree `../estudio-uib-mapa`), sin push ni PR. Incluye `e2e/mapa-nombres.spec.ts` (hecha por Claude; falla 2/2 a 390 y 1280 sin el arreglo, pasa 5/5 a 320/390/768/1280/1920).
+- Probado: typecheck limpio, vitest 246, e2e 772 verdes (542 omitidos a propósito), `pantallas.mjs` en `/esquema/t4?vista=mapa` a 320/402/1280: 0 I-01 y 0 A-01 (quedan R-01 del pie, excepción aceptada, y 429/503 del entorno).
+- NO hecho (hacerlo en la sesión nueva, en este orden):
+  1. Ver el Mapa con subtema y apartado abiertos (pulsar nodos) y con >8 hijos (nube), a 320, 402, 768 y 1280, en Chromium y WebKit, claro y oscuro, por números (solapes, desbordes, nombres enteros); arreglar lo que salga con encargos cortos a claude-local.
+  2. Padding lateral de `.es-nodo` en el radial: 14 px (la sonda no lo marca); decidir con el usuario si sube a 16.
+  3. `--anchos 375,768,1920` completo (se cae con «Target closed»: una ruta cada vez) y e2e completo al cerrar el bloque 5.
+  4. Permiso de push del usuario → PR `feature/mapa-conceptual` → `desarrollo` (Conventional Commits, squash) y los 6 commits previos de `desarrollo`. Sin permiso, nada de push.
+  5. Al acabar: cerrar vite 5199/5200/5201, `git worktree remove` de `estudio-uib-mapa` y `estudio-uib-antes`, borrar `propuestas/mapa` y `propuestas/repaso-lotes`. Ahora están vivos los tres vite (5199, 5200, 5201) y la API 8787.
+
+## Push y PR · 4-12-2026 (autorizado por el usuario en el cuadro de opciones)
+- PR #9 `feature/mapa-conceptual` → `desarrollo` (ya abierto, MERGEABLE) y PR #10 `fix/juegos-bloque-6` → `desarrollo` (https://github.com/jowy99/estudioUIB/pull/10). Squash merge, Conventional Commits.
+- Conflicto previsto solo en `docs/ESTADO.md` (comprobado con `git merge-tree`): al fusionar el segundo, resolver conservando ambos.
+- Los CI de los PR no mostraban comprobaciones al abrirlos (`statusCheckRollup` vacío en #9): mirarlos antes de fusionar.
+- API 8787 cerrada. Sigue abierto el punto 6 (interruptor coloquial/técnico), esperando los apuntes del usuario. Worktree sobrante `/private/tmp/estudio-uib-preview` (rama `preview-cambios`): preguntar antes de quitarlo.
+
+## Punto 6 · interruptor Coloquial / Técnico · 4-12-2026 (rama `feature/registro-coloquial-tecnico`, sale de `fix/juegos-bloque-6`; sin push)
+- Hecho (claude-local L9, 1 intento, diff +11 -3 `Teoria.tsx` y +2 `teoria.css`, revisado): grupo «Registro del texto» con «Coloquial» y «Técnico» bajo la fila de meta de cada apartado; coloquial por defecto; se recuerda en `localStorage` `brot-registro`; sin versión coloquial muestra el técnico con «Todavía sin versión coloquial: se muestra la técnica.». Sustituye al botón «Más sencillo» (usaba el mismo campo `sencillo` de los bloques, que ahora es la versión coloquial).
+- Probado: `e2e/registro.spec.ts` falló 6/6 antes y pasa 27/27 (todos los anchos); typecheck limpio. `pantallas.mjs` en `/teoria/t4-1-2`: 42 fallos en 7 grupos, idénticos a los del commit anterior (comparado con worktree): ninguno nuevo.
+- NO probado: con un apartado que SÍ tenga bloques `sencillo` (ningún paquete los tiene todavía; se probará cuando lleguen los apuntes coloquiales). Sin ver por el usuario.
+- Iconos (pedido del usuario, claude-local L10, 1 intento, +2 -2 `Teoria.tsx`, +2 `Iconos.tsx`, -1 `teoria.css`): «Coloquial» con globo (`i-coloquial`) y «Técnico» con `</>` (`i-tecnico`).
+- Hallazgo arreglado: a ≤639 px `.tools` era una tira con scroll y sangrado negativo y «Concentración» se salía de la zona a 320 px; ahora salta de línea. `e2e/registro.spec.ts` «caben dentro del artículo» falló a 320 antes y pasa; `pantallas.mjs` pasa de 42 a 34 fallos y desaparecen los «se sale de la zona» (quedan timeout, 429 de la API y R-01 del pie/índice, excepciones aceptadas).
+- Verificado lo que faltaba: con un apartado que SÍ tiene `sencillo` (inyectado en el fragmento compilado por la propia prueba) se ve el coloquial por defecto, Técnico enseña el original y se recuerda. typecheck, vitest 249 y e2e 1044 pasados / 0 fallos / 549 omitidos.
+- Falta: los apuntes coloquiales del usuario (campo `sencillo` en cada bloque de texto) y su visto bueno del interruptor con iconos.
+
+## PR #11 · 4-12-2026 (autorizado por el usuario)
+- `feature/registro-coloquial-tecnico` subida y PR #11 abierto hacia `desarrollo` (https://github.com/jowy99/estudioUIB/pull/11), apilado sobre #10. Orden de fusión decidido: #9, #10, #11 (squash); conflicto previsto solo en `docs/ESTADO.md`.
+- Servidores dev (vite 5199, API 8787) cerrados. Worktree `/private/tmp/estudio-uib-preview` se queda (4 CSS sin commit del usuario; decisión suya).
+- Pendiente solo del usuario: pasar los apuntes coloquiales (campo `sencillo` por bloque de texto) y fusionar/pedirme fusionar los PR.
+## Bloque 5 CERRADO · 3-12-2026 noche
+- Usuario: padding lateral de los nodos del Mapa a 16 px (hecho, claude-local L9, +2 −2 en `esquema.css`, commit `bdf22a9`); pidió push y PR el mismo día.
+- Probado: mapa con subtema, apartado (nube de 27 nodos) y concepto abiertos, Chromium y WebKit, claro y oscuro, a 320/375/402/768/1280/1920 px (script propio): 0 desbordes, cortados, solapes, nodos fuera ni <44 px; padding 16 (el centro lleva 14 a propósito). `pantallas.mjs` solo se pudo pasar a los anchos por defecto (sin I-01 ni A-01; 503 de la API y R-01 del pie, ruido conocido): con `--anchos` sigue cayéndose. typecheck limpio, vitest 246, e2e 772 verdes (542 omitidos a propósito).
+- Sin ver por el usuario: Mapa con subtema/apartado abiertos; iPhone real.
+- Queda: revisar el PR; limpieza tras fusionar (vite 5199/5200/5201, `git worktree remove` de `estudio-uib-mapa` y `estudio-uib-antes`, borrar `propuestas/mapa` y `propuestas/repaso-lotes`); pruebas con varias asignaturas (lorem ipsum); navbar/theme-color en iPhone real; privacidad de exámenes hechos.
+
+## Coloquial del T4 y opción C · 5-12-2026 (sin push; ramas `feature/coloquial-t4` y `feature/registro-segmentado`, ambas desde `desarrollo`)
+- Fusionados #9, #10 y #11 en `desarrollo` (conflictos resueltos en worktree aparte).
+- `feature/registro-segmentado` (`c464424`): interruptor segmentado (opción C elegida entre A-D, mockups en `propuestas/registro/`, sin versionar) y botón de registro en la barra de lectura; a ≤480 px la barra pierde los números y «Índice». Falta el visto bueno del usuario en pantalla.
+- `feature/coloquial-t4`: `scripts/aplicar-coloquial.ts` carga `fuentes/22123/T4_..._CA_colloquial.md` en `sencillo` (156/156 bloques; subapartados suman al padre y su encabezado es un bloque; repone 60 de 66 enlaces del glosario; los 6 que faltan se avisan). El registro de la IA exige misma estructura que el técnico (ver prompt dado al usuario). Para otro tema: mismo prompt y `node --experimental-strip-types scripts/aplicar-coloquial.ts <md> <ids> --escribir`.
+- Probado: vitest 256, e2e completo 1050 pasados / 0 fallos tras ajustar `registro.spec.ts` y `juegos-bloque6.spec.ts`; `validar` OK. Sin ver por el usuario: el coloquial en la app.
+- Abierto: «¿Por qué?» en modo coloquial, si el término solo está en el técnico, muestra el recuadro «no nombra el término»; decidir si debe cambiar a técnico. `_reescrit.md` (versión antigua) sigue en la rama. Sin push ni PR todavía.
