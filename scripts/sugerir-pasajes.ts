@@ -4,7 +4,7 @@
 // No toca el paquete: aplicarlo es otro paso, tras la revisión.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const ruta = process.argv[2] ?? 'contenido/22123-ciencies-experimentals-1/paquete.json';
+const ruta = process.argv.slice(2).find(a => !a.startsWith('--')) ?? 'contenido/22123-ciencies-experimentals-1/paquete.json';
 const p = JSON.parse(readFileSync(ruta, 'utf8')) as {
   temas: { subtemas: { apartados: { id: string; bloques: unknown[] }[] }[] }[];
   conceptos: { id: string; termino: string; apartado?: string }[];
