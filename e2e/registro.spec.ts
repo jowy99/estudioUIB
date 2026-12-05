@@ -90,3 +90,13 @@ test('las herramientas y el interruptor caben dentro del artículo', async ({ pa
   }
   expect(vistos).toBeGreaterThanOrEqual(4);
 });
+
+test('«¿Por qué?» en coloquial sin la palabra: avisa y «Verlo en técnico» resalta el término', async ({ page }) => {
+  await page.goto('/teoria/t4-3-4?c=eucariota&resaltar=eucariota');
+  const panel = page.locator('.porque-panel');
+  await expect(panel).toContainText('En la versión coloquial no aparece esta palabra');
+  await expect(page.locator('.frag-resaltado')).toHaveCount(0);
+  await panel.getByRole('button', { name: 'Verlo en técnico' }).click();
+  await expect(page.locator('.frag-resaltado')).toHaveCount(1, { timeout: 6000 });
+  await expect(page.getByRole('group', { name: 'Registro del texto' }).getByRole('button', { name: 'Técnico' })).toHaveAttribute('aria-pressed', 'true');
+});
