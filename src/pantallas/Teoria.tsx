@@ -198,28 +198,33 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const actividadPanel = datos.paquetes.flatMap(p => p.actividades).find(x => x.id === actividadUrl);
   const explPanel = actividadPanel && 'explicacion' in actividadPanel && typeof actividadPanel.explicacion === 'string' ? actividadPanel.explicacion : '';
   const defPanel = (conceptoPanel?.definicion ?? '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '');
+  const pasajeUrl = actividadPanel && 'pasaje' in actividadPanel && typeof actividadPanel.pasaje === 'string' ? actividadPanel.pasaje : '';
   useEffect(() => {
     setSinFragmento(false);
-    if (!resaltar) return;
+    if (!resaltar && !conceptoUrl && !pasajeUrl && !actividadUrl) return;
     let frag: Element | null = null;
     let fin = 0;
     const t = setTimeout(() => {
       const raiz = prosa.current;
       if (!raiz) return;
       const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      const colapsar = (s: string) => s.replace(/\s+/g, ' ').trim();
       const BLOQUE = 'p, li, td';
       const oculto = (e: Element) => !!e.closest(sencillo ? 'p.full' : 'p.simple');
       const candidatos = (sel: string) => Array.from(raiz.querySelectorAll(sel)).filter(e => !oculto(e));
       const bloqueDe = (e: Element): Element => e.closest(BLOQUE) ?? e;
-      if (conceptoUrl) {
+      if (!frag && pasajeUrl) {
+        frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && colapsar(norm(e.textContent ?? '')).includes(colapsar(norm(pasajeUrl)))) ?? null;
+      }
+      if (!frag && conceptoUrl) {
         const m = candidatos('.term').find(e => e.getAttribute('data-concepto') === conceptoUrl);
         if (m) frag = bloqueDe(m);
       }
-      if (!frag) {
+      if (!frag && resaltar) {
         const n = norm(resaltar);
         frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && norm(e.textContent ?? '').includes(n)) ?? null;
       }
-      if (!frag) { if (conceptoUrl) setSinFragmento(true); else avisar('No he encontrado el fragmento exacto en este apartado.'); return; }
+      if (!frag) { if (conceptoUrl || pasajeUrl || actividadUrl) setSinFragmento(true); else avisar('No he encontrado el fragmento exacto en este apartado.'); return; }
       const caja = frag.closest('details.more');
       if (caja instanceof HTMLDetailsElement) caja.open = true;
       frag.classList.add('frag-resaltado');
@@ -228,7 +233,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       fin = window.setTimeout(() => puesto.classList.remove('frag-resaltado'), 6000);
     }, 120);
     return () => { clearTimeout(t); clearTimeout(fin); frag?.classList.remove('frag-resaltado'); };
-  }, [apartado, resaltar, conceptoUrl, sencillo, reducedMotion]);
+  }, [apartado, resaltar, conceptoUrl, pasajeUrl, actividadUrl, sencillo, reducedMotion]);
 
   useEffect(() => {
     scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -328,14 +333,22 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
             <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
-          {sinFragmento && conceptoPanel && (
-            <aside class="porque-panel" aria-label={`Sobre ${conceptoPanel.termino}`}>
-              <p class="porque-t">Sobre «{conceptoPanel.termino}»</p>
-              <p><b>Definición.</b> {defPanel}</p>
+          {sinFragmento && (conceptoPanel || actividadPanel) && (
+            <aside class="porque-panel" aria-label={conceptoPanel ? `Sobre ${conceptoPanel.termino}` : 'Sobre esta pregunta'}>
+              {conceptoPanel ? (
+                <>
+                  <p class="porque-t">Sobre «{conceptoPanel.termino}»</p>
+                  <p><b>Definición.</b> {defPanel}</p>
+                </>
+              ) : (
+                <p class="porque-t">Sobre esta pregunta</p>
+              )}
               {explPanel && <p><b>Explicación de la pregunta.</b> <MdPlano md={explPanel} /></p>}
-              {sencillo
-                ? <><p>En la versión coloquial no aparece esta palabra.</p><button class="tool" onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Verlo en técnico</button></>
-                : <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>}
+              {conceptoPanel
+                ? sencillo
+                  ? <><p>En la versión coloquial no aparece esta palabra.</p><button class="tool" onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Verlo en técnico</button></>
+                  : <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>
+                : <p>Este apartado no señala un punto concreto para esta pregunta: léelo entero aquí debajo.</p>}
             </aside>
           )}
           <div class="prose" ref={prosa}>
