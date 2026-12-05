@@ -316,9 +316,9 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <div class="crumbs"><a href={`/asignatura/${p.asignatura.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{t.titulo}</a><span aria-hidden="true">·</span><span>{s.numero}. {s.titulo}</span></div>
           <h1>{etiqueta(a)}</h1>
           <div class="meta-row"><span>Apartado {n} de {s.apartados.length} · {Math.max(1, Math.round(palabras(a.bloques) / 200))} min</span><span class="src">{ORIGEN[a.origen]}</span></div>
-          <div class="registro" role="group" aria-label="Registro del texto">
-            <button class="tool" aria-pressed={registro === 'coloquial'} onClick={() => cambiarRegistro('coloquial')}><Icono id="i-coloquial" />Coloquial</button>
-            <button class="tool" aria-pressed={registro === 'tecnico'} onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Técnico</button>
+          <div class="seg" role="group" aria-label="Registro del texto">
+            <button aria-pressed={registro === 'coloquial'} onClick={() => cambiarRegistro('coloquial')}><Icono id="i-coloquial" />Coloquial</button>
+            <button aria-pressed={registro === 'tecnico'} onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Técnico</button>
           </div>
           {registro === 'coloquial' && !tieneSencillo && <p class="reg-aviso" role="note">Todavía sin versión coloquial: se muestra la técnica.</p>}
           <p class="vistas-movil"><a class="vista-btn" href={`/esquema/${t.id}?desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-esquema" />Esquema del tema</a><a class="vista-btn" href={`/esquema/${t.id}?vista=mapa&desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-mapa" />Mapa conceptual</a></p>
@@ -366,10 +366,11 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
 
       <nav class="readbar" aria-label="Lectura">
-        {antes ? <a class="prev" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{antes.numero}</a> : <span />}
-        <button class="mid" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>Índice</button>
+        {antes ? <a class="prev" href={`/teoria/${antes.id}`} aria-label={`Apartado anterior ${antes.numero}`} onClick={alPulsarEnlace}><Icono id="i-arrow" /><span class="tx">{antes.numero}</span></a> : <span />}
+        <button class="mid" aria-label="Índice" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg><span class="tx">Índice</span></button>
+        <button class="mid ciclo" aria-label={registro === 'coloquial' ? 'Cambiar a texto técnico' : 'Cambiar a texto coloquial'} onClick={() => cambiarRegistro(registro === 'coloquial' ? 'tecnico' : 'coloquial')}><Icono id={registro === 'coloquial' ? 'i-coloquial' : 'i-tecnico'} /></button>
         <button class="mid" aria-label="Tamaño de letra" aria-pressed={tam === 1} onClick={cambiarTam}>Aa</button>
-        {despues ? <a class="nextb" href={`/teoria/${despues.id}`} onClick={alPulsarEnlace}>{despues.numero}<Icono id="i-arrow" /></a> : <span />}
+        {despues ? <a class="nextb" href={`/teoria/${despues.id}`} aria-label={`Apartado siguiente ${despues.numero}`} onClick={alPulsarEnlace}><span class="tx">{despues.numero}</span><Icono id="i-arrow" /></a> : <span />}
       </nav>
       <dialog class="sheet" ref={indice} aria-label="Índice" onClick={e => { if (e.target === e.currentTarget) indice.current?.close(); }}>
         <div class="sheet-h"><strong>Índice</strong><button class="iconbtn" aria-label="Cerrar índice" onClick={() => indice.current?.close()}>✕</button></div>

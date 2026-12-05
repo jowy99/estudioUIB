@@ -71,7 +71,7 @@ test('cada botón lleva su icono', async ({ page }) => {
 test('las herramientas y el interruptor caben dentro del artículo', async ({ page }) => {
   await page.goto(RUTA);
   const art = (await page.locator('article').boundingBox())!;
-  const botones = page.locator('article .tools .tool, article .registro .tool');
+  const botones = page.locator('article .tools .tool, article .seg button');
   const n = await botones.count();
   let vistos = 0;
   for (let i = 0; i < n; i++) {
@@ -82,4 +82,14 @@ test('las herramientas y el interruptor caben dentro del artículo', async ({ pa
     expect(b.x + b.width, `botón ${i} a la derecha`).toBeLessThanOrEqual(art.x + art.width + 0.5);
   }
   expect(vistos).toBeGreaterThanOrEqual(4);
+});
+
+test('el botón de la barra de lectura alterna el registro', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(RUTA);
+  const barra = page.getByRole('navigation', { name: 'Lectura' });
+  await barra.getByRole('button', { name: 'Cambiar a texto técnico' }).click();
+  const grupo = page.getByRole('group', { name: 'Registro del texto' });
+  await expect(grupo.getByRole('button', { name: 'Técnico' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(barra.getByRole('button', { name: 'Cambiar a texto coloquial' })).toBeVisible();
 });
