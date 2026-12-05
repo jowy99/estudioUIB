@@ -14,6 +14,7 @@ import { Icono } from '../ui/Iconos.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { Md as MdPlano } from '../ui/Md.tsx';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 import { Idea } from '../ui/TablaMd.tsx';
 
@@ -27,7 +28,7 @@ const sesion = { conc: false, foco: false, seg: 25 * 60, pausado: false, fase: '
 function Md({ md, glosario }: { md: string; glosario: Abrir }) {
   return <>{trocear(md).map(t => {
     let el: preact.ComponentChild = t.texto;
-    if (t.concepto) { const id = t.concepto; el = <button class="term" type="button" onClick={e => glosario(id, e.currentTarget)}>{t.texto}</button>; }
+    if (t.concepto) { const id = t.concepto; el = <button class="term" type="button" data-concepto={id} onClick={e => glosario(id, e.currentTarget)}>{t.texto}</button>; }
     if (t.cursiva) el = <em>{el}</em>;
     if (t.negrita) el = <strong>{el}</strong>;
     return el;
@@ -124,7 +125,12 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const volver = q.get('volver');
   const urlVolver = volver && volver.startsWith('/') && !volver.startsWith('//') ? volver : null;
   const sitio = localizar(datos.paquetes, apartado);
-  const [sencillo, setSencillo] = useState(false);
+  const [registro, setRegistro] = useState<'coloquial' | 'tecnico'>(() => {
+    try { return localStorage.getItem('brot-registro') === 'tecnico' ? 'tecnico' : 'coloquial'; } catch { return 'coloquial'; }
+  });
+  const tieneSencillo = !!sitio?.a.bloques.some(b => b.tipo === 'texto' && b.sencillo);
+  const sencillo = registro === 'coloquial' && tieneSencillo;
+  const [sinFragmento, setSinFragmento] = useState(false);
   const [foco, setFoco] = useState(sesion.foco);
   const [tam, setTam] = useState(() => {
     try { return Number(localStorage.getItem('tam-letra') ?? 0) >= 1 ? 1 : 0; } catch { return 0; }
@@ -185,33 +191,44 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     return () => removeEventListener('scroll', handler);
   }, [apartado, retomar]);
 
-  // Resaltar término desde URL
+  // «¿Por qué?» desde un juego: salta al fragmento donde se explica el concepto y lo resalta unos segundos
+  const conceptoUrl = q.get('c') ?? '';
+  const actividadUrl = q.get('a') ?? '';
+  const conceptoPanel = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === conceptoUrl);
+  const actividadPanel = datos.paquetes.flatMap(p => p.actividades).find(x => x.id === actividadUrl);
+  const explPanel = actividadPanel && 'explicacion' in actividadPanel && typeof actividadPanel.explicacion === 'string' ? actividadPanel.explicacion : '';
+  const defPanel = (conceptoPanel?.definicion ?? '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '');
   useEffect(() => {
-    if (!resaltar || !prosa.current) return;
+    setSinFragmento(false);
+    if (!resaltar) return;
+    let frag: Element | null = null;
+    let fin = 0;
     const t = setTimeout(() => {
-      const node = prosa.current;
-      if (!node) return;
-      const needle = resaltar.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-      let el: Text | null = null;
-      while (el = walker.nextNode() as Text) {
-        if (el.textContent?.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(needle)) {
-          const idx = el.textContent.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().indexOf(needle);
-          if (idx >= 0) {
-            const range = document.createRange();
-            range.setStart(el, idx);
-            range.setEnd(el, idx + resaltar.length);
-            const mark = document.createElement('mark');
-            mark.className = 'resaltado';
-            range.surroundContents(mark);
-            mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          }
-          break;
-        }
+      const raiz = prosa.current;
+      if (!raiz) return;
+      const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      const BLOQUE = 'p, li, td';
+      const oculto = (e: Element) => !!e.closest(sencillo ? 'p.full' : 'p.simple');
+      const candidatos = (sel: string) => Array.from(raiz.querySelectorAll(sel)).filter(e => !oculto(e));
+      const bloqueDe = (e: Element): Element => e.closest(BLOQUE) ?? e;
+      if (conceptoUrl) {
+        const m = candidatos('.term').find(e => e.getAttribute('data-concepto') === conceptoUrl);
+        if (m) frag = bloqueDe(m);
       }
-    }, 50);
-    return () => clearTimeout(t);
-  }, [apartado, resaltar]);
+      if (!frag) {
+        const n = norm(resaltar);
+        frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && norm(e.textContent ?? '').includes(n)) ?? null;
+      }
+      if (!frag) { if (conceptoUrl) setSinFragmento(true); else avisar('No he encontrado el fragmento exacto en este apartado.'); return; }
+      const caja = frag.closest('details.more');
+      if (caja instanceof HTMLDetailsElement) caja.open = true;
+      frag.classList.add('frag-resaltado');
+      frag.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+      const puesto = frag;
+      fin = window.setTimeout(() => puesto.classList.remove('frag-resaltado'), 6000);
+    }, 120);
+    return () => { clearTimeout(t); clearTimeout(fin); frag?.classList.remove('frag-resaltado'); };
+  }, [apartado, resaltar, conceptoUrl, sencillo, reducedMotion]);
 
   useEffect(() => {
     scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -267,7 +284,6 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     const r = el.getBoundingClientRect();
     setGlosa({ c, x: Math.max(16, Math.min(r.left + scrollX, scrollX + innerWidth - 336)), y: r.bottom + 230 > innerHeight ? r.top + scrollY - 208 : r.bottom + scrollY + 8 });   // si no cabe debajo (barra de lectura), arriba
   };
-  const tieneSencillo = a.bloques.some(b => b.tipo === 'texto' && b.sencillo);
   const preguntas = p.actividades.filter((x): x is Extract<Actividad, { tipo: 'test' }> => x.tipo === 'test' && x.apartado === a.id && x.estado === 'aprobado');
   const pregunta = preguntas[0];
   const nPractica = p.actividades.filter(x => x.apartado === a.id && x.estado !== 'borrador' && x.tipo === 'test').length;
@@ -278,6 +294,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const n = s.apartados.findIndex(x => x.id === a.id) + 1;
   const estilo = { '--c': p.asignatura.color.claro, '--cd': p.asignatura.color.oscuro } as Record<string, string>;
   const cambiarTam = () => { const n2 = (tam + 1) % TAMANOS.length; setTam(n2); try { localStorage.setItem('tam-letra', String(n2)); } catch { /* noop */ } avisar(`Letra: ${NOMBRES_TAMANO[n2]}`); };
+  const cambiarRegistro = (r: 'coloquial' | 'tecnico') => { setRegistro(r); try { localStorage.setItem('brot-registro', r); } catch { /* noop */ } };
   const etiqueta = (x: Apartado) => `${x.numero}. ${x.titulo}`;
 
   const toc = (
@@ -286,7 +303,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       <ol>{s.apartados.map(x => (
         <li><a href={`/teoria/${x.id}`} onClick={alPulsarEnlace} aria-current={x.id === a.id ? 'true' : undefined}>
           <span class={`st${leidos.has(x.id) ? ' ok' : x.id === a.id ? ' now' : ''}`}>{leidos.has(x.id) && <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}</span>{etiqueta(x)}</a></li>))}</ol>
-      <p class="toc-vistas"><a href={`/esquema/${t.id}`} onClick={alPulsarEnlace}>Esquema del tema</a><a href={`/esquema/${t.id}?vista=mapa`} onClick={alPulsarEnlace}>Mapa conceptual</a></p>
+      <p class="toc-vistas"><a class="vista-btn" href={`/esquema/${t.id}?desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-esquema" />Esquema del tema</a><a class="vista-btn" href={`/esquema/${t.id}?vista=mapa&desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-mapa" />Mapa conceptual</a></p>
     </nav>
   );
 
@@ -299,13 +316,28 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
           <div class="crumbs"><a href={`/asignatura/${p.asignatura.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{t.titulo}</a><span aria-hidden="true">·</span><span>{s.numero}. {s.titulo}</span></div>
           <h1>{etiqueta(a)}</h1>
           <div class="meta-row"><span>Apartado {n} de {s.apartados.length} · {Math.max(1, Math.round(palabras(a.bloques) / 200))} min</span><span class="src">{ORIGEN[a.origen]}</span></div>
+          <div class="seg" role="group" aria-label="Registro del texto">
+            <button aria-pressed={registro === 'coloquial'} onClick={() => cambiarRegistro('coloquial')}><Icono id="i-coloquial" />Coloquial</button>
+            <button aria-pressed={registro === 'tecnico'} onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Técnico</button>
+          </div>
+          {registro === 'coloquial' && !tieneSencillo && <p class="reg-aviso" role="note">Todavía sin versión coloquial: se muestra la técnica.</p>}
+          <p class="vistas-movil"><a class="vista-btn" href={`/esquema/${t.id}?desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-esquema" />Esquema del tema</a><a class="vista-btn" href={`/esquema/${t.id}?vista=mapa&desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-mapa" />Mapa conceptual</a></p>
           <div class="tools">
-            {tieneSencillo && <button class="tool" aria-pressed={sencillo} onClick={() => setSencillo(!sencillo)}><Icono id="i-study" />Más sencillo</button>}
             <button class="tool tool-tam" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
             <button class="tool" onClick={() => { void copiar(preguntaApartado(p.asignatura.nombre, etiqueta(a), a.bloques, p.asignatura.idioma)).then(ok => avisar(ok ? 'Pregunta copiada: pégala en claude.ai' : 'No se pudo copiar', ok ? 'ok' : 'error')); }}><Icono id="i-notes" />Preguntar a Claude</button>
             <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
+          {sinFragmento && conceptoPanel && (
+            <aside class="porque-panel" aria-label={`Sobre ${conceptoPanel.termino}`}>
+              <p class="porque-t">Sobre «{conceptoPanel.termino}»</p>
+              <p><b>Definición.</b> {defPanel}</p>
+              {explPanel && <p><b>Explicación de la pregunta.</b> <MdPlano md={explPanel} /></p>}
+              {sencillo
+                ? <><p>En la versión coloquial no aparece esta palabra.</p><button class="tool" onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Verlo en técnico</button></>
+                : <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>}
+            </aside>
+          )}
           <div class="prose" ref={prosa}>
             {pistaSubrayar && <p class="pista" role="note">Selecciona cualquier frase para subrayarla. <button onClick={cerrarPista}>Entendido</button></p>}
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <Idea md={i} texto={x => <Md md={x} glosario={glosario} />} />)}
@@ -336,10 +368,11 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       {mostrarArriba && <button class="arriba" aria-label="Volver arriba" onClick={() => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })}>↑</button>}
 
       <nav class="readbar" aria-label="Lectura">
-        {antes ? <a class="prev" href={`/teoria/${antes.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{antes.numero}</a> : <span />}
-        <button class="mid" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>Índice</button>
+        {antes ? <a class="prev" href={`/teoria/${antes.id}`} aria-label={`Apartado anterior ${antes.numero}`} onClick={alPulsarEnlace}><Icono id="i-arrow" /><span class="tx">{antes.numero}</span></a> : <span />}
+        <button class="mid" aria-label="Índice" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg><span class="tx">Índice</span></button>
+        <button class="mid ciclo" aria-label={registro === 'coloquial' ? 'Cambiar a texto técnico' : 'Cambiar a texto coloquial'} onClick={() => cambiarRegistro(registro === 'coloquial' ? 'tecnico' : 'coloquial')}><Icono id={registro === 'coloquial' ? 'i-coloquial' : 'i-tecnico'} /></button>
         <button class="mid" aria-label="Tamaño de letra" aria-pressed={tam === 1} onClick={cambiarTam}>Aa</button>
-        {despues ? <a class="nextb" href={`/teoria/${despues.id}`} onClick={alPulsarEnlace}>{despues.numero}<Icono id="i-arrow" /></a> : <span />}
+        {despues ? <a class="nextb" href={`/teoria/${despues.id}`} aria-label={`Apartado siguiente ${despues.numero}`} onClick={alPulsarEnlace}><span class="tx">{despues.numero}</span><Icono id="i-arrow" /></a> : <span />}
       </nav>
       <dialog class="sheet" ref={indice} aria-label="Índice" onClick={e => { if (e.target === e.currentTarget) indice.current?.close(); }}>
         <div class="sheet-h"><strong>Índice</strong><button class="iconbtn" aria-label="Cerrar índice" onClick={() => indice.current?.close()}>✕</button></div>

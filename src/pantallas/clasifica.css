@@ -33,7 +33,8 @@
 .mu-num{position:absolute;translate:-50% -50%;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--fg);font-weight:800;font-size:15px;box-shadow:0 2px 8px rgb(0 0 0/.25),inset 0 0 0 2px var(--cx)}
 .mu-num::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 @media (max-width:640px){.mu-num{width:28px;height:28px;font-size:13px}.mu-num::after{inset:-8px}}
-.mu-num.mu-actual{width:30px;height:30px;font-size:15px;background:var(--cx);color:var(--on-accent);outline:3px solid var(--cx);outline-offset:3px;pointer-events:none}
+.mu-num.mu-actual{width:22px;height:22px;font-size:12.5px;background:var(--cx);color:var(--on-accent);outline:2px solid var(--cx);outline-offset:2px;pointer-events:none}
+@media (min-width:641px){.mu-num.mu-actual{width:30px;height:30px;font-size:15px;outline-width:3px;outline-offset:3px}}
 .mu-guias{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mu-guias line{stroke:var(--fg);stroke-width:1.5;opacity:.55;vector-effect:non-scaling-stroke}
 .mu-guias circle{fill:var(--fg);opacity:.7}
@@ -52,7 +53,7 @@
 .mu-leyenda b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--ok);color:var(--on-accent);font:700 12px var(--font)}
 @media (min-width:640px){.mu-etq,.mu-med{font-size:14px}}
 .mu-nombres{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
-.mu-nombre{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--surface-2);font-weight:600;font-size:15px}
+.mu-nombre{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;background:var(--surface-2);font-weight:600;font-size:15px}
 .mu-total{margin-top:var(--s4);font-size:17px}
 /* Explícalo a un niño */
 .ex-texto{width:100%;margin-top:var(--s3);padding:var(--s3);border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:500 16px/1.5 var(--font);resize:vertical}

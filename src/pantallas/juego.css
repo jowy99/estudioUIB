@@ -100,3 +100,16 @@ button.linkish{background:none;min-height:44px;padding:0;text-align:left}
 }
 
 [data-theme="dark"] .fb::before{background:rgb(0 0 0/.55)}
+
+/* Corrección de test, V/F y repaso: tarjeta bajo las opciones (no tapa nada) y barra Anterior / Siguiente */
+.p-juego .corr{margin-top:var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow);display:grid;gap:var(--s2)}
+.p-juego .corr h2{font:700 20px var(--display)}
+.p-juego .corr.ok h2{color:var(--ok)}
+.p-juego .corr.bad h2{color:var(--warn)}
+.p-juego .corr p{font-size:16px;line-height:1.5}
+.p-juego .corr .fb-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4)}
+.p-juego .gnav{position:sticky;bottom:var(--s3);z-index:25;display:flex;gap:var(--s3);margin-top:var(--s4);padding:var(--s2);border-radius:999px;background:var(--surface);box-shadow:var(--shadow)}
+.p-juego .gnav .btn{flex:1 1 0;min-width:0}
+.p-juego .gnav .btn.soft{background:var(--surface-2);box-shadow:none}
+.p-juego .gnav .btn[disabled]{opacity:.45;cursor:default}
+@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){.p-juego .gnav{bottom:calc(var(--tabs-bottom) + 66px)}}

@@ -34,7 +34,7 @@
   .dg-quitar {
     min-height: 40px;
     border-radius: 999px;
-    padding: 0 14px;
+    padding: 0 var(--s4);
     font: 600 14px var(--font);
     background: var(--surface-2);
     color: var(--fg);
@@ -71,6 +71,7 @@
     width: 100%;
     height: auto;
     touch-action: manipulation;
+    overflow: visible;
   }
 
   /* ── Partes del SVG ────────────────────────────────── */
@@ -135,8 +136,200 @@
 
   /* ── Reto ──────────────────────────────────────────── */
   .dg-reto {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--s1) var(--s3);
     margin-top: var(--s3);
-    font: 600 17px var(--font);
+    padding: var(--s4);
+    border-radius: var(--r-lg);
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+    color: var(--fg);
+    font: 600 15px var(--font);
+  }
+  .dg-reto-q {
+    grid-column: 1;
+    font: 600 13px var(--font);
+  }
+  .dg-reto-nombre {
+    grid-column: 1;
+    font: 700 22px/1.2 var(--display);
+    overflow-wrap: anywhere;
+  }
+  .dg-reto-n {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font: 700 14px var(--font);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .dg-reto-msg {
+    grid-column: 1 / -1;
+    min-height: 1.4em;
+    font: 600 15px var(--font);
+  }
+  .dg-reto-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .dg-reto-bar i {
+    display: block;
+    height: 100%;
+    width: var(--p);
+    background: var(--accent);
+    border-radius: 99px;
+  }
+  .dg-reto.acierto {
+    border-color: var(--ok);
+    background: color-mix(in srgb, var(--ok) 14%, var(--surface));
+  }
+  .dg-reto.fallo {
+    border-color: var(--warn);
+    background: var(--warn-soft);
+  }
+  /* números */
+  .num {
+    display: none;
+    pointer-events: none;
+  }
+  .num.vis {
+    display: inline;
+  }
+  .num .guia {
+    stroke: var(--fg);
+    stroke-opacity: .6;
+    stroke-width: 1.5;
+  }
+  .num .punto {
+    fill: var(--fg);
+  }
+  .num .circ {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .num text {
+    font: 700 12px var(--font);
+    fill: var(--fg);
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+  .num.res .circ {
+    fill: var(--accent);
+  }
+  .num.res text {
+    fill: var(--on-accent);
+  }
+  .num.hecho .circ {
+    fill: color-mix(in srgb, var(--ok) 30%, var(--surface));
+    stroke: var(--ok);
+  }
+  .num.err .circ {
+    stroke: var(--warn);
+    fill: var(--warn-soft);
+  }
+  :scope.hay-res [data-parte] {
+    opacity: .55;
+  }
+  :scope.hay-res [data-parte].res {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px var(--accent));
+  }
+  /* lista */
+  .dg-lista-t {
+    margin: var(--s4) 0 var(--s2);
+    font: 700 14px var(--font);
+  }
+  .dg-lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 600px) {
+    .dg-lista {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .dg-lista li {
+    min-width: 0;
+  }
+  .dg-lista button {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    padding: var(--s2) var(--s4);
+    text-align: left;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    color: var(--fg);
+    border: 1.5px solid var(--line);
+    font: 600 14.5px var(--font);
+  }
+  .dg-lista .ch {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--accent);
+    font: 700 12px var(--font);
+  }
+  .dg-lista .nm {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dg-lista button.hecho {
+    background: color-mix(in srgb, var(--ok) 14%, var(--surface));
+    border-color: var(--ok);
+  }
+  .dg-lista button.hecho .ch {
+    border-color: var(--ok);
+  }
+  .dg-lista button.err {
+    border-color: var(--warn);
+    background: var(--warn-soft);
+  }
+  .dg-lista button:not(.hecho) .ch {
+    color: transparent;
+  }
+  .dg-reto-nav {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3);
+    margin-top: var(--s2);
+  }
+  .dg-reto-nav button {
+    min-height: 44px;
+    padding: var(--s2) var(--s4);
+    border-radius: var(--r-lg);
+    font: 700 15px var(--font);
+  }
+  .dg-reto-nav .dg-ant {
+    background: var(--surface);
+    color: var(--fg);
+    border: 1.5px solid var(--line);
+  }
+  .dg-reto-nav .dg-sig {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 0;
+  }
+  .dg-reto-nav button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
   }
 
   /* ── Información ───────────────────────────────────── */
