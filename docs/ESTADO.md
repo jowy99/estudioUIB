@@ -1,5 +1,6 @@
 # Estado · Correcciones UI/UX (lista del usuario, 2-12-2026)
-Actualizado: 2026-12-03 · lotes 2 y 3 del repaso commiteados (sin push)
+Actualizado: 2026-12-05 · PR #12 (coloquial T4 + «Verlo en técnico») y #13 (interruptor segmentado, opción C) FUSIONADOS en `desarrollo` (squash; #13 tuvo conflicto en `e2e/registro.spec.ts`, resuelto conservando ambos tests; tsc y registro.spec 16/16 a 390 y 1280; e2e completo y vitest sin repetir tras la fusión).
+**Checkpoint 5-12:** coloquial del T4 REVISADO y APROBADO por el usuario (5-12). `desarrollo` local reconciliado con `origin/desarrollo` por merge (`6776591`, sin push; conflictos en Esquema/Teoria/teoria.css/Iconos/ESTADO resueltos conservando ambos lados). Tras el merge: tsc, vitest 256 y e2e 1070 (550 omitidos) en verde; `pantallas.mjs` en /teoria/t4-1-2, /esquema/t4 y mapa sin I-01 ni A-01 (quedan 429/503 de la API, timeout y R-01 del pie/índice, excepciones aceptadas). Sin ver por el usuario: botones Esquema/Mapa tras el merge. Worktree `../estudio-uib-coloquial` (vite 5201) y vite 5199: cerrar y `git worktree remove` al acabar. Siguiente: coloquial de otros temas (mismo prompt + `scripts/aplicar-coloquial.ts`), push solo si lo pides.
 
 ## Al retomar con `/orquestador sigue` (haz esto, en orden, sin preguntar qué hacer)
 0. **Bloque 6 CERRADO (4-12-2026, sesión 8, ver `docs/BLOQUE-6.md`)**. Siguen solo: push/PR con permiso del usuario y punto 6 (interruptor coloquial/técnico; esperan sus apuntes).

@@ -1,0 +1,17 @@
+import { test, expect } from '@playwright/test';
+
+test('botones Esquema/Mapa de Teoría: mismo ancho y alto, en fila desde 380 px y apilados debajo', async ({ page }, info) => {
+  await page.goto('/teoria/t4-1-2');
+  const enlaces = page.locator('.vistas-movil a');
+  await enlaces.first().waitFor({ state: 'attached' });
+  if (page.viewportSize()!.width >= 1120) { await expect(enlaces.first()).toBeHidden(); return; }
+  const a = (await enlaces.nth(0).boundingBox())!;
+  const b = (await enlaces.nth(1).boundingBox())!;
+  const ancho = page.viewportSize()!.width;
+  expect(Math.round(a.width)).toBe(Math.round(b.width));
+  expect(Math.round(a.height)).toBe(44);
+  expect(Math.round(b.height)).toBe(44);
+  if (ancho >= 380) expect(Math.abs(a.y - b.y)).toBeLessThan(1);
+  else expect(b.y).toBeGreaterThan(a.y + 40);
+  void info;
+});
