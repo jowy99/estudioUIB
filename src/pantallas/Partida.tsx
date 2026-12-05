@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
 import { conceptosDe } from '../estudio/conceptosDe.ts';
 import { borrarPartida, clavePartida, guardarPartida, leerPartida, marcarReanudable, quiereReanudar, urlDeVuelta } from '../estudio/reanudar.ts';
+import { destinoPorQue } from '../estudio/porque.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
@@ -28,11 +29,7 @@ type Guardada = { preguntas: Pregunta[]; i: number; elegidas?: unknown[]; elegid
 /** `minutos`: repaso espaciado (mezcla test y V/F: primero lo que toca hoy y luego preguntas nuevas). */
 export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }): preact.JSX.Element {
   /** «¿Por qué?»: al apartado donde se explica el concepto, con su término resaltado. */
-  const porQue = (a: { id: string; apartado: string; conceptos: string[] }) => {
-    const c = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === a.conceptos[0]);
-    const ruta = `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}&c=${encodeURIComponent(c.id)}&a=${encodeURIComponent(a.id)}` : ''}`;
-    return `${ruta}${ruta.includes('?') ? '&' : '?'}volver=${encodeURIComponent(urlDeVuelta())}`;
-  };
+  const porQue = (a: { id: string; apartado: string; conceptos: string[] }) => destinoPorQue(a, datos.paquetes.flatMap(p => p.conceptos), urlDeVuelta());
   const q = new URLSearchParams(location.search);
   const tipo = minutos ? 'repaso' : q.get('tipo') ?? 'test';
   const reloj = tipo === 'contrarreloj';
