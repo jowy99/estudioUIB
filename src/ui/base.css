@@ -50,6 +50,8 @@ input[type="checkbox"][role="switch"]:checked::before{translate:18px 0}
   box-shadow:inset 0 1px 0 rgb(255 255 255/.95),inset 0 -1px 0 rgb(15 20 40/.05),0 14px 34px rgb(15 20 40/.18),0 2px 6px rgb(15 20 40/.1)}
 [data-theme="dark"] .tabs{border-color:rgb(255 255 255/.16);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.1),inset 0 -1px 0 rgb(0 0 0/.3),0 14px 34px rgb(0 0 0/.6),0 2px 6px rgb(0 0 0/.4)}
+[data-theme="dark"] .tabs::after,[data-theme="dark"] .pill::after{background:var(--accent-soft);box-shadow:none}
+[data-theme="dark"] .logo{color:var(--on-accent)}
 /* Píldora que se desliza hasta el elemento activo (CSS anchor positioning). Sin soporte, se oculta
    y queda el fondo fijo de cada enlace activo como único indicador. Nombres de ancla distintos
    para el nav de móvil y el de escritorio: los dos existen siempre en el DOM (uno oculto por CSS
