@@ -68,3 +68,8 @@
 /* Tema oscuro */
 [data-theme="dark"] .p-juegos .jg-tarjeta{background:color-mix(in srgb,var(--c) 22%,var(--surface))}
 [data-theme="dark"] .p-juegos .jg-jugar{color:color-mix(in srgb,var(--c) 55%,#fff)}
+[data-theme="dark"] .p-juegos .jg-mono{background:var(--cd);color:#111}
+[data-theme="dark"] .p-juegos .jg-ir i{background:var(--cd);color:#111}
+[data-theme="dark"] .p-juegos .jg-tx.on::after{background:var(--cd);color:#111}
+[data-theme="dark"] .p-juegos .jg-empezar{background:var(--cd);color:#111}
+[data-theme="dark"] .p-juegos .jg-rapida{color:#111;background:linear-gradient(135deg,var(--cd),color-mix(in srgb,var(--cd) 80%,#fff));box-shadow:0 12px 28px color-mix(in srgb,var(--cd) 25%,transparent)}
