@@ -254,3 +254,4 @@ body.concentrado .p-teoria{padding-bottom:96px}
 @media (min-width:1000px) and (hover:hover) and (pointer:fine){.arriba{bottom:32px}}
 
 [data-theme="dark"] .toc .st.ok{color:#111}
+[data-theme="dark"] .p-teoria .seg::before{background:var(--surface-3);box-shadow:0 0 0 1px var(--line-strong)}

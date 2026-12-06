@@ -185,3 +185,5 @@
     transform: translateY(-12px);
   }
 }
+
+[data-theme="dark"] .bx-dialogo::backdrop{background:rgb(0 0 0 / .6)}
