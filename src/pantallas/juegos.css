@@ -66,5 +66,5 @@
 }
 
 /* Tema oscuro */
-[data-theme="dark"] .p-juegos .jg-tarjeta{background:color-mix(in srgb,var(--c) 22%,#20242c)}
+[data-theme="dark"] .p-juegos .jg-tarjeta{background:color-mix(in srgb,var(--c) 22%,var(--surface))}
 [data-theme="dark"] .p-juegos .jg-jugar{color:color-mix(in srgb,var(--c) 55%,#fff)}

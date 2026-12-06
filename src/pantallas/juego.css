@@ -117,3 +117,6 @@ button.linkish{background:none;min-height:44px;padding:0;text-align:left}
 [data-theme="dark"] .p-juego .seg button[aria-pressed="true"]{background:var(--surface-3);box-shadow:0 0 0 1px var(--line-strong)}
 [data-theme="dark"] .p-juego .switch input{box-shadow:inset 0 0 0 1.5px var(--line-strong)}
 [data-theme="dark"] .p-juego .switch input:checked{box-shadow:none}
+
+[data-theme="dark"] .p-juego .opt.right .k{color:var(--on-accent)}
+[data-theme="dark"] .p-juego .opt.wrong .k{color:var(--on-accent)}
