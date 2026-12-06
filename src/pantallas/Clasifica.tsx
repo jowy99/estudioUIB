@@ -11,6 +11,7 @@ import { registrar } from '../datos/db.ts';
 import { actividades, azarDe, barajar } from '../estudio/juego.ts';
 import { navegar, alPulsarEnlace } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Resultado } from '../ui/Resultado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { destinoPorQue } from '../estudio/porque.ts';
@@ -59,7 +60,7 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
   return (
     <div class="p-juego p-clasifica" style={estilo}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={salir}>✕</button>
+        <Cerrar onClick={salir} />
         <label class="g-def"><input type="checkbox" role="switch" checked={defs} onChange={toggleDefs} />Definiciones</label>
         <div class="segs" aria-hidden="true">{orden.map((_, k) => <i class={k < aciertos.length ? (aciertos[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>
         <span class="count" aria-live="polite">{i + 1}/{orden.length}</span>
