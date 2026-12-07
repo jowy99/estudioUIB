@@ -122,3 +122,5 @@ button.linkish{background:none;min-height:44px;padding:0;text-align:left}
 [data-theme="dark"] .p-juego .opt.wrong .k{color:var(--on-accent)}
 
 [data-theme="dark"] .fb-in{background:var(--surface-float);box-shadow:0 0 0 1px var(--line-strong),0 24px 64px rgb(0 0 0/.6)}
+
+[data-theme="light"] .opt.right{background:var(--ok-soft)}

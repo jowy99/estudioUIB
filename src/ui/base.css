@@ -144,3 +144,36 @@ html{-webkit-tap-highlight-color:transparent}
 [data-theme="dark"] .segmentos button[aria-selected="true"]{background:var(--surface-3);box-shadow:0 0 0 1px var(--line-strong)}
 [data-theme="dark"] input[type="checkbox"][role="switch"]{border-color:var(--line-strong)}
 [data-theme="dark"] input[type="checkbox"][role="switch"]:checked{border-color:transparent}
+
+/* ── Modo claro (#39): vidrio solo en navegación, sin cristal sobre cristal, y estados coherentes ── */
+[data-theme="light"] .top{background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+[data-theme="light"] .pill{background:rgb(255 255 255/.85);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--glass-line);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),var(--shadow)}
+[data-theme="light"] .tabs{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border-color:var(--glass-line);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),var(--shadow-float)}
+@media (prefers-reduced-transparency:reduce){
+  [data-theme="light"] .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  [data-theme="light"] .tabs,[data-theme="light"] .pill{background:var(--surface-float);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-theme="light"] .top{background:var(--bg)}
+  [data-theme="light"] .tabs,[data-theme="light"] .pill{background:var(--surface-float)}
+}
+[data-theme="light"] .pill a:not([aria-current="page"]):hover{background:var(--hover)}
+[data-theme="light"] .pill a:not([aria-current="page"]):active{background:var(--pressed)}
+[data-theme="light"] .tabs a:not([aria-current="page"]):active{background:var(--pressed)}
+[data-theme="light"] .iconbtn:hover{background:var(--hover)}
+[data-theme="light"] .iconbtn:active{background:var(--pressed)}
+[data-theme="light"] .btn.primary:hover{background:var(--accent-hover)}
+[data-theme="light"] .btn.primary:active{background:var(--accent-pressed);transform:none}
+[data-theme="light"] .btn.soft:hover{background:#e3defd;color:var(--accent-hover)}
+[data-theme="light"] .btn.soft:active{background:#d9d2fc;color:var(--accent-pressed)}
+[data-theme="light"] .chip:hover{background:var(--pressed);color:var(--fg)}
+[data-theme="light"] .chip:active{background:var(--surface-3)}
+[data-theme="light"] a.card:hover,[data-theme="light"] [role="button"].card:hover{box-shadow:var(--shadow-float)}
+[data-theme="light"] .segmentos button:not([aria-pressed="true"]):not([aria-selected="true"]):hover{background:var(--pressed);color:var(--fg)}
+[data-theme="light"] .segmentos button:not([aria-pressed="true"]):not([aria-selected="true"]):active{background:var(--surface-3)}
+[data-theme="light"] input[type="checkbox"][role="switch"]{border-color:var(--line-strong)}
+[data-theme="light"] input[type="checkbox"][role="switch"]:checked{border-color:transparent}
+[data-theme="light"] .bx-dialogo::backdrop,[data-theme="light"] dialog.ap-detalle::backdrop{background:rgb(0 0 0/.3)}
+@media (hover:none){
+  [data-theme="light"] a.card:hover,[data-theme="light"] [role="button"].card:hover{box-shadow:var(--shadow)}
+}

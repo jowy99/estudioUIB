@@ -253,3 +253,6 @@ body.concentrado .p-teoria{padding-bottom:96px}
 
 [data-theme="dark"] .toc .st.ok{color:#111}
 [data-theme="dark"] .p-teoria .seg::before{background:var(--surface-3);box-shadow:0 0 0 1px var(--line-strong)}
+[data-theme="light"] .p-teoria .opt.right{background:var(--ok-soft)}
+[data-theme="light"] .frag-resaltado{background:var(--hl-y);box-shadow:-6px 0 0 var(--warn);animation-name:resalta-claro}
+@keyframes resalta-claro{50%{box-shadow:-6px 0 0 var(--warn),0 0 0 8px color-mix(in srgb,var(--hl-y) 70%,transparent)}}

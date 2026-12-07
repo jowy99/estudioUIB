@@ -70,3 +70,5 @@
 
 [data-theme="dark"] .p-clasifica .mu-etq:not(.mu-solo),
 [data-theme="dark"] .p-clasifica .mu-med{background:var(--surface-float);color:var(--fg);box-shadow:0 0 0 1px var(--line-strong),0 1px 4px rgb(0 0 0/.5)}
+[data-theme="light"] .p-clasifica .or-hueco.bien{background:var(--ok-soft)}
+[data-theme="light"] .p-clasifica .or-hueco.mal{background:var(--warn-soft)}

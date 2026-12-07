@@ -61,7 +61,7 @@
     position: relative;
     margin-top: var(--s3);
     border-radius: var(--r-md);
-    background: #f7f5ef;
+    background: var(--surface);
     padding: var(--s2);
   }
 
@@ -379,3 +379,4 @@
 [data-theme="dark"] .diagrama .dg-lienzo {
   background: #dcd8cd;
 }
+[data-theme="light"] .diagrama .dg-reto.acierto, [data-theme="light"] .diagrama .dg-lista button.hecho{background:var(--ok-soft)}

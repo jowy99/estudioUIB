@@ -1,4 +1,4 @@
-# Modo claro · especificación del usuario (6-12-2026, issue pendiente)
+# Modo claro · especificación del usuario (6-12-2026, issue #39)
 
 Orden: se hace DESPUÉS de cerrar el modo oscuro (#37). Solo el claro; el oscuro no cambia visualmente. Misma arquitectura de tokens (`src/ui/tokens.css`), sin paleta aparte. Sin rediseño, sin tocar distribución, navegación, tipografías, tamaños, funciones ni contenido. Sin despliegue sin permiso.
 
@@ -21,3 +21,18 @@ Orden: se hace DESPUÉS de cerrar el modo oscuro (#37). Solo el claro; el oscuro
 8. **Alcance**: TODA la app (Inicio, asignaturas, teoría, apuntes, glosarios, resaltados, flashcards, exámenes, simulacros, minijuegos, estadísticas, gráficos, planificador, buscador, formularios, modales, menús, tooltips, avisos, tablas, diagramas, vacíos, cargas, iconos/SVG, canvas, PWA).
 9. **Accesibilidad**: WCAG 2.2 AA (4,5:1 texto, 3:1 grande y funcionales), AAA en lectura; medir sobre el fondo renderizado, no solo en tabla.
 10. **Verificación final**: móvil, tablet y escritorio, estados interactivos, pruebas existentes, Safari y PWA, oscuro intacto (`fidelidad.mjs`), documentar reglas definitivas aquí, rondas de revisión hasta cerrar.
+
+## Reglas definitivas (#39, 7-12-2026)
+- **Tokens** (`src/ui/tokens.css`, `:root`): los de la paleta, con tres ajustes por contraste medido: `--subtle` #6C6C73, `--line-strong` #7C7C80 (≥3:1 sobre #F2F2F7) y `--ok` #1F7A35 (≥4,5:1 sobre `--ok-soft`). `--aviso` #BC5419 en claro (blanco encima 4,75:1). `theme-color` #F2F2F7.
+- **Sombras**: `--shadow` (tarjeta) y `--shadow-float` (flotantes) con los valores orientativos de la regla 2.
+- **Estados**: `--hover`, `--pressed`, `--accent-hover`, `--accent-pressed`; reglas `[data-theme="light"]` al final de `base.css`, fuera de cualquier `@scope`.
+- **Vidrio**: `--glass` (blanco al 80 %) + `--glass-line` solo en `.tabs`, `.pill` y cabecera; el resto, opaco.
+- **Lectura y contenido**: fondos `--ok-soft`/`--err-soft`/`--info-soft` en aciertos y avisos; resaltado `--hl-y` con barra `--warn`; lienzo de diagramas `--surface` en claro (el oscuro conserva el suyo); colores de juego con `light-dark(claro, oscuro)`.
+- **Relaciona**: `.rl-op` con padding 10px 16px (8px 16px a <380 px) para que el texto no toque el borde.
+- **Oscuro intacto**: `fidelidad.mjs` contra la rama del #37 (`bdd81a2`), 7 rutas: 0 diferencias en oscuro. PENDIENTE: `--c` de Relaciona/Examen y `--oscuro`/`--claro` cambian también en oscuro (revisión 7-12); se arreglan con `light-dark()` y redefiniendo en el bloque oscuro.
+- **Relaciona en ambos temas**: el padding de `.rl-op` se aplica en claro y oscuro (el I-01 salía en los dos).
+- **Pruebas**: cada regla clara lleva una prueba que falló antes (`src/ui/*-claro.test.ts`, `relaciona-margen.test.ts`).
+
+## Sin ver o sin medir
+- Safari real y PWA instalada en iPhone/iPad (barra de estado, `theme-color`, overscroll). WebKit de Playwright no basta.
+- Contraste del texto sobre el vidrio traslúcido: calculado, no medido por la sonda.

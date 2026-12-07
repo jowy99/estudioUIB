@@ -95,9 +95,9 @@ describe('tokens-oscuro', () => {
     }
   });
 
-  it('claro intacto', () => {
-    expect(css).toContain('--bg:#f2f2f6');
-    expect(css).toContain('--surface:#fff');
+  it('claro con la paleta de #39', () => {
+    expect(css).toContain('--bg:#f2f2f7');
+    expect(css).toContain('--surface:#ffffff');
   });
 
 });

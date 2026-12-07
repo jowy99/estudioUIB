@@ -14,10 +14,10 @@ import { Estado } from '../ui/Estado.tsx';
 
 const JUEGOS = [
   { id: 'test',        nombre: 'Test',                     frase: 'Elige la respuesta correcta',        icono: 'g-test',  c: '#5b63c7', cd: '#a9b3ff', t: '#e8e9fb', usa: 'test' },
-  { id: 'vf',          nombre: 'Verdadero o falso',        frase: '¿Es cierto o no?',                   icono: 'g-vf',    c: '#c2571b', cd: '#ffb48f', t: '#fbe9df', usa: 'vf' },
+  { id: 'vf',          nombre: 'Verdadero o falso',        frase: '¿Es cierto o no?',                   icono: 'g-vf',    c: 'light-dark(#b04e19, #c2571b)', cd: '#ffb48f', t: '#fbe9df', usa: 'vf' },
   { id: 'contrarreloj',nombre: 'Contrarreloj',             frase: 'Verdadero o falso en 60 segundos',   icono: 'g-crono', c: '#8e3d8a', cd: '#e3a6df', t: '#f5e6f4', usa: 'vf' },
-  { id: 'huecos',      nombre: 'Completa los huecos',      frase: 'Arrastra la palabra que falta',      icono: 'g-huecos', c: '#a87a00', cd: '#f0c75e', t: '#fdf3d7', usa: 'huecos' },
-  { id: 'relaciona',   nombre: 'Relaciona',                frase: 'Une cada término con su definición', icono: 'g-rel',   c: '#2e7d32', cd: '#86cc90', t: '#e6f2e6', usa: 'relaciona' },
+  { id: 'huecos',      nombre: 'Completa los huecos',      frase: 'Arrastra la palabra que falta',      icono: 'g-huecos', c: 'light-dark(#8c6600, #a87a00)', cd: '#f0c75e', t: '#fdf3d7', usa: 'huecos' },
+  { id: 'relaciona',   nombre: 'Relaciona',                frase: 'Une cada término con su definición', icono: 'g-rel',   c: 'light-dark(#29742e, #2e7d32)', cd: '#86cc90', t: '#e6f2e6', usa: 'relaciona' },
   { id: 'clasificar',  nombre: 'Clasifica',                frase: 'Lleva cada tarjeta a su grupo',      icono: 'g-clas',  c: '#0b7a75', cd: '#7fd3cc', t: '#e3f0ef', usa: 'clasificar' },
   { id: 'ordenar',     nombre: 'Ordena',                   frase: 'Pon los pasos en orden',             icono: 'g-orden', c: '#3d6fb0', cd: '#9cc0f0', t: '#e4edf8', usa: 'ordenar' },
   { id: 'explica',     nombre: 'Explícalo a un niño',      frase: 'Cuéntalo con tus palabras',          icono: 'g-explica', c: '#b03a48', cd: '#f0a3ad', t: '#f8e5e8', usa: 'relaciona' },
@@ -111,7 +111,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
             return <>
               {grupo('Preguntas', ['test', 'vf', 'contrarreloj'], <>
             {errores > 0 && (
-              <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': '#c2571b', '--cd': '#ffb48f', '--t': '#fbe9df' }}>
+              <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': 'light-dark(#b04e19, #c2571b)', '--cd': '#ffb48f', '--t': '#fbe9df' }}>
                 <svg class="jg-fondo" aria-hidden="true"><use href="#i-errors" /></svg>
                 <span class="jg-mono"><Icono id="i-errors" /></span>
                 <span class="jg-tt">
