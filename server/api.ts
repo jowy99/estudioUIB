@@ -14,6 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { isIP } from 'node:net';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { generarPdf, htmlResumen, validarResumen, LIMITE_PDF } from './pdf.ts';
 
 /** Devuelve la base de la clave dada, o null si la clave no vale. */
 export type Espacios = (clave: unknown) => DatabaseSync | null;
@@ -163,12 +164,15 @@ function cuboDe(ip: string): string {
   return grupos.slice(0, 4).map(g => g.padStart(4, '0')).join(':') + '::/64';
 }
 
-export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number; alta?: { cuentas: Cuenta[]; datos: string; copiasDe?: { db: DatabaseSync; carpeta: string }[] } } = {}) {
+export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number; pdf?: (html: string) => Promise<Buffer>; alta?: { cuentas: Cuenta[]; datos: string; copiasDe?: { db: DatabaseSync; carpeta: string }[] } } = {}) {
   const ahora = opciones.ahora ?? Date.now;
   const escrituras = new Map<string, number[]>();
   const fallos = new Map<string, { n: number; hasta: number; t: number }>();   // intentos de clave incorrecta seguidos, por IP
   const enlaces = new Map<string, { clave: string; hasta: number }>();   // códigos de un solo uso para unir dispositivos
   const fallosEnlace = new Map<string, { n: number; hasta: number; t: number }>();   // intentos de código incorrecto por IP; una clave válida NO los borra
+  const pdfs = new Map<string, number[]>();   // PDF hechos en el último minuto, por IP
+  let pdfEnCurso = 0;                          // Chromium abiertos ahora mismo (máximo 2)
+  const hacerPdf = opciones.pdf ?? generarPdf;
   const elegir: Espacios = typeof espacio === 'function' ? espacio : (dada => claveValida(dada, opciones.clave) ? espacio : null);
   const sentencias = new Map<DatabaseSync, Sentencias>();
   const de = (db: DatabaseSync) => { let s = sentencias.get(db); if (!s) sentencias.set(db, s = preparar(db)); return s; };
@@ -197,6 +201,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
     if (escrituras.size > 5000) for (const [k, v] of escrituras) if (!v.some(x => ahora() - x < 60_000)) escrituras.delete(k);   // poda: que los mapas no crezcan sin límite
     if (fallos.size > 5000) for (const [k, v] of fallos) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallos.delete(k);
     if (fallosEnlace.size > 5000) for (const [k, v] of fallosEnlace) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallosEnlace.delete(k);
+    if (pdfs.size > 5000) for (const [k, v] of pdfs) if (!v.some(x => ahora() - x < 60_000)) pdfs.delete(k);
     try {
       const bloqueada = fallos.get(ip);
       if (bloqueada && bloqueada.hasta > ahora()) return json(res, 429, { error: 'demasiados intentos con clave incorrecta, espera unos minutos' });
@@ -237,6 +242,22 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         return json(res, 401, { error: 'clave incorrecta' });
       }
       fallos.delete(ip);   // clave correcta: se olvidan los fallos anteriores de esta IP
+      // PDF del resumen (#29): solo datos validados; el HTML lo hace el servidor con el texto escapado.
+      if (req.method === 'POST' && url.pathname === '/api/pdf') {
+        const t = ahora(), hechos = (pdfs.get(ip) ?? []).filter(x => t - x < 60_000);
+        if (hechos.length >= LIMITE_PDF) return json(res, 429, { error: 'demasiados PDF seguidos, espera un minuto' });
+        if (pdfEnCurso >= 2) return json(res, 503, { error: 'el servidor está ocupado, prueba en unos segundos' });
+        const resumen = validarResumen(await cuerpo(req));
+        if (!resumen) return json(res, 400, { error: 'resumen no válido' });
+        hechos.push(t); pdfs.set(ip, hechos);
+        pdfEnCurso++;
+        let pdf: Buffer;
+        try { pdf = await hacerPdf(htmlResumen(resumen, new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))); }
+        catch { return json(res, 503, { error: 'no se pudo hacer el PDF ahora' }); }
+        finally { pdfEnCurso--; }
+        res.writeHead(200, { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="mis-apuntes.pdf"', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex', 'referrer-policy': 'no-referrer' });
+        return res.end(pdf);
+      }
       if (req.method === 'POST' && url.pathname === '/api/enlace') {
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
         const t = ahora();
