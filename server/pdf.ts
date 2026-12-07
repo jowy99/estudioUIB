@@ -69,7 +69,7 @@ export function htmlResumen(resumen: TemaResumen[], fecha: string): string {
  * BROT_CHROMIUM: ruta del Chromium del servidor; sin ella, el que instala Playwright. */
 export async function generarPdf(html: string): Promise<Buffer> {
   const { chromium } = await import('playwright-core');
-  const navegador = await chromium.launch({ executablePath: process.env.BROT_CHROMIUM || undefined, timeout: TIEMPO_MS });
+  const navegador = await chromium.launch({ executablePath: process.env.BROT_CHROMIUM || undefined, timeout: TIEMPO_MS, chromiumSandbox: true });
   try {
     const contexto = await navegador.newContext({ javaScriptEnabled: false, offline: true, serviceWorkers: 'block' });
     await contexto.route('**/*', ruta => ruta.abort());

@@ -114,3 +114,12 @@ describe.skipIf(!existsSync(chromium.executablePath()))('generarPdf con Chromium
     expect(peticiones).toBe(0);
   }, 30_000);
 });
+
+// Auditoría #29: Playwright añade --no-sandbox salvo que se pida el sandbox de forma expresa.
+describe('generarPdf arranca Chromium con sandbox', () => {
+  it('pasa chromiumSandbox: true al lanzar', async () => {
+    const { readFileSync } = await import('node:fs');
+    const fuente = readFileSync(new URL('./pdf.ts', import.meta.url), 'utf8');
+    expect(fuente).toMatch(/chromium\.launch\(\{[^}]*chromiumSandbox:\s*true/);
+  });
+});
