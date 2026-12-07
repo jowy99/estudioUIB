@@ -3,7 +3,7 @@ Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (
 
 ## Dónde estamos
 - Publicado y desplegado en producción (https://brot.joelarnaud.com): modo oscuro (#37), modo claro (#39), Mudo (#26), Encuentra la parte (#27), PDF en servidor (#29), foco bajo la barra en móvil (#45). `main` = 5e14402, «Desplegar» en verde.
-- Sin issues abiertos.
+- Sin issues abiertos. `retries: 1` en CI ya existía (#31). Dependabot (npm + Actions, semanal, hacia `desarrollo`) en la rama local `chore/dependabot` (662980d), sin subir.
 
 ## Ramas y publicación
 - `desarrollo` recibe los PR (squash). `desarrollo` → `main` con MERGE COMMIT (el squash separa historiales y da conflicto). `main` despliega.
@@ -19,7 +19,6 @@ Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (
 ## Decisiones abiertas
 - Privacidad de los exámenes hechos (sin aclarar).
 - «¿Por qué?» en coloquial cuando el término solo está en el técnico.
-- Test intermitente `dialogos.spec` a 2560 en CI (propuesto `retries: 1`) y Dependabot.
 - Hook `PreToolUse` global «delega a claude-local» (aprobado el 6-12; toca `~/.claude/settings.json`, pide petición expresa en la sesión).
 - `.datos-dev` con cuentas basura de pasadas antiguas (sin borrar).
 
@@ -30,4 +29,4 @@ Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (
 - e2e completo en CI tarda ~10 min.
 
 ## Siguiente paso
-Sin tarea abierta. Opciones: coloquial de otro tema (cuando el usuario pase el .md), `retries: 1` en `dialogos.spec` + Dependabot, privacidad de exámenes hechos.
+Sin tarea abierta. Opciones: coloquial de otro tema (cuando el usuario pase el .md), subir `chore/dependabot` y abrir PR, privacidad de exámenes hechos.
