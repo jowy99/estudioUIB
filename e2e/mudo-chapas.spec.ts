@@ -43,3 +43,22 @@ for (const diagrama of DIAGRAMAS) test(`Mudo ${diagrama}: en cada paso las chapa
     await expect(page.locator('.mu-leyenda li')).toHaveCount(k + 1);
   }
 });
+
+test('Mudo: la chapa que toca lleva el color de la asignatura y letra de 12,4 px o más', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/jugar?tipo=mudo&diagrama=flor');
+  const chapa = page.locator('.mu-actual');
+  await chapa.waitFor();
+  const m = await chapa.evaluate(e => {
+    const s = getComputedStyle(e);
+    const cx = getComputedStyle(document.documentElement).getPropertyValue('--cx').trim();
+    const sonda = document.createElement('span');
+    sonda.style.color = getComputedStyle(e).getPropertyValue('--cx').trim() || cx;
+    document.body.append(sonda);
+    const esperado = getComputedStyle(sonda).color;
+    sonda.remove();
+    return { fondo: s.backgroundColor, esperado, letra: parseFloat(s.fontSize) };
+  });
+  expect(m.fondo).toBe(m.esperado);
+  expect(m.letra).toBeGreaterThanOrEqual(12.4);
+});

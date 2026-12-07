@@ -34,9 +34,9 @@
 .mu-guias line{stroke:var(--fg);stroke-width:1;opacity:.55;vector-effect:non-scaling-stroke}
 .mu-punto{position:absolute;translate:-50% -50%;width:10px;height:10px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 2px var(--surface);pointer-events:none}
 .mu-punto.mu-punto-act{width:14px;height:14px;background:var(--cx);outline:2px solid var(--cx);outline-offset:2px}
-.mu-etq,.mu-actual{position:absolute;translate:-50% -50%;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ok);color:var(--on-accent);font:700 12px var(--font);pointer-events:none}
+.mu-etq,.mu-actual{position:absolute;translate:-50% -50%;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ok);color:var(--on-accent);font:700 13px var(--font);pointer-events:none}
 .mu-etq.fallo{background:var(--warn);color:var(--warn-soft)}
-.mu-etq.mu-actual{z-index:2;background:var(--cx);color:var(--on-accent);outline:2px solid var(--cx);outline-offset:2px}
+.mu-actual{z-index:2;background:var(--cx);color:var(--on-accent);outline:2px solid var(--cx);outline-offset:2px}
 @media (min-width:640px){.mu-etq,.mu-actual{width:24px;height:24px;font-size:13px}}
 .mu-pregunta{margin:var(--s3) 0 var(--s2);text-align:center;font:700 16px var(--display);color:var(--fg)}
 .mu-pregunta small{display:block;margin-top:var(--s1);font:500 13px var(--font);color:var(--muted)}
