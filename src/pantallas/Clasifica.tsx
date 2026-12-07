@@ -11,8 +11,10 @@ import { registrar } from '../datos/db.ts';
 import { actividades, azarDe, barajar } from '../estudio/juego.ts';
 import { navegar, alPulsarEnlace } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Resultado } from '../ui/Resultado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
+import { destinoPorQue } from '../estudio/porque.ts';
 
 type Clasificar = Extract<Actividad, { tipo: 'clasificar' }>;
 export const COLORES_GRUPO = ['#5b63c7', '#c2571b', '#2e7d32', '#8e3d8a', '#a87a00', '#0b7a75', '#b03a48', '#3d6fb0'];
@@ -54,12 +56,11 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
   }
   function siguiente() { setDefs(false); setElegida(null); setI(n => Math.min(n + 1, orden.length - 1)); }
 
-  const cpt = datos.paquetes.flatMap(p => p.conceptos).find(c => c.id === act.conceptos[0]);
   const salir = () => navegar(volver);
   return (
     <div class="p-juego p-clasifica" style={estilo}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={salir}>✕</button>
+        <Cerrar onClick={salir} />
         <label class="g-def"><input type="checkbox" role="switch" checked={defs} onChange={toggleDefs} />Definiciones</label>
         <div class="segs" aria-hidden="true">{orden.map((_, k) => <i class={k < aciertos.length ? (aciertos[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>
         <span class="count" aria-live="polite">{i + 1}/{orden.length}</span>
@@ -86,7 +87,7 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
         <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
           <h2>{ok ? '¡Correcto!' : `Es de «${act.categorias.find(c => c.id === el.categoria)?.nombre ?? ''}»`}</h2>
           {el.explicacion && <p><Md md={el.explicacion} /></p>}
-          <span class="fb-links"><a class="linkish" href={`/teoria/${cpt?.apartado ?? act.apartado}${cpt ? `?resaltar=${encodeURIComponent(cpt.termino)}&c=${encodeURIComponent(cpt.id)}&a=${encodeURIComponent(act.id)}` : ''}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a></span>
+          <span class="fb-links"><a class="linkish" href={destinoPorQue(act, datos.paquetes.flatMap(p => p.conceptos))} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a></span>
         </div>
       )}
       <nav class="gnav" aria-label="Preguntas">

@@ -2733,7 +2733,8 @@
         "quitina",
         "glucans"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "La seva composició varia: en plantes és principalment de cel·lulosa; en fongs, habitualment de [[quitina|quitina]]; i en la majoria dels bacteris, de peptidoglicà."
     },
     {
       "tipo": "test",
@@ -2774,7 +2775,8 @@
         "quimiotrof",
         "quimioautotrof"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*."
     },
     {
       "tipo": "test",
@@ -2791,7 +2793,8 @@
       "conceptos": [
         "fotosintesi"
       ],
-      "estado": "borrador"
+      "estado": "borrador",
+      "pasaje": "Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*."
     },
     {
       "tipo": "test",
@@ -2809,7 +2812,8 @@
         "respiracio-anaerobica",
         "fermentacio"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "**Nutrició heteròtrofa.** L'organisme obté la matèria orgànica que necessita a partir de compostos orgànics ja elaborats per altres éssers vius o presents al medi."
     },
     {
       "tipo": "test",
@@ -2829,7 +2833,8 @@
         "eukarya",
         "model-dels-tres-dominis"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "En la classificació molecular habitual es distingeixen els dominis **Bacteria, Archaea i Eukarya**."
     },
     {
       "tipo": "test",
@@ -2849,7 +2854,8 @@
         "bacteria",
         "teoria-endosimbiotica"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Disposa de membrana plasmàtica, citoplasma i ribosomes, però no d'orgànuls membranosos com els mitocondris o els cloroplasts."
     },
     {
       "tipo": "test",
@@ -2933,7 +2939,8 @@
         "bacils",
         "vibrions"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Altres bacteris, com els vibrions, presenten forma de coma."
     },
     {
       "tipo": "test",
@@ -2952,7 +2959,8 @@
         "algues",
         "cianobacteris"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Per exemple, els cianobacteris realitzen [[fotosintesi|fotosíntesi]] oxigènica, mentre que determinats bacteris obtenen energia a partir de transformacions de compostos inorgànics."
     },
     {
       "tipo": "test",
@@ -2990,7 +2998,8 @@
         "enllacos-eter",
         "lipids"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Lípids amb enllaços èter, característicament"
     },
     {
       "tipo": "test",
@@ -3008,7 +3017,8 @@
         "mitosi",
         "fissio-binaria"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Es reprodueixen principalment per **fissió binària**: una cèl·lula duplica el seu ADN i es divideix en dues cèl·lules filles."
     },
     {
       "tipo": "test",
@@ -3077,7 +3087,8 @@
       ],
       "explicacion": "Els cilis són prolongacions curtes i nombroses amb moviments coordinats; els utilitza Paramecium.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "**Ciliats.** Tenen nombrosos **cilis**, prolongacions curtes que baten coordinadament i faciliten el moviment o el desplaçament de partícules d'aliment."
     },
     {
       "tipo": "test",
@@ -3094,7 +3105,8 @@
       "conceptos": [
         "citoplasma"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "**Amebes.** Són organismes que poden modificar la seva forma i emetre **pseudopodis**, prolongacions temporals del citoplasma que utilitzen per desplaçar-se i capturar aliment."
     },
     {
       "tipo": "test",
@@ -3113,7 +3125,8 @@
         "mixotrof",
         "euglenoides"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "La seva diversitat és molt elevada: hi ha espècies unicel·lulars, colonials i pluricel·lulars; organismes microscòpics i d'altres visibles a simple vista; espècies autòtrofes, heteròtrofes i fins i tot algunes capaces de combinar estratègies nutricionals."
     },
     {
       "tipo": "test",
@@ -3131,7 +3144,8 @@
         "osmosi",
         "vacuoles-contractils"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Un exemple és el **parameci** (*Paramecium*), que viu en medis aquàtics i presenta una organització cel·lular complexa, amb vacúols digestius i vacúols contràctils que contribueixen a regular l'aigua interna."
     },
     {
       "tipo": "test",
@@ -3151,7 +3165,8 @@
         "fucoxantina",
         "ficobilines"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Diatomees, algues verdes i brunes"
     },
     {
       "tipo": "test",
@@ -3186,7 +3201,8 @@
       "conceptos": [
         "amoebozoa"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Tanmateix, els mixomicets típics no són fongs veritables: s'inclouen dins el llinatge [[eucariota|eucariota]] dels **amebozous** (*Amoebozoa*)."
     },
     {
       "tipo": "test",
@@ -3204,7 +3220,8 @@
         "absorcio",
         "heterotrofia-per-absorcio"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "La **digestió extracel·lular** consisteix a secretar enzims al medi que fragmenten molècules orgàniques grans —com polisacàrids, proteïnes o altres compostos— en substàncies més petites."
     },
     {
       "tipo": "test",
@@ -3258,7 +3275,8 @@
         "meiosi",
         "plasmogamia"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "En la reproducció sexual, dues cèl·lules o estructures compatibles participen en processos de fusió i recombinació genètica, que finalment poden donar lloc a espores sexuals."
     },
     {
       "tipo": "test",
@@ -3277,7 +3295,8 @@
         "ascospores",
         "basidiospores"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Els **basidiomicets** (*Basidiomycota*) produeixen habitualment les espores sexuals, anomenades **basidiòspores**, en cèl·lules especialitzades denominades **basidis**."
     },
     {
       "tipo": "test",
@@ -3295,7 +3314,8 @@
         "llevat",
         "floridures"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Inclouen llevats unicel·lulars, floridures filamentoses i fongs que formen cossos fructífers, com algunes tòfones."
     },
     {
       "tipo": "test",
@@ -3313,7 +3333,8 @@
         "llevat",
         "fermentacio"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "*Saccharomyces cerevisiae* s'utilitza en processos de fermentació: transforma sucres i pot produir diòxid de carboni i etanol en condicions determinades."
     },
     {
       "tipo": "test",
@@ -3334,7 +3355,8 @@
         "algues",
         "cianobacteris"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Associació entre un fong i un soci fotosintètic"
     },
     {
       "tipo": "test",
@@ -3351,7 +3373,8 @@
       "conceptos": [
         "micorriza"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "El soci fotosintètic proporciona compostos orgànics produïts a partir de la llum; el fong forma bona part de l'estructura del [[liquen|liquen]], reté aigua, aporta protecció i contribueix a obtenir nutrients minerals."
     },
     {
       "tipo": "test",
@@ -3387,7 +3410,8 @@
       "conceptos": [
         "epidermis"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Les fulles incorporen **diòxid de carboni (CO₂)** de l'atmosfera principalment pels **estomes**, porus de l'epidermis que regulen l'intercanvi gasós."
     },
     {
       "tipo": "test",
@@ -3404,7 +3428,8 @@
       "conceptos": [
         "fotosintesi"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "ARRELS\n  │ absorció d'aigua i sals minerals\n  ▼\nXILEMA → saba bruta → FULLES\n                          │\n                  llum + CO₂ de l'aire\n                          │\n                     FOTOSÍNTESI\n                          │\n             matèria orgànica + O₂\n                          │\n                          ▼\nFLOEMA → saba elaborada → òrgans que necessiten sucres"
     },
     {
       "tipo": "test",
@@ -3444,7 +3469,8 @@
         "saba-elaborada",
         "embornal"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "En el text d'estudi s'ha mantingut la distinció científica correcta: **xilema = saba bruta; floema = saba elaborada**."
     },
     {
       "tipo": "test",
@@ -3501,7 +3527,8 @@
         "falgueres",
         "frondes"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "En moltes espècies, les espores es produeixen en estructures agrupades en **sorus**, habitualment situats al revers de les frondes o fulles."
     },
     {
       "tipo": "test",
@@ -3522,7 +3549,8 @@
         "doble-fecundacio",
         "triploide"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "A les angiospermes té lloc una **doble fecundació**: un [[gameta|gàmeta]] masculí es fusiona amb l'oosfera i origina el zigot, mentre que l'altre participa en la formació de l'endosperma, teixit que habitualment contribueix a nodrir l'embrió."
     },
     {
       "tipo": "test",
@@ -3558,7 +3586,8 @@
       ],
       "explicacion": "L'ovari conté òvuls; ovari i òvul no són el mateix.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "**Ovari:** estructura que conté un o diversos **òvuls**."
     },
     {
       "tipo": "test",
@@ -3576,7 +3605,8 @@
         "paret-cellular",
         "collagen"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Les seves cèl·lules no tenen [[paret-cellular|paret cel·lular]] de cel·lulosa ni de [[quitina|quitina]]; en canvi, estan unides i coordinades per mecanismes d'adhesió, comunicació i una matriu extracel·lular de composició variable."
     },
     {
       "tipo": "test",
@@ -3594,7 +3624,8 @@
         "celoma",
         "mesoderma"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Presenten **simetria bilateral** i no disposen d'una cavitat corporal general revestida completament de mesoderma, motiu pel qual tradicionalment es descriuen com a **acelomats**."
     },
     {
       "tipo": "test",
@@ -3611,7 +3642,8 @@
       "conceptos": [
         "esponges"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "El moviment de l'aigua és generat en gran part per cèl·lules flagel·lades anomenades **coanòcits**."
     },
     {
       "tipo": "test",
@@ -3684,7 +3716,8 @@
         "artropodes",
         "exoesquelet"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Per augmentar de mida han de dur a terme la **muda** o **ècdisi**, en què se substitueix l'exoesquelet antic."
     },
     {
       "tipo": "test",
@@ -3722,7 +3755,8 @@
         "tunicats",
         "cefalocordats"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "**No tots els cordats són vertebrats**: els tunicats i els cefalocordats, com l'amfiox, també són cordats."
     },
     {
       "tipo": "test",
@@ -3759,7 +3793,8 @@
         "mamifers",
         "glandules-mamaries"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Els **mamífers** són vertebrats caracteritzats per la presència de **glàndules mamàries**, que produeixen llet per alimentar les cries, i per tenir **pèl** almenys en alguna etapa del desenvolupament."
     },
     {
       "tipo": "test",
@@ -3849,7 +3884,8 @@
         "paret-cellular",
         "micoplasmes"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Entre les excepcions hi ha els micoplasmes, que no presenten [[paret-cellular|paret cel·lular]]."
     },
     {
       "tipo": "vf",
@@ -3863,7 +3899,8 @@
         "algues",
         "cianobacteris"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Per exemple, els cianobacteris realitzen [[fotosintesi|fotosíntesi]] oxigènica, mentre que determinats bacteris obtenen energia a partir de transformacions de compostos inorgànics."
     },
     {
       "tipo": "vf",
@@ -3886,7 +3923,8 @@
         "mitosi",
         "fissio-binaria"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Es reprodueixen principalment per **fissió binària**: una cèl·lula duplica el seu ADN i es divideix en dues cèl·lules filles."
     },
     {
       "tipo": "vf",
@@ -3908,7 +3946,8 @@
       "verdadera": false,
       "explicacion": "Fals: és un terme funcional per a protists heteròtrofs, no animals.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "El terme **protozous** designa tradicionalment eucariotes principalment unicel·lulars i heteròtrofs."
     },
     {
       "tipo": "vf",
@@ -3921,7 +3960,8 @@
         "algues",
         "diatomees"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Diatomees, algues verdes i brunes"
     },
     {
       "tipo": "vf",
@@ -3953,7 +3993,8 @@
       "verdadera": false,
       "explicacion": "Fals: hi ha llevats unicel·lulars.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Altres, com molts llevats, són unicel·lulars."
     },
     {
       "tipo": "vf",
@@ -3963,7 +4004,8 @@
       "verdadera": false,
       "explicacion": "Fals: molts no formen bolets visibles; el bolet és només una estructura reproductora.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Moltes espècies formen **bolets**, estructures reproductores visibles."
     },
     {
       "tipo": "vf",
@@ -3973,7 +4015,8 @@
       "verdadera": false,
       "explicacion": "Fals: són associacions simbiòtiques entre un fong i fotobionts.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Els **líquens** són associacions estables, generalment entre un **fong** i un organisme que fa la [[fotosintesi|fotosíntesi]], habitualment una **[[alga|alga]] verda** o un **cianobacteri**."
     },
     {
       "tipo": "vf",
@@ -4008,7 +4051,8 @@
       "verdadera": false,
       "explicacion": "Fals: respiren contínuament, dia i nit.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Les plantes fotosintètiques respiren contínuament, tot i que la fotosíntesi requereix llum."
     },
     {
       "tipo": "vf",
@@ -4050,7 +4094,8 @@
       "verdadera": false,
       "explicacion": "Fals: el carboni de gran part de la matèria orgànica prové del CO₂ de l'aire.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "ARRELS\n  │ absorció d'aigua i sals minerals\n  ▼\nXILEMA → saba bruta → FULLES\n                          │\n                  llum + CO₂ de l'aire\n                          │\n                     FOTOSÍNTESI\n                          │\n             matèria orgànica + O₂\n                          │\n                          ▼\nFLOEMA → saba elaborada → òrgans que necessiten sucres"
     },
     {
       "tipo": "vf",
@@ -4064,7 +4109,8 @@
         "pollen",
         "pollinitzacio"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Pol·linització i [[fecundacio|fecundació]] **no són el mateix**: la pol·linització és el trasllat del pol·len; la fecundació és la fusió dels gàmetes."
     },
     {
       "tipo": "vf",
@@ -4099,7 +4145,8 @@
       "verdadera": false,
       "explicacion": "Fals: molts tenen ales, però alguns no.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Les **aus** tenen el cos recobert de **plomes**, extremitats anteriors transformades en ales —encara que no totes volen—, bec i un sistema respiratori pulmonar amb **sacs aeris** que milloren la ventilació."
     },
     {
       "tipo": "vf",
@@ -4111,7 +4158,8 @@
       "conceptos": [
         "amfibis"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Aquesta diversitat impedeix afirmar que tots passen obligatòriament per un capgròs aquàtic."
     },
     {
       "tipo": "vf",
@@ -4125,7 +4173,8 @@
         "vertebrats",
         "invertebrats"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "La distinció entre **invertebrats** i **vertebrats** és pràctica per descriure el tipus d'organització corporal, però no representa dues branques equivalents de l'evolució."
     },
     {
       "tipo": "vf",
@@ -4149,7 +4198,8 @@
       "conceptos": [
         "larves"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Els adults de molts equinoderms mostren una simetria radial organitzada al voltant de cinc sectors o múltiples de cinc, mentre que les larves presenten habitualment **simetria bilateral**."
     },
     {
       "tipo": "vf",
@@ -4159,7 +4209,8 @@
       "verdadera": false,
       "explicacion": "Fals: els quimioautòtrofs obtenen energia de reaccions químiques.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*."
     },
     {
       "tipo": "vf",
@@ -4171,7 +4222,8 @@
       "conceptos": [
         "paret-cellular"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "Les cèl·lules animals no tenen paret cel·lular."
     },
     {
       "tipo": "clasificar",

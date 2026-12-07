@@ -8,7 +8,9 @@ import { huecos, type Hueco } from '../estudio/huecos.ts';
 import { azarDe, barajar } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Icono } from '../ui/Iconos.tsx';
+import { destinoPorQue } from '../estudio/porque.ts';
 
 interface Pregunta extends Hueco { chips: string[] }
 
@@ -80,7 +82,7 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
   return (
     <div class="p-juego p-huecos" style={{ '--c': '#8e3d8a', '--cd': '#e3a6df' }} onPointerMove={mover} onPointerUp={soltar}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={() => navegar('/juegos/huecos')}>✕</button>
+        <Cerrar onClick={() => navegar('/juegos/huecos')} />
         <div class="segs" aria-hidden="true">{preguntas.map((_, k) => <i class={k < resultados.length ? (resultados[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>
         <span class="count">{i + 1}/{preguntas.length}</span>
       </div>
@@ -103,7 +105,7 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
           <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
             <h2>{ok ? '¡Correcto!' : 'No es esta'}</h2>
             <p>{p.antes}<b>{p.correcta}</b>{p.despues}</p>
-            <span class="fb-links"><a class="linkish" href={`/teoria/${p.apartado}`} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a></span>
+            <span class="fb-links"><a class="linkish" href={destinoPorQue({ id: p.id, apartado: p.apartado, conceptos: [p.concepto] }, datos.paquetes.flatMap(k => k.conceptos))} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a></span>
           </div>
         )}
       </section>
