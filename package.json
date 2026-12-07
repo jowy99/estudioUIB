@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "dexie": "^4.4.7",
+    "playwright-core": "1.65.0",
     "preact": "^11.2.0",
     "three": "^0.187.0",
     "ts-fsrs": "^6.0.1",
