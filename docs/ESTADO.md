@@ -3,11 +3,11 @@ Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (
 
 ## Dónde estamos
 - Publicado y desplegado en producción (https://brot.joelarnaud.com): modo oscuro (#37), modo claro (#39), Mudo (#26), Encuentra la parte (#27), PDF en servidor (#29), foco bajo la barra en móvil (#45). `main` = 5e14402, «Desplegar» en verde.
-- Sin issues abiertos.
+- Sin issues abiertos. `retries: 1` en CI ya existía (#31). Dependabot (npm + Actions, semanal, hacia `desarrollo`) en el PR #49 (CI en verde, sin fusionar).
 
 ## Ramas y publicación
 - `desarrollo` recibe los PR (squash). `desarrollo` → `main` con MERGE COMMIT (el squash separa historiales y da conflicto). `main` despliega.
-- La rama predeterminada del repo sigue siendo `master`, desactualizada (en curso: pasarla a `main`).
+- Predeterminada en GitHub: `main`. `master` y las 12 ramas ya fusionadas, borradas (7-12). Quedan en local `feature/modo-claro` y `fix/api-dev-sin-tope-cuentas` (worktrees con cambios sin commitear del usuario, sin tocar) y `preview-cambios` (sin commits propios).
 - Sin push, PR ni fusión sin permiso del usuario.
 
 ## Pendiente del usuario
@@ -19,7 +19,6 @@ Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (
 ## Decisiones abiertas
 - Privacidad de los exámenes hechos (sin aclarar).
 - «¿Por qué?» en coloquial cuando el término solo está en el técnico.
-- Test intermitente `dialogos.spec` a 2560 en CI (propuesto `retries: 1`) y Dependabot.
 - Hook `PreToolUse` global «delega a claude-local» (aprobado el 6-12; toca `~/.claude/settings.json`, pide petición expresa en la sesión).
 - `.datos-dev` con cuentas basura de pasadas antiguas (sin borrar).
 
@@ -27,7 +26,7 @@ Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (
 - `pantallas.mjs` con `PW=node_modules/.pnpm/playwright@1.65.0/node_modules` y rutas como array; servidores vite 5199 y `pnpm api` 8787.
 - Ruido aceptado: R-01 en `/jugar` y `/examen` (preguntas al azar), pie solo de escritorio (`pantallas.excepciones.json`), `networkidle` agota 30 s en Chromium. No usar `--zona body` (~300 falsos por elementos fijos y carruseles).
 - Reglas de diseño: `docs/diseno/dark-mode.md` y `docs/diseno/light-mode.md`.
-- e2e completo en CI tarda ~10 min.
+- e2e completo en CI tarda ~20 min (19m26s y 19m34s el 7-12).
 
 ## Siguiente paso
-Limpieza (decidida 7-12): borrar ramas locales y remotas ya fusionadas, rama predeterminada a `main` y retirar `master` (OK del usuario antes de borrar remotas).
+Sin tarea abierta. Opciones: coloquial de otro tema (cuando el usuario pase el .md), fusionar #48 y #49, privacidad de exámenes hechos.
