@@ -7,7 +7,7 @@ Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (
 
 ## Ramas y publicación
 - `desarrollo` recibe los PR (squash). `desarrollo` → `main` con MERGE COMMIT (el squash separa historiales y da conflicto). `main` despliega.
-- La rama predeterminada del repo sigue siendo `master`, desactualizada (en curso: pasarla a `main`).
+- Predeterminada en GitHub: `main`. `master` y las 12 ramas ya fusionadas, borradas (7-12). Quedan en local `feature/modo-claro` y `fix/api-dev-sin-tope-cuentas` (worktrees con cambios sin commitear del usuario, sin tocar) y `preview-cambios` (sin commits propios).
 - Sin push, PR ni fusión sin permiso del usuario.
 
 ## Pendiente del usuario
@@ -30,4 +30,4 @@ Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (
 - e2e completo en CI tarda ~10 min.
 
 ## Siguiente paso
-Limpieza (decidida 7-12): borrar ramas locales y remotas ya fusionadas, rama predeterminada a `main` y retirar `master` (OK del usuario antes de borrar remotas).
+Sin tarea abierta. Opciones: coloquial de otro tema (cuando el usuario pase el .md), `retries: 1` en `dialogos.spec` + Dependabot, privacidad de exámenes hechos.
