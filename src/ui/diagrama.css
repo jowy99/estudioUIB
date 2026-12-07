@@ -200,11 +200,11 @@
   }
   .num .guia {
     stroke: var(--fg);
-    stroke-opacity: .6;
-    stroke-width: 1.5;
+    stroke-opacity: .55;
   }
   .num .punto {
     fill: var(--fg);
+    stroke: var(--surface);
   }
   .num .circ {
     fill: var(--surface);
@@ -223,6 +223,10 @@
   }
   .num.res text {
     fill: var(--on-accent);
+  }
+  .num.res .punto {
+    fill: var(--accent);
+    stroke: var(--accent);
   }
   .num.hecho .circ {
     fill: color-mix(in srgb, var(--ok) 30%, var(--surface));

@@ -100,7 +100,7 @@ export function colocarChapas(puntos: { x: number; y: number }[], ancho: number,
       }
     }
 
-    if (centros.length <= k) centros.push(mejor);
+    if (centros.length <= k) centros.push({ x: Math.min(Math.max(mejor.x, chapa / 2), ancho - chapa / 2), y: Math.min(Math.max(mejor.y, chapa / 2), alto - chapa / 2) });
   }
 
   return centros;
