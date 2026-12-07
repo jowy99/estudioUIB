@@ -9,7 +9,7 @@ const OSCURO: Record<string, string> = {
 
 describe('Juegos.tsx da --cd en oscuro (#37)', () => {
   it('cada juego de JUEGOS tiene cd con su par oscuro', () => {
-    const filas = [...src.matchAll(/\{ id: '[a-z]+',[^\n]*?c: '(#[0-9a-f]{6})', (?:cd: '(#[0-9a-f]{6})', )?t: /g)];
+    const filas = [...src.matchAll(/\{ id: '[a-z]+',[^\n]*?c: '(?:light-dark\(#[0-9a-f]{6}, )?(#[0-9a-f]{6})\)?', (?:cd: '(#[0-9a-f]{6})', )?t: /g)];
     expect(filas.length).toBe(8);
     for (const f of filas) expect(f[2], f[0]).toBe(OSCURO[f[1]!]);
   });
@@ -17,7 +17,7 @@ describe('Juegos.tsx da --cd en oscuro (#37)', () => {
     const estilos = [...src.matchAll(/style=\{\{ '--c': ([^,]+), ([^}]*)\}\}/g)];
     expect(estilos.length).toBe(9);
     for (const e of estilos) {
-      const fijo = /^'(#[0-9a-f]{6})'$/.exec(e[1]!);
+      const fijo = /^'(?:light-dark\(#[0-9a-f]{6}, )?(#[0-9a-f]{6})\)?'$/.exec(e[1]!);
       const cd = /'--cd': ([^,]+),/.exec(e[2]!);
       expect(cd, e[0]).not.toBeNull();
       if (fijo) expect(cd![1], e[0]).toBe(`'${OSCURO[fijo[1]!]}'`);

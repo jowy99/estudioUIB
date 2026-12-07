@@ -71,7 +71,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
   if (acabada) {
     const pct = Math.round(aciertos / total * 100);
     return (
-      <div class="p-juego" style={{ '--c': '#2e7d32', '--cd': '#86cc90' }}>
+      <div class="p-juego" style={{ '--c': '#29742e', '--cd': '#86cc90' }}>
         <section class="screen on"><div class="card res-top">
           <div class="bigring" style={{ '--v': pct }}><b>{pct} %<small>a la primera</small></b></div>
           <h1>{pct >= 80 ? '¡Muy bien!' : pct >= 50 ? 'Vas por buen camino' : 'A repasar un poco'}</h1>
@@ -89,7 +89,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
   const clase = (lado: 't' | 'd', id: string) =>
     `rl-op ${lado === 't' || hechos.has(id) ? colorDe(id) : 'neutro'}${hechos.has(id) ? ' hecho' : ''}${sel?.lado === lado && sel.id === id ? ' sel' : ''}${mal.includes(`${lado}:${id}`) ? ' mal' : ''}${saliendo ? ' sale' : ''}`;
   return (
-    <div class="p-juego p-relaciona" style={{ '--c': '#2e7d32', '--cd': '#86cc90' }}>
+    <div class="p-juego p-relaciona" style={{ '--c': '#29742e', '--cd': '#86cc90' }}>
       <div class="ghead">
         <button class="iconbtn" aria-label="Salir del juego" onClick={() => navegar('/juegos/relaciona')}>✕</button>
         <div class="segs" aria-hidden="true">{rondas.map((_, k) => <i class={k < ronda ? 'ok' : k === ronda ? 'cur' : ''} />)}</div>

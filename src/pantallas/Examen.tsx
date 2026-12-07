@@ -83,7 +83,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
     const abiertas = preguntas.map((p, k) => ({ p, k })).filter(({ k }) => c.detalle[k] === 'abierta');
     const marcar = (k: number, j: number) => setRs(xs => xs.map((x, n) => { if (n !== k) return x; const s = new Set(Array.isArray(x) ? x : []); if (s.has(j)) s.delete(j); else s.add(j); return [...s]; }));
     return (
-      <div class="p-juego p-examen" style={{ '--c': '#6d5dd3', '--cd': '#c4bbff' }}>
+      <div class="p-juego p-examen" style={{ '--c': '#6352c9', '--cd': '#c4bbff' }}>
         <section class="screen on" aria-labelledby="r-h">
           <div class="card res-top">
             <div class="bigring" style={{ '--v': Math.round(c.nota * 10) }}><b>{c.nota.toLocaleString('es-ES', { maximumFractionDigits: 2 })}<small>sobre 10</small></b></div>
@@ -122,7 +122,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
   const p = preguntas[i]!, a = p.actividad, r = rs[i];
   const respondida = (k: number) => rs[k] !== undefined && !(Array.isArray(rs[k]) && !(rs[k] as number[]).length);
   return (
-    <div class="p-juego p-examen" style={{ '--c': '#6d5dd3', '--cd': '#c4bbff' }}>
+    <div class="p-juego p-examen" style={{ '--c': '#6352c9', '--cd': '#c4bbff' }}>
       <div class="ghead">
         <button class="iconbtn" aria-label="Salir del examen" onClick={() => navegar(volver)}>✕</button>
         <div class="segs" aria-hidden="true">{preguntas.map((_, k) => <i class={k === i ? 'cur' : respondida(k) ? 'resp' : ''} />)}</div>

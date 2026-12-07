@@ -12,7 +12,7 @@
   --aviso:#bc5419; --aviso-soft:#fde7da; --aviso-fg:#9a3d12; --warn:#946200; --warn-soft:#fff4d6;
   --hl-y:#fff0a8; --hl-g:#d6f5d8; --hl-p:#fde0ee;
   /* capas, bordes funcionales y estados: neutros en claro, grafito en oscuro */
-  --surface-3:#d1d1d6; --surface-float:#ffffff; --subtle:#6c6c73; --line-strong:#7c7c80; --info:#0066cc; --err:#d70015;
+  --surface-3:#d1d1d6; --surface-float:#ffffff; --subtle:#6c6c73; --line-strong:#7c7c80; --info:#0066cc; --err:#d70015; --ok-soft:#e8f5e9; --err-soft:#fdebec; --info-soft:#e8f2ff;
   --oscuro:#1c1c1e; --claro:#f2f2f7;
   --hover:#ebebf0; --pressed:#e0e0e5; --accent-hover:#5845c5; --accent-pressed:#4d3bb5; --glass:rgb(255 255 255/.8); --glass-line:rgb(0 0 0/.06);
   --tint:10%; --shadow:0 1px 2px rgb(0 0 0/.03),0 4px 16px rgb(0 0 0/.04); --shadow-float:0 4px 12px rgb(0 0 0/.06),0 12px 32px rgb(0 0 0/.08);
