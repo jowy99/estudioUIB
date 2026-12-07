@@ -6,15 +6,15 @@
 
 /* ── Tokens ───────────────────────────────────────────── */
 :root{
-  --bg:#f2f2f6; --surface:#fff; --surface-2:#ebebf1; --fg:#1d1e29; --muted:#5f6175; --line:#dcdce4;
-  --accent:#6350d6; --accent-soft:#ece8fe; --on-accent:#fff; --brand:#8b7cf6; --ok:#2f7a3a;
+  --bg:#f2f2f7; --surface:#ffffff; --surface-2:#e5e5ea; --fg:#1c1c1e; --muted:#636366; --line:#c6c6c8;
+  --accent:#6350d6; --accent-soft:#ece8fe; --on-accent:#ffffff; --brand:#8b7cf6; --ok:#1f7a35;
   /* aviso: errores y cuenta atrás · warn: fallos en juegos · hl-*: subrayados · oscuro/claro: barras flotantes */
-  --aviso:#c2571b; --aviso-soft:#fde7da; --aviso-fg:#9a3d12; --warn:#8a5300; --warn-soft:#fff3dc;
+  --aviso:#c2571b; --aviso-soft:#fde7da; --aviso-fg:#9a3d12; --warn:#946200; --warn-soft:#fff4d6;
   --hl-y:#fff0a8; --hl-g:#d6f5d8; --hl-p:#fde0ee;
   /* capas, bordes funcionales y estados: neutros en claro, grafito en oscuro */
-  --surface-3:#e1e1e9; --surface-float:#fff; --subtle:#7a7c8f; --line-strong:#a7a8b8; --info:#0a62c2; --err:#b3261e;
-  --oscuro:#1d1e29; --claro:#f2f2f6;
-  --tint:10%; --shadow:0 1px 2px rgb(30 28 45/.04),0 8px 24px rgb(30 28 45/.06);
+  --surface-3:#d1d1d6; --surface-float:#ffffff; --subtle:#6c6c73; --line-strong:#7c7c80; --info:#0066cc; --err:#d70015;
+  --oscuro:#1c1c1e; --claro:#f2f2f7;
+  --tint:10%; --shadow:0 1px 2px rgb(0 0 0/.03),0 4px 16px rgb(0 0 0/.04); --shadow-float:0 4px 12px rgb(0 0 0/.06),0 12px 32px rgb(0 0 0/.08);
   --r-lg:22px; --r-md:14px; --r-sm:10px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
   --font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -31,5 +31,5 @@
   --aviso-soft:#3a2418; --aviso-fg:#ffb48f; --warn:#ffd600; --warn-soft:#2a2610;
   --hl-y:#5a4b12; --hl-g:#1f4426; --hl-p:#4f2338;
   --tint:14%; color-scheme:dark;
-  --shadow:0 6px 18px rgb(0 0 0/.5);
+  --shadow:0 6px 18px rgb(0 0 0/.5); --shadow-float:0 6px 18px rgb(0 0 0/.5);
 }

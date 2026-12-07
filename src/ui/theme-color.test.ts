@@ -6,7 +6,7 @@ describe('theme-color en oscuro = fondo negro (#37)', () => {
     for (const f of ['public/tema.js', 'src/ui/Navegacion.tsx']) {
       const s = readFileSync(f, 'utf8');
       expect(s).not.toContain("'#16181d' : '#f2f2f6'");
-      expect(s).toContain("'#000000' : '#f2f2f6'");
+      expect(s).toContain("'#000000' : '#f2f2f7'");
     }
   });
 });
