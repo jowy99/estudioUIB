@@ -8,7 +8,7 @@
 .ex-item{display:flex;align-items:center;gap:var(--s4);padding:var(--s4);flex-wrap:wrap}
 .ex-hist-b{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--s4);width:100%;min-height:48px;cursor:pointer}
 .ex-historial:hover{background:var(--surface-2)}
-.ex-hist-b:focus-visible{outline:none}
+.ex-hist-b:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .ex-plan{flex-basis:100%;order:10;margin-top:var(--s2)}
 .ex-cuenta{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
 .ex-cuenta.urgente{background:var(--aviso-soft);color:var(--aviso-fg)}

@@ -9,6 +9,7 @@ import { BarraSeleccion, TusNotas, useMarcas } from './TeoriaMarcas.tsx';
 import { copiar, preguntaApartado } from '../estudio/claude.ts';
 import { apartadosLeidos } from '../datos/eventos.ts';
 import { alPulsarEnlace } from '../router.ts';
+import { pasajePlano } from '../estudio/porque.ts';
 import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
@@ -143,6 +144,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const [glosa, setGlosa] = useState<{ c: Concepto; x: number; y: number } | null>(null);
   const fin = useRef<HTMLElement>(null);
   const indice = useRef<HTMLDialogElement>(null);
+  const [indiceAbierto, setIndiceAbierto] = useState(false);
   const prosa = useRef<HTMLDivElement>(null);
   const [conc, setConc] = useState(sesion.conc);
   const [seg, setSeg] = useState(sesion.seg);
@@ -198,28 +200,33 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const actividadPanel = datos.paquetes.flatMap(p => p.actividades).find(x => x.id === actividadUrl);
   const explPanel = actividadPanel && 'explicacion' in actividadPanel && typeof actividadPanel.explicacion === 'string' ? actividadPanel.explicacion : '';
   const defPanel = (conceptoPanel?.definicion ?? '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '');
+  const pasajeUrl = actividadPanel && 'pasaje' in actividadPanel && typeof actividadPanel.pasaje === 'string' ? actividadPanel.pasaje : '';
   useEffect(() => {
     setSinFragmento(false);
-    if (!resaltar) return;
+    if (!resaltar && !conceptoUrl && !pasajeUrl && !actividadUrl) return;
     let frag: Element | null = null;
     let fin = 0;
     const t = setTimeout(() => {
       const raiz = prosa.current;
       if (!raiz) return;
       const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      const colapsar = (s: string) => s.replace(/\s+/g, ' ').trim();
       const BLOQUE = 'p, li, td';
       const oculto = (e: Element) => !!e.closest(sencillo ? 'p.full' : 'p.simple');
       const candidatos = (sel: string) => Array.from(raiz.querySelectorAll(sel)).filter(e => !oculto(e));
       const bloqueDe = (e: Element): Element => e.closest(BLOQUE) ?? e;
-      if (conceptoUrl) {
+      if (!frag && pasajeUrl) {
+        frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && colapsar(norm(e.textContent ?? '')).includes(colapsar(norm(pasajePlano(pasajeUrl))))) ?? null;
+      }
+      if (!frag && conceptoUrl) {
         const m = candidatos('.term').find(e => e.getAttribute('data-concepto') === conceptoUrl);
         if (m) frag = bloqueDe(m);
       }
-      if (!frag) {
+      if (!frag && resaltar) {
         const n = norm(resaltar);
         frag = candidatos(BLOQUE).find(e => !e.querySelector(BLOQUE) && norm(e.textContent ?? '').includes(n)) ?? null;
       }
-      if (!frag) { if (conceptoUrl) setSinFragmento(true); else avisar('No he encontrado el fragmento exacto en este apartado.'); return; }
+      if (!frag) { if (conceptoUrl || pasajeUrl || actividadUrl) setSinFragmento(true); else avisar('No he encontrado el fragmento exacto en este apartado.'); return; }
       const caja = frag.closest('details.more');
       if (caja instanceof HTMLDetailsElement) caja.open = true;
       frag.classList.add('frag-resaltado');
@@ -228,7 +235,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       fin = window.setTimeout(() => puesto.classList.remove('frag-resaltado'), 6000);
     }, 120);
     return () => { clearTimeout(t); clearTimeout(fin); frag?.classList.remove('frag-resaltado'); };
-  }, [apartado, resaltar, conceptoUrl, sencillo, reducedMotion]);
+  }, [apartado, resaltar, conceptoUrl, pasajeUrl, actividadUrl, sencillo, reducedMotion]);
 
   useEffect(() => {
     scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -328,14 +335,22 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
             <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
-          {sinFragmento && conceptoPanel && (
-            <aside class="porque-panel" aria-label={`Sobre ${conceptoPanel.termino}`}>
-              <p class="porque-t">Sobre «{conceptoPanel.termino}»</p>
-              <p><b>Definición.</b> {defPanel}</p>
+          {sinFragmento && (conceptoPanel || actividadPanel) && (
+            <aside class="porque-panel" aria-label={conceptoPanel ? `Sobre ${conceptoPanel.termino}` : 'Sobre esta pregunta'}>
+              {conceptoPanel ? (
+                <>
+                  <p class="porque-t">Sobre «{conceptoPanel.termino}»</p>
+                  <p><b>Definición.</b> {defPanel}</p>
+                </>
+              ) : (
+                <p class="porque-t">Sobre esta pregunta</p>
+              )}
               {explPanel && <p><b>Explicación de la pregunta.</b> <MdPlano md={explPanel} /></p>}
-              {sencillo
-                ? <><p>En la versión coloquial no aparece esta palabra.</p><button class="tool" onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Verlo en técnico</button></>
-                : <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>}
+              {conceptoPanel
+                ? sencillo
+                  ? <><p>En la versión coloquial no aparece esta palabra.</p><button class="tool" onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Verlo en técnico</button></>
+                  : <p>Este apartado no nombra el término con estas palabras: léelo entero aquí debajo.</p>
+                : <p>Este apartado no señala un punto concreto para esta pregunta: léelo entero aquí debajo.</p>}
             </aside>
           )}
           <div class="prose" ref={prosa}>
@@ -369,12 +384,12 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
 
       <nav class="readbar" aria-label="Lectura">
         {antes ? <a class="prev" href={`/teoria/${antes.id}`} aria-label={`Apartado anterior ${antes.numero}`} onClick={alPulsarEnlace}><Icono id="i-arrow" /><span class="tx">{antes.numero}</span></a> : <span />}
-        <button class="mid" aria-label="Índice" onClick={() => indice.current?.showModal()}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg><span class="tx">Índice</span></button>
+        <button class="mid" aria-label="Índice" aria-haspopup="dialog" aria-expanded={indiceAbierto} onClick={() => { indice.current?.showModal(); setIndiceAbierto(true); }}><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg><span class="tx">Índice</span></button>
         <button class="mid ciclo" aria-label={registro === 'coloquial' ? 'Cambiar a texto técnico' : 'Cambiar a texto coloquial'} onClick={() => cambiarRegistro(registro === 'coloquial' ? 'tecnico' : 'coloquial')}><Icono id={registro === 'coloquial' ? 'i-coloquial' : 'i-tecnico'} /></button>
         <button class="mid" aria-label="Tamaño de letra" aria-pressed={tam === 1} onClick={cambiarTam}>Aa</button>
         {despues ? <a class="nextb" href={`/teoria/${despues.id}`} aria-label={`Apartado siguiente ${despues.numero}`} onClick={alPulsarEnlace}><span class="tx">{despues.numero}</span><Icono id="i-arrow" /></a> : <span />}
       </nav>
-      <dialog class="sheet" ref={indice} aria-label="Índice" onClick={e => { if (e.target === e.currentTarget) indice.current?.close(); }}>
+      <dialog class="sheet" ref={indice} aria-label="Índice" onClose={() => setIndiceAbierto(false)} onClick={e => { if (e.target === e.currentTarget) indice.current?.close(); }}>
         <div class="sheet-h"><strong>Índice</strong><button class="iconbtn" aria-label="Cerrar índice" onClick={() => indice.current?.close()}>✕</button></div>
         {toc}
       </dialog>

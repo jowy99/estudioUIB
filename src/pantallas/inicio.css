@@ -126,3 +126,4 @@
 .rep-refuerzo-t b{font:700 32px/1 var(--display)}
 .rep-refuerzo-t span{font:600 16px var(--font)}
 .rep-refuerzo .btn{width:100%}
+[data-theme="light"] .mis-ok{background:var(--ok-soft)}

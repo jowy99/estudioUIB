@@ -22,7 +22,7 @@ test('Mudo: empieza con el 1, sin etiquetas, y un fallo no avanza', async ({ pag
 
 const DIAGRAMAS = ['flor', 'saba', 'bolet', 'cel-procariota', 'cel-vegetal', 'cel-animal'];
 
-for (const diagrama of DIAGRAMAS) test(`Mudo ${diagrama}: acertar todas deja los nombres en el dibujo, sin pisarse`, async ({ page }) => {
+for (const diagrama of DIAGRAMAS) test(`Mudo ${diagrama}: acertar todas deja los números en el dibujo y los nombres en la leyenda, sin pisarse`, async ({ page }) => {
   await page.goto(`/jugar?tipo=mudo&diagrama=${diagrama}`);
   await page.locator('.mu-nombres .mu-nombre').first().waitFor();
   const N = await nombres(page).count();
@@ -45,10 +45,9 @@ for (const diagrama of DIAGRAMAS) test(`Mudo ${diagrama}: acertar todas deja los
   await expect(page.locator('.mu-actual')).toHaveCount(0);
   await expect(nombres(page)).toHaveCount(0);
   await expect(page.locator('.count')).toHaveText(new RegExp(`/${N}$`));
-  // O los nombres caben en el dibujo, o salen todos en la leyenda de debajo (nunca a medias).
-  const leyenda = await page.locator('.mu-leyenda li').count();
-  expect([0, N]).toContain(leyenda);
-  if (leyenda === 0) expect(await page.locator('.mu-etq').first().innerText()).toMatch(/[A-Za-zÀ-ÿ]{3,}/);
+  // Los nombres van siempre en la leyenda; en el dibujo solo el número.
+  expect(await page.locator('.mu-leyenda li').count()).toBe(N);
+  expect(await page.locator('.mu-etq').first().innerText()).toMatch(/^\d+$/);
   const cajas = await page.locator('.mu-etq').evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
   expect(cajas).toHaveLength(N);
   const pisadas: string[] = [];

@@ -1,6 +1,7 @@
 // Sincronización con el servidor (un único espacio de datos, sin cuentas).
 // Sube los eventos y ajustes pendientes y baja lo nuevo de otros dispositivos. Se lanza al cambiar algo
 // (2 s después), cada 5 minutos, al recuperar la conexión y al volver a la pestaña.
+import type { TemaResumen } from '../estudio/resumen-propio.ts';
 import type { Evento } from './eventos.ts';
 import { bd, type BaseDatos } from './db.ts';
 export type EstadoSync = { estado: 'nunca' | 'sincronizando' | 'al-dia' | 'sin-conexion' | 'sin-clave' | 'error'; ultima?: string };
@@ -25,10 +26,12 @@ let altaIntentada = false;
 const AZAR = 'abcdefghjkmnpqrstuvwxyz23456789';
 const azar = (n: number) => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => AZAR.charAt(x % AZAR.length)).join('');
 
-/** Crea tu espacio en el servidor sin que hagas nada (nombre y clave al azar). Se intenta una vez por sesión y solo
+/** Crea tu espacio en el servidor sin que hagas nada (nombre y clave al azar). Espera al primer progreso guardado
+ * (algo pendiente de subir): abrir la app sin estudiar no crea cuentas. Se intenta una vez por sesión y solo
  * funciona si el servidor tiene el alta abierta; si no, la app sigue funcionando solo en este dispositivo. */
-export async function altaAutomatica(pedir: Pedir = fetch, base = '/api'): Promise<boolean> {
+export async function altaAutomatica(pedir: Pedir = fetch, base = '/api', b: BaseDatos = bd): Promise<boolean> {
   if (altaIntentada || typeof localStorage === 'undefined') return false;
+  if (await b.pendientes.count() === 0) return false;
   altaIntentada = true;
   const clave = azar(16);
   try {
@@ -47,6 +50,18 @@ export async function pedirCodigoEnlace(pedir: Pedir = fetch, base = '/api'): Pr
   const r = await pedir(`${base}/enlace`, { method: 'POST', headers: { 'x-brot-clave': clave } });
   if (!r.ok) throw new Error('No se pudo crear el código. Inténtalo de nuevo en un momento.');
   return ((await r.json()) as { codigo: string }).codigo;
+}
+
+/** Pide al servidor el PDF del resumen (#29: en iPhone/iPad, window.print() no guarda PDF). Lanza con un mensaje para la persona. */
+export async function pedirPdf(resumen: TemaResumen[], pedir: Pedir = fetch, base = '/api'): Promise<Blob> {
+  const clave = typeof localStorage !== 'undefined' ? localStorage.getItem(CLAVE_SYNC) : null;
+  if (!clave) throw new Error('Para guardar el PDF, este dispositivo tiene que estar sincronizado.');
+  let r: Response;
+  try { r = await pedir(`${base}/pdf`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-brot-clave': clave }, body: JSON.stringify({ resumen }) }); }
+  catch { throw new Error('Sin conexión: el PDF se hace en el servidor. Prueba cuando tengas internet.'); }
+  if (r.status === 429) throw new Error('Has pedido muchos PDF seguidos. Espera un minuto.');
+  if (!r.ok || r.headers.get('content-type') !== 'application/pdf') throw new Error('No se pudo hacer el PDF. Inténtalo de nuevo en un momento.');
+  return r.blob();
 }
 
 /** Une este dispositivo al progreso de otro con su código: guarda la clave y sincroniza. */

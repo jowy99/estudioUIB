@@ -5,6 +5,7 @@ export default defineConfig({
   testDir: 'e2e',
   timeout: 30_000,
   fullyParallel: true,
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
   use: { baseURL: 'http://127.0.0.1:4180', serviceWorkers: 'block', trace: 'off' },
   webServer: { command: 'pnpm -s build && pnpm -s preview --port 4180 --strictPort --host 127.0.0.1 --bypass-lock', url: 'http://127.0.0.1:4180', reuseExistingServer: false, timeout: 120_000 },

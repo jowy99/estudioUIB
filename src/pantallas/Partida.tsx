@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Actividad } from '../contenido/esquema.ts';
 import { conceptosDe } from '../estudio/conceptosDe.ts';
 import { borrarPartida, clavePartida, guardarPartida, leerPartida, marcarReanudable, quiereReanudar, urlDeVuelta } from '../estudio/reanudar.ts';
+import { destinoPorQue } from '../estudio/porque.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
@@ -15,6 +16,7 @@ import { erroresPendientes } from '../estudio/resumen.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Estado } from '../ui/Estado.tsx';
 
 const SEGUNDOS = 60;
@@ -28,11 +30,7 @@ type Guardada = { preguntas: Pregunta[]; i: number; elegidas?: unknown[]; elegid
 /** `minutos`: repaso espaciado (mezcla test y V/F: primero lo que toca hoy y luego preguntas nuevas). */
 export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }): preact.JSX.Element {
   /** «¿Por qué?»: al apartado donde se explica el concepto, con su término resaltado. */
-  const porQue = (a: { id: string; apartado: string; conceptos: string[] }) => {
-    const c = datos.paquetes.flatMap(p => p.conceptos).find(k => k.id === a.conceptos[0]);
-    const ruta = `/teoria/${c?.apartado ?? a.apartado}${c ? `?resaltar=${encodeURIComponent(c.termino)}&c=${encodeURIComponent(c.id)}&a=${encodeURIComponent(a.id)}` : ''}`;
-    return `${ruta}${ruta.includes('?') ? '&' : '?'}volver=${encodeURIComponent(urlDeVuelta())}`;
-  };
+  const porQue = (a: { id: string; apartado: string; conceptos: string[] }) => destinoPorQue(a, datos.paquetes.flatMap(p => p.conceptos), urlDeVuelta());
   const q = new URLSearchParams(location.search);
   const tipo = minutos ? 'repaso' : q.get('tipo') ?? 'test';
   const reloj = tipo === 'contrarreloj';
@@ -175,7 +173,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   return (
     <div class="p-juego" style={estilo}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={salir}>✕</button>
+        <Cerrar onClick={salir} />
         <label class="g-def"><input type="checkbox" role="switch" checked={defs} onChange={toggleDefs} />Definiciones</label>
         {reloj ? <span class="count" aria-live="polite"><b>{quedan}s</b> · {aciertos} aciertos</span>
           : <div class="segs" aria-hidden="true">{preguntas.map((_, k) => <i class={k < resultados.length ? (resultados[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''} />)}</div>}

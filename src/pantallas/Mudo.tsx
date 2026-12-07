@@ -1,4 +1,4 @@
-// Juego «Dibujo mudo»: sale un número cada vez; eliges su nombre y, si aciertas, la etiqueta se queda en la parte.
+// Juego «Dibujo mudo»: sale un número cada vez; eliges su nombre y, si aciertas, la chapa con su número se queda en la parte y el nombre pasa a la leyenda.
 import { cargarSvg } from '../ui/svgs.ts';
 import './juego.css';
 import './clasifica.css';
@@ -6,10 +6,11 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Diagrama } from '../contenido/esquema.ts';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { apartar, cabe, type Caja } from '../estudio/etiquetas.ts';
+import { colocarChapas } from '../estudio/etiquetas.ts';
 import { barajar } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
+import { Cerrar } from '../ui/Cerrar.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 
 
@@ -34,8 +35,6 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
   const [malo, setMalo] = useState<string | null>(null);                 // último nombre fallado (se pone rojo un momento)
   const [medida, setMedida] = useState({ w: 0, h: 0 });                  // tamaño en px del dibujo
   const lienzo = useRef<HTMLDivElement>(null);
-  const medidor = useRef<HTMLDivElement>(null);
-  const [anchos, setAnchos] = useState<number[]>([]);                    // ancho real en px de cada etiqueta con nombre
   const volver = '/juegos/mudo';
   const total = d?.partes.length ?? 0;
   const terminado = total > 0 && paso >= total;
@@ -55,22 +54,19 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
     return () => ro.disconnect();
   }, [svg]);
 
-  useEffect(() => {
-    const el = medidor.current;
-    if (!el) return;
-    const w = Array.from(el.children).map(c => (c as HTMLElement).offsetWidth);
-    setAnchos(prev => prev.length === w.length && prev.every((v, i) => v === w[i]) ? prev : w);
-  }, [svg, medida.w]);
-
   if (!d) return <Estado tipo="vacio" titulo="No encontramos ese dibujo" texto="Elige otro dibujo de la lista." acciones={[{ texto: 'Ver dibujos', href: volver, principal: true }]} />;
   const estilo = { '--c': '#0b7a75', '--cd': '#7fd3cc' } as Record<string, string>;
   const nombre = (pid: string) => d.partes.find(p => p.id === pid)?.nombre ?? '';
   const primera = d.partes.filter(p => !fallos[p.id]).length;            // aciertos a la primera
   const hechos = new Set(d.partes.slice(0, paso).map(p => p.id));
-  const punto = (k: number) => ({ x: d.partes[k]!.x / (svg?.w ?? 1) * medida.w, y: d.partes[k]!.y / (svg?.h ?? 1) * medida.h });
-  const conNombre: Caja[] = svg && medida.w > 0 && anchos.length === d.partes.length ? d.partes.map((_, k) => ({ ...punto(k), w: anchos[k]!, h: 24 })) : [];
-  const puntos: Caja[] = svg && medida.w > 0 ? d.partes.map((_, k) => ({ ...punto(k), w: 30, h: 30 })) : [];
-  const estrecho = medida.w > 0 && (conNombre.length === 0 || !cabe(conNombre, puntos, medida.w, medida.h));   // sin sitio para los nombres: solo número + leyenda
+  const resueltas = d.partes.slice(0, paso);
+
+  // Puntos en px y sitio de cada chapa (calculado una vez con las 9 partes); nada hasta tener medida.
+  const listo = svg !== null && medida.w > 0;
+  const puntos = listo ? d.partes.map(p => ({ x: p.x / svg.w * medida.w, y: p.y / svg.h * medida.h })) : [];
+  const chapa = window.innerWidth >= 640 ? 24 : 22;
+  const centros = listo ? colocarChapas(puntos, medida.w, medida.h, chapa) : [];
+  const visibles = Math.min(terminado ? total : paso + 1, puntos.length);
 
   function elegir(nom: string) {
     if (terminado) return;
@@ -88,39 +84,30 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
     }
   }
 
-  // Etiquetas ya acertadas (tamaño estimado en px) + el punto del número que toca, que es un obstáculo fijo: así ninguna lo tapa.
-  const resueltas = d.partes.slice(0, paso);
-  const cajas: Caja[] = svg && medida.w > 0
-    ? [
-        ...resueltas.map((p, k) => ({ x: p.x / svg.w * medida.w, y: p.y / svg.h * medida.h, w: estrecho ? 30 : anchos[k] ?? 30, h: 24 })),
-        ...(terminado ? [] : [{ x: d.partes[paso]!.x / svg.w * medida.w, y: d.partes[paso]!.y / svg.h * medida.h, w: 30, h: 30 }]),
-      ]
-    : [];
-  const centros = cajas.length ? apartar(cajas, medida.w, medida.h, 3, new Set(terminado ? [] : [resueltas.length])) : [];
-
   return (
     <div class="p-juego p-clasifica" style={estilo}>
       <div class="ghead">
-        <button class="iconbtn" aria-label="Salir del juego" onClick={() => navegar(volver)}>✕</button>
+        <Cerrar onClick={() => navegar(volver)} />
         <b class="mu-titulo">{d.titulo}</b>
         <span class="count" aria-live="polite">{terminado ? `${primera}/${total}` : `${paso}/${total}`}</span>
       </div>
       <div class="card mu-lienzo">
         {svg ? <div class="mu-svg" ref={lienzo} style={{ aspectRatio: `${svg.w} / ${svg.h}` }}>
           <div class="mu-dibujo" dangerouslySetInnerHTML={{ __html: svg.html }} />
-          <div class="mu-medidor" ref={medidor} aria-hidden="true">{d.partes.map((p, k) => <span key={p.id} class="mu-med"><b>{k + 1}</b>{p.nombre}</span>)}</div>
-          {centros.length ? <svg class="mu-guias" viewBox={`0 0 ${medida.w} ${medida.h}`} aria-hidden="true">
-            {resueltas.map((p, k) => <g key={p.id}><line x1={cajas[k]!.x} y1={cajas[k]!.y} x2={centros[k]!.x} y2={centros[k]!.y} /><circle cx={cajas[k]!.x} cy={cajas[k]!.y} r="2.5" /></g>)}
-          </svg> : null}
-          {centros.length ? resueltas.map((p, k) => (
-            <span key={p.id} class={`mu-etq${fallos[p.id] ? ' fallo' : ''}${estrecho ? ' mu-solo' : ''}`} style={{ left: `${centros[k]!.x}px`, top: `${centros[k]!.y}px` }}>
-              <b>{k + 1}</b>{estrecho ? null : p.nombre}
-            </span>
-          )) : null}
-          {!terminado ? <span class="mu-num mu-actual" style={{ left: `${d.partes[paso]!.x / svg.w * 100}%`, top: `${d.partes[paso]!.y / svg.h * 100}%` }} aria-hidden="true">{paso + 1}</span> : null}
+          {listo && centros.length ? <>
+            <svg class="mu-guias" viewBox={`0 0 ${medida.w} ${medida.h}`} aria-hidden="true">
+              {d.partes.slice(0, visibles).map((p, k) => <line key={p.id} x1={puntos[k]!.x} y1={puntos[k]!.y} x2={centros[k]!.x} y2={centros[k]!.y} />)}
+            </svg>
+            {d.partes.slice(0, visibles).map((p, k) => (
+              <span key={`p-${p.id}`} class={`mu-punto${k === paso ? ' mu-punto-act' : ''}`} style={{ left: `${puntos[k]!.x}px`, top: `${puntos[k]!.y}px` }} aria-hidden="true" />
+            ))}
+            {d.partes.slice(0, visibles).map((p, k) => (
+              <span key={`c-${p.id}`} class={k === paso ? 'mu-actual' : `mu-etq${fallos[p.id] ? ' fallo' : ''}`} style={{ left: `${centros[k]!.x}px`, top: `${centros[k]!.y}px` }} aria-hidden="true">{k + 1}</span>
+            ))}
+          </> : null}
         </div> : <p class="note">Cargando el dibujo…</p>}
       </div>
-      {estrecho && resueltas.length ? <ol class="mu-leyenda">{resueltas.map((p, k) => <li key={p.id}><b>{k + 1}</b> {p.nombre}</li>)}</ol> : null}
+      {resueltas.length ? <ol class="mu-leyenda">{resueltas.map((p, k) => <li key={p.id}><b>{k + 1}</b> {p.nombre}</li>)}</ol> : null}
       {!terminado ? <>
         <p class="cl-ayuda mu-pregunta" aria-live="polite">¿Qué parte es el número {paso + 1}? <small>{paso + 1} de {total}</small></p>
         <div class="mu-nombres" role="group" aria-label="Nombres">

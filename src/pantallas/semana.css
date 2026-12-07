@@ -38,3 +38,4 @@
 .se-objetivo .segmentos{flex-wrap:nowrap}
 .se-objetivo .segmentos button{min-width:42px;padding:0 10px}
 }
+[data-theme="light"] .p-semana .se-chips li{background:var(--ok-soft)}

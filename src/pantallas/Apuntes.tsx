@@ -12,6 +12,9 @@ import './imprimir.css';
 import { miResumen } from '../estudio/resumen-propio.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { mazo } from '../estudio/mazo.ts';
+import { esIOS } from '../ui/plataforma.ts';
+import { pedirPdf } from '../datos/sincronizar.ts';
+import { avisar } from '../ui/Toast.tsx';
 
 export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [filtro, setFiltro] = useState('');
@@ -187,10 +190,42 @@ function Portada({ resumen }: { resumen: TemaResumen[] }) {
 }
 
 
+/** iPhone/iPad: el PDF lo hace el servidor y se abre la hoja de compartir (Guardar en Archivos, AirDrop…). */
+function BotonPdf({ resumen }: { resumen: TemaResumen[] }) {
+  const [estado, setEstado] = useState<'listo' | 'haciendo' | 'compartir'>('listo');
+  const archivo = useRef<File | null>(null);
+  const pulsar = async () => {
+    try {
+      if (estado !== 'compartir' || !archivo.current) {
+        setEstado('haciendo');
+        archivo.current = new File([await pedirPdf(resumen)], 'mis-apuntes.pdf', { type: 'application/pdf' });
+      }
+      const f = archivo.current;
+      if (!navigator.canShare?.({ files: [f] })) {
+        const u = URL.createObjectURL(f);
+        window.open(u, '_blank');
+        setTimeout(() => URL.revokeObjectURL(u), 60_000);
+        archivo.current = null; setEstado('listo'); return;
+      }
+      try { await navigator.share({ files: [f], title: 'Mis apuntes' }); }
+      catch (e) {
+        if ((e as Error).name === 'NotAllowedError') { setEstado('compartir'); return; }
+        if ((e as Error).name !== 'AbortError') throw new Error('No se pudo abrir el menú de compartir.');
+      }
+      archivo.current = null; setEstado('listo');
+    } catch (e) { archivo.current = null; setEstado('listo'); avisar((e as Error).message, 'error', 4000); }
+  };
+  return (
+    <button class="btn soft rs-imprimir" onClick={() => void pulsar()} disabled={estado === 'haciendo'} aria-busy={estado === 'haciendo'}>
+      {estado === 'haciendo' ? 'Preparando PDF…' : estado === 'compartir' ? 'Compartir PDF' : 'Guardar en PDF'}
+    </button>
+  );
+}
+
 function MiResumen({ resumen }: { resumen: TemaResumen[] }) {
   return (
     <>
-      <button class="btn soft rs-imprimir" onClick={() => window.print()}>Imprimir o guardar en PDF</button>
+      {esIOS() ? <BotonPdf resumen={resumen} /> : <button class="btn soft rs-imprimir" onClick={() => window.print()}>Imprimir o guardar en PDF</button>}
       <Portada resumen={resumen} />
       {resumen.map(t => (
         <section key={t.id}>

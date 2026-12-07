@@ -61,7 +61,7 @@
     position: relative;
     margin-top: var(--s3);
     border-radius: var(--r-md);
-    background: #f7f5ef;
+    background: var(--surface);
     padding: var(--s2);
   }
 
@@ -78,7 +78,6 @@
   [data-parte] {
     cursor: pointer;
     transition: opacity .15s, filter .15s;
-    outline: none;
   }
   [data-parte]:hover,
   [data-parte]:focus-visible {
@@ -201,11 +200,11 @@
   }
   .num .guia {
     stroke: var(--fg);
-    stroke-opacity: .6;
-    stroke-width: 1.5;
+    stroke-opacity: .55;
   }
   .num .punto {
     fill: var(--fg);
+    stroke: var(--surface);
   }
   .num .circ {
     fill: var(--surface);
@@ -224,6 +223,10 @@
   }
   .num.res text {
     fill: var(--on-accent);
+  }
+  .num.res .punto {
+    fill: var(--accent);
+    stroke: var(--accent);
   }
   .num.hecho .circ {
     fill: color-mix(in srgb, var(--ok) 30%, var(--surface));
@@ -380,3 +383,4 @@
 [data-theme="dark"] .diagrama .dg-lienzo {
   background: #dcd8cd;
 }
+[data-theme="light"] .diagrama .dg-reto.acierto, [data-theme="light"] .diagrama .dg-lista button.hecho{background:var(--ok-soft)}

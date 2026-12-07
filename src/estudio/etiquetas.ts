@@ -44,3 +44,64 @@ export function cabe(nombres: Caja[], puntos: Caja[], ancho: number, alto: numbe
   }
   return true;
 }
+
+/** Sitio de la chapa con el número de cada punto: prueba desplazamientos en orden y elige el primero libre. Devuelve los centros de las chapas, uno por punto. */
+export function colocarChapas(puntos: { x: number; y: number }[], ancho: number, alto: number, chapa: number): { x: number; y: number }[] {
+  const desplazamientos = [
+    [18, -18], [-18, -18], [18, 18], [-18, 18],
+    [30, 0], [-30, 0], [0, -30], [0, 30],
+    [44, -26], [-44, -26], [44, 26], [-44, 26], [26, -44], [-26, -44], [26, 44], [-26, 44],
+    [56, 0], [-56, 0], [0, -56], [0, 56], [48, -48], [-48, -48], [48, 48], [-48, 48],
+  ] as const;
+
+  const centros: { x: number; y: number }[] = [];
+
+  for (let k = 0; k < puntos.length; k++) {
+    const p = puntos[k]!;
+    let mejor = { x: p.x, y: p.y };
+    let mejorScore = Infinity;
+
+    for (const [dx, dy] of desplazamientos) {
+      const x = p.x + dx;
+      const y = p.y + dy;
+
+      // fuera: distancia al exterior del lienzo
+      const fuera = Math.max(0, chapa / 2 - x) + Math.max(0, x + chapa / 2 - ancho)
+                  + Math.max(0, chapa / 2 - y) + Math.max(0, y + chapa / 2 - alto);
+
+      // pisa: chapa colisiona con otra chapa ya colocada
+      let pisa = false;
+      for (const c of centros) {
+        if (Math.abs(x - c.x) <= chapa + 3 && Math.abs(y - c.y) <= chapa + 3) {
+          pisa = true;
+          break;
+        }
+      }
+
+      // pisa: chapa colisiona con algún punto (todos, incluido el propio p)
+      if (!pisa) {
+        const umbral = (chapa + 14) / 2 + 3;
+        for (const q of puntos) {
+          if (Math.abs(x - q.x) <= umbral && Math.abs(y - q.y) <= umbral) {
+            pisa = true;
+            break;
+          }
+        }
+      }
+
+      const score = fuera + (pisa ? 1000 : 0);
+      if (fuera === 0 && !pisa) {
+        centros.push({ x, y });
+        break;
+      }
+      if (score < mejorScore) {
+        mejor = { x, y };
+        mejorScore = score;
+      }
+    }
+
+    if (centros.length <= k) centros.push({ x: Math.min(Math.max(mejor.x, chapa / 2), ancho - chapa / 2), y: Math.min(Math.max(mejor.y, chapa / 2), alto - chapa / 2) });
+  }
+
+  return centros;
+}

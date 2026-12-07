@@ -43,3 +43,4 @@
   .rs-ap mark{background:color-mix(in srgb,#ffd84d 45%,transparent);color:inherit;padding:0 2px;border-radius:3px}
   .rs-nota{margin:var(--s3) 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:8px;white-space:pre-wrap}
 }
+[data-theme="light"] .p-apuntes .rs-ap mark{background:var(--hl-y)}

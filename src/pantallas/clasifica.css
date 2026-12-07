@@ -30,28 +30,21 @@
 .mu-lienzo{padding:var(--s3)}
 .mu-svg{position:relative;width:100%;max-height:62vh;margin:0 auto}
 .mu-dibujo,.mu-dibujo svg{width:100%;height:100%;display:block}
-.mu-num{position:absolute;translate:-50% -50%;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--fg);font-weight:800;font-size:15px;box-shadow:0 2px 8px rgb(0 0 0/.25),inset 0 0 0 2px var(--cx)}
-.mu-num::after{content:"";position:absolute;inset:-4px;border-radius:50%}
-@media (max-width:640px){.mu-num{width:28px;height:28px;font-size:13px}.mu-num::after{inset:-8px}}
-.mu-num.mu-actual{width:22px;height:22px;font-size:12.5px;background:var(--cx);color:var(--on-accent);outline:2px solid var(--cx);outline-offset:2px;pointer-events:none}
-@media (min-width:641px){.mu-num.mu-actual{width:30px;height:30px;font-size:15px;outline-width:3px;outline-offset:3px}}
 .mu-guias{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mu-guias line{stroke:var(--fg);stroke-width:1.5;opacity:.55;vector-effect:non-scaling-stroke}
-.mu-guias circle{fill:var(--fg);opacity:.7}
-.mu-etq,.mu-med{position:absolute;translate:-50% -50%;z-index:1;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 2px;border-radius:999px;background:rgb(255 255 255/.94);color:#1b1f27;font:600 12.5px var(--font);white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px rgb(0 0 0/.25)}
-.mu-etq b,.mu-med b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--ok);color:var(--on-accent);font:700 12px var(--font)}
-.mu-etq.fallo b{background:var(--warn);color:var(--warn-soft)}
-.mu-etq.mu-solo{padding:0 2px;background:none;box-shadow:none}
-.mu-medidor{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
-.mu-num.mu-actual{z-index:2}
+.mu-guias line{stroke:var(--fg);stroke-width:1;opacity:.55;vector-effect:non-scaling-stroke}
+.mu-punto{position:absolute;translate:-50% -50%;width:10px;height:10px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 2px var(--surface);pointer-events:none}
+.mu-punto.mu-punto-act{width:14px;height:14px;background:var(--cx);outline:2px solid var(--cx);outline-offset:2px}
+.mu-etq,.mu-actual{position:absolute;translate:-50% -50%;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ok);color:var(--on-accent);font:700 13px var(--font);pointer-events:none}
+.mu-etq.fallo{background:var(--warn);color:var(--warn-soft)}
+.mu-actual{z-index:2;background:var(--cx);color:var(--on-accent);outline:2px solid var(--cx);outline-offset:2px}
+@media (min-width:640px){.mu-etq,.mu-actual{width:24px;height:24px;font-size:13px}}
 .mu-pregunta{margin:var(--s3) 0 var(--s2);text-align:center;font:700 16px var(--display);color:var(--fg)}
 .mu-pregunta small{display:block;margin-top:var(--s1);font:500 13px var(--font);color:var(--muted)}
 .mu-nombre.mal{background:var(--warn);color:var(--warn-soft)}
 .mu-aviso{min-height:1.5em;margin-top:var(--s2);text-align:center;font-weight:600;color:var(--fg)}
 .mu-leyenda{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;padding:0;margin:var(--s3) 0 0}
-.mu-leyenda li{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--surface-2);font-size:13.5px;font-weight:600}
+.mu-leyenda li{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--surface-2);font-size:13.5px;font-weight:600}
 .mu-leyenda b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--ok);color:var(--on-accent);font:700 12px var(--font)}
-@media (min-width:640px){.mu-etq,.mu-med{font-size:14px}}
 .mu-nombres{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
 .mu-nombre{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;background:var(--surface-2);font-weight:600;font-size:15px}
 .mu-total{margin-top:var(--s4);font-size:17px}
@@ -67,3 +60,8 @@
 .xp-botones{display:flex;gap:var(--s2)}
 .xp-botones .btn{flex:1}
 }
+
+[data-theme="dark"] .p-clasifica .mu-etq:not(.mu-solo),
+[data-theme="dark"] .p-clasifica .mu-med{background:var(--surface-float);color:var(--fg);box-shadow:0 0 0 1px var(--line-strong),0 1px 4px rgb(0 0 0/.5)}
+[data-theme="light"] .p-clasifica .or-hueco.bien{background:var(--ok-soft)}
+[data-theme="light"] .p-clasifica .or-hueco.mal{background:var(--warn-soft)}
