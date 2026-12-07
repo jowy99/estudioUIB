@@ -9,11 +9,12 @@
   --bg:#f2f2f7; --surface:#ffffff; --surface-2:#e5e5ea; --fg:#1c1c1e; --muted:#636366; --line:#c6c6c8;
   --accent:#6350d6; --accent-soft:#ece8fe; --on-accent:#ffffff; --brand:#8b7cf6; --ok:#1f7a35;
   /* aviso: errores y cuenta atrás · warn: fallos en juegos · hl-*: subrayados · oscuro/claro: barras flotantes */
-  --aviso:#c2571b; --aviso-soft:#fde7da; --aviso-fg:#9a3d12; --warn:#946200; --warn-soft:#fff4d6;
+  --aviso:#bc5419; --aviso-soft:#fde7da; --aviso-fg:#9a3d12; --warn:#946200; --warn-soft:#fff4d6;
   --hl-y:#fff0a8; --hl-g:#d6f5d8; --hl-p:#fde0ee;
   /* capas, bordes funcionales y estados: neutros en claro, grafito en oscuro */
   --surface-3:#d1d1d6; --surface-float:#ffffff; --subtle:#6c6c73; --line-strong:#7c7c80; --info:#0066cc; --err:#d70015;
   --oscuro:#1c1c1e; --claro:#f2f2f7;
+  --hover:#ebebf0; --pressed:#e0e0e5; --accent-hover:#5845c5; --accent-pressed:#4d3bb5; --glass:rgb(255 255 255/.8); --glass-line:rgb(0 0 0/.06);
   --tint:10%; --shadow:0 1px 2px rgb(0 0 0/.03),0 4px 16px rgb(0 0 0/.04); --shadow-float:0 4px 12px rgb(0 0 0/.06),0 12px 32px rgb(0 0 0/.08);
   --r-lg:22px; --r-md:14px; --r-sm:10px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
@@ -28,7 +29,7 @@
   --fg:#f2f2f7; --muted:#aeaeb2; --subtle:#98989f; --line:#38383a; --line-strong:#78787d;
   --accent:#b4a8fb; --accent-soft:#2c263c; --on-accent:#16181d; --brand:#a99bfa; --ok:#30d158;
   --info:#0091ff; --err:#ff6165;
-  --aviso-soft:#3a2418; --aviso-fg:#ffb48f; --warn:#ffd600; --warn-soft:#2a2610;
+  --aviso:#c2571b; --aviso-soft:#3a2418; --aviso-fg:#ffb48f; --warn:#ffd600; --warn-soft:#2a2610;
   --hl-y:#5a4b12; --hl-g:#1f4426; --hl-p:#4f2338;
   --tint:14%; color-scheme:dark;
   --shadow:0 6px 18px rgb(0 0 0/.5); --shadow-float:0 6px 18px rgb(0 0 0/.5);
