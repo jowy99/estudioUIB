@@ -1,0 +1,7 @@
+[
+  {
+    "codigo": "R-01",
+    "texto": "estudio de 3.º geip · uib",
+    "motivo": "El pie (src/ui/pie.css) es solo de escritorio por diseño; en móvil la marca ya está en la navegación. Decidido por el usuario el 7-12-2026."
+  }
+]

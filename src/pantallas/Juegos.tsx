@@ -13,14 +13,14 @@ import { Estado } from '../ui/Estado.tsx';
 /* ── Catálogo de juegos ───────────────────────────────────── */
 
 const JUEGOS = [
-  { id: 'test',        nombre: 'Test',                     frase: 'Elige la respuesta correcta',        icono: 'g-test',  c: '#5b63c7', t: '#e8e9fb', usa: 'test' },
-  { id: 'vf',          nombre: 'Verdadero o falso',        frase: '¿Es cierto o no?',                   icono: 'g-vf',    c: '#c2571b', t: '#fbe9df', usa: 'vf' },
-  { id: 'contrarreloj',nombre: 'Contrarreloj',             frase: 'Verdadero o falso en 60 segundos',   icono: 'g-crono', c: '#8e3d8a', t: '#f5e6f4', usa: 'vf' },
-  { id: 'huecos',      nombre: 'Completa los huecos',      frase: 'Arrastra la palabra que falta',      icono: 'g-huecos', c: '#a87a00', t: '#fdf3d7', usa: 'huecos' },
-  { id: 'relaciona',   nombre: 'Relaciona',                frase: 'Une cada término con su definición', icono: 'g-rel',   c: '#2e7d32', t: '#e6f2e6', usa: 'relaciona' },
-  { id: 'clasificar',  nombre: 'Clasifica',                frase: 'Lleva cada tarjeta a su grupo',      icono: 'g-clas',  c: '#0b7a75', t: '#e3f0ef', usa: 'clasificar' },
-  { id: 'ordenar',     nombre: 'Ordena',                   frase: 'Pon los pasos en orden',             icono: 'g-orden', c: '#3d6fb0', t: '#e4edf8', usa: 'ordenar' },
-  { id: 'explica',     nombre: 'Explícalo a un niño',      frase: 'Cuéntalo con tus palabras',          icono: 'g-explica', c: '#b03a48', t: '#f8e5e8', usa: 'relaciona' },
+  { id: 'test',        nombre: 'Test',                     frase: 'Elige la respuesta correcta',        icono: 'g-test',  c: '#5b63c7', cd: '#a9b3ff', t: '#e8e9fb', usa: 'test' },
+  { id: 'vf',          nombre: 'Verdadero o falso',        frase: '¿Es cierto o no?',                   icono: 'g-vf',    c: '#c2571b', cd: '#ffb48f', t: '#fbe9df', usa: 'vf' },
+  { id: 'contrarreloj',nombre: 'Contrarreloj',             frase: 'Verdadero o falso en 60 segundos',   icono: 'g-crono', c: '#8e3d8a', cd: '#e3a6df', t: '#f5e6f4', usa: 'vf' },
+  { id: 'huecos',      nombre: 'Completa los huecos',      frase: 'Arrastra la palabra que falta',      icono: 'g-huecos', c: '#a87a00', cd: '#f0c75e', t: '#fdf3d7', usa: 'huecos' },
+  { id: 'relaciona',   nombre: 'Relaciona',                frase: 'Une cada término con su definición', icono: 'g-rel',   c: '#2e7d32', cd: '#86cc90', t: '#e6f2e6', usa: 'relaciona' },
+  { id: 'clasificar',  nombre: 'Clasifica',                frase: 'Lleva cada tarjeta a su grupo',      icono: 'g-clas',  c: '#0b7a75', cd: '#7fd3cc', t: '#e3f0ef', usa: 'clasificar' },
+  { id: 'ordenar',     nombre: 'Ordena',                   frase: 'Pon los pasos en orden',             icono: 'g-orden', c: '#3d6fb0', cd: '#9cc0f0', t: '#e4edf8', usa: 'ordenar' },
+  { id: 'explica',     nombre: 'Explícalo a un niño',      frase: 'Cuéntalo con tus palabras',          icono: 'g-explica', c: '#b03a48', cd: '#f0a3ad', t: '#f8e5e8', usa: 'relaciona' },
 ] as const;
 
 /* ── Helpers ──────────────────────────────────────────────── */
@@ -80,7 +80,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
 
           {(() => {
             // Una tarjeta por juego, agrupadas por lo que se practica (los grupos vacíos no salen)
-            const tarjeta = ({ id, nombre, frase, icono, c, t, usa }: typeof JUEGOS[number]) => {
+            const tarjeta = ({ id, nombre, frase, icono, c, cd, t, usa }: typeof JUEGOS[number]) => {
               const n = disp[usa];
               if (n === 0) return null;
               const prog = progresoJuego(datos.eventos, id);
@@ -88,7 +88,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
                 ? `Récord: ${rec} aciertos en 60 s`
                 : frase;
               return (
-                <a class="jg-tarjeta" href={`/juegos/${id}`} onClick={alPulsarEnlace} style={{ '--c': c, '--t': t }}>
+                <a class="jg-tarjeta" href={`/juegos/${id}`} onClick={alPulsarEnlace} style={{ '--c': c, '--cd': cd, '--t': t }}>
                   <svg class="jg-fondo" aria-hidden="true"><use href={`#${icono}`} /></svg>
                   <span class="jg-mono"><Icono id={icono} /></span>
                   <span class="jg-tt">
@@ -111,7 +111,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
             return <>
               {grupo('Preguntas', ['test', 'vf', 'contrarreloj'], <>
             {errores > 0 && (
-              <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': '#c2571b', '--t': '#fbe9df' }}>
+              <a class="jg-tarjeta jg-err" href={`/jugar?tipo=test&solo=errores&n=${errores}`} onClick={alPulsarEnlace} style={{ '--c': '#c2571b', '--cd': '#ffb48f', '--t': '#fbe9df' }}>
                 <svg class="jg-fondo" aria-hidden="true"><use href="#i-errors" /></svg>
                 <span class="jg-mono"><Icono id="i-errors" /></span>
                 <span class="jg-tt">
@@ -133,7 +133,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
               const numDiagramas = paquetes.reduce((sum, p) => sum + p.diagramas.length, 0);
               if (numDiagramas === 0) return null;
               return (<>
-                <a class="jg-tarjeta" href="/juegos/parte" onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+                <a class="jg-tarjeta" href="/juegos/parte" onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--cd': '#7fd3cc', '--t': '#e3f0ef' }}>
                   <svg class="jg-fondo" aria-hidden="true"><use href="#g-parte" /></svg>
                   <span class="jg-mono"><Icono id="g-parte" /></span>
                   <span class="jg-tt">
@@ -145,7 +145,7 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
                     <span class="jg-jugar">Jugar <Icono id="i-arrow" /></span>
                   </span>
                 </a>
-                <a class="jg-tarjeta" href="/juegos/mudo" onClick={alPulsarEnlace} style={{ '--c': '#7a5c12', '--t': '#f6efdc' }}>
+                <a class="jg-tarjeta" href="/juegos/mudo" onClick={alPulsarEnlace} style={{ '--c': '#7a5c12', '--cd': '#e0c07a', '--t': '#f6efdc' }}>
                   <svg class="jg-fondo" aria-hidden="true"><use href="#g-mudo" /></svg>
                   <span class="jg-mono"><Icono id="g-mudo" /></span>
                   <span class="jg-tt">
@@ -193,7 +193,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
     const ds = paquetes.flatMap(p => p.diagramas);
     if (!ds.length) return <Estado tipo="vacio" titulo="Aún no hay dibujos" texto="Este juego usa los dibujos de tus apuntes." acciones={[{ texto: 'Ver juegos', href: '/juegos', principal: true }]} />;
     return (
-      <div class="p-juegos" style={{ '--c': '#7a5c12', '--t': '#f6efdc' }}>
+      <div class="p-juegos" style={{ '--c': '#7a5c12', '--cd': '#e0c07a', '--t': '#f6efdc' }}>
         <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
         <div class="jg-cab">
           <span class="jg-mono"><Icono id="g-mudo" /></span>
@@ -201,7 +201,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
         </div>
         <div class="jg-rejilla">
           {ds.map(d => (
-            <a class="jg-tarjeta" href={`/jugar?tipo=mudo&diagrama=${d.id}`} onClick={alPulsarEnlace} style={{ '--c': '#7a5c12', '--t': '#f6efdc' }}>
+            <a class="jg-tarjeta" href={`/jugar?tipo=mudo&diagrama=${d.id}`} onClick={alPulsarEnlace} style={{ '--c': '#7a5c12', '--cd': '#e0c07a', '--t': '#f6efdc' }}>
               <span class="jg-mono"><Icono id="g-mudo" /></span>
               <b>{d.titulo}</b>
               <small>{d.partes.length} partes</small>
@@ -228,7 +228,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
     }
 
     return (
-      <div class="p-juegos" style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+      <div class="p-juegos" style={{ '--c': '#0b7a75', '--cd': '#7fd3cc', '--t': '#e3f0ef' }}>
         <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
         <div class="jg-cab">
           <span class="jg-mono"><Icono id="g-parte" /></span>
@@ -236,7 +236,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
         </div>
         <div class="jg-rejilla">
           {juegos.map(({ d }) => (
-            <a class="jg-tarjeta" href={`/jugar?tipo=parte&diagrama=${d.id}`} onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--t': '#e3f0ef' }}>
+            <a class="jg-tarjeta" href={`/jugar?tipo=parte&diagrama=${d.id}`} onClick={alPulsarEnlace} style={{ '--c': '#0b7a75', '--cd': '#7fd3cc', '--t': '#e3f0ef' }}>
               <span class="jg-mono"><Icono id="g-parte" /></span>
               <b>{d.titulo}</b>
               <small>{d.partes.length} {d.partes.length === 1 ? 'parte' : 'partes'}</small>
@@ -301,7 +301,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
   }
 
   return (
-    <div class="p-juegos" style={{ '--c': juego.c, '--t': juego.t }}>
+    <div class="p-juegos" style={{ '--c': juego.c, '--cd': juego.cd, '--t': juego.t }}>
       <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
       <div class="jg-cab">
         <span class="jg-mono"><Icono id={juego.icono} /></span>

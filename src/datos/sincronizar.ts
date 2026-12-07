@@ -25,10 +25,12 @@ let altaIntentada = false;
 const AZAR = 'abcdefghjkmnpqrstuvwxyz23456789';
 const azar = (n: number) => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => AZAR.charAt(x % AZAR.length)).join('');
 
-/** Crea tu espacio en el servidor sin que hagas nada (nombre y clave al azar). Se intenta una vez por sesión y solo
+/** Crea tu espacio en el servidor sin que hagas nada (nombre y clave al azar). Espera al primer progreso guardado
+ * (algo pendiente de subir): abrir la app sin estudiar no crea cuentas. Se intenta una vez por sesión y solo
  * funciona si el servidor tiene el alta abierta; si no, la app sigue funcionando solo en este dispositivo. */
-export async function altaAutomatica(pedir: Pedir = fetch, base = '/api'): Promise<boolean> {
+export async function altaAutomatica(pedir: Pedir = fetch, base = '/api', b: BaseDatos = bd): Promise<boolean> {
   if (altaIntentada || typeof localStorage === 'undefined') return false;
+  if (await b.pendientes.count() === 0) return false;
   altaIntentada = true;
   const clave = azar(16);
   try {

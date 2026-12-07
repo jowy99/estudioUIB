@@ -78,7 +78,6 @@
   [data-parte] {
     cursor: pointer;
     transition: opacity .15s, filter .15s;
-    outline: none;
   }
   [data-parte]:hover,
   [data-parte]:focus-visible {
