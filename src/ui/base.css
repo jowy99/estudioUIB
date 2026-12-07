@@ -4,7 +4,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--font)
 h1,h2,h3,p{margin:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :root{--tabs-bottom:calc(var(--s1) + max(0px, env(safe-area-inset-bottom) - var(--s4)))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -29,7 +29,6 @@ input[type="checkbox"][role="switch"]{appearance:none;-webkit-appearance:none;fl
 input[type="checkbox"][role="switch"]::before{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:translate var(--t)}
 input[type="checkbox"][role="switch"]:checked{background:var(--accent)}
 input[type="checkbox"][role="switch"]:checked::before{translate:18px 0}
-input[type="checkbox"][role="switch"]:focus-visible{outline:none}
 .iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--surface);box-shadow:var(--shadow);transition:color var(--t)}
 [data-theme="dark"] .iconbtn{box-shadow:var(--shadow)}
 .iconbtn:hover{color:var(--fg)}
@@ -55,6 +54,8 @@ input[type="checkbox"][role="switch"]:focus-visible{outline:none}
   box-shadow:inset 0 1px 0 rgb(255 255 255/.95),inset 0 -1px 0 rgb(15 20 40/.05),0 14px 34px rgb(15 20 40/.18),0 2px 6px rgb(15 20 40/.1)}
 [data-theme="dark"] .tabs{border-color:rgb(255 255 255/.16);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.1),inset 0 -1px 0 rgb(0 0 0/.3),0 14px 34px rgb(0 0 0/.6),0 2px 6px rgb(0 0 0/.4)}
+[data-theme="dark"] .tabs::after,[data-theme="dark"] .pill::after{background:var(--accent-soft);box-shadow:none}
+[data-theme="dark"] .logo{color:var(--on-accent)}
 /* Píldora que se desliza hasta el elemento activo (CSS anchor positioning). Sin soporte, se oculta
    y queda el fondo fijo de cada enlace activo como único indicador. Nombres de ancla distintos
    para el nav de móvil y el de escritorio: los dos existen siempre en el DOM (uno oculto por CSS
@@ -72,7 +73,6 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
   background:linear-gradient(to top,var(--bg) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,transparent)}
 .tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1}
 .tabs a:active{transform:scale(.94)}
-.tabs a:focus-visible{outline:none}
 .tabs a svg.i{width:24px;height:24px}
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .tabs{bottom:var(--tabs-bottom);padding:var(--s1)}
@@ -97,7 +97,6 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 a.card,[role="button"].card{cursor:pointer}
 a.card:hover,[role="button"].card:hover{box-shadow:0 0 0 2px var(--accent-soft),var(--shadow);transform:translateY(-1px)}
 a.card:active,[role="button"].card:active{transform:scale(.98)}
-a.card:focus-visible,[role="button"].card:focus-visible{outline:none}
 .eyebrow{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
 .eyebrow svg.i{width:16px;height:16px}
 .btn{min-height:48px;padding:var(--s2) var(--s5);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:700;font-size:16px;transition:transform var(--t),background var(--t)}
@@ -139,4 +138,42 @@ main{max-width:1120px;margin:0 auto;padding:var(--s4) var(--s4) calc(96px + env(
 html{-webkit-tap-highlight-color:transparent}
 @media (hover:none){
   a.card:hover,[role="button"].card:hover{transform:none;box-shadow:var(--shadow)}
+}
+
+[data-theme="dark"] .segmentos button[aria-pressed="true"],
+[data-theme="dark"] .segmentos button[aria-selected="true"]{background:var(--surface-3);box-shadow:0 0 0 1px var(--line-strong)}
+[data-theme="dark"] input[type="checkbox"][role="switch"]{border-color:var(--line-strong)}
+[data-theme="dark"] input[type="checkbox"][role="switch"]:checked{border-color:transparent}
+
+/* ── Modo claro (#39): vidrio solo en navegación, sin cristal sobre cristal, y estados coherentes ── */
+[data-theme="light"] .top{background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+[data-theme="light"] .pill{background:rgb(255 255 255/.85);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--glass-line);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),var(--shadow)}
+[data-theme="light"] .tabs{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border-color:var(--glass-line);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),var(--shadow-float)}
+@media (prefers-reduced-transparency:reduce){
+  [data-theme="light"] .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  [data-theme="light"] .tabs,[data-theme="light"] .pill{background:var(--surface-float);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-theme="light"] .top{background:var(--bg)}
+  [data-theme="light"] .tabs,[data-theme="light"] .pill{background:var(--surface-float)}
+}
+[data-theme="light"] .pill a:not([aria-current="page"]):hover{background:var(--hover)}
+[data-theme="light"] .pill a:not([aria-current="page"]):active{background:var(--pressed)}
+[data-theme="light"] .tabs a:not([aria-current="page"]):active{background:var(--pressed)}
+[data-theme="light"] .iconbtn:hover{background:var(--hover)}
+[data-theme="light"] .iconbtn:active{background:var(--pressed)}
+[data-theme="light"] .btn.primary:hover{background:var(--accent-hover)}
+[data-theme="light"] .btn.primary:active{background:var(--accent-pressed);transform:none}
+[data-theme="light"] .btn.soft:hover{background:#e3defd;color:var(--accent-hover)}
+[data-theme="light"] .btn.soft:active{background:#d9d2fc;color:var(--accent-pressed)}
+[data-theme="light"] .chip:hover{background:var(--pressed);color:var(--fg)}
+[data-theme="light"] .chip:active{background:var(--surface-3)}
+[data-theme="light"] a.card:hover,[data-theme="light"] [role="button"].card:hover{box-shadow:var(--shadow-float)}
+[data-theme="light"] .segmentos button:not([aria-pressed="true"]):not([aria-selected="true"]):hover{background:var(--pressed);color:var(--fg)}
+[data-theme="light"] .segmentos button:not([aria-pressed="true"]):not([aria-selected="true"]):active{background:var(--surface-3)}
+[data-theme="light"] input[type="checkbox"][role="switch"]{border-color:var(--line-strong)}
+[data-theme="light"] input[type="checkbox"][role="switch"]:checked{border-color:transparent}
+[data-theme="light"] .bx-dialogo::backdrop,[data-theme="light"] dialog.ap-detalle::backdrop{background:rgb(0 0 0/.3)}
+@media (hover:none){
+  [data-theme="light"] a.card:hover,[data-theme="light"] [role="button"].card:hover{box-shadow:var(--shadow)}
 }

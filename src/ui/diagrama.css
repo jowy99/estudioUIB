@@ -61,7 +61,7 @@
     position: relative;
     margin-top: var(--s3);
     border-radius: var(--r-md);
-    background: #f7f5ef;
+    background: var(--surface);
     padding: var(--s2);
   }
 
@@ -78,7 +78,6 @@
   [data-parte] {
     cursor: pointer;
     transition: opacity .15s, filter .15s;
-    outline: none;
   }
   [data-parte]:hover,
   [data-parte]:focus-visible {
@@ -380,3 +379,4 @@
 [data-theme="dark"] .diagrama .dg-lienzo {
   background: #dcd8cd;
 }
+[data-theme="light"] .diagrama .dg-reto.acierto, [data-theme="light"] .diagrama .dg-lista button.hecho{background:var(--ok-soft)}

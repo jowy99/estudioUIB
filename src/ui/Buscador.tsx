@@ -195,11 +195,11 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
   // Renderizar fila de resultado
   function filaResultado(r: Resultado, k: number): preact.JSX.Element {
     const on = k === activo;
-    const color = r.tipo === 'termino' ? '#6a58dc' : r.tipo === 'apartado' ? '#0b7a75' : '#1d5fa6';
+    const tono = r.tipo === 'termino' ? 't' : r.tipo === 'apartado' ? 'a' : 'q';
     const etiqueta = r.tipo === 'termino' ? 'T' : r.tipo === 'apartado' ? numeroApartado(r.titulo) : '?';
     return (
       <button class={`bx-fila${on ? ' on' : ''}`} role="option" id={`bx-${k}`} aria-selected={on ? 'true' : undefined} onClick={() => elegir(r)} onMouseMove={() => setActivo(k)}>
-        <span class="bx-ic" style={{ background: color }}>{etiqueta}</span>
+        <span class={`bx-ic ${tono}`}>{etiqueta}</span>
         <span class="bx-t"><b>{r.titulo}</b><em>{r.extracto}</em></span>
         {on && <span class="bx-ent">↵</span>}
       </button>
@@ -215,7 +215,7 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
       const on = idx === activo;
       filas.push(
         <button class={`bx-fila${on ? ' on' : ''}`} role="option" id={`bx-${idx}`} aria-selected={on ? 'true' : undefined} onClick={() => { guardarReciente('sugerencia'); irAJugar(sugerencias.primero!.id); }} onMouseMove={() => setActivo(idx)}>
-          <span class="bx-ic" style={{ background: '#6a58dc' }}>T</span>
+          <span class="bx-ic t">T</span>
           <span class="bx-t"><b>{sugerencias.primero!.termino}</b><em>Lo fallaste hace poco</em></span>
           {on && <span class="bx-ent">↵</span>}
         </button>
@@ -227,7 +227,7 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
       const on = idx === activo;
       filas.push(
         <button class={`bx-fila${on ? ' on' : ''}`} role="option" id={`bx-${idx}`} aria-selected={on ? 'true' : undefined} onClick={() => { guardarReciente('sugerencia'); navegar('/teoria/' + sugerencias.ultAp!); }} onMouseMove={() => setActivo(idx)}>
-          <span class="bx-ic" style={{ background: '#0b7a75' }}>{numeroApartado(sugerencias.ultApTitulo || '')}</span>
+          <span class="bx-ic a">{numeroApartado(sugerencias.ultApTitulo || '')}</span>
           <span class="bx-t"><b>{sugerencias.ultApTitulo}</b><em>Lo último que leíste</em></span>
           {on && <span class="bx-ent">↵</span>}
         </button>
@@ -349,7 +349,7 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
       <div class="bx-grupo">
         <small>ACCIONES</small>
         <button class={`bx-fila${on ? ' on' : ''}`} role="option" id={`bx-${idx}`} aria-selected={on ? 'true' : undefined} onClick={() => elegirAccion(primerTermino.id)} onMouseMove={() => setActivo(idx)}>
-          <span class="bx-ic" style={{ background: '#c2571b' }}>▶</span>
+          <span class="bx-ic p">▶</span>
           <span class="bx-t"><b>Jugar con «{primerTermino.titulo}»</b><em>Test de 10 preguntas</em></span>
           {on && <span class="bx-ent">↵</span>}
         </button>

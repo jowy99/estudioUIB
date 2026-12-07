@@ -23,7 +23,7 @@ export function alternarTema(): void {
   // Sin transiciones durante el cambio: si no, las tarjetas pasan un instante por colores mezclados
   root.classList.add('sin-transicion');
   root.dataset.theme = nuevo;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nuevo === 'dark' ? '#16181d' : '#f2f2f6');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', nuevo === 'dark' ? '#000000' : '#f2f2f7');
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('sin-transicion')));
   try {
     localStorage.setItem('tema', nuevo);
