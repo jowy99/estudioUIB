@@ -73,3 +73,4 @@
 [data-theme="dark"] .p-juegos .jg-tx.on::after{background:var(--cd);color:#111}
 [data-theme="dark"] .p-juegos .jg-empezar{background:var(--cd);color:#111}
 [data-theme="dark"] .p-juegos .jg-rapida{color:#111;background:linear-gradient(135deg,var(--cd),color-mix(in srgb,var(--cd) 80%,#fff));box-shadow:0 12px 28px color-mix(in srgb,var(--cd) 25%,transparent)}
+[data-theme="dark"] .p-juegos .jg-banner{background:linear-gradient(120deg,#5a47cc,#6a58dc);box-shadow:none}
