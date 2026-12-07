@@ -25,6 +25,7 @@
 }
 [data-theme="dark"]{
   /* Grafito neutro sobre negro (Apple HIG): más luminoso = más elevado. Bordes decorativos --line; bordes de controles --line-strong (≥3:1). */
+  --oscuro:#1d1e29; --claro:#f2f2f6;
   --bg:#000000; --surface:#1c1c1e; --surface-2:#2c2c2e; --surface-3:#3a3a3c; --surface-float:#262628;
   --fg:#f2f2f7; --muted:#aeaeb2; --subtle:#98989f; --line:#38383a; --line-strong:#78787d;
   --accent:#b4a8fb; --accent-soft:#2c263c; --on-accent:#16181d; --brand:#a99bfa; --ok:#30d158;

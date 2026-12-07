@@ -36,7 +36,7 @@ describe('modo claro · lectura y contenido', () => {
     const juegos = readFileSync('src/pantallas/Juegos.tsx', 'utf-8');
     for (const viejo of ["c: '#c2571b'", "c: '#a87a00'", "c: '#2e7d32'", "'--c': '#c2571b'"]) expect(juegos).not.toContain(viejo);
     for (const nuevo of ["c: 'light-dark(#b04e19, #c2571b)'", "c: 'light-dark(#8c6600, #a87a00)'", "c: 'light-dark(#29742e, #2e7d32)'", "'--c': 'light-dark(#b04e19, #c2571b)'"]) expect(juegos).toContain(nuevo);
-    expect(readFileSync('src/pantallas/Relaciona.tsx', 'utf-8')).toContain("'--c': '#29742e', '--cd': '#86cc90'");
-    expect(readFileSync('src/pantallas/Examen.tsx', 'utf-8')).toContain("'--c': '#6352c9', '--cd': '#c4bbff'");
+    expect(readFileSync('src/pantallas/Relaciona.tsx', 'utf-8')).toContain("'--c': 'light-dark(#29742e, #2e7d32)', '--cd': '#86cc90'");
+    expect(readFileSync('src/pantallas/Examen.tsx', 'utf-8')).toContain("'--c': 'light-dark(#6352c9, #6d5dd3)', '--cd': '#c4bbff'");
   });
 });
