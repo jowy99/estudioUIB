@@ -1,5 +1,9 @@
 // Bloque 6 (4-12-2026): juegos de preguntas. Definiciones, corrección visible, volver atrás y enlace a la teoría.
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { pasajePlano } from '../src/estudio/porque.ts';
+
+const PASAJES: Record<string, string> = JSON.parse(readFileSync('docs/pasajes.json', 'utf8'));
 
 async function empezar(page: Page): Promise<void> {
   await page.goto('/jugar?tipo=test&n=4');
@@ -81,7 +85,9 @@ test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ p
     probadas++;
     await expect(page.locator('.frag-resaltado'), href).toHaveCount(1, { timeout: 6000 });
     await expect(page.locator('.avisos')).not.toContainText('No he encontrado');
-    const r = await page.evaluate(({ id, t }) => {
+    const actId = new URL(href, 'http://x').searchParams.get('a') ?? '';
+    const pasaje = PASAJES[actId] ? pasajePlano(PASAJES[actId]) : '';
+    const r = await page.evaluate(({ id, t, ps }) => {
       const f = document.querySelector('.frag-resaltado')!;
       const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       const marcados = id ? [...document.querySelectorAll(`.term[data-concepto="${CSS.escape(id)}"]`)] : [];
@@ -90,13 +96,15 @@ test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ p
         hayTerm: marcados.length > 0,
         conTerm: marcados.some(e => f.contains(e)),
         conTexto: norm(f.textContent ?? '').includes(norm(t)),
+        conPasaje: ps ? norm(f.textContent ?? '').includes(norm(ps).slice(0, 40)) : false,
       };
-    }, { id: c, t: termino });
+    }, { id: c, t: termino, ps: pasaje });
     await expect.poll(() => page.evaluate(() => { const b = document.querySelector('.frag-resaltado')!.getBoundingClientRect(); return b.top >= 0 && b.top < innerHeight; }), { timeout: 4000, message: href }).toBe(true);
     expect(r.fondo, href).not.toBe('rgba(0, 0, 0, 0)');
     // Si la teoría marca ese concepto con un .term, el resaltado debe ser SU bloque; si no, el que contiene el término.
     if (r.hayTerm) expect(r.conTerm, `?c=${c}: el resaltado debe contener su .term`).toBe(true);
-    else expect(r.conTexto, `«${termino}» debe estar en el fragmento resaltado`).toBe(true);
+    // Con pasaje fijado el resaltado es el pasaje si se ve en el registro activo (el pasaje es texto técnico); si no, el término.
+    else expect(r.conPasaje || r.conTexto, `«${termino}»${pasaje ? ' o el pasaje de ' + actId : ''} debe estar en el fragmento resaltado`).toBe(true);
   }
   expect(probadas).toBeGreaterThan(0);
 });

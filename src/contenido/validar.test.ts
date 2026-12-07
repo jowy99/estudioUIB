@@ -197,4 +197,47 @@ describe('validarPaquete', () => {
     if (!r.ok) throw new Error('debía ser válido');
     expect(r.avisos.some(a => a.mensaje.includes('borrador'))).toBe(true);
   });
+
+  // 13. Acepta pasaje que aparece en el apartado
+  it('acepta pasaje válido que aparece en el apartado', () => {
+    const paquete = base();
+    const actividad = paquete.actividades[0] as any;
+    actividad.pasaje = 'La paret conté peptidoglicà.';
+    const r = validarPaquete(paquete);
+    if (!r.ok) throw new Error('debía ser válido');
+    expect(r.ok).toBe(true);
+  });
+
+  // 14. Rechaza pasaje inventado
+  it('rechaza pasaje inventado que no aparece en el apartado', () => {
+    const paquete = base();
+    const actividad = paquete.actividades[0] as any;
+    actividad.pasaje = 'El texto inventado que no existe en ningún lado.';
+    const r = validarPaquete(paquete);
+    if (r.ok) throw new Error('debía fallar');
+    expect(r.errores.some(e => e.mensaje.includes('no aparece en el apartado'))).toBe(true);
+  });
+
+  // 15. Rechaza pasaje demasiado corto
+  it('rechaza pasaje demasiado corto', () => {
+    const paquete = base();
+    const actividad = paquete.actividades[0] as any;
+    actividad.pasaje = 'corto';
+    const r = validarPaquete(paquete);
+    if (r.ok) throw new Error('debía fallar');
+    expect(r.errores.some(e => e.mensaje.includes('demasiado corto'))).toBe(true);
+  });
+
+  // 16. Acepta pasaje con [[id|texto]] → usa el texto del enlace
+  it('acepta pasaje con enlace de glosario [[id|texto]]', () => {
+    const paquete = base();
+    const apartado = paquete.temas[0].subtemas[0].apartados[0];
+    const bloque = apartado.bloques[0] as { tipo: string; md: string };
+    bloque.md = 'El **metabolismo** es [[peptidoglica|el conjunto de reacciones]] del cuerpo.';
+    const actividad = paquete.actividades[0] as any;
+    actividad.pasaje = 'es el conjunto de reacciones del cuerpo';
+    const r = validarPaquete(paquete);
+    if (!r.ok) throw new Error('debía ser válido');
+    expect(r.ok).toBe(true);
+  });
 });

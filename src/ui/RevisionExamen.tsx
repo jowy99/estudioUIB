@@ -4,6 +4,7 @@ import type { Datos } from '../datos/useDatos.ts';
 import type { Evento } from '../datos/eventos.ts';
 import type { Actividad } from '../contenido/esquema.ts';
 import { enunciado } from '../estudio/juego.ts';
+import { destinoPorQue } from '../estudio/porque.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Md } from './Md.tsx';
 
@@ -28,7 +29,7 @@ export function RevisionExamen({ evento, datos, alCerrar }: { evento: Evento; da
                 <div class="ex-rev-cuerpo">
                   {correcta(a) && <p class="ex-rev-ok">Correcta: <Md md={correcta(a)} /></p>}
                   {(a.tipo === 'test' || a.tipo === 'vf') && <p><Md md={a.explicacion} /></p>}
-                  <a class="linkish" href={`/teoria/${a.apartado}`} onClick={alPulsarEnlace}>Ver la teoría</a>
+                  <a class="linkish" href={destinoPorQue(a, datos.paquetes.flatMap(k => k.conceptos))} onClick={alPulsarEnlace}>Ver la teoría</a>
                 </div>
               </details>))}
             </div>}

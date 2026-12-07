@@ -41,3 +41,17 @@ test('Nuevo simulacro: pulsar fuera lo cierra y al reabrirlo conserva lo escrito
   await expect(page.locator('dialog.ex-dialogo[open]')).toHaveCount(1);
   await expect(page.locator('.ex-form input').first()).toHaveValue('Parcial de teoría T1');
 });
+
+test('Buscador: Ctrl+K lo reabre aunque llegue en la misma tarea en que se cierra (#33)', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('main');
+  await page.getByRole('button', { name: /^Buscar/ }).first().click();
+  await expect(page.locator('dialog.bx-dialogo[open]')).toHaveCount(1);
+  await page.evaluate(() => {
+    document.querySelector<HTMLDialogElement>('dialog.bx-dialogo')!.close();
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+  });
+  await expect(page.locator('dialog.bx-dialogo[open]')).toHaveCount(1);
+  await page.waitForTimeout(300);   // el evento `close` atrasado no debe cerrarlo
+  await expect(page.locator('dialog.bx-dialogo[open]')).toHaveCount(1);
+});
