@@ -1,7 +1,7 @@
 // PDF del resumen hecho en el servidor (#29): datos validados, texto escapado, Chromium sin JavaScript ni red.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
-import { createServer, type Server } from 'node:http';
+import { createServer, request, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { chromium } from 'playwright-core';
 import { abrir, crearServidor } from './api.ts';
@@ -66,6 +66,30 @@ describe('POST /api/pdf', () => {
     const estados: number[] = [];
     for (let i = 0; i < LIMITE_PDF + 1; i++) estados.push((await pedir({ resumen: [tema('n')] })).status);
     expect(estados).toContain(429);
+  });
+});
+
+// Auditoría #29: los límites se reservan antes de leer el cuerpo; si no, peticiones lentas a la vez los saltan.
+describe('POST /api/pdf con peticiones simultáneas y cuerpo lento', () => {
+  it('no abre más de 2 Chromium a la vez ni pasa del límite por minuto', async () => {
+    let abiertos = 0, maximo = 0;
+    const soltar: (() => void)[] = [];
+    const srv = crearServidor(abrir(':memory:'), { clave: 'clave-de-prueba', pdf: async () => { abiertos++; maximo = Math.max(maximo, abiertos); await new Promise<void>(r => soltar.push(r)); abiertos--; return Buffer.from('%PDF'); } });
+    await new Promise<void>(r => srv.listen(0, '127.0.0.1', r));
+    const { port } = srv.address() as AddressInfo;
+    const cuerpo = JSON.stringify({ resumen: [tema('n')] });
+    const lenta = () => new Promise<number>(resolver => {
+      const req = request({ host: '127.0.0.1', port, path: '/api/pdf', method: 'POST', headers: { 'content-type': 'application/json', 'x-brot-clave': 'clave-de-prueba', 'content-length': Buffer.byteLength(cuerpo) } }, r => { r.resume(); resolver(r.statusCode ?? 0); });
+      req.write(cuerpo.slice(0, 5));
+      setTimeout(() => req.end(cuerpo.slice(5)), 150);
+    });
+    const estados = Promise.all(Array.from({ length: LIMITE_PDF + 2 }, lenta));
+    await new Promise(r => setTimeout(r, 400));
+    soltar.forEach(f => f());
+    const fin = await estados;
+    srv.close();
+    expect(maximo).toBeLessThanOrEqual(2);
+    expect(fin.filter(e => e === 200).length).toBeLessThanOrEqual(2);
   });
 });
 

@@ -247,14 +247,16 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         const t = ahora(), hechos = (pdfs.get(ip) ?? []).filter(x => t - x < 60_000);
         if (hechos.length >= LIMITE_PDF) return json(res, 429, { error: 'demasiados PDF seguidos, espera un minuto' });
         if (pdfEnCurso >= 2) return json(res, 503, { error: 'el servidor está ocupado, prueba en unos segundos' });
-        const resumen = validarResumen(await cuerpo(req));
-        if (!resumen) return json(res, 400, { error: 'resumen no válido' });
+        // Cupo y plaza se reservan ANTES de leer el cuerpo: si no, muchas peticiones lentas a la vez pasan los dos límites.
         hechos.push(t); pdfs.set(ip, hechos);
         pdfEnCurso++;
         let pdf: Buffer;
-        try { pdf = await hacerPdf(htmlResumen(resumen, new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))); }
-        catch { return json(res, 503, { error: 'no se pudo hacer el PDF ahora' }); }
-        finally { pdfEnCurso--; }
+        try {
+          const resumen = validarResumen(await cuerpo(req));
+          if (!resumen) { hechos.pop(); return json(res, 400, { error: 'resumen no válido' }); }
+          try { pdf = await hacerPdf(htmlResumen(resumen, new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))); }
+          catch { return json(res, 503, { error: 'no se pudo hacer el PDF ahora' }); }
+        } finally { pdfEnCurso--; }
         res.writeHead(200, { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="mis-apuntes.pdf"', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex', 'referrer-policy': 'no-referrer' });
         return res.end(pdf);
       }

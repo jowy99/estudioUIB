@@ -76,7 +76,11 @@ export async function generarPdf(html: string): Promise<Buffer> {
     const pagina = await contexto.newPage();
     pagina.setDefaultTimeout(TIEMPO_MS);
     await pagina.setContent(html, { waitUntil: 'load' });
-    return await pagina.pdf({ format: 'A4', preferCSSPageSize: true, printBackground: true });
+    // Tope global: pdf() no respeta setDefaultTimeout y un resumen enorme ocuparía una de las 2 plazas sin fin.
+    let reloj: ReturnType<typeof setTimeout> | undefined;
+    const tope = new Promise<never>((_, mal) => { reloj = setTimeout(() => mal(new Error('PDF demasiado lento')), TIEMPO_MS); });
+    try { return await Promise.race([pagina.pdf({ format: 'A4', preferCSSPageSize: true, printBackground: true }), tope]); }
+    finally { clearTimeout(reloj); }
   } finally {
     await navegador.close();
   }
