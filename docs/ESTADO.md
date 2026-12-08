@@ -38,5 +38,4 @@ Actualizado: 2026-12-08 noche. El histórico detallado de relevos está en git (
 - Cierre del bloque: typecheck 0, vitest 363/363; `pantallas.mjs` test, V/F, Relaciona (`--zona main`) y examen (`--zona ".p-examen .screen.on"`: la barra fija se sale de `main` por ser fija) a 320/375/768/1280/1512/1920, ambos motores, claro y oscuro: sin fallos. Falta: el usuario lo mira, PR a `desarrollo` (sin permiso aún) y cerrar #58-#60.
 
 ## Siguiente paso
-Petición del 8-12 en issues #58-#64 (milestone «Revisión de juegos»); detalle y capturas descritas en `.equipo/peticiones/2026-12-08-juegos-teoria.md` (local).
-Orden elegido: 1) preguntas: #58 test, #59 V/F, #60 Relaciona (empezar por diagnóstico del banco y del selector); 2) #61 Mudo, #62 Encuentra la parte; 3) #63 juegos/navegación, #64 teoría (3 propuestas visuales). Una sesión por bloque.
+Bloque 1 cerrado en la rama (sin push ni PR: pendiente de permiso del usuario). Siguiente: bloque 2, #61 Mudo y #62 Encuentra la parte (detalle en `.equipo/peticiones/2026-12-08-juegos-teoria.md`, local); después #63 juegos/navegación y #64 teoría (3 propuestas visuales). Una sesión por bloque.
