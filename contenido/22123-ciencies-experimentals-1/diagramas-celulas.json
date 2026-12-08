@@ -43,7 +43,7 @@
         "id": "rer",
         "nombre": "Reticle endoplasmàtic rugós",
         "info": "Sintetitza proteïnes destinades a la secreció, a les membranes i a altres compartiments. Té ribosomes associats (per això és «rugós»). *(Cèl·lules eucariotes.)*",
-        "x": 262,
+        "x": 259,
         "y": 128
       },
       {
@@ -78,8 +78,8 @@
         "id": "citoesquelet",
         "nombre": "Citoesquelet",
         "info": "Xarxa de microtúbuls i filaments de proteïnes que dona forma, permet el transport intern, la divisió i el moviment. *(Cèl·lules eucariotes.)*",
-        "x": 340,
-        "y": 202
+        "x": 337,
+        "y": 212
       },
       {
         "id": "ribosomes",
@@ -162,7 +162,7 @@
         "id": "rer",
         "nombre": "Reticle endoplasmàtic rugós",
         "info": "Sintetitza proteïnes destinades a la secreció, a les membranes i a altres compartiments. Té ribosomes associats (per això és «rugós»). *(Cèl·lules eucariotes.)*",
-        "x": 259,
+        "x": 261,
         "y": 79
       },
       {
@@ -183,8 +183,8 @@
         "id": "capsula",
         "nombre": "Càpsula o glicocàlix",
         "info": "Capa externa variable que afavoreix l'adhesió, limita la dessecació i protegeix de les defenses de l'hoste. *(Alguns procariotes.)*",
-        "x": 190,
-        "y": 60
+        "x": 191,
+        "y": 63
       },
       {
         "id": "paretb",
@@ -197,7 +197,7 @@
         "id": "membrana",
         "nombre": "Membrana plasmàtica",
         "info": "Bicapa lipídica amb proteïnes que delimita la cèl·lula, regula l'intercanvi de substàncies i participa en la comunicació. En procariotes és un lloc clau per generar gradients i, en molts, per a la respiració. *(Totes les cèl·lules.)*",
-        "x": 197,
+        "x": 196,
         "y": 211
       },
       {
@@ -218,22 +218,22 @@
         "id": "plasmidi",
         "nombre": "Plàsmid",
         "info": "Molècula d'ADN extracromosòmica que pot contenir gens útils, per exemple de resistència a alguns antibiòtics. *(Molts procariotes (no tots).)*",
-        "x": 112,
+        "x": 116,
         "y": 133
       },
       {
         "id": "ribosomes",
         "nombre": "Ribosomes",
         "info": "Complexos d'ARN ribosòmic i proteïnes que fabriquen proteïnes. Els citoplasmàtics dels procariotes solen ser 70S; els citosòlics dels eucariotes, 80S. *(Totes les cèl·lules.)*",
-        "x": 285,
-        "y": 128
+        "x": 298,
+        "y": 134
       },
       {
         "id": "flagel",
         "nombre": "Flagel bacterià",
         "info": "Apèndix per desplaçar-se. Els flagels procariotes i els eucariotes tenen estructures i mecanismes diferents. *(Alguns procariotes.)*",
-        "x": 385,
-        "y": 132
+        "x": 384,
+        "y": 136
       },
       {
         "id": "pili",
