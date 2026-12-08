@@ -8,7 +8,7 @@ import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { destinoPorQue } from '../estudio/porque.ts';
-import { actividades, enunciado, historial } from '../estudio/juego.ts';
+import { actividades, azarDe, enunciado, historial } from '../estudio/juego.ts';
 import { calificar, duracion, prepararExamen, REGLAS, type PreguntaExamen, type Reglas, type RespuestaExamen } from '../estudio/simulacro.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
@@ -23,7 +23,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
   const q = new URLSearchParams(location.search);
   const simulacro = q.get('modo') === 'simulacro';
   const temas = q.get('temas')?.split(',').filter(Boolean);
-  const [preguntas] = useState<PreguntaExamen[]>(() => prepararExamen(actividades(datos.paquetes, temas ? { temas } : {}), Number(q.get('n')) || 20, simulacro, Math.random, historial(datos.eventos)));
+  const [preguntas] = useState<PreguntaExamen[]>(() => prepararExamen(actividades(datos.paquetes, temas ? { temas } : {}), Number(q.get('n')) || 20, simulacro, azarDe(q), historial(datos.eventos)));
   // Reglas de la asignatura (si el examen mezcla asignaturas con reglas distintas, se usan las generales)
   const reglas: Reglas = (() => {
     const de = new Set(datos.paquetes.filter(p => preguntas.some(x => p.actividades.includes(x.actividad))).map(p => JSON.stringify({ ...REGLAS, ...p.asignatura.examen })));

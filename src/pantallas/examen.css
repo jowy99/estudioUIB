@@ -6,7 +6,7 @@
 .opt.sel .k{background:var(--cx);color:var(--on-accent)}
 .ex-texto{width:100%;padding:var(--s3);border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:500 16px/1.5 var(--font);resize:vertical}
 .ex-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;gap:var(--s3);max-width:760px;margin:0 auto;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--bg)}
-@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){.ex-nav{bottom:calc(64px + env(safe-area-inset-bottom))}}
+@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){.ex-nav{bottom:calc(var(--tabs-bottom) + 62px)}}
 .ex-nav .btn{flex:1;min-width:0;max-width:220px}
 @media (max-width:359px){.ex-nav .btn svg{display:none}}
 .ex-nav .btn[disabled]{opacity:.4;cursor:default}
@@ -28,3 +28,7 @@
 
 /* El pie de la web no se muestra en el examen: lo tapaba la barra fija Anterior/Siguiente. */
 body:has(.ex-nav) .pie{display:none}
+
+/* La barra fija Anterior/Siguiente (72 px) no tapa la pregunta; en móvil y tableta va sobre las pestañas. */
+body:has(.p-juego .ex-nav) main{padding-bottom:calc(72px + var(--s5))}
+@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){body:has(.p-juego .ex-nav) main{padding-bottom:calc(var(--tabs-bottom) + 62px + 72px + var(--s4))}}
