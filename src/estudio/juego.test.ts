@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { Paquete } from '../contenido/esquema.ts';
 import type { Actividad } from '../contenido/esquema.ts';
 import type { Evento } from '../datos/eventos.ts';
-import { actividades, azarDe, conSemilla, corregir, disponibles, nota, partida, equilibrarVF, historial, opcionesTest, porHistorial } from './juego.ts';
+import { actividades, azarDe, conceptos, conSemilla, corregir, disponibles, nota, partida, equilibrarVF, historial, opcionesTest, porHistorial } from './juego.ts';
 import type { Visto } from './juego.ts';
 
 const test = (id: string, apartado: string, estado = 'aprobado') => ({ tipo: 'test', id, apartado, conceptos: ['c1'], dificultad: 2, origen: 'original', estado, pregunta: `¿${id}?`, correcta: 'sí', distractores: ['no', 'quizá'], explicacion: 'x' });
@@ -154,5 +154,16 @@ describe('V/F con el banco real', () => {
       expect(vf.filter(a => a.verdadera).length).toBe(5);
       expect(vf.filter(a => a.rebuscada === true).length).toBe(2);
     }
+  });
+});
+
+describe('Relaciona con el banco real', () => {
+  const paquete = JSON.parse(readFileSync('contenido/22123-ciencies-experimentals-1/paquete.json', 'utf8')) as Paquete;
+  const conDefinicion = paquete.conceptos.filter(c => c.estado !== 'borrador' && c.definicion).map(c => c.id).sort();
+  it('con tema elegido salen todos sus términos con definición', () => {
+    expect(conceptos([paquete], { temas: ['t4'] }).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
+  });
+  it('sin tema salen los de todos los temas', () => {
+    expect(conceptos([paquete]).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
   });
 });

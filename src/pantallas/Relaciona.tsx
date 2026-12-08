@@ -4,7 +4,7 @@ import './relaciona.css';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { barajar, conceptos, historial, porHistorial } from '../estudio/juego.ts';
+import { azarDe, barajar, conceptos, historial, porHistorial } from '../estudio/juego.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Cerrar } from '../ui/Cerrar.tsx';
@@ -16,17 +16,18 @@ interface Par { id: string; termino: string; definicion: string }
 
 export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
   const q = new URLSearchParams(location.search);
+  const [azar] = useState(() => azarDe(q));
   const [rondas] = useState<Par[][]>(() => {
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const n = Number(q.get('n') ?? 10) || 10;
-    const elegidos = porHistorial(conceptos(datos.paquetes, temas ? { temas } : {}).filter(c => c.definicion), c => `relaciona:${c.id}`, historial(datos.eventos))
+    const elegidos = porHistorial(conceptos(datos.paquetes, temas ? { temas } : {}).filter(c => c.definicion), c => `relaciona:${c.id}`, historial(datos.eventos), azar)
       .slice(0, n).map(c => ({ id: c.id, termino: c.termino, definicion: sinMarcas(c.definicion) }));
     const r: Par[][] = [];
     for (let k = 0; k < elegidos.length; k += POR_RONDA) r.push(elegidos.slice(k, k + POR_RONDA));
     return r.filter(x => x.length >= 2);
   });
   const [ronda, setRonda] = useState(0);
-  const [ordenes, setOrdenes] = useState(() => [{ t: barajar(rondas[0] ?? []), d: barajar(rondas[0] ?? []) }]);
+  const [ordenes, setOrdenes] = useState(() => [{ t: barajar(rondas[0] ?? [], azar), d: barajar(rondas[0] ?? [], azar) }]);
   const [vista, setVista] = useState(0);
   const [sel, setSel] = useState<{ lado: 't' | 'd'; id: string } | null>(null);
   const [hechos, setHechos] = useState<Set<string>>(new Set());
@@ -80,7 +81,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
     if (!completa) return;
     if (ronda + 1 >= rondas.length) { setAcabada(true); return; }
     const sig = rondas[ronda + 1]!;
-    setOrdenes(o => [...o, { t: barajar(sig), d: barajar(sig) }]);
+    setOrdenes(o => [...o, { t: barajar(sig, azar), d: barajar(sig, azar) }]);
     setRonda(ronda + 1);
     setVista(ronda + 1);
     setHechos(new Set());
