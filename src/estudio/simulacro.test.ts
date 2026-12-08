@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Actividad } from '../contenido/esquema.ts';
-import { conSemilla } from './juego.ts';
+import { conSemilla, type Visto } from './juego.ts';
 import { calificar, duracion, penalizacion, prepararExamen, type PreguntaExamen } from './simulacro.ts';
 
 const t = (id: string) => ({ tipo: 'test', id, apartado: 'a1', conceptos: [], dificultad: 2, origen: 'original', estado: 'aprobado', pregunta: id, correcta: 'sí', distractores: ['no', 'quizá', 'nunca'], explicacion: 'x' }) as unknown as Actividad;
@@ -82,5 +82,15 @@ describe('simulacro', () => {
     expect(c.nota).toBeCloseTo(6.67, 2);
     expect(c.aprobado).toBe(true);
     expect(calificar([P(t('a')), P(t('b'))], ['sí', 'no'], { aprobado: 6, penaliza: false }).aprobado).toBe(false);
+  });
+
+  it('prepararExamen: con historial elige primero lo no visto y no repite el orden de las opciones', () => {
+    const acts = Array.from({ length: 12 }, (_, i) => t(`q${i}`));
+    const h = new Map<string, Visto>(Array.from({ length: 10 }, (_, i) => [`q${i}`, { fecha: `2026-12-0${i % 9 + 1}T00:00:00Z`, fallo: false, orden: [0, 1, 2, 3] }]));
+    for (let s = 1; s <= 30; s++) {
+      const ps = prepararExamen(acts, 4, false, conSemilla(s), h);
+      expect(ps.map(p => p.actividad.id)).toEqual(expect.arrayContaining(['q10', 'q11']));
+      for (const p of ps) if (h.has(p.actividad.id)) expect(p.orden).not.toEqual([0, 1, 2, 3]);
+    }
   });
 });

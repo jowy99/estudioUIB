@@ -8,7 +8,7 @@ import { destinoPorQue } from '../estudio/porque.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades, azarDe, barajar, corregir, enunciado, partida, type Pregunta } from '../estudio/juego.ts';
+import { actividades, azarDe, corregir, enunciado, historial, opcionesTest, partida, type Pregunta } from '../estudio/juego.ts';
 import { sesionRepaso } from '../estudio/repaso.ts';
 import { copiar, preguntaActividad } from '../estudio/claude.ts';
 import { localizar } from '../contenido/util.ts';
@@ -43,8 +43,9 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   const [preguntas] = useState<Pregunta[]>(() => {
     if (guardada) return guardada.preguntas;
     const azar = azarDe(q);
+    const h = historial(datos.eventos);
     if (minutos) return sesionRepaso(actividades(datos.paquetes), datos.eventos, minutos, new Date(), azar)
-      .map(a => a.tipo === 'test' ? { actividad: a, opciones: barajar([a.correcta, ...a.distractores], azar) } : { actividad: a });
+      .map(a => a.tipo === 'test' ? { actividad: a, ...opcionesTest(a, h.get(a.id)?.orden, azar) } : { actividad: a });
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const errores = erroresPendientes(datos.eventos);
     let acts = actividades(datos.paquetes, temas ? { temas } : {});
@@ -58,7 +59,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     const apartado = q.get('apartado');
     if (apartado) acts = acts.filter(a => a.apartado === apartado);
     const n = reloj ? 200 : Number(q.get('n') ?? 10) || 10;
-    return partida(acts, reloj ? 'vf' : tipo === 'vf' ? 'vf' : 'test', n, q.get('errores') ? errores : [], azar);
+    return partida(acts, reloj ? 'vf' : tipo === 'vf' ? 'vf' : 'test', n, q.get('errores') ? errores : [], azar, h);
   });
 
   const [i, setI] = useState(guardada?.i ?? 0);
@@ -103,7 +104,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     setElegidas(es => { const n = [...es]; n[i] = r; return n; });
     setResultados(rs => [...rs, ok]);
     const conf = !ok && actual.actividad.tipo === 'test' ? datos.paquetes.flatMap(p => p.conceptos).find(c => c.termino.toLowerCase() === String(r).toLowerCase())?.id : undefined;
-    void registrar('respuesta', { actividad: actual.actividad.id, conceptos: actual.actividad.conceptos, acierto: ok, ...(conf ? { confundido: conf } : {}) });
+    void registrar('respuesta', { actividad: actual.actividad.id, conceptos: actual.actividad.conceptos, acierto: ok, ...(actual.orden ? { orden: actual.orden } : {}), ...(conf ? { confundido: conf } : {}) });
     if (reloj) saltoRef.current = window.setTimeout(siguiente, ok ? 350 : 700);   // en contrarreloj no hay hoja de corrección
   };
   function siguiente() {

@@ -1944,12 +1944,14 @@
     {
       "id": "alga",
       "termino": "Alga",
-      "definicion": "organisme fotosintètic de diversos llinatges, sovint aquàtic, unicel·lular o pluricel·lular, sense l'organització de les plantes terrestres vasculars."
+      "definicion": "organisme fotosintètic de diversos llinatges, sovint aquàtic, unicel·lular o pluricel·lular, sense l'organització de les plantes terrestres vasculars.",
+      "apartado": "t4-3-3"
     },
     {
       "id": "antera",
       "termino": "Antera",
-      "definicion": "part de l'estam on es forma el pol·len."
+      "definicion": "part de l'estam on es forma el pol·len.",
+      "apartado": "t4-5-9"
     },
     {
       "id": "autotrof",
@@ -1964,12 +1966,14 @@
     {
       "id": "cili",
       "termino": "Cili",
-      "definicion": "prolongació cel·lular curta que pot intervenir en el moviment o el desplaçament de fluids."
+      "definicion": "prolongació cel·lular curta que pot intervenir en el moviment o el desplaçament de fluids.",
+      "apartado": "t4-3-2"
     },
     {
       "id": "cnidocit",
       "termino": "Cnidòcit",
-      "definicion": "cèl·lula característica dels cnidaris especialitzada en la captura de preses o la defensa."
+      "definicion": "cèl·lula característica dels cnidaris especialitzada en la captura de preses o la defensa.",
+      "apartado": "t4-6-4"
     },
     {
       "id": "cloroplast",
@@ -1989,7 +1993,8 @@
     {
       "id": "eucariota",
       "termino": "Eucariota",
-      "definicion": "organisme format per una o més cèl·lules amb organització eucariota, generalment amb nucli delimitat per membrana."
+      "definicion": "organisme format per una o més cèl·lules amb organització eucariota, generalment amb nucli delimitat per membrana.",
+      "apartado": "t4-1-1"
     },
     {
       "id": "fecundacio",
@@ -2009,7 +2014,8 @@
     {
       "id": "gameta",
       "termino": "Gàmeta",
-      "definicion": "cèl·lula reproductora que participa en la fecundació."
+      "definicion": "cèl·lula reproductora que participa en la fecundació.",
+      "apartado": "t4-5-10"
     },
     {
       "id": "gametofit",
@@ -2024,7 +2030,8 @@
     {
       "id": "hifa",
       "termino": "Hifa",
-      "definicion": "filament que constitueix el cos de molts fongs."
+      "definicion": "filament que constitueix el cos de molts fongs.",
+      "apartado": "t4-4-1"
     },
     {
       "id": "liquen",
@@ -2034,7 +2041,8 @@
     {
       "id": "metamorfosi",
       "termino": "Metamorfosi",
-      "definicion": "procés de transformació de l'organització corporal durant el desenvolupament d'un animal."
+      "definicion": "procés de transformació de l'organització corporal durant el desenvolupament d'un animal.",
+      "apartado": "t4-6-8"
     },
     {
       "id": "miceli",
@@ -2044,12 +2052,14 @@
     {
       "id": "notocordi",
       "termino": "Notocordi",
-      "definicion": "estructura flexible de suport característica dels cordats, present almenys en alguna etapa del desenvolupament."
+      "definicion": "estructura flexible de suport característica dels cordats, present almenys en alguna etapa del desenvolupament.",
+      "apartado": "t4-6-11"
     },
     {
       "id": "ovari",
       "termino": "Ovari",
-      "definicion": "regió de la flor que conté els òvuls i que, en moltes angiospermes, contribueix a formar el fruit."
+      "definicion": "regió de la flor que conté els òvuls i que, en moltes angiospermes, contribueix a formar el fruit.",
+      "apartado": "t4-5-9"
     },
     {
       "id": "paret-cellular",
@@ -2069,7 +2079,8 @@
     {
       "id": "pseudopodi",
       "termino": "Pseudopodi",
-      "definicion": "prolongació temporal del citoplasma emprada en el desplaçament o en la captura d'aliment."
+      "definicion": "prolongació temporal del citoplasma emprada en el desplaçament o en la captura d'aliment.",
+      "apartado": "t4-3-2"
     },
     {
       "id": "quitina",
@@ -2079,7 +2090,8 @@
     {
       "id": "rizoide",
       "termino": "Rizoide",
-      "definicion": "estructura de fixació present en diversos organismes, com les molses, que no equival anatòmicament a una arrel vascular veritable."
+      "definicion": "estructura de fixació present en diversos organismes, com les molses, que no equival anatòmicament a una arrel vascular veritable.",
+      "apartado": "t4-5-2"
     },
     {
       "id": "saba-bruta",
@@ -2154,7 +2166,8 @@
     {
       "id": "dicariont-n-n",
       "termino": "Dicariont (n+n)",
-      "definicion": "estat amb dos nuclis haploides genèticament diferents en una mateixa cèl·lula o compartiment fúngic."
+      "definicion": "estat amb dos nuclis haploides genèticament diferents en una mateixa cèl·lula o compartiment fúngic.",
+      "apartado": "t4-4-3"
     },
     {
       "id": "ecdisi",
@@ -2629,7 +2642,8 @@
     {
       "id": "nomenclatura-binomial",
       "termino": "Nomenclatura binomial",
-      "definicion": "Sistema per anomenar les espècies amb dues paraules en llatí: el gènere i l'epítet específic, per exemple Homo sapiens."
+      "definicion": "Sistema per anomenar les espècies amb dues paraules en llatí: el gènere i l'epítet específic, per exemple Homo sapiens.",
+      "apartado": "t4-1-1"
     },
     {
       "id": "teoria-endosimbiotica",
@@ -3871,7 +3885,8 @@
       "verdadera": false,
       "explicacion": "Fals: són un llinatge propi i molts viuen en ambients habituals.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4029,7 +4044,8 @@
         "cellula",
         "dicariont-n-n"
       ],
-      "estado": "borrador"
+      "estado": "borrador",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4064,7 +4080,8 @@
       "conceptos": [
         "saba-elaborada"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4199,7 +4216,8 @@
         "larves"
       ],
       "estado": "aprobado",
-      "pasaje": "Els adults de molts equinoderms mostren una simetria radial organitzada al voltant de cinc sectors o múltiples de cinc, mentre que les larves presenten habitualment **simetria bilateral**."
+      "pasaje": "Els adults de molts equinoderms mostren una simetria radial organitzada al voltant de cinc sectors o múltiples de cinc, mentre que les larves presenten habitualment **simetria bilateral**.",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4210,7 +4228,8 @@
       "explicacion": "Fals: els quimioautòtrofs obtenen energia de reaccions químiques.",
       "conceptos": [],
       "estado": "aprobado",
-      "pasaje": "Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*."
+      "pasaje": "Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*.",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4224,6 +4243,332 @@
       ],
       "estado": "aprobado",
       "pasaje": "Les cèl·lules animals no tenen paret cel·lular."
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf01",
+      "apartado": "t4-1-1",
+      "afirmacion": "Les cèl·lules procariotes no tenen el material genètic envoltat per una membrana nuclear.",
+      "verdadera": true,
+      "explicacion": "Cert: el DNA dels procariotes és al citoplasma (nucleoide), sense nucli delimitat.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf02",
+      "apartado": "t4-1-1",
+      "afirmacion": "Un organisme heteròtrof obté la matèria orgànica d'altres éssers vius o de les seves restes.",
+      "verdadera": true,
+      "explicacion": "Cert: no la fabrica a partir de matèria inorgànica, com fan els autòtrofs.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf03",
+      "apartado": "t4-1-2",
+      "afirmacion": "La classificació en cinc regnes és útil per estudiar, però no reflecteix exactament les relacions evolutives.",
+      "verdadera": true,
+      "explicacion": "Cert: alguns regnes, com els protoctists, agrupen organismes poc emparentats.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf04",
+      "apartado": "t4-2-1",
+      "afirmacion": "Els bacteris es reprodueixen principalment per divisió binària.",
+      "verdadera": true,
+      "explicacion": "Cert: la cèl·lula copia el DNA i es divideix en dues cèl·lules filles iguals.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf05",
+      "apartado": "t4-2-2",
+      "afirmacion": "Els cianobacteris fan la fotosíntesi i alliberen oxigen.",
+      "verdadera": true,
+      "explicacion": "Cert: són bacteris fotosintètics i van enriquir d'oxigen l'atmosfera.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf06",
+      "apartado": "t4-2-3",
+      "afirmacion": "Hi ha arqueus que viuen en ambients corrents, com el sòl o l'oceà.",
+      "verdadera": true,
+      "explicacion": "Cert: molts arqueus són extremòfils, però també n'hi ha en ambients no extrems.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf07",
+      "apartado": "t4-2-4",
+      "afirmacion": "Bacteris i arqueus són procariotes, però la composició de la seva paret i de les seves membranes és diferent.",
+      "verdadera": true,
+      "explicacion": "Cert: s'assemblen per fora, però químicament són grups molt diferents.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf08",
+      "apartado": "t4-3-1",
+      "afirmacion": "Els protoctists són eucariotes.",
+      "verdadera": true,
+      "explicacion": "Cert: tenen nucli i orgànuls envoltats de membrana, encara que molts siguin unicel·lulars.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf09",
+      "apartado": "t4-3-2",
+      "afirmacion": "Moltes amebes es desplacen i capturen l'aliment amb pseudòpodes.",
+      "verdadera": true,
+      "explicacion": "Cert: els pseudòpodes són prolongacions del citoplasma.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf10",
+      "apartado": "t4-3-3",
+      "afirmacion": "Les algues fan la fotosíntesi, però no tenen arrels, tiges ni fulles veritables.",
+      "verdadera": true,
+      "explicacion": "Cert: no tenen l'organització de les plantes terrestres vasculars.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf11",
+      "apartado": "t4-3-4",
+      "afirmacion": "Els mixomicets s'assemblen als fongs, però no es classifiquen dins el regne dels fongs.",
+      "verdadera": true,
+      "explicacion": "Cert: són «pseudofongs» i als apunts es tracten dins els protoctists.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf12",
+      "apartado": "t4-4-1",
+      "afirmacion": "La paret cel·lular dels fongs conté quitina.",
+      "verdadera": true,
+      "explicacion": "Cert: no és de cel·lulosa, com la de les plantes.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf13",
+      "apartado": "t4-4-2",
+      "afirmacion": "Els fongs digereixen l'aliment fora del cos i després n'absorbeixen els nutrients.",
+      "verdadera": true,
+      "explicacion": "Cert: alliberen enzims al medi (digestió extracel·lular) i absorbeixen el que en resulta.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf14",
+      "apartado": "t4-4-3",
+      "afirmacion": "Molts fongs es reprodueixen per espores.",
+      "verdadera": true,
+      "explicacion": "Cert: les espores es dispersen i, en un lloc adequat, originen un nou fong.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf15",
+      "apartado": "t4-4-6",
+      "afirmacion": "Els llevats són fongs unicel·lulars.",
+      "verdadera": true,
+      "explicacion": "Cert: per exemple, el llevat del pa i de la cervesa.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf16",
+      "apartado": "t4-4-8",
+      "afirmacion": "Un liquen és una associació entre un fong i una alga o un cianobacteri.",
+      "verdadera": true,
+      "explicacion": "Cert: el fong aporta protecció i aigua; l'alga o el cianobacteri, matèria orgànica.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf17",
+      "apartado": "t4-5-1",
+      "afirmacion": "Les plantes són pluricel·lulars, tenen paret de cel·lulosa i, en general, són autòtrofes.",
+      "verdadera": true,
+      "explicacion": "Cert: són les característiques generals del regne; hi ha poques excepcions, com algunes plantes paràsites que no fan la fotosíntesi.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf18",
+      "apartado": "t4-5-2",
+      "afirmacion": "Les molses no tenen vasos conductors.",
+      "verdadera": true,
+      "explicacion": "Cert: són plantes no vasculars i per això solen ser petites i viure en llocs humits.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf19",
+      "apartado": "t4-5-3",
+      "afirmacion": "Les falgueres tenen vasos conductors però no fan llavors.",
+      "verdadera": true,
+      "explicacion": "Cert: són vasculars i es reprodueixen per espores.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf20",
+      "apartado": "t4-5-7",
+      "afirmacion": "A la fotosíntesi, la planta capta CO₂ i allibera O₂.",
+      "verdadera": true,
+      "explicacion": "Cert: amb l'energia de la llum fabrica matèria orgànica a partir de CO₂ i aigua.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf21",
+      "apartado": "t4-5-8",
+      "afirmacion": "El xilema transporta la saba bruta, d'aigua i sals minerals, des de les arrels cap a les fulles.",
+      "verdadera": true,
+      "explicacion": "Cert: la saba elaborada va pel floema.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf22",
+      "apartado": "t4-5-9",
+      "afirmacion": "L'antera és la part de l'estam on es forma el pol·len.",
+      "verdadera": true,
+      "explicacion": "Cert: l'estam està format pel filament i l'antera.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf23",
+      "apartado": "t4-6-1",
+      "afirmacion": "Els animals són heteròtrofs i les seves cèl·lules no tenen paret cel·lular.",
+      "verdadera": true,
+      "explicacion": "Cert: s'alimenten d'altres éssers vius i les cèl·lules només tenen membrana.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf24",
+      "apartado": "t4-6-3",
+      "afirmacion": "Les esponges són animals, encara que els adults visquin fixos al fons i no es desplacin.",
+      "verdadera": true,
+      "explicacion": "Cert: són porífers, animals senzills que filtren l'aigua; les seves larves sí que neden.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf25",
+      "apartado": "t4-6-8",
+      "afirmacion": "Els artròpodes tenen exoesquelet i potes articulades.",
+      "verdadera": true,
+      "explicacion": "Cert: per créixer han de mudar l'exoesquelet.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf26",
+      "apartado": "t4-6-11",
+      "afirmacion": "Tots els cordats tenen notocordi en algun moment del seu desenvolupament.",
+      "verdadera": true,
+      "explicacion": "Cert: en molts vertebrats només és present a l'embrió i després el substitueix la columna vertebral.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf27",
+      "apartado": "t4-6-12",
+      "afirmacion": "Els ratpenats són mamífers, encara que volin.",
+      "verdadera": true,
+      "explicacion": "Cert: tenen pèl i alimenten les cries amb llet.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf28",
+      "apartado": "t4-2-1",
+      "afirmacion": "Els bacteris tenen mitocondris per fer la respiració.",
+      "verdadera": false,
+      "explicacion": "Fals: els procariotes no tenen mitocondris; en els bacteris que respiren, la cadena respiratòria és a la membrana plasmàtica.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf29",
+      "apartado": "t4-4-2",
+      "afirmacion": "Els fongs fan la fotosíntesi.",
+      "verdadera": false,
+      "explicacion": "Fals: són heteròtrofs; no tenen clorofil·la.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf30",
+      "apartado": "t4-5-4",
+      "afirmacion": "Totes les plantes amb llavor fan flors.",
+      "verdadera": false,
+      "explicacion": "Fals: les gimnospermes, com el pi, tenen llavors però no formen fruits ni tenen flors en el sentit propi de les angiospermes.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf31",
+      "apartado": "t4-6-7",
+      "afirmacion": "Els cucs de terra són insectes.",
+      "verdadera": false,
+      "explicacion": "Fals: són anèl·lids, cucs amb el cos dividit en anells.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf32",
+      "apartado": "t4-6-4",
+      "afirmacion": "Els coralls són plantes marines.",
+      "verdadera": false,
+      "explicacion": "Fals: són cnidaris, animals; la majoria viuen en colònies de pòlips.",
+      "conceptos": [],
+      "estado": "aprobado"
     },
     {
       "tipo": "clasificar",
