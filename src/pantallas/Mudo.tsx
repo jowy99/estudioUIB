@@ -77,7 +77,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
 
   const c = ancho >= 600 ? 24 : 22;
   const col = svg && ancho > 0 && d ? colocarAlLado(
-    d!.partes.map(p => ({ x: p.x, y: p.y, t: tams?.[p.id] ?? 0, pref: p.chapa })),
+    d.partes.map(p => ({ x: p.x, y: p.y, t: tams?.[p.id] ?? 0, pref: p.chapa })),
     svg.w, svg.h, ancho, c
   ) : null;
   const aciertos = d?.partes.filter(p => !fallos[p.id]).length ?? 0;
@@ -115,20 +115,20 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
           <div class="mv-dibujo" ref={dibujo} style={{ left: 0, top: 0, width: `${ancho}px`, height: `${ancho * svg.h / svg.w}px` }} dangerouslySetInnerHTML={{ __html: svg.html }} />
           {col && tams ? <>
             <svg class="mv-guias" viewBox={`0 0 ${ancho} ${col.H}`} aria-hidden="true">
-              {d!.partes.map((p, i) => {
+              {d.partes.map((p, i) => {
                 if (!col.partes[i]?.linea) return null;
                 const [a, c2] = col.partes[i]!.linea;
                 const act = i === paso && !terminado ? ' act' : '';
                 return <polyline key={p.id} class={act} points={`${a.x},${a.y} ${c2.x},${c2.y}`} />;
               })}
             </svg>
-            {d!.partes.map((p, i) => {
+            {d.partes.map((p, i) => {
               if (!col.partes[i]?.linea) return null;
               const a = col.partes[i]!.ancla;
               const act = i === paso && !terminado ? ' act' : '';
               return <span key={`a-${p.id}`} class={`mv-ancla${act}`} style={{ left: `${a.x}px`, top: `${a.y}px` }} aria-hidden="true" />;
             })}
-            {d!.partes.map((p, i) => {
+            {d.partes.map((p, i) => {
               const ch = col.partes[i]?.chapa;
               if (!ch) return null;
               let cls = 'mv-chapa';
@@ -162,7 +162,7 @@ export function Mudo({ datos }: { datos: Datos }): preact.JSX.Element {
       </> : <>
         <p class="mv-total" aria-live="polite"><b>{aciertos} de {total}</b> a la primera<span>{aciertos < total ? 'En naranja, las que te costaron más intentos.' : '¡Perfecto!'}</span></p>
         <ol class="mv-lista">
-          {d!.partes.map((p, i) => {
+          {d.partes.map((p, i) => {
             const n = fallos[p.id] ?? 0;
             return <li key={p.id}><span class={`mv-chapa ${n > 0 ? 'repaso' : 'ok'}`} aria-hidden="true">{i + 1}</span><span class="mv-nom">{p.nombre}</span>{
               n === 0 ? <span class="mv-est ok">✓ A la primera</span>
