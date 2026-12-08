@@ -53,6 +53,7 @@ Hecho el 7-12/8-12 (sin commit; rama local `feature/50-mudo-rediseno`):
 - I4 HECHO 8-12: local agotó 4 intentos (turnos/tiempo); la última línea (`mudo.spec.ts:52`, `toHaveText` con array) con encargo mínimo `.equipo/mudo-i4b.md`. Causas: bucle de `acertarTodas` sin la última opción; 24 px depende del ancho del lienzo (≥600), no del viewport; `expect.poll` tras `setViewportSize`. typecheck 0, sin `.mu-`, e2e mudo×5 a 390+1280: 64/64.
 - Verificado 8-12 por Claude: `pantallas.spec.ts` 390/1280 96/96; fidelidad por estilos (script propio, app a media partida vs `variante.html?v=a&d=cel-animal`, Chromium+WebKit, 320/1280/1512, claro/oscuro): idéntico salvo letra de chapas 13 px vs 12 (decidido). `fidelidad.mjs` directo no sirve: la variante está a media partida (estructura distinta). `pantallas.mjs` 8 rutas mudo (+375,768,1920): salida 0, 80 s; señales: `.mv-op` solapado/tapado por `nav.tabs` fija (×29/×4), chapas sobre svg (a01Revisar ×3).
 - 8-12: repaso del diff OK; typecheck 0, vitest 354/354, `pnpm validar` 0. Commits aa12c4e (contenido), 926e607 (chapas+esquema), 140752c (Mudo.tsx+css, con el borrado de `mudo-oscuro.test.ts`), cc9bd25 (e2e). PR a `desarrollo` abierto el 8-12 (ver `gh pr list`).
+- 8-12 tarde: CI del PR #51 en verde (comprobar 21 s, e2e 15m3s). Lección e2e anotada en `encargo-local.md`. `.datos-dev`: 50 cuentas vacías borradas (queda `brot-3jhw5j5wcg`, la única con datos; copia en el scratchpad de la sesión) y `pnpm api` relanzado.
 Siguiente:
-1. Esperar CI del PR (#50) y fusionarlo a `desarrollo` (squash) con permiso; luego `desarrollo` → `main`.
-2. Pedir permiso para anotar en `encargo-local.md`: e2e agotan los 80 turnos de local → encargos de pocas líneas.
+1. HECHO 8-12: local quitó los 5 `d!` (1 intento, diff +5/-5 exacto, typecheck 0); commit en la rama, falta push al PR #51 (con permiso).
+2. Con permiso: fusionar #51 a `desarrollo` (squash) y luego `desarrollo` → `main` (merge commit).
