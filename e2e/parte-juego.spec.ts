@@ -12,7 +12,9 @@ async function entrar(page: import('@playwright/test').Page): Promise<void> {
 async function objetivo(page: import('@playwright/test').Page): Promise<{ n: number; nombre: string }> {
   const texto = await page.locator('.dg-reto-nombre').textContent();
   const n = parseInt(texto?.match(/\d+/)?.[0] ?? '0', 10);
-  return { n, nombre: PARTES[n - 1]!.nombre };
+  await page.locator(`.diagrama svg .num.vis.res[data-n="${n}"]`).waitFor();
+  const id = await page.locator('.diagrama svg [data-parte].res').first().getAttribute('data-parte');
+  return { n, nombre: PARTES.find(p => p.id === id)!.nombre };
 }
 
 function boton(page: import('@playwright/test').Page, nombre: string): import('@playwright/test').Locator {
@@ -42,8 +44,7 @@ test('sale un solo número y es el de la tarjeta', async ({ page }) => {
 
 test('un fallo no avanza: avisa en rojo y deja reintentar', async ({ page }) => {
   await entrar(page);
-  const { n } = await objetivo(page);
-  const nombreCorrecto = PARTES[n - 1]!.nombre;
+  const { n, nombre: nombreCorrecto } = await objetivo(page);
   const nombreIncorrecto = PARTES.find(p => p.nombre !== nombreCorrecto)!.nombre;
   await boton(page, nombreIncorrecto).click();
   await expect(page.locator('.dg-reto')).toHaveClass(/fallo/);
@@ -87,6 +88,7 @@ test('Anterior vuelve a una ya acertada y lo dice', async ({ page }) => {
 test('completarlo muestra el resumen y no regala la respuesta', async ({ page }) => {
   await entrar(page);
   for (let i = 0; i < 12; i++) {
+    await expect(page.locator('.dg-reto-nombre')).toHaveText(`Número ${i + 1}`);
     const { nombre } = await objetivo(page);
     await boton(page, nombre).click();
     if (i < 11) {
@@ -127,4 +129,37 @@ test('no da pistas con el ratón ni con el lector de pantalla', async ({ page },
   await page.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
   await page.mouse.move(caja.x + caja.width / 2 + 2, caja.y + caja.height / 2 + 2);
   await expect(page.locator('.dg-globo:visible')).toHaveCount(0);
+});
+
+test('la ronda empieza en el número 1 y sigue 2, 3…', async ({ page }) => {
+  await page.goto('/jugar?tipo=parte&diagrama=cel-animal');
+  await page.waitForSelector('.dg-reto');
+  await expect(page.locator('.dg-reto-nombre')).toHaveText('Número 1');
+  await expect(page.locator('.num.vis')).toHaveAttribute('data-n', '1');
+  const { nombre } = await objetivo(page);
+  await boton(page, nombre).click();
+  await expect(page.locator('.dg-reto')).toHaveClass(/acierto/);
+  await page.locator('.dg-sig').click();
+  await expect(page.locator('.dg-reto-nombre')).toHaveText('Número 2');
+});
+
+test('con ?semilla distinta cambia el orden y con la misma se repite', async ({ page }) => {
+  await page.goto('/jugar?tipo=parte&diagrama=cel-animal&semilla=1');
+  await page.waitForSelector('.dg-reto');
+  const parte1 = await page.locator('.diagrama svg [data-parte].res').first().getAttribute('data-parte');
+  await page.goto('/jugar?tipo=parte&diagrama=cel-animal&semilla=1');
+  await page.waitForSelector('.dg-reto');
+  const parte1b = await page.locator('.diagrama svg [data-parte].res').first().getAttribute('data-parte');
+  expect(parte1).toBe(parte1b);
+  await page.goto('/jugar?tipo=parte&diagrama=cel-animal&semilla=2');
+  await page.waitForSelector('.dg-reto');
+  const parte2b = await page.locator('.diagrama svg [data-parte].res').first().getAttribute('data-parte');
+  await page.goto('/jugar?tipo=parte&diagrama=cel-animal&semilla=3');
+  await page.waitForSelector('.dg-reto');
+  const parte3b = await page.locator('.diagrama svg [data-parte].res').first().getAttribute('data-parte');
+  await page.goto('/jugar?tipo=parte&diagrama=cel-animal&semilla=4');
+  await page.waitForSelector('.dg-reto');
+  const parte4b = await page.locator('.diagrama svg [data-parte].res').first().getAttribute('data-parte');
+  const distintas = [parte2b, parte3b, parte4b].some(p => p !== parte1);
+  expect(distintas).toBe(true);
 });

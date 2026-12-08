@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'preact/hooks';
 import { cargarSvg } from './svgs.ts';
 import { colocarChapas } from '../estudio/etiquetas.ts';
 import { createPortal } from 'preact/compat';
+import { azarDe, barajar } from '../estudio/juego.ts';
 import './diagrama.css';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
@@ -151,11 +152,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   };
 
   const iniciarJuego = () => {
-    const ids = d.partes.map(p => p.id);
-    for (let i = ids.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [ids[i], ids[j]] = [ids[j]!, ids[i]!];
-    }
+    const ids = barajar(d.partes.map(p => p.id), azarDe(new URLSearchParams(location.search)));
     setRetoLista(ids);
     setRetoIdx(0);
     setJugando(true);
@@ -178,7 +175,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     return () => window.removeEventListener('keydown', alEscape);
   }, [jugando]);
 
-  const numeroDe = (id: string): number => d.partes.findIndex(p => p.id === id) + 1;
+  const numeroDe = (id: string): number => retoLista.indexOf(id) + 1;
   const nombreDe = (id: string): string => partesRef.current.get(id)?.nombre ?? '';
 
   const confirmar = (id: string): void => {
@@ -292,7 +289,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
         if (!hecha && !esReto) return;
         const g = document.createElementNS(NS, 'g');
         g.setAttribute('class', 'num vis' + (esReto && !hecha ? ' res' : '') + (hecha ? ' hecho' : ''));
-        g.setAttribute('data-n', String(i + 1));
+        g.setAttribute('data-n', String(numeroDe(p.id)));
         g.setAttribute('aria-hidden', 'true');
         const centro = centros[i]!;
         const guia = document.createElementNS(NS, 'line');
@@ -318,7 +315,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
         t.setAttribute('x', String(centro.x));
         t.setAttribute('y', String(centro.y));
         t.style.fontSize = `${13 * k}px`;
-        t.textContent = String(i + 1);
+        t.textContent = String(numeroDe(p.id));
         g.append(guia, punto, c, t);
         capa.append(g);
       });
