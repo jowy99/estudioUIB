@@ -1,61 +1,71 @@
-// Mudo guiado: sale un número cada vez; al acertar su nombre, la etiqueta se queda en la parte.
+// Mudo (variante A): todos los números a la vista; al acertar, la opción queda marcada con ✓ y avanza el número activo.
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
-const nombres = (page: import('@playwright/test').Page) => page.locator('.mu-nombres .mu-nombre');
+const activas = (page: Page) => page.locator('.mv-opciones .mv-op:not(:disabled)');
+const DIAGRAMAS = { flor: 9, saba: 7, bolet: 6, 'cel-procariota': 9, 'cel-vegetal': 11, 'cel-animal': 12 };
 
-test('Mudo: empieza con el 1, sin etiquetas, y un fallo no avanza', async ({ page }) => {
-  await page.goto('/jugar?tipo=mudo&diagrama=flor');
-  await expect(page.locator('.mu-actual')).toHaveText('1');
-  await expect(page.locator('.mu-etq')).toHaveCount(0);
-  await expect(nombres(page)).toHaveCount(9);
-  await expect(page.locator('.or-comprobar')).toHaveCount(0);
-  await nombres(page).first().click();
-  if (await page.locator('.mu-etq').count() === 0) {
-    await expect(page.locator('.mu-actual')).toHaveText('1');
-    await expect(page.locator('.mu-aviso')).toContainText('No es');
-    await expect(nombres(page)).toHaveCount(9);
-  } else {
-    await expect(page.locator('.mu-actual')).toHaveText('2');
-    await expect(nombres(page)).toHaveCount(8);
-  }
-});
-
-const DIAGRAMAS = ['flor', 'saba', 'bolet', 'cel-procariota', 'cel-vegetal', 'cel-animal'];
-
-for (const diagrama of DIAGRAMAS) test(`Mudo ${diagrama}: acertar todas deja los números en el dibujo y los nombres en la leyenda, sin pisarse`, async ({ page }) => {
-  await page.goto(`/jugar?tipo=mudo&diagrama=${diagrama}`);
-  await page.locator('.mu-nombres .mu-nombre').first().waitFor();
-  const N = await nombres(page).count();
+async function acertarTodas(page: Page, N: number) {
   for (let k = 1; k <= N; k++) {
-    await expect(nombres(page)).toHaveCount(N + 1 - k);   // espera a que cargue y a que se repinte
-    const botones = N + 1 - k;
-    for (let i = 0; i < botones; i++) {
-      await nombres(page).nth(i).click();
-      await page.waitForTimeout(120);   // deja repintar antes de contar
-      if (await page.locator('.mu-etq').count() === k) break;
+    for (let i = 0; i <= N - k; i++) {
+      await activas(page).nth(i).click();
+      await page.waitForTimeout(120);
+      if (await page.locator('.mv-op.hecha').count() === k) break;
     }
-    await expect(page.locator('.mu-etq')).toHaveCount(k);
-    if (k < N) {   // el número que toca no tapa ninguna etiqueta ya puesta
-      const actual = (await page.locator('.mu-actual').boundingBox())!;
-      const tapadas = await page.locator('.mu-etq').evaluateAll((es, a) => es.map((e, i) => { const r = e.getBoundingClientRect(); return r.left < a.x + a.width && r.right > a.x && r.top < a.y + a.height && r.bottom > a.y ? i + 1 : 0; }).filter(Boolean), actual);
-      expect(tapadas).toEqual([]);
+    if (k === N) {
+      await expect(page.locator('.mv-total')).toBeVisible();
+    } else {
+      await expect(page.locator('.mv-op.hecha')).toHaveCount(k);
     }
   }
-  await expect(page.locator('.mu-total')).toBeVisible();
-  await expect(page.locator('.mu-actual')).toHaveCount(0);
-  await expect(nombres(page)).toHaveCount(0);
-  await expect(page.locator('.count')).toHaveText(new RegExp(`/${N}$`));
-  // Los nombres van siempre en la leyenda; en el dibujo solo el número.
-  expect(await page.locator('.mu-leyenda li').count()).toBe(N);
-  expect(await page.locator('.mu-etq').first().innerText()).toMatch(/^\d+$/);
-  const cajas = await page.locator('.mu-etq').evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
-  expect(cajas).toHaveLength(N);
-  const pisadas: string[] = [];
-  for (let i = 0; i < cajas.length; i++) for (let j = i + 1; j < cajas.length; j++) {
-    const a = cajas[i]!, b = cajas[j]!;
-    if (a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t) pisadas.push(`${i + 1}-${j + 1}`);
+}
+
+test('Mudo: todos los números se ven desde el inicio, el 1 está activo y un fallo no avanza', async ({ page }) => {
+  await page.goto('/jugar?tipo=mudo&diagrama=flor');
+  await expect(page.locator('.mv-zona .mv-chapa')).toHaveCount(DIAGRAMAS.flor);
+  await expect(page.locator('.mv-chapa.act')).toHaveText('1');
+  await expect(page.locator('.mv-op')).toHaveCount(DIAGRAMAS.flor);
+  await expect(page.locator('.or-comprobar')).toHaveCount(0);
+  await activas(page).first().click();
+  if (await page.locator('.mv-op.hecha').count() === 0) {
+    await expect(page.locator('.mv-chapa.act')).toHaveText('1');
+    await expect(page.locator('.mv-aviso')).toContainText('No es');
+    await expect(page.locator('.mv-op.mal')).toHaveCount(1);
+    await expect(activas(page)).toHaveCount(DIAGRAMAS.flor);
+  } else {
+    await expect(page.locator('.mv-chapa.act')).toHaveText('2');
+    await expect(activas(page)).toHaveCount(DIAGRAMAS.flor - 1);
   }
-  expect(pisadas).toEqual([]);
-  const lienzo = (await page.locator('.mu-svg').boundingBox())!;
-  for (const c of cajas) { expect(c.l).toBeGreaterThanOrEqual(lienzo.x - 1); expect(c.r).toBeLessThanOrEqual(lienzo.x + lienzo.width + 1); }
 });
+
+for (const [diagrama, N] of Object.entries(DIAGRAMAS)) {
+  test(`Mudo ${diagrama}: acertar todas deja los N números en el dibujo, sin pisarse, y la lista de resultados`, async ({ page }) => {
+    await page.goto(`/jugar?tipo=mudo&diagrama=${diagrama}`);
+    await page.locator('.mv-chapa.act').waitFor();
+    await acertarTodas(page, N);
+    await expect(page.locator('.mv-total')).toBeVisible();
+    await expect(page.locator('.mv-opciones')).toHaveCount(0);
+    await expect(page.locator('.mv-chapa.act')).toHaveCount(0);
+    await expect(page.locator('.count')).toHaveText(new RegExp(`/${N}$`));
+    await expect(page.locator('.mv-lista li')).toHaveCount(N);
+    await expect(page.locator('.mv-zona .mv-chapa')).toHaveCount(N);
+    await expect(page.locator('.mv-zona .mv-chapa')).toHaveText(Array.from({ length: N }, (_, i) => String(i + 1)));
+    const chapas = await page.locator('.mv-zona .mv-chapa').evaluateAll(es =>
+      es.map(e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; })
+    );
+    expect(chapas).toHaveLength(N);
+    const pisadas: string[] = [];
+    for (let i = 0; i < chapas.length; i++) for (let j = i + 1; j < chapas.length; j++) {
+      const a = chapas[i]!, b = chapas[j]!;
+      if (a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t) pisadas.push(`${i + 1}-${j + 1}`);
+    }
+    expect(pisadas).toEqual([]);
+    const zona = await page.locator('.mv-zona').evaluate(e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; });
+    for (const c of chapas) {
+      expect(c.l).toBeGreaterThanOrEqual(zona.l - 1);
+      expect(c.r).toBeLessThanOrEqual(zona.r + 1);
+      expect(c.t).toBeGreaterThanOrEqual(zona.t - 1);
+      expect(c.b).toBeLessThanOrEqual(zona.b + 1);
+    }
+  });
+}

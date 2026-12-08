@@ -110,9 +110,10 @@ export const Asignatura = z.object({
 
 // Diagrama interactivo: un SVG propio (contenido/<asignatura>/diagramas/<archivo>) cuyas partes son
 // grupos <g data-parte="id">. x, y: dónde va la etiqueta, en unidades del viewBox.
+// chapa (opcional): dónde prefieres la chapa del Mudo, en unidades del viewBox.
 export const Diagrama = z.object({
   id, titulo: z.string().min(1), archivo: z.string().regex(/^[a-z0-9-]+\.svg$/),
-  partes: z.array(z.object({ id, nombre: z.string().min(1), info: md, x: z.number(), y: z.number() })).min(2),
+  partes: z.array(z.object({ id, nombre: z.string().min(1), info: md, x: z.number(), y: z.number(), chapa: z.object({ x: z.number(), y: z.number() }).optional() })).min(2),
 });
 
 export const Paquete = z.object({

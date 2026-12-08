@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const AXE = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const nombres = (page: import('@playwright/test').Page) => page.locator('.mu-nombres .mu-nombre');
+const opciones = (page: import('@playwright/test').Page) => page.locator('.mv-opciones .mv-op:not(:disabled)');
 
 async function revisar(page: import('@playwright/test').Page): Promise<string[]> {
   await page.waitForTimeout(300);
@@ -17,22 +17,22 @@ for (const tema of ['light', 'dark'] as const) {
       test.skip(!['390', '1280'].includes(info.project.name));
       await page.addInitScript((t: string) => localStorage.setItem('tema', t), tema);
       await page.goto(`/jugar?tipo=mudo&diagrama=${diagrama}`);
-      await nombres(page).first().waitFor();
-      const N = await nombres(page).count();
+      await opciones(page).first().waitFor();
+      const N = await opciones(page).count();
       const acertar = async (k: number) => {
-        await expect(nombres(page)).toHaveCount(N + 1 - k);
-        for (let i = 0; i < N + 1 - k; i++) { await nombres(page).nth(i).click(); await page.waitForTimeout(120); if (await page.locator('.mu-etq').count() === k) break; }
+        await expect(opciones(page)).toHaveCount(N + 1 - k);
+        for (let i = 0; i < N + 1 - k; i++) { await opciones(page).nth(i).click(); await page.waitForTimeout(120); if (await page.locator('.mv-op.hecha').count() === k) break; }
       };
       for (let k = 1; k <= 3; k++) await acertar(k);
       expect(await revisar(page)).toEqual([]);                       // a medias
-      // fallo: se pulsa un nombre hasta que salga el aviso (rojo) y se revisa en ese momento
-      for (let i = 0; i < await nombres(page).count(); i++) {
-        await nombres(page).nth(i).click();
-        if (await page.locator('.mu-nombre.mal').count()) { expect(await revisar(page)).toEqual([]); break; }
-        if (await page.locator('.mu-etq').count() === 4) break;
+      // fallo: se pulsa un nombre hasta que salga el aviso (naranja) y se revisa en ese momento
+      for (let i = 0; i < await opciones(page).count(); i++) {
+        await opciones(page).nth(i).click();
+        if (await page.locator('.mv-op.mal').count()) { expect(await revisar(page)).toEqual([]); break; }
+        if (await page.locator('.mv-op.hecha').count() === 4) break;
       }
-      for (let k = Math.max(4, await page.locator('.mu-etq').count() + 1); k <= N; k++) await acertar(k);
-      await expect(page.locator('.mu-total')).toBeVisible();
+      for (let k = Math.max(4, await page.locator('.mv-op.hecha').count() + 1); k <= N; k++) await acertar(k);
+      await expect(page.locator('.mv-total')).toBeVisible();
       expect(await revisar(page)).toEqual([]);                       // terminado
     });
   }

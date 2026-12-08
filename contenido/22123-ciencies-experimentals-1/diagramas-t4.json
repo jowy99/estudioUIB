@@ -29,7 +29,7 @@
         "id": "filament",
         "nombre": "Filament",
         "info": "Part de l'**estam** (òrgan masculí) que sosté l'antera.",
-        "x": 257,
+        "x": 258,
         "y": 145
       },
       {
@@ -57,7 +57,7 @@
         "id": "ovari",
         "nombre": "Ovari",
         "info": "Part del **pistil** que conté els òvuls. Després de la fecundació es transforma habitualment en el **fruit**.",
-        "x": 180,
+        "x": 181,
         "y": 184
       },
       {
@@ -78,8 +78,8 @@
         "id": "arrels",
         "nombre": "Arrels",
         "info": "Absorbeixen **aigua i sals minerals** del sòl.",
-        "x": 180,
-        "y": 262
+        "x": 178,
+        "y": 261
       },
       {
         "id": "xilema",
@@ -113,8 +113,8 @@
         "id": "co2",
         "nombre": "CO₂ de l'aire",
         "info": "Entra per les fulles i aporta el **carboni** de la matèria orgànica.",
-        "x": 77,
-        "y": 60
+        "x": 85,
+        "y": 74
       },
       {
         "id": "sol-terra",
@@ -162,8 +162,8 @@
         "id": "miceli",
         "nombre": "Miceli",
         "info": "Conjunt d'**hifes** (filaments) que creix dins el substrat i n'absorbeix els nutrients. Pot viure molt més temps que el bolet.",
-        "x": 300,
-        "y": 240
+        "x": 298,
+        "y": 255
       },
       {
         "id": "substrat",
