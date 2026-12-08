@@ -27,7 +27,15 @@ Actualizado: 2026-12-08 tarde. El histórico detallado de relevos está en git (
 - Reglas de diseño: `docs/diseno/dark-mode.md` y `docs/diseno/light-mode.md`.
 - e2e completo en CI tarda ~20 min (19m26s y 19m34s el 7-12).
 
+### Bloque 1 (en curso, rama `feature/58-selector-preguntas`)
+- Diagnóstico 8-12: un solo tema (t4); banco 61 test, 29 V/F (4 V / 25 F), 144 términos (14 sin apartado ni pregunta → no salían en Relaciona; ya asignados en `paquete.json`). Selección antes: `barajar` sin historial.
+- Decidido por el usuario: 32 V/F nuevas escritas por Claude y revisadas por el usuario (`.equipo/contenido/vf-nuevas.md`); rebuscada = matiz o trampa (campo `rebuscada`); Relaciona 10 por partida priorizando no vistos/fallados; en test basta con que cambie el orden entero.
+- Encargos hechos (8-12, sin commit): `58-selector.md` (verde al intento 3: el reparto voraz de `equilibrarVF` que dicté fallaba; ahora 4 colas VR/VN/FR/FN alternando rebuscadas) y `58-pantallas.md` (Partida y Relaciona usan `historial`/`porHistorial`/`opcionesTest` y guardan `orden`). `pnpm typecheck` 0 errores, `vitest src/estudio` 136/136. Sin pasar aún `pantallas.mjs` ni prueba en navegador.
+- Medida Relaciona antes (`/jugar?tipo=relaciona&semilla=1`, 320/375/1280/1512): sale 0, pero 80 R-01 a 320 (faltan términos y definiciones de la ronda: revisar si el azar con semilla cambia entre anchos o si en móvil se ocultan) y señal «solapado» ×22: `button.rl-op.neutro` bajo la barra inferior (Juegos, Exámenes, Apuntes). Informe en el scratchpad de la sesión (se pierde): repetir la medida.
+- V/F: el usuario pidió que las revisara yo («no pueden estar mal»). Contrastadas con los apuntes; corregidas 5 (vf17 «en general autòtrofes», vf24 adultos fijos/larvas nadan, vf28 cadena respiratoria, vf30 flores «en sentido propio» como en los apuntes, vf32 «la majoria en colònies»). Añadidas a `paquete.json` (63 V/F: 31 V, 11 rebuscadas) y prueba con el banco real (`58-vf-real.md`): falla con el banco anterior (4≠5) y pasa ahora; suite 360/360.
+- Examen y simulacro (decidido por el usuario: dentro de #58): `58-simulacro.md` verde; `prepararExamen` usa `porHistorial` + `opcionesTest` y guarda `orden`; su prueba falla con el código anterior.
+- Pendiente: móvil de Relaciona (#60: R-01 a 320 y `rl-op` bajo la barra inferior); `pantallas.mjs` de `/jugar`; 
+
 ## Siguiente paso
-- Ver el Mudo nuevo en pantalla (móvil y escritorio, claro y oscuro) y decidir el siguiente bloque.
-- Lección anotada el 8-12 en `encargo-local.md`: e2e en encargos de pocas líneas (agotan los 80 turnos de local).
-- `.datos-dev` limpiado el 8-12 (queda la única cuenta con datos).
+Petición del 8-12 en issues #58-#64 (milestone «Revisión de juegos»); detalle y capturas descritas en `.equipo/peticiones/2026-12-08-juegos-teoria.md` (local).
+Orden elegido: 1) preguntas: #58 test, #59 V/F, #60 Relaciona (empezar por diagnóstico del banco y del selector); 2) #61 Mudo, #62 Encuentra la parte; 3) #63 juegos/navegación, #64 teoría (3 propuestas visuales). Una sesión por bloque.
