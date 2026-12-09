@@ -86,8 +86,9 @@ article h1{font:700 clamp(28px,5vw,38px)/1.12 var(--display);letter-spacing:-.02
 .prose p{max-width:68ch}
 .prose strong{font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--cx) 55%,transparent);text-decoration-thickness:2px;text-underline-offset:3px}
 .prose em{font-style:italic}
-.term{font:inherit;color:inherit;padding:0;border-bottom:2px dotted var(--cx);cursor:help;font-weight:600}
+.term{font:inherit;color:inherit;padding:0;text-decoration:underline dotted 2px var(--cx);text-underline-offset:3px;cursor:help;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .term:hover{background:color-mix(in srgb,var(--cx) 14%,transparent);border-radius:3px}
+.term:focus-visible{outline:2px solid var(--cx);outline-offset:2px;border-radius:3px}
 mark{color:inherit;border-radius:3px;padding:0 1px;background:var(--hl-y)}
 mark.g{background:var(--hl-g)} mark.p{background:var(--hl-p)}
 mark[data-note]{position:relative}
