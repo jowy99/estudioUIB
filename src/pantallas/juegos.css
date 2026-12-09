@@ -70,7 +70,7 @@
 .jg-reg button[aria-pressed="true"]{color:var(--fg)}
 .jg-reg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--surface);box-shadow:var(--shadow);transition:transform .2s ease}
 .jg-reg:has(button:last-child[aria-pressed="true"])::before{transform:translateX(100%)}
-.jg-reg svg.i{width:18px;height:18px}
+.jg-reg svg.i{width:18px;height:18px;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.jg-reg::before{transition:none}}
 }
 
