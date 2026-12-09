@@ -1,26 +1,35 @@
 // Mudo (variante A): chapas numeradas sobre el dibujo, sin pisarse, dentro del lienzo y sin nombres en el dibujo.
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { DIAGRAMAS, acertarTodas } from './mudo-util.ts';
 
-const DIAGRAMAS = { flor: 9, saba: 7, bolet: 6, 'cel-procariota': 9, 'cel-vegetal': 11, 'cel-animal': 12 };
+function medir(page: Page) {
+  return page.evaluate(() => {
+    const caja = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
+    return {
+      chapas: [...document.querySelectorAll('.mv-zona .mv-chapa')].map(caja),
+      zona: caja(document.querySelector('.mv-zona')!),
+      guias: document.querySelectorAll('.mv-guias polyline').length,
+      anclas: document.querySelectorAll('.mv-ancla').length,
+      act: document.querySelectorAll('.mv-chapa.act').length,
+      nombresEnDibujo: [...document.querySelectorAll('.mv-dibujo svg *')].filter(e => e.children.length === 0 && /[A-Za-zÀ-ÿ]{3,}/.test(e.textContent ?? '')).length,
+    };
+  });
+}
 
 for (const [diagrama, N] of Object.entries(DIAGRAMAS)) {
-  for (const ancho of [320, 1280]) test(`Mudo ${diagrama} ${ancho}: chapas sin solapamiento y dentro del lienzo`, async ({ page }) => {
+  for (const ancho of [320, 1280]) test(`Mudo ${diagrama} ${ancho}: al inicio 1 chapa y al terminar N, sin solapamiento y dentro del lienzo`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 900 });
     await page.goto(`/jugar?tipo=mudo&diagrama=${diagrama}`);
     await page.locator('.mv-chapa.act').waitFor();
-    const m = await page.evaluate(() => {
-      const caja = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
-      return {
-        chapas: [...document.querySelectorAll('.mv-zona .mv-chapa')].map(caja),
-        zona: caja(document.querySelector('.mv-zona')!),
-        guias: document.querySelectorAll('.mv-guias polyline').length,
-        anclas: document.querySelectorAll('.mv-ancla').length,
-        act: document.querySelectorAll('.mv-chapa.act').length,
-        nombresEnDibujo: [...document.querySelectorAll('.mv-dibujo svg *')].filter(e => e.children.length === 0 && /[A-Za-zÀ-ÿ]{3,}/.test(e.textContent ?? '')).length,
-      };
-    });
+    const inicio = await medir(page);
+    expect(inicio.chapas.length).toBe(1);
+    expect(inicio.act).toBe(1);
+    expect(inicio.nombresEnDibujo).toBe(0);
+    await acertarTodas(page, N);
+    const m = await medir(page);
     expect(m.chapas.length).toBe(N);
-    expect(m.act).toBe(1);
+    expect(m.act).toBe(0);
     expect(m.guias).toBe(m.anclas);
     expect(m.nombresEnDibujo).toBe(0);
     const cruza = (a: { l: number; r: number; t: number; b: number }, b: { l: number; r: number; t: number; b: number }) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
