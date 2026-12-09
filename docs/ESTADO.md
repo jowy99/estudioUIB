@@ -51,5 +51,40 @@ Actualizado: 2026-12-08 noche. El histórico detallado de relevos está en git (
 - Fallo conocido de #64 a arreglar (no de las propuestas): 4 `dg-chip` de dibujos de Teoría se salen de la zona a 320 px en `/teoria/t4-1-1`.
 - Lección: `claude-local` dio por hecho un cambio que no había hecho (3 intentos hasta que se le dictó `Edit` con old/new exactos).
 
+- #64 dibujos de Teoría (9-12, rama `feature/64-navegacion`, sin commit de esto): el usuario descartó las 3 primeras propuestas (A lista, B chips, C nombre sobre dibujo). Quiere: nombres directamente en el dibujo sin solapar nada (ni imagen ni entre sí), sin lista debajo (se alarga), y al tocar uno se marca y se quitan los demás. Diseño decidido por Claude: dos columnas de nombres a los lados con línea guía; `?dg=a|b|c` (A resto al 12 % y nombres ocultos, B resto oculto y sin botón «Quitar», C resto atenuado con nombres a 40 %). Hecho y comprobado: `src/estudio/etiquetas-margen.ts` + test (4/4, typecheck 0; sin commit). Diagramas: 6-12 partes, nombres hasta 31 caracteres. HECHO 9-12 (sin commit): `64-margen-2.md` aplicado (EtiquetasMargen.tsx + etiquetas-margen.css + Diagrama.tsx; intento 1, y un arreglo mío de tipos `RefObject<HTMLDivElement | null>`); typecheck 0; página `propuestas/dibujos/` actualizada (http://localhost:5199/propuestas/dibujos/index.html). `pantallas.mjs` (`--zona .diagrama`, +375/768, `?dg=a|b|c`) solo falla por I-01: `button.em-et` padding 8 horizontal / 6 vertical (base pide 16/8) y `.dg-lienzo` 7<8 vertical a 320/375 en oscuro; sin desbordes ni R-01. Falta: que el usuario mire A/B/C y elija; decidir el padding (con 16 px de lado la columna de ~80 px a 320 deja ~48 px de texto: o columnas más anchas, o etiquetas sin caja/borde). Después aplicar la elegida como única (sin `?dg`) y borrar propuestas.
+- #64 dibujos, ronda 4 (9-12, sin commit; encargos `64-sin-caja.md` y `64-ronda4.md`, verdes, typecheck 0): panel de definición arreglado (`.dg-info` block; «Quitar selección» en su línea). Probadas y DESCARTADAS por el usuario: A, B, C, D (sin caja: el nombre no cabe en la píldora), E (`?dg=e`, dibujo grande y nombre al tocar: buena pinta pero cuesta tocar y los nombres no se ven para estudiar) y F (`?dg=f`, columnas anchas: dibujo demasiado pequeño). Quitar selección: variantes `?q=a|b|c` (✕ junto al título, solo tocar otra vez, barra con nombre y ✕) sin elegir aún. Página: `propuestas/dibujos/index.html` (selector Quitar).
+  PEDIDO NUEVO: 3 formas más y una 4.ª: nombres puestos de manera disimulada, sin solaparse ni tapar el dibujo (no como F ni las anteriores) + abajo una lista desplegable con número y nombre y la selección se hace tocando la lista. Ojo: los nombres directamente visibles para estudiar; números sobre partes ya dieron problemas (#26/#27). Claude dicta las 3 primeras y la 4.ª; las enseña lado a lado.
+- Saltos entre términos subrayados (#64): causa probable `.term` es un `<button>` (inline-block, no parte líneas; `teoria.css:89`). Arreglo a probar: `display:inline` + subrayado con `text-decoration`/`box-decoration-break: clone`; medir con `getClientRects()` en WebKit y Chromium.
+- Ronda 5 dibujos (9-12, sin commit): G lados finos sin caja, H arriba/abajo, I mixta, J lista con puntos de 24 px (`?dg=g|h|i|j`). HECHO: encargos r5-1..r5-7 (r5-4 fue un error mío: pisaba el padding horizontal de `.dg-margen`; la causa real era `.em-et` de G con padding vertical 0 → `--s3`, r5-5/6). Comprobado: typecheck 0, vitest src/estudio 151/151, `pantallas.mjs --zona .diagrama` (+375/768/1920) sin fallos en G, H, I y J. Página: http://localhost:5199/propuestas/dibujos/index.html. Tras la captura del usuario (la mixta le gusta, pero no se leían y se solapaban): r5-8 (en oscuro el lienzo claro lleva `--fg/--accent` oscuros propios; columnas acotadas al alto del svg) y r5-9 (`div.dg-svg` con `min-height` hasta el final de la columna más larga; a 320 el dibujo mide ~85 px). Sonda propia (solapes, fuera del lienzo y contraste ≥4,5; G/H/I, claro/oscuro, 320-1512, Chromium y WebKit): sin marcas; typecheck 0; `pantallas.mjs` G e I sin fallos. Falta: que el usuario mire (sobre todo a 320) y elija G/H/I/J y «Quitar selección» `?q=a|b|c`. Lección: el lienzo de dibujos es claro en oscuro; todo texto sobre él necesita colores propios. `claude-local` puede seguir generando tras acabar: comprobar el archivo y cortarlo.
+
 ## Siguiente paso
-Sesión nueva (`/orquestador sigue`): terminar la ronda 2 de navegación (reintento 2, ver arriba), después #64 (saltos entre términos y nombres en dibujos) y #63 (interruptor coloquial tras la revisión del usuario de `.equipo/contenido/coloquial-revisar.md`).
+HECHO 9-12: dibujos de Teoría = variante I mixta única (`64-aplicar-i.md`, `64-css-i.md`; sin `?dg`/`?q`, ✕ en lila, nombres 13 px/600; `propuestas/dibujos/` borrada). typecheck 0, vitest src/estudio 151/151, `pantallas.mjs` (`--zona .diagrama`, +375/768/1920) sin fallos.
+Señal abierta: a 320/375 px (Chromium y WebKit) 12-17 nombres de las columnas se parten por dentro de la palabra (columna de 48-60 px de texto; «Citoplasma», «Citoesquelet»…). `<html lang="es">` y los nombres son catalanes: probar `lang="ca"` en `.em-et`/`.eb-et` para que `hyphens:auto` corte bien; si no basta, decidir con el usuario. Luego: saltos de `.term` (#64) y #63 (interruptor coloquial tras revisión de `.equipo/contenido/coloquial-revisar.md`).
+
+<!-- AUTO:INICIO (generado por estado-sync.sh; no editar a mano) -->
+_Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede estar desactualizada._
+
+## Issues abiertos
+- #58 Las preguntas del tipo test no se repiten tanto y sus respuestas cambian de orden · feat, area:juegos, prio:alta, para-local · hito: Revisión de juegos (dic 2026)
+- #59 Verdadero/falso equilibra verdaderas y falsas e incluye preguntas rebuscadas · feat, area:juegos, prio:alta, para-local · hito: Revisión de juegos (dic 2026)
+- #60 Relaciona incluye todos los términos del tema y se ve bien en móvil · feat, area:juegos, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+- #61 El Mudo enseña los números al avanzar, resalta la zona activa y se leen bien los nombres · feat, area:juegos, prio:alta, para-local · hito: Revisión de juegos (dic 2026)
+- #62 Encuentra la parte hace parpadear lo indicado y no muestra el número de la parte · feat, area:juegos, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+- #63 Los juegos ofrecen definiciones en coloquial y una vuelta a Juegos más clara · feat, area:juegos, area:ui, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+- #64 La teoría evita saltos en los términos y muestra los dibujos con nombres · feat, area:apuntes, area:ui, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+
+## Cerrados recientes (10)
+- #25 Relaciona: botones Anterior/Siguiente para leer las definiciones sin que cambie sola · feat, area:juegos, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+- #26 Dibujo mudo: los números tapan las partes y las etiquetas se solapan en móvil · bug, area:juegos, prio:alta · hito: Revisión de juegos (dic 2026)
+- #27 Encuentra la parte: los números tapan la parte y el resto del dibujo · bug, area:juegos, prio:alta · hito: Revisión de juegos (dic 2026)
+- #28 Cruz de cerrar un juego poco cuidada · chore, area:ui, prio:media · hito: Revisión de juegos (dic 2026)
+- #29 Resumen de apuntes: guardar en PDF no funciona en iPhone como en escritorio · bug, area:apuntes, prio:media · hito: Revisión de juegos (dic 2026)
+- #33 El buscador no se reabre con Ctrl+K si se pulsa justo después de cerrarlo con Escape · bug, area:ui, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+- #37 Rehacer el modo oscuro como sistema propio, con foco visible y tema Sistema · feat, area:ui, prio:alta · hito: Modo oscuro (dic 2026)
+- #39 El modo claro usa una paleta neutra con jerarquía según las HIG de Apple · feat, area:ui, prio:media, para-local · hito: Modo claro (dic 2026)
+- #45 En móvil, la barra de pestañas tapa «Siguiente» al terminar una ronda de Relaciona · bug, area:ui, prio:alta
+- #50 El juego Mudo se rediseña para que el número activo destaque y las chapas no se descoloquen · feat, area:juegos, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+
+## Aprendizajes recientes (10)
+- (ninguno)
+<!-- AUTO:FIN -->
