@@ -15,6 +15,7 @@ import { isIP } from 'node:net';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { generarPdf, htmlResumen, validarResumen, LIMITE_PDF } from './pdf.ts';
+import { baja as bajaPush, crearEnvio, enviarDebidos, guardar as guardarPush, prepararPush } from './push.ts';
 
 /** Devuelve la base de la clave dada, o null si la clave no vale. */
 export type Espacios = (clave: unknown) => DatabaseSync | null;
@@ -43,6 +44,7 @@ export function abrir(ruta: string): DatabaseSync {
   db.exec(`PRAGMA journal_mode=WAL;
     CREATE TABLE IF NOT EXISTS eventos (seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE, tipo TEXT NOT NULL, fecha TEXT NOT NULL, dispositivo TEXT NOT NULL, datos TEXT NOT NULL, recibido TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL, fecha TEXT NOT NULL);`);
+  prepararPush(db);
   return db;
 }
 
@@ -164,7 +166,7 @@ function cuboDe(ip: string): string {
   return grupos.slice(0, 4).map(g => g.padStart(4, '0')).join(':') + '::/64';
 }
 
-export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number; pdf?: (html: string) => Promise<Buffer>; alta?: { cuentas: Cuenta[]; datos: string; copiasDe?: { db: DatabaseSync; carpeta: string }[] } } = {}) {
+export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turnstile?: string; clave?: string; ahora?: () => number; pdf?: (html: string) => Promise<Buffer>; vapid?: { publica: string }; alta?: { cuentas: Cuenta[]; datos: string; copiasDe?: { db: DatabaseSync; carpeta: string }[] } } = {}) {
   const ahora = opciones.ahora ?? Date.now;
   const escrituras = new Map<string, number[]>();
   const fallos = new Map<string, { n: number; hasta: number; t: number }>();   // intentos de clave incorrecta seguidos, por IP
@@ -279,6 +281,19 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         db.exec('DELETE FROM eventos; DELETE FROM ajustes;');
         return json(res, 200, { ok: true });
       }
+      if (url.pathname === '/api/push/clave' && req.method === 'GET') {
+        if (!opciones.vapid) return json(res, 404, { error: 'no existe' });
+        return json(res, 200, { clave: opciones.vapid.publica });
+      }
+      if (req.method === 'POST' && (url.pathname === '/api/push' || url.pathname === '/api/push/baja')) {
+        if (!opciones.vapid) return json(res, 404, { error: 'no existe' });
+        if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
+        if (!(await turnstileValido(req.headers['cf-turnstile-response'] as string | undefined, ipReal))) return json(res, 403, { error: 'verificación fallida' });
+        const b = await cuerpo(req);
+        if (url.pathname === '/api/push/baja') return json(res, 200, { ok: true, borrada: bajaPush(db, (b as { endpoint?: unknown } | null)?.endpoint) });
+        const r = guardarPush(db, b);
+        return r === 'ok' ? json(res, 200, { ok: true }) : json(res, r === 'demasiadas' ? 409 : 400, { error: r === 'demasiadas' ? 'demasiados dispositivos' : 'suscripción no válida' });
+      }
       const { insertar, leer, ajuste, ajustes, maximo } = de(db);
       if (req.method === 'GET' && url.pathname === '/api/eventos') {
         const desde = Math.max(0, Number(url.searchParams.get('desde')) || 0);
@@ -344,7 +359,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     espacio = abrir(process.env.BROT_DB ?? 'brot.sqlite');
     if (process.env.BROT_COPIAS) copiasDe.push({ db: espacio, carpeta: process.env.BROT_COPIAS });
   }
-  crearServidor(espacio, { turnstile: process.env.TURNSTILE_SECRET, clave, alta }).listen(puerto, '127.0.0.1', () => console.log(`Brot API en http://127.0.0.1:${puerto}`));
+  const { BROT_VAPID_PUBLICA: vp, BROT_VAPID_PRIVADA: vk, BROT_VAPID_CONTACTO: vc } = process.env;
+  const vapid = vp && vk && vc ? { publica: vp, privada: vk, contacto: vc } : undefined;   // sin las tres, los avisos push quedan desactivados
+  crearServidor(espacio, { turnstile: process.env.TURNSTILE_SECRET, clave, alta, vapid: vapid && { publica: vapid.publica } }).listen(puerto, '127.0.0.1', () => console.log(`Brot API en http://127.0.0.1:${puerto}`));
+  if (vapid) {
+    const enviar = crearEnvio(vapid);
+    const bases = () => { const l = copiasDe.map(c => c.db); if (typeof espacio !== 'function' && !l.includes(espacio)) l.push(espacio); return l; };
+    setInterval(() => { for (const b of bases()) enviarDebidos(b, enviar, Date.now()).catch(e => console.error('push fallido', e)); }, 60_000);
+    console.log('Avisos push activados');
+  }
   // Con BROT_ALTA, copiasDe sigue creciendo (crearCuenta añade ahí): el intervalo debe arrancar aunque
   // empiece vacío, o una cuenta dada de alta después de este arranque no tendría copia hasta reiniciar.
   if (copiasDe.length || alta) {
