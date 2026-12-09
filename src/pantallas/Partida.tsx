@@ -13,6 +13,7 @@ import { sesionRepaso } from '../estudio/repaso.ts';
 import { copiar, preguntaActividad } from '../estudio/claude.ts';
 import { localizar } from '../contenido/util.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
+import { definicionDe, leerRegistro } from '../estudio/registro.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
@@ -192,7 +193,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
           {!reloj && <p class="kbd">Atajos: <kbd>1</kbd>–<kbd>{a.tipo === 'vf' ? 2 : actual!.opciones!.length}</kbd> responder · <kbd>Intro</kbd> siguiente</p>}
         </div>
         {defs && (
-          <div class="g-defs">{conceptosDe(a, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = c.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
+          <div class="g-defs">{conceptosDe(a, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = definicionDe(c, leerRegistro()).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
         )}
         {!reloj && elegida !== null && (
           <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">

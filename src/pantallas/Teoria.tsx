@@ -12,6 +12,7 @@ import { alPulsarEnlace } from '../router.ts';
 import { pasajePlano } from '../estudio/porque.ts';
 import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
+import { NavContexto } from '../ui/NavContexto.tsx';
 import { Diagrama } from '../ui/Diagrama.tsx';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Estado } from '../ui/Estado.tsx';
@@ -29,7 +30,7 @@ const sesion = { conc: false, foco: false, seg: 25 * 60, pausado: false, fase: '
 function Md({ md, glosario }: { md: string; glosario: Abrir }) {
   return <>{trocear(md).map(t => {
     let el: preact.ComponentChild = t.texto;
-    if (t.concepto) { const id = t.concepto; el = <button class="term" type="button" data-concepto={id} onClick={e => glosario(id, e.currentTarget)}>{t.texto}</button>; }
+    if (t.concepto) { const id = t.concepto; el = <span class="term" role="button" tabIndex={0} data-concepto={id} onClick={e => glosario(id, e.currentTarget)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); glosario(id, e.currentTarget); } }}>{t.texto}</span>; }
     if (t.cursiva) el = <em>{el}</em>;
     if (t.negrita) el = <strong>{el}</strong>;
     return el;
@@ -320,7 +321,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
       <div class="reader">
         {toc}
         <article ref={artRef} class={sencillo ? 'is-simple' : ''}>
-          <div class="crumbs"><a href={`/asignatura/${p.asignatura.id}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{t.titulo}</a><span aria-hidden="true">·</span><span>{s.numero}. {s.titulo}</span></div>
+          <NavContexto href={`/asignatura/${p.asignatura.id}`} texto={t.titulo} />
           <h1>{etiqueta(a)}</h1>
           <div class="meta-row"><span>Apartado {n} de {s.apartados.length} · {Math.max(1, Math.round(palabras(a.bloques) / 200))} min</span><span class="src">{ORIGEN[a.origen]}</span></div>
           <div class="seg" role="group" aria-label="Registro del texto">

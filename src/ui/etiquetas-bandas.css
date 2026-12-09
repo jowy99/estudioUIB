@@ -1,0 +1,13 @@
+.eb-banda { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s2); position: relative; z-index: 2; }
+@media (min-width: 640px) { .eb-banda { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.eb-banda.eb-arriba { margin-bottom: var(--s4); }
+.eb-banda.eb-abajo { margin-top: var(--s4); }
+.eb-et { min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 var(--s1); box-sizing: border-box; border: 0; background: transparent; color: var(--fg); font: 500 13px/1.25 var(--font); text-align: center; overflow-wrap: anywhere; hyphens: auto; cursor: pointer; }
+@media (min-width: 640px) { .eb-et { font-size: 14px; } }
+.eb-et.eb-sel { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.eb-et.eb-off { opacity: .4; }
+.eb-et:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.eb-guias { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.eb-lin { stroke: var(--muted); stroke-width: 1; }
+.eb-lin.eb-sel { stroke: var(--accent); stroke-width: 2; }
+.eb-lin.eb-off { opacity: .15; }

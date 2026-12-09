@@ -15,6 +15,7 @@ import { Cerrar } from '../ui/Cerrar.tsx';
 import { Resultado } from '../ui/Resultado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { destinoPorQue } from '../estudio/porque.ts';
+import { definicionDe, leerRegistro } from '../estudio/registro.ts';
 
 type Clasificar = Extract<Actividad, { tipo: 'clasificar' }>;
 export const COLORES_GRUPO = ['#5b63c7', '#c2571b', '#2e7d32', '#8e3d8a', '#a87a00', '#0b7a75', '#b03a48', '#3d6fb0'];
@@ -74,7 +75,7 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
         {elegida === null && <p class="cl-ayuda">Toca el grupo al que pertenece.</p>}
       </div>
       {defs && (
-        <div class="g-defs">{conceptosDe(act, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = c.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
+        <div class="g-defs">{conceptosDe(act, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = definicionDe(c, leerRegistro()).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
       )}
       <div class="cl-grupos" role="group" aria-label="Grupos">
         {act.categorias.map(c => (

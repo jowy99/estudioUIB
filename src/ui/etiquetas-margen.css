@@ -1,0 +1,18 @@
+.diagrama.dg-margen { --emw: 22%; }
+@media (min-width: 640px) { .diagrama.dg-margen { --emw: 18%; } }
+.diagrama.dg-margen .dg-lienzo { padding: var(--s2); }
+.diagrama.dg-margen .dg-svg { margin-inline: calc(var(--emw) + var(--s2)); }
+.diagrama.dg-margen.con-sel [data-parte]:not([data-sel]) { opacity: .2; }
+.diagrama.dg-margen .em-guias { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.diagrama.dg-margen .em-lin { stroke: var(--muted); stroke-width: 1; }
+.diagrama.dg-margen .em-lin.em-sel { stroke: var(--accent); stroke-width: 2; }
+.diagrama.dg-margen .em-lin.em-off { opacity: .15; }
+.diagrama.dg-margen .em-et { position: absolute; z-index: 2; width: var(--emw); min-height: 44px; display: flex; align-items: center; padding: 0 var(--s1); box-sizing: border-box; border: 0; background: transparent; color: var(--fg); font: 600 13px/1.2 var(--font); text-align: left; overflow-wrap: anywhere; hyphens: auto; cursor: pointer; }
+.diagrama.dg-margen .em-et.em-i { left: var(--s2); }
+.diagrama.dg-margen .em-et.em-d { right: var(--s2); }
+.diagrama.dg-margen .em-et.em-medir { visibility: hidden; }
+.diagrama.dg-margen .em-et.em-off { opacity: .4; }
+.diagrama.dg-margen .em-et.em-sel { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.diagrama.dg-margen .em-et:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Oscuro: el lienzo del dibujo es claro; sus textos usan colores oscuros propios */
+[data-theme="dark"] .diagrama .dg-lienzo { --fg: #1f1d1a; --muted: #5b574e; --accent: #4d3bb5; --on-accent: #ffffff; }
