@@ -1,5 +1,5 @@
 # Estado · estudio-uib
-Actualizado: 2026-12-08 tarde. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
+Actualizado: 2026-12-08 noche. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
 
 ## Dónde estamos
 - En producción (https://brot.joelarnaud.com) desde el 8-12: rediseño del Mudo (#51, variante A «al lado», cierra #50) y Dependabot (#49). `main` = 61cccd6 (PR #52, merge commit), «Desplegar» en verde; los archivos `Mudo-*.js/css` servidos ya llevan `mv-opciones`.
@@ -27,7 +27,15 @@ Actualizado: 2026-12-08 tarde. El histórico detallado de relevos está en git (
 - Reglas de diseño: `docs/diseno/dark-mode.md` y `docs/diseno/light-mode.md`.
 - e2e completo en CI tarda ~20 min (19m26s y 19m34s el 7-12).
 
+### Bloque 1 (en curso, rama `feature/58-selector-preguntas`)
+- Diagnóstico 8-12: un solo tema (t4); banco 61 test, 29 V/F (4 V / 25 F), 144 términos (14 sin apartado ni pregunta → no salían en Relaciona; ya asignados en `paquete.json`). Selección antes: `barajar` sin historial.
+- Decidido por el usuario: 32 V/F nuevas escritas por Claude y revisadas por el usuario (`.equipo/contenido/vf-nuevas.md`); rebuscada = matiz o trampa (campo `rebuscada`); Relaciona 10 por partida priorizando no vistos/fallados; en test basta con que cambie el orden entero.
+- Encargos hechos (8-12, sin commit): `58-selector.md` (verde al intento 3: el reparto voraz de `equilibrarVF` que dicté fallaba; ahora 4 colas VR/VN/FR/FN alternando rebuscadas) y `58-pantallas.md` (Partida y Relaciona usan `historial`/`porHistorial`/`opcionesTest` y guardan `orden`). `pnpm typecheck` 0 errores, `vitest src/estudio` 136/136. Sin pasar aún `pantallas.mjs` ni prueba en navegador.
+- Relaciona (#60, 8-12): los 76 R-01 a 320 eran del azar (Relaciona ignoraba `?semilla`); arreglado (3eee27d) y prueba de recuento con el banco real (falla con el banco anterior). En móvil «Siguiente» queda 30 px sobre las pestañas.
+- V/F: el usuario pidió que las revisara yo («no pueden estar mal»). Contrastadas con los apuntes; corregidas 5 (vf17 «en general autòtrofes», vf24 adultos fijos/larvas nadan, vf28 cadena respiratoria, vf30 flores «en sentido propio» como en los apuntes, vf32 «la majoria en colònies»). Añadidas a `paquete.json` (63 V/F: 31 V, 11 rebuscadas) y prueba con el banco real (`58-vf-real.md`): falla con el banco anterior (4≠5) y pasa ahora; suite 360/360.
+- Examen y simulacro (decidido por el usuario: dentro de #58): `58-simulacro.md` verde; `prepararExamen` usa `porHistorial` + `opcionesTest` y guarda `orden`; su prueba falla con el código anterior.
+- Examen (b728c9d): `?semilla` reproducible; la barra fija tapaba 40 px de la pregunta en móvil y 2 px de las pestañas: arreglado (16 px libres en móvil, 24 en escritorio).
+- Cierre del bloque: typecheck 0, vitest 363/363; `pantallas.mjs` test, V/F, Relaciona (`--zona main`) y examen (`--zona ".p-examen .screen.on"`: la barra fija se sale de `main` por ser fija) a 320/375/768/1280/1512/1920, ambos motores, claro y oscuro: sin fallos. Falta: el usuario lo mira, PR a `desarrollo` (sin permiso aún) y cerrar #58-#60.
+
 ## Siguiente paso
-- Ver el Mudo nuevo en pantalla (móvil y escritorio, claro y oscuro) y decidir el siguiente bloque.
-- Lección anotada el 8-12 en `encargo-local.md`: e2e en encargos de pocas líneas (agotan los 80 turnos de local).
-- `.datos-dev` limpiado el 8-12 (queda la única cuenta con datos).
+Bloque 1 cerrado en la rama (sin push ni PR: pendiente de permiso del usuario). Siguiente: bloque 2, #61 Mudo y #62 Encuentra la parte (detalle en `.equipo/peticiones/2026-12-08-juegos-teoria.md`, local); después #63 juegos/navegación y #64 teoría (3 propuestas visuales). Una sesión por bloque.

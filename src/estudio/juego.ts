@@ -1,5 +1,6 @@
 // Motor de los juegos de preguntas: qué juegos hay para cada tema, preparar una partida y puntuarla.
 import type { Actividad, Paquete } from '../contenido/esquema.ts';
+import type { Evento } from '../datos/eventos.ts';
 import { huecos } from './huecos.ts';
 
 export type TipoJuego = 'test' | 'vf' | 'clasificar' | 'ordenar' | 'relaciona' | 'huecos';
@@ -62,6 +63,67 @@ export function azarDe(q: URLSearchParams): () => number {
   return Number.isFinite(n) ? conSemilla(n) : Math.random;
 }
 
+/** Lo último que se sabe de una pregunta según las respuestas registradas. */
+export interface Visto { fecha: string; fallo: boolean; orden?: number[] }
+
+/** Historial por clave (`datos.actividad` de los eventos «respuesta»): se queda con la respuesta más reciente. */
+export function historial(eventos: Evento[]): Map<string, Visto> {
+  const m = new Map<string, Visto>();
+  for (const e of eventos) {
+    if (e.tipo !== 'respuesta') continue;
+    const id = e.datos.actividad;
+    if (typeof id !== 'string') continue;
+    const previo = m.get(id);
+    if (previo && previo.fecha >= e.fecha) continue;
+    const o = e.datos.orden;
+    const orden = Array.isArray(o) && o.every(x => typeof x === 'number') ? (o as number[]) : undefined;
+    m.set(id, { fecha: e.fecha, fallo: e.datos.acierto !== true, ...(orden ? { orden } : {}) });
+  }
+  return m;
+}
+
+/** Orden para elegir: primero las no vistas y las falladas la última vez (barajadas juntas);
+ *  después las demás, de la vista hace más tiempo a la más reciente (los empates quedan barajados). */
+export function porHistorial<T>(xs: T[], clave: (x: T) => string, h: Map<string, Visto>, azar: () => number = Math.random): T[] {
+  const nuevas = barajar(xs.filter(x => { const v = h.get(clave(x)); return !v || v.fallo; }), azar);
+  const vistas = barajar(xs.filter(x => { const v = h.get(clave(x)); return !!v && !v.fallo; }), azar)
+    .sort((a, b) => h.get(clave(a))!.fecha.localeCompare(h.get(clave(b))!.fecha));
+  return [...nuevas, ...vistas];
+}
+
+/** Baraja las opciones de una pregunta de test. `orden` son posiciones dentro de [correcta, ...distractores];
+ *  si sale igual que `previo` (la última vez), se rota una posición para que el orden nunca se repita. */
+export function opcionesTest(a: Extract<Actividad, { tipo: 'test' }>, previo?: number[], azar: () => number = Math.random): { opciones: string[]; orden: number[] } {
+  const base = [a.correcta, ...a.distractores];
+  let orden = barajar(base.map((_, i) => i), azar);
+  if (previo && orden.length > 1 && previo.length === orden.length && previo.every((v, i) => v === orden[i])) orden = [...orden.slice(1), orden[0]!];
+  return { opciones: orden.map(i => base[i]!), orden };
+}
+
+/** Elige `n` afirmaciones de verdadero/falso respetando el orden de `lista`: la mitad verdaderas (redondeando
+ *  hacia arriba) y una de cada cinco rebuscadas (redondeando); si falta de algún grupo, se completa con lo que quede. */
+export function equilibrarVF(lista: Actividad[], n: number): Actividad[] {
+  type VF = Extract<Actividad, { tipo: 'vf' }>;
+  const topeV = Math.ceil(n / 2), topeF = n - topeV, topeR = Math.round(n / 5);
+  const vfs = lista.filter((a): a is VF => a.tipo === 'vf');
+  const vr = vfs.filter(a => a.verdadera && a.rebuscada === true), vn = vfs.filter(a => a.verdadera && a.rebuscada !== true);
+  const fr = vfs.filter(a => !a.verdadera && a.rebuscada === true), fn = vfs.filter(a => !a.verdadera && a.rebuscada !== true);
+  const elegidas: VF[] = [];
+  let v = 0, f = 0, r = 0, turnoV = true;
+  while (r < topeR) {
+    const puedeV = vr.length > 0 && v < topeV, puedeF = fr.length > 0 && f < topeF;
+    if (!puedeV && !puedeF) break;
+    if (puedeV && (turnoV || !puedeF)) { elegidas.push(vr.shift()!); v++; }
+    else { elegidas.push(fr.shift()!); f++; }
+    r++; turnoV = !turnoV;
+  }
+  while (v < topeV && vn.length > 0) { elegidas.push(vn.shift()!); v++; }
+  while (f < topeF && fn.length > 0) { elegidas.push(fn.shift()!); f++; }
+  for (const a of vfs) { if (elegidas.length >= n) break; if (!elegidas.includes(a)) elegidas.push(a); }
+  const idx = new Map(lista.map((a, i) => [a.id, i] as const));
+  return elegidas.sort((a, b) => (idx.get(a.id) ?? 0) - (idx.get(b.id) ?? 0));
+}
+
 /** Texto que se pregunta en cada tipo de actividad (en «caso», la situación y la pregunta). */
 export function enunciado(a: Actividad): string {
   switch (a.tipo) {
@@ -72,15 +134,18 @@ export function enunciado(a: Actividad): string {
   }
 }
 
-export interface Pregunta { actividad: Actividad; opciones?: string[] }   // opciones barajadas para «test»
+export interface Pregunta { actividad: Actividad; opciones?: string[]; orden?: number[] }   // opciones barajadas y su orden para «test»
 
-/** Prepara una partida: elige `n` actividades del tipo y baraja preguntas y opciones.
- *  Si se dan `prioridad` (ids de actividades falladas), van primero. */
-export function partida(acts: Actividad[], tipo: Exclude<TipoJuego, 'relaciona'>, n: number, prioridad: string[] = [], azar: () => number = Math.random): Pregunta[] {
+/** Prepara una partida de `n` preguntas del tipo, sin repetir ninguna. Van primero las de `prioridad`
+ *  (ids de actividades falladas); después, según el historial `h`: no vistas y falladas, y luego las vistas hace más tiempo.
+ *  En «vf» se equilibran verdaderas, falsas y rebuscadas; en «test» las opciones no repiten el orden de la última vez. */
+export function partida(acts: Actividad[], tipo: Exclude<TipoJuego, 'relaciona'>, n: number, prioridad: string[] = [], azar: () => number = Math.random, h: Map<string, Visto> = new Map()): Pregunta[] {
   const delTipo = acts.filter(a => a.tipo === tipo);
   const primero = barajar(delTipo.filter(a => prioridad.includes(a.id)), azar);
-  const resto = barajar(delTipo.filter(a => !prioridad.includes(a.id)), azar);
-  return [...primero, ...resto].slice(0, n).map(a => a.tipo === 'test' ? { actividad: a, opciones: barajar([a.correcta, ...a.distractores], azar) } : { actividad: a });
+  const resto = porHistorial(delTipo.filter(a => !prioridad.includes(a.id)), a => a.id, h, azar);
+  const lista = [...primero, ...resto];
+  const elegidas = tipo === 'vf' ? equilibrarVF(lista, n) : lista.slice(0, n);
+  return elegidas.map(a => a.tipo === 'test' ? { actividad: a, ...opcionesTest(a, h.get(a.id)?.orden, azar) } : { actividad: a });
 }
 
 /** ¿Es correcta la respuesta? test: texto de la opción; vf: boolean; ordenar: pasos en orden;
