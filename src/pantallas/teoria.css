@@ -58,10 +58,6 @@ body:has(.p-teoria.focus) main{padding-top:80px}
 .toc .st.now{box-shadow:inset 0 0 0 5px var(--cx)}
 
 article{max-width:700px;width:100%;margin:0 auto;min-width:0}
-.crumbs{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.crumbs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600}
-.crumbs a:hover{color:var(--fg)}
-.crumbs svg.i{width:16px;height:16px;transform:rotate(180deg)}
 article h1{font:700 clamp(28px,5vw,38px)/1.12 var(--display);letter-spacing:-.02em;margin-top:var(--s2)}
 .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3);font-size:14px;color:var(--muted)}
 .seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;max-width:100%;margin-top:var(--s3);padding:4px;border-radius:999px;background:var(--surface-2)}
@@ -194,7 +190,7 @@ dialog.sheet .toc{display:block}
 .sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s2)}
 
 /* Concentración */
-:scope.focus .reader .toc,:scope.focus .tools,:scope.focus .crumbs,:scope.focus .vistas-movil{display:none!important}
+:scope.focus .reader .toc,:scope.focus .tools,:scope.focus .nvc,:scope.focus .vistas-movil{display:none!important}
 
 @media (max-width:639px){
   .vs{grid-template-columns:1fr}

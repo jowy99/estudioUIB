@@ -1,0 +1,50 @@
+/* Vuelta a la pantalla anterior */
+
+/* ── Botón suave ─────────────────────────────── */
+
+.nvc {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-family: var(--display);
+}
+
+.nvc:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nvc svg.i {
+  transform: scaleX(-1);
+  flex: none;
+}
+
+.nvc-t {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nvc-a {
+  display: inline-flex;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: 0 var(--s4) 0 var(--s3);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+  max-width: 100%;
+  margin-bottom: var(--s4);
+}
+
+.nvc-a svg.i {
+  width: 20px;
+  height: 20px;
+}
+
+.nvc-a:hover {
+  filter: brightness(1.06);
+}

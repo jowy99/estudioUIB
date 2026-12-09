@@ -10,6 +10,7 @@ import { ultimoApartado } from '../estudio/resumen.ts';
 import { dominioConceptos, dominioDe } from '../estudio/dominio.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { NavContexto } from '../ui/NavContexto.tsx';
 
 const pct = (n: number) => Math.round(n);
 const conceptosDe = (p: Paquete, apartados: Set<string>) =>
@@ -47,7 +48,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
 
   if (!p) return (
     <div class="p-asignatura" style={estilo}>
-      <a class="volver" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
+      <NavContexto href="/" texto="Inicio" />
       <section class="card hero" aria-labelledby="s-title">
         <div class="hero-top">
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>
@@ -113,7 +114,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
 
   return (
     <div class={`p-asignatura${eligiendo ? ' sel-mode' : ''}`} style={estilo}>
-      <a class="volver" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
+      <NavContexto href="/" texto="Inicio" />
       <section class="card hero" aria-labelledby="s-title">
         <div class="hero-top">
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>

@@ -7,7 +7,7 @@ import { guardarAjuste } from '../datos/db.ts';
 import { racha, resumenSemana } from '../estudio/semana.ts';
 import { minutosSemana } from '../estudio/tiempo.ts';
 import { alPulsarEnlace } from '../router.ts';
-import { Icono } from '../ui/Iconos.tsx';
+import { NavContexto } from '../ui/NavContexto.tsx';
 import { Simulacros } from './Simulacros.tsx';
 import { Enlazar } from './Enlazar.tsx';
 
@@ -25,7 +25,7 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
 
   return (
     <div class="p-semana">
-      <a class="volver" href="/" onClick={alPulsarEnlace}><Icono id="i-arrow" />Inicio</a>
+      <NavContexto href="/" texto="Inicio" />
       <h1 class="se-h1">Tu semana</h1>
       <p class="se-sub">{nada ? 'Esta semana aún no has estudiado. Cualquier rato cuenta.' : r.dias >= datos.objetivo ? '¡Objetivo de la semana cumplido!' : `Llevas ${r.dias} de ${datos.objetivo} días. Vas bien.`}</p>
 
