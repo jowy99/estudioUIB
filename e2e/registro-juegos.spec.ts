@@ -6,6 +6,8 @@ test('el selector de Juegos cambia, se guarda y sobrevive a recargar', async ({ 
   const coloquial = page.locator('.jg-reg').getByRole('button', { name: 'Coloquial' });
   const tecnico = page.locator('.jg-reg').getByRole('button', { name: 'Técnico' });
 
+  await expect(page.locator('.jg-reg')).toHaveCSS('display', 'inline-grid');
+  expect((await coloquial.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await expect(coloquial).toHaveAttribute('aria-pressed', 'true');
   await expect(tecnico).toHaveAttribute('aria-pressed', 'false');
 
