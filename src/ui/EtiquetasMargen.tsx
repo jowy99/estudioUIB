@@ -97,6 +97,7 @@ export function EtiquetasMargen(props: {
         return (
           <button key={p.id} type="button"
             ref={el => { etq.current[p.id] = el; }}
+            lang="ca"
             class={'em-et em-' + (q?.lado ?? 'i') + (props.sel === p.id ? ' em-sel' : '') + (props.sel && props.sel !== p.id ? ' em-off' : '') + (q ? '' : ' em-medir')}
             style={{ top: (q?.top ?? 0) + 'px' }}
             aria-pressed={props.sel === p.id}

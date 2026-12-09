@@ -81,6 +81,7 @@ export function EtiquetasBandas(props: {
           const off = props.sel && props.sel !== p.id;
           return (
             <button key={p.id} type="button" data-id={p.id}
+              lang="ca"
               class={'eb-et' + (sel ? ' eb-sel' : '') + (off ? ' eb-off' : '')}
               aria-pressed={sel}
               onClick={() => props.onSel(p.id)}

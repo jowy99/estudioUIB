@@ -59,7 +59,7 @@ Actualizado: 2026-12-08 noche. El histórico detallado de relevos está en git (
 
 ## Siguiente paso
 HECHO 9-12: dibujos de Teoría = variante I mixta única (`64-aplicar-i.md`, `64-css-i.md`; sin `?dg`/`?q`, ✕ en lila, nombres 13 px/600; `propuestas/dibujos/` borrada). typecheck 0, vitest src/estudio 151/151, `pantallas.mjs` (`--zona .diagrama`, +375/768/1920) sin fallos.
-Señal abierta: a 320/375 px (Chromium y WebKit) 12-17 nombres de las columnas se parten por dentro de la palabra (columna de 48-60 px de texto; «Citoplasma», «Citoesquelet»…). `<html lang="es">` y los nombres son catalanes: probar `lang="ca"` en `.em-et`/`.eb-et` para que `hyphens:auto` corte bien; si no basta, decidir con el usuario. Luego: saltos de `.term` (#64) y #63 (interruptor coloquial tras revisión de `.equipo/contenido/coloquial-revisar.md`).
+Nombres partidos a 320/375: puestos `lang="ca"` en `.em-et`/`.eb-et` (el guionado corta con guion; medido en Chromium y WebKit). Con 48-60 px de columna palabras como «Citoesquelet» no caben enteras; Chromium las corta peor («Citoesq-uelet») que WebKit. Posible mejora: `hyphenate-limit-chars` o columnas más anchas; que el usuario mire a 320. Luego: saltos de `.term` (#64) y #63 (interruptor coloquial tras revisión de `.equipo/contenido/coloquial-revisar.md`).
 
 <!-- AUTO:INICIO (generado por estado-sync.sh; no editar a mano) -->
 _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede estar desactualizada._
