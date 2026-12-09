@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
 import { azarDe, barajar, conceptos, historial, porHistorial } from '../estudio/juego.ts';
+import { definicionDe, leerRegistro } from '../estudio/registro.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Cerrar } from '../ui/Cerrar.tsx';
@@ -21,7 +22,7 @@ export function Relaciona({ datos }: { datos: Datos }): preact.JSX.Element {
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const n = Number(q.get('n') ?? 10) || 10;
     const elegidos = porHistorial(conceptos(datos.paquetes, temas ? { temas } : {}).filter(c => c.definicion), c => `relaciona:${c.id}`, historial(datos.eventos), azar)
-      .slice(0, n).map(c => ({ id: c.id, termino: c.termino, definicion: sinMarcas(c.definicion) }));
+      .slice(0, n).map(c => ({ id: c.id, termino: c.termino, definicion: sinMarcas(definicionDe(c, leerRegistro())) }));
     const r: Par[][] = [];
     for (let k = 0; k < elegidos.length; k += POR_RONDA) r.push(elegidos.slice(k, k + POR_RONDA));
     return r.filter(x => x.length >= 2);

@@ -6,6 +6,8 @@ import type { Paquete, Diagrama } from '../contenido/esquema.ts';
 import { disponibles } from '../estudio/juego.ts';
 import { erroresPendientes, ultimoApartado } from '../estudio/resumen.ts';
 import { paraRepasar, partidas, progresoJuego, record, semana } from '../estudio/actividad.ts';
+import type { Registro } from '../estudio/registro.ts';
+import { guardarRegistro, leerRegistro } from '../estudio/registro.ts';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
@@ -61,11 +63,18 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
   const { frase: fraseCrono, ...resto } = JUEGOS.find(j => j.id === 'contrarreloj') ?? {};
   const rec = resto ? record(datos.eventos, 'contrarreloj') : null;
 
+  const [registro, setRegistro] = useState<Registro>(() => leerRegistro());
+  const cambiar = (r: Registro) => { setRegistro(r); guardarRegistro(r); };
+
   return (
     <div class="p-juegos">
       <header class="jg-top">
         <h1 class="jg-h1">Juegos</h1>
         <p class="jg-sub">Aprende jugando con lo que estudias</p>
+        <div class="jg-reg" role="group" aria-label="Estilo de las definiciones">
+          <button type="button" aria-pressed={registro === 'coloquial'} onClick={() => cambiar('coloquial')}><Icono id="i-coloquial" />Coloquial</button>
+          <button type="button" aria-pressed={registro === 'tecnico'} onClick={() => cambiar('tecnico')}><Icono id="i-tecnico" />Técnico</button>
+        </div>
       </header>
 
       <div class="jg-dos">

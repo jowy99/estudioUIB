@@ -63,6 +63,15 @@
 .jg-errores{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin-top:var(--s3);padding:0 var(--s4);border-radius:16px;background:var(--aviso-soft);color:var(--aviso-fg);font-weight:600;cursor:pointer}
 .jg-errores span{margin-left:auto;font-weight:800}
 @media (max-width:420px){.jg-tarjeta{min-height:150px;padding:var(--s4)}.jg-tt b{font-size:15.5px}.jg-banner{padding:var(--s3) var(--s4)}.jg-banner-t b{font-size:16.5px}}
+
+/* Selector coloquial / técnico */
+.p-juegos .jg-reg{display:inline-grid;grid-template-columns:1fr 1fr;max-width:100%;margin-top:var(--s3);padding:4px;border-radius:999px;background:var(--surface-2);position:relative}
+.p-juegos .jg-reg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 var(--s4);border-radius:999px;font-weight:700;font-size:14.5px;color:var(--muted);position:relative;z-index:1}
+.p-juegos .jg-reg button[aria-pressed="true"]{color:var(--fg)}
+.p-juegos .jg-reg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--surface);box-shadow:var(--shadow);transition:transform .2s ease}
+.p-juegos .jg-reg:has(button:last-child[aria-pressed="true"])::before{transform:translateX(100%)}
+.p-juegos .jg-reg svg.i{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.p-juegos .jg-reg::before{transition:none}}
 }
 
 /* Tema oscuro */
@@ -74,3 +83,4 @@
 [data-theme="dark"] .p-juegos .jg-empezar{background:var(--cd);color:#111}
 [data-theme="dark"] .p-juegos .jg-rapida{color:#111;background:linear-gradient(135deg,var(--cd),color-mix(in srgb,var(--cd) 80%,#fff));box-shadow:0 12px 28px color-mix(in srgb,var(--cd) 25%,transparent)}
 [data-theme="dark"] .p-juegos .jg-banner{background:linear-gradient(120deg,#5a47cc,#6a58dc);box-shadow:none}
+[data-theme="dark"] .p-juegos .jg-reg::before{background:var(--surface-3);box-shadow:0 0 0 1px var(--line-strong)}
