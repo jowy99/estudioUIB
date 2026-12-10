@@ -62,6 +62,13 @@ export function sinHora(h: Horario, dia: number, hora: string): Horario {
   return copia;
 }
 
+/** Devuelve una copia de `h` con las horas del día `dia` repetidas en los 7 días. Si `dia` no es 0-6, devuelve `h` sin cambios. */
+export function copiarADias(h: Horario, dia: number): Horario {
+  if (!Number.isInteger(dia) || dia < 0 || dia > 6) return h;
+  const horas = h[dia] ?? [];
+  return h.map(() => [...horas]);
+}
+
 /** Número total de avisos en la semana. */
 export function totalSemanal(h: Horario): number {
   return h.reduce((sum, dia) => sum + dia.length, 0);

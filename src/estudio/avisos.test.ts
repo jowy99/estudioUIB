@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   conHora,
+  copiarADias,
   horaValida,
   horarioValido,
   HORARIO_DEFECTO,
@@ -128,6 +129,30 @@ describe('avisos', () => {
     it('devuelve la misma referencia si la hora no estaba', () => {
       const resultado = sinHora(HORARIO_DEFECTO, 0, '08:00');
       expect(resultado).toBe(HORARIO_DEFECTO);
+    });
+  });
+
+  describe('copiarADias', () => {
+    it('repite las horas del día elegido en los 7 días', () => {
+      const h = copiarADias(HORARIO_DEFECTO, 2);
+      expect(h).toHaveLength(7);
+      for (const d of h) expect(d).toEqual(['10:00', '14:00', '19:15']);
+    });
+
+    it('devuelve copias independientes y no modifica el original', () => {
+      const h = copiarADias(HORARIO_DEFECTO, 1);
+      expect(h[0]).not.toBe(h[1]);
+      expect(HORARIO_DEFECTO[0]).toEqual(['19:15']);
+    });
+
+    it('un día sin horas vacía todos los días', () => {
+      const vacio: string[][] = [[], [], [], [], [], [], []];
+      expect(copiarADias(vacio, 0)).toEqual(vacio);
+    });
+
+    it('día fuera de rango: devuelve el mismo horario', () => {
+      expect(copiarADias(HORARIO_DEFECTO, 7)).toBe(HORARIO_DEFECTO);
+      expect(copiarADias(HORARIO_DEFECTO, -1)).toBe(HORARIO_DEFECTO);
     });
   });
 
