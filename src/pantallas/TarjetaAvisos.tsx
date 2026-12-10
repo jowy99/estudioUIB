@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   estadoPush,
   activarPush,
@@ -12,6 +12,7 @@ import {
   leerHorario,
   totalSemanal,
   conHora,
+  copiarADias,
 } from '../estudio/avisos.ts';
 import './avisos.css';
 
@@ -40,6 +41,19 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
   const [cargandoSwitch, setCargandoSwitch] = useState(false);
   const [error, setError] = useState('');
   const [horaEdicion, setHoraEdicion] = useState<Record<number, string>>({});
+  const [diaSel, setDiaSel] = useState(() => (new Date().getDay() + 6) % 7);
+  const dialogo = useRef<HTMLDialogElement>(null);
+
+  const abrir = () => { const d = dialogo.current; if (d && !d.open) d.showModal(); };
+  const cerrar = () => dialogo.current?.close();
+
+  const copiarATodos = () => {
+    const nuevo = copiarADias(horario, diaSel);
+    setHorario(nuevo);
+    guardarHorarioPush(nuevo).then((ok) => {
+      if (!ok) setError('No se ha podido guardar el horario. Inténtalo de nuevo.');
+    });
+  };
 
   useEffect(() => {
     let cancel = false;
@@ -129,59 +143,81 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
       </div>
 
       {estado === 'activado' && (
-        <details class="av-hor">
-          <summary>Horario por día</summary>
-            <ul class="av-dias">
-              {DIAS.map((dia, i) => {
-                const horas = horario[i] ?? [];
-                const horaValor = horaEdicion[i] ?? '';
-                const lleno = horas.length >= 6;
-                const vacia = horaValor === '';
-                return (
-                  <li class="av-dia" key={i}>
-                    <span class="av-dia-n">{dia}</span>
-                    {horas.length === 0
-                      ? <span class="av-vacio">Sin aviso</span>
-                      : <ul class="av-horas">
-                          {horas.map(hora => (
-                            <li key={hora}>
-                              <button
-                                type="button"
-                                class="av-hora"
-                                aria-label={`Quitar las ${hora} del ${dia.toLowerCase()}`}
-                                onClick={() => quitarHora(i, hora)}
-                              >
-                                {hora}
-                                <span aria-hidden="true">×</span>
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                    }
-                    <div class="av-nueva">
-                      <input
-                        type="time"
-                        class="av-input"
-                        aria-label={`Hora nueva del ${dia.toLowerCase()}`}
-                        value={horaValor}
-                        onChange={(e) => setHoraEdicion(prev => ({ ...prev, [i]: (e.target as HTMLInputElement).value }))}
-                        onKeyDown={(e) => { if (e.key === 'Enter') anadirHora(i); }}
-                      />
-                      <button
-                        type="button"
-                        class="av-add"
-                        disabled={vacia || lleno}
-                        onClick={() => anadirHora(i)}
-                      >
-                        Añadir
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-            <button type="button" class="av-reset" onClick={restablecer}>Horario por defecto</button>
-          </details>
+        <>
+          <button type="button" class="av-abrir" onClick={abrir}>
+            Cambiar horario<span aria-hidden="true">›</span>
+          </button>
+          <dialog
+            class="av-hoja"
+            ref={dialogo}
+            aria-labelledby="h-av-hoja"
+            onClick={(e: Event) => { if (e.target === e.currentTarget) cerrar(); }}
+          >
+            <div class="av-hoja-cab">
+              <h3 id="h-av-hoja">Horario de avisos</h3>
+              <button type="button" class="av-cerrar" aria-label="Cerrar" onClick={cerrar}>✕</button>
+            </div>
+            <div class="av-hoja-cuerpo">
+              <div class="av-selector" role="group" aria-label="Día de la semana">
+                {DIAS.map((dia, i) => (
+                  <button
+                    type="button"
+                    class="av-dsel"
+                    key={dia}
+                    aria-pressed={i === diaSel}
+                    onClick={() => setDiaSel(i)}
+                  >
+                    {dia.slice(0, 3)}
+                  </button>
+                ))}
+              </div>
+              <div class="av-panel">
+                <h3>{DIAS[diaSel]}</h3>
+                {(horario[diaSel] ?? []).length === 0
+                  ? <p class="av-vacio">Sin aviso este día.</p>
+                  : <ul class="av-horas">
+                      {(horario[diaSel] ?? []).map(hora => (
+                        <li key={hora}>
+                          <button
+                            type="button"
+                            class="av-hora"
+                            aria-label={`Quitar las ${hora} del ${DIAS[diaSel]!.toLowerCase()}`}
+                            onClick={() => quitarHora(diaSel, hora)}
+                          >
+                            {hora}
+                            <span aria-hidden="true">×</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                }
+                <div class="av-nueva">
+                  <input
+                    type="time"
+                    class="av-input"
+                    aria-label={`Hora nueva del ${DIAS[diaSel]!.toLowerCase()}`}
+                    value={horaEdicion[diaSel] ?? ''}
+                    onChange={(e) => setHoraEdicion(prev => ({ ...prev, [diaSel]: (e.target as HTMLInputElement).value }))}
+                    onKeyDown={(e) => { if (e.key === 'Enter') anadirHora(diaSel); }}
+                  />
+                  <button
+                    type="button"
+                    class="av-add"
+                    disabled={(horaEdicion[diaSel] ?? '') === '' || (horario[diaSel] ?? []).length >= 6}
+                    onClick={() => anadirHora(diaSel)}
+                  >
+                    Añadir
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="av-hoja-pie">
+              <button type="button" onClick={copiarATodos}>Copiar a todos los días</button>
+              <button type="button" onClick={restablecer}>Horario por defecto</button>
+              <button type="button" class="av-listo" onClick={cerrar}>Listo</button>
+            </div>
+          </dialog>
+        </>
       )}
     </section>
   );
