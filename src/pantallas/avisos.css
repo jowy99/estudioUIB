@@ -6,6 +6,7 @@
 .av-error{color:var(--err);font-size:14px;margin-top:var(--s3)}
 .av-hora{min-height:44px;padding:var(--s2) var(--s4);border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:var(--s2)}
 .av-hora svg{width:14px;height:14px;flex:none}
+.av-horas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2)}
 .av-vacio{color:var(--muted);font-size:14px;min-height:44px;display:flex;align-items:center}
 .av-nueva{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
 .av-input{min-height:44px;min-width:0;padding:var(--s2) var(--s3);border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:16px}
