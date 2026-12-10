@@ -212,8 +212,8 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
               </div>
             </div>
             <div class="av-hoja-pie">
-              <button type="button" onClick={copiarATodos}>Copiar a todos los días</button>
-              <button type="button" onClick={restablecer}>Horario por defecto</button>
+              <button type="button" onClick={copiarATodos} aria-label="Copiar este día a todos los días">Copiar a todos</button>
+              <button type="button" onClick={restablecer} aria-label="Restaurar el horario por defecto">Por defecto</button>
               <button type="button" class="av-listo" onClick={cerrar}>Listo</button>
             </div>
           </dialog>
