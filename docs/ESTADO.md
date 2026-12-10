@@ -107,3 +107,4 @@ _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede e
 ## Aprendizajes recientes (10)
 - (ninguno)
 <!-- AUTO:FIN -->
+- HECHO 10-12: selector de hora = propuesta C elegida por el usuario (botones +/− hora de 1 y minutos de 5, «Añadir HH:MM», inicial 19:00; `70-pasos.md`, local intento 1). typecheck 0; `pantallas.mjs --zona .av` (activado/desactivado, +375/768/1920) salida 0; sonda `.equipo/sondas/pasos.mjs` (2 motores, 320/390/1280, claro y oscuro): valores, envuelve minutos, añade y «Esa hora ya está», objetivos ≥44, sin scroll horizontal. `propuestas/hora/` borrada. Sin ver por el usuario. SIGUIENTE: que lo mire; PR de #70 (sin permiso aún); VAPID en el servidor.

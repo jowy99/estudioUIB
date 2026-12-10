@@ -16,6 +16,8 @@ import {
 } from '../estudio/avisos.ts';
 import './avisos.css';
 
+const HORA_NUEVA_DEFECTO = '19:00';
+
 function notaAviso(estado: EstadoPush, horario: string[][]): string {
   const total = totalSemanal(horario);
   switch (estado) {
@@ -100,15 +102,13 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
   };
 
   const anadirHora = (dia: number) => {
-    const valor = horaEdicion[dia];
-    if (!valor) return;
+    const valor = horaEdicion[dia] || HORA_NUEVA_DEFECTO;
     if (horario[dia]!.length >= 6) return;
     const nuevo = conHora(horario, dia, valor);
     if (nuevo === horario) return;
     setHorario(nuevo);
     guardarHorarioPush(nuevo).then((ok) => {
       if (!ok) setError('No se ha podido guardar el horario. Inténtalo de nuevo.');
-      else setHoraEdicion(prev => ({ ...prev, [dia]: '' }));
     });
   };
 
@@ -118,6 +118,18 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
     guardarHorarioPush(def).then((ok) => {
       if (!ok) setError('No se ha podido guardar el horario. Inténtalo de nuevo.');
     });
+  };
+
+  const valorNuevo = horaEdicion[diaSel] || HORA_NUEVA_DEFECTO;
+  const llena = (horario[diaSel] ?? []).length >= 6;
+  const repetida = (horario[diaSel] ?? []).includes(valorNuevo);
+  const cambiarHora = (dia: number, dh: number, dm: number) => {
+    const actual = horaEdicion[dia] || HORA_NUEVA_DEFECTO;
+    const h = Number(actual.slice(0, 2));
+    const m = Number(actual.slice(3, 5));
+    const nh = (h + dh + 24) % 24;
+    const nm = (m + dm + 60) % 60;
+    setHoraEdicion(prev => ({ ...prev, [dia]: `${String(nh).padStart(2, '0')}:${String(nm).padStart(2, '0')}` }));
   };
 
   return (
@@ -191,24 +203,22 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
                       ))}
                     </ul>
                 }
-                <div class="av-nueva">
-                  <input
-                    type="time"
-                    class="av-input"
-                    aria-label={`Hora nueva del ${DIAS[diaSel]!.toLowerCase()}`}
-                    value={horaEdicion[diaSel] ?? ''}
-                    onChange={(e) => setHoraEdicion(prev => ({ ...prev, [diaSel]: (e.target as HTMLInputElement).value }))}
-                    onKeyDown={(e) => { if (e.key === 'Enter') anadirHora(diaSel); }}
-                  />
-                  <button
-                    type="button"
-                    class="av-add"
-                    disabled={(horaEdicion[diaSel] ?? '') === '' || (horario[diaSel] ?? []).length >= 6}
-                    onClick={() => anadirHora(diaSel)}
-                  >
-                    Añadir
-                  </button>
+                <div class="av-pasos" role="group" aria-label={`Hora nueva del ${DIAS[diaSel]!.toLowerCase()}`}>
+                  <div class="av-paso">
+                    <button type="button" class="av-paso-btn" aria-label="Subir la hora" onClick={() => cambiarHora(diaSel, 1, 0)}>+</button>
+                    <output class="av-paso-val" aria-label="Hora">{valorNuevo.slice(0, 2)}</output>
+                    <button type="button" class="av-paso-btn" aria-label="Bajar la hora" onClick={() => cambiarHora(diaSel, -1, 0)}>−</button>
+                  </div>
+                  <span class="av-paso-sep" aria-hidden="true">:</span>
+                  <div class="av-paso">
+                    <button type="button" class="av-paso-btn" aria-label="Subir los minutos" onClick={() => cambiarHora(diaSel, 0, 5)}>+</button>
+                    <output class="av-paso-val" aria-label="Minutos">{valorNuevo.slice(3, 5)}</output>
+                    <button type="button" class="av-paso-btn" aria-label="Bajar los minutos" onClick={() => cambiarHora(diaSel, 0, -5)}>−</button>
+                  </div>
                 </div>
+                <button type="button" class="av-add" disabled={llena || repetida} onClick={() => anadirHora(diaSel)}>
+                  {llena ? 'Máximo 6 horas' : repetida ? 'Esa hora ya está' : `Añadir ${valorNuevo}`}
+                </button>
               </div>
             </div>
             <div class="av-hoja-pie">
