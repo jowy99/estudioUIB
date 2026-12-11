@@ -1,7 +1,7 @@
 // Avisos push de Brot: cada dispositivo guarda su suscripción en el espacio de su cuenta y el servidor
 // manda un aviso con varias horas por día de la semana. Sin claves VAPID (BROT_VAPID_*) todo esto queda desactivado.
 import type { DatabaseSync } from 'node:sqlite';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 
 /** Solo se envía a los servicios push de los navegadores: el endpoint lo da el cliente y, sin esta lista,
  *  el servidor haría peticiones a cualquier dirección que se le indicara (SSRF). */
