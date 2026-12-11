@@ -18,9 +18,9 @@ jobs:
     if: github.repository == 'jowy99/estudioUIB'
     runs-on: [self-hosted, brot]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # pnpm en la carpeta del runner: el usuario del runner no puede escribir en /usr/local/bin.
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
       - run: pnpm -s typecheck && pnpm -s test && pnpm -s build
       # Copia web y API a su sitio y reinicia el servicio (script del servidor; ver docs/despliegue.md).
