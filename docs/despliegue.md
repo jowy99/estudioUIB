@@ -29,6 +29,7 @@ Sigue las convenciones del servidor propio (contenedor Debian con nginx y un tú
 4. Cloudflare Zero Trust: el túnel del dominio de Brot apunta a `http://localhost:80`. Reglas en Cloudflare: Rate Limiting para `/api/cuentas` y `/api/enlace/canjear`, Cache Rule «Bypass» para `/api/*`, `/`, `index.html`, `sw.js` y `manifest.webmanifest`, «Always Use HTTPS» y HSTS.
 5. `/srv/web/brot` es un clon de `main` (usuario `apps`). `sudo deploy-web brot` hace `git pull`, `pnpm install`, `pnpm build` y reinicia `web-brot`. El script es común a todas las webs: el runner le pasa la carpeta, pero `deploy-web` la ignora y despliega desde git.
 6. Runner: usuario `runner-brot` (sin login) en `/opt/runner-brot`, registrado solo en este repositorio con la etiqueta `brot`. Su sudoers es `/etc/sudoers.d/runner-brot`.
+7. Avisos push (opcional; sin las tres variables quedan desactivados): añade a `/etc/apps/brot.env` `BROT_VAPID_PUBLICA`, `BROT_VAPID_PRIVADA` y `BROT_VAPID_CONTACTO` (un `mailto:` o una URL `https://`). El par se genera una vez con `pnpm exec web-push generate-vapid-keys --json`; la privada nunca va al repo y, si se cambia el par, cada persona tiene que reactivar los avisos. Después, `sudo systemctl restart web-brot`; el log debe decir «Avisos push activados».
 
 ## Probado en local
 `pnpm test` incluye `server/api.test.ts`: dos dispositivos con bases locales separadas, uno sin conexión, sin duplicados; ajustes con «gana el más reciente»; validación, límite de escrituras y rotación de copias.
