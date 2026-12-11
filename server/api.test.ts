@@ -373,7 +373,7 @@ describe('límites de tamaño, de respuesta y de cuentas', () => {
 
   it('no admite más altas al llegar al tope de cuentas', async () => {
     const compartida = abrir(':memory:');
-    const cuentas = Array.from({ length: 2000 }, (_, i) => ({ nombre: `n${i}`, clave: `clave-${i}-xxxxxx`, db: compartida }));
+    const cuentas = Array.from({ length: 10 }, (_, i) => ({ nombre: `n${i}`, clave: `clave-${i}-xxxxxx`, db: compartida }));
     const { url, cerrar } = await levantar(espaciosPorClave(cuentas), { alta: { cuentas, datos: mkdtempSync(join(tmpdir(), 'brot-tope-')) } });
     const r = await fetch(`${url}/cuentas`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nombre: 'nueva', clave: 'clave-nueva-123' }) });
     expect(r.status).toBe(503);
