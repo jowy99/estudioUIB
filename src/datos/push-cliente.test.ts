@@ -52,6 +52,17 @@ describe('estadoPush', () => {
     await expect(estadoPush()).resolves.toBe('sin-servidor');
   });
 
+  it('envía x-brot-clave al pedir /api/push/clave (el servidor la exige)', async () => {
+    vi.stubGlobal('navigator', { serviceWorker: {} });
+    vi.stubGlobal('PushManager', {});
+    vi.stubGlobal('Notification', { permission: 'default' });
+    const f = vi.fn().mockResolvedValue({ ok: false });
+    vi.stubGlobal('fetch', f);
+    vi.stubGlobal('localStorage', { getItem: () => 'mi-clave', setItem: () => {}, removeItem: () => {} });
+    await estadoPush();
+    expect(f).toHaveBeenCalledWith('/api/push/clave', { headers: { 'x-brot-clave': 'mi-clave' } });
+  });
+
   it('devuelve "bloqueado" cuando Notification.permission es "denied"', async () => {
     vi.stubGlobal('navigator', { serviceWorker: {} });
     vi.stubGlobal('PushManager', {});

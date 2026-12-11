@@ -14,6 +14,8 @@ import {
   conHora,
   copiarADias,
 } from '../estudio/avisos.ts';
+import { CLAVE_SYNC } from '../datos/sincronizar.ts';
+import { alPulsarEnlace } from '../router.ts';
 import './avisos.css';
 
 const HORA_NUEVA_DEFECTO = '19:00';
@@ -32,7 +34,7 @@ function notaAviso(estado: EstadoPush, horario: string[][]): string {
     case 'no-soportado':
       return 'Este navegador no admite avisos.';
     case 'sin-servidor':
-      return '';
+      return 'Une este dispositivo a tu cuenta para poder activar los avisos.';
   }
 }
 
@@ -67,7 +69,8 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
     return () => { cancel = true; };
   }, []);
 
-  if (estado === null || estado === 'sin-servidor') return null;
+  const sinClave = estado === 'sin-servidor' && localStorage.getItem(CLAVE_SYNC) === null;
+  if (estado === null || (estado === 'sin-servidor' && !sinClave)) return null;
 
   const muestraSwitch = estado === 'desactivado' || estado === 'activado';
 
@@ -228,6 +231,11 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
             </div>
           </dialog>
         </>
+      )}
+      {sinClave && (
+        <a class="av-abrir" href="/semana" onClick={alPulsarEnlace}>
+          Unir este dispositivo<span aria-hidden="true">›</span>
+        </a>
       )}
     </section>
   );

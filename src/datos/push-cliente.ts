@@ -24,6 +24,16 @@ export function urlBase64ABytes(b64: string): Uint8Array<ArrayBuffer> {
   return bytes;
 }
 
+/** El servidor exige la clave de acceso también para pedir la clave pública VAPID. */
+function cabeceraClave(): Record<string, string> {
+  try {
+    const clave = localStorage.getItem(CLAVE_SYNC);
+    return clave ? { 'x-brot-clave': clave } : {};
+  } catch {
+    return {};   // almacenamiento no disponible (modo privado): sin cabecera
+  }
+}
+
 /** Devuelve el estado actual del push en este navegador. */
 export async function estadoPush(): Promise<EstadoPush> {
   // 1. Comprobar soporte del navegador
@@ -38,7 +48,7 @@ export async function estadoPush(): Promise<EstadoPush> {
 
   // 2. Comprobar que el servidor soporta push
   try {
-    const r = await fetch('/api/push/clave');
+    const r = await fetch('/api/push/clave', { headers: cabeceraClave() });
     if (!r.ok) return 'sin-servidor';
   } catch {
     return 'sin-servidor';
@@ -59,7 +69,7 @@ export async function activarPush(h: Horario): Promise<'ok' | 'denegado' | 'erro
   try {
     if (await Notification.requestPermission() !== 'granted') return 'denegado';
 
-    const r = await fetch('/api/push/clave');
+    const r = await fetch('/api/push/clave', { headers: cabeceraClave() });
     const { clave } = await r.json();
 
     const reg = await navigator.serviceWorker.ready;
