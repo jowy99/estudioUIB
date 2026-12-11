@@ -1944,722 +1944,880 @@
     {
       "id": "alga",
       "termino": "Alga",
-      "definicion": "organisme fotosintètic de diversos llinatges, sovint aquàtic, unicel·lular o pluricel·lular, sense l'organització de les plantes terrestres vasculars."
+      "definicion": "organisme fotosintètic de diversos llinatges, sovint aquàtic, unicel·lular o pluricel·lular, sense l'organització de les plantes terrestres vasculars.",
+      "apartado": "t4-3-3",
+      "sencilla": "Ésser viu que fa la fotosíntesi i sol viure a l'aigua. N'hi ha d'una sola cèl·lula i de moltes, però no tenen arrels, tiges ni fulles de veritat com les plantes. No formen un únic grup evolutiu: n'hi ha de diversos llinatges."
     },
     {
       "id": "antera",
       "termino": "Antera",
-      "definicion": "part de l'estam on es forma el pol·len."
+      "definicion": "part de l'estam on es forma el pol·len.",
+      "apartado": "t4-5-9",
+      "sencilla": "La part de dalt de l'estam, on es fa el pol·len."
     },
     {
       "id": "autotrof",
       "termino": "Autòtrof",
-      "definicion": "organisme capaç de sintetitzar matèria orgànica a partir de substàncies inorgàniques utilitzant una font d'energia."
+      "definicion": "organisme capaç de sintetitzar matèria orgànica a partir de substàncies inorgàniques utilitzant una font d'energia.",
+      "sencilla": "Ésser viu que es fabrica el seu propi aliment (matèria orgànica) a partir de coses senzilles com aigua, CO₂ i minerals, amb energia de la llum o de reaccions químiques."
     },
     {
       "id": "basidi",
       "termino": "Basidi",
-      "definicion": "cèl·lula reproductora característica dels basidiomicets en què es formen basidiòspores."
+      "definicion": "cèl·lula reproductora característica dels basidiomicets en què es formen basidiòspores.",
+      "sencilla": "Cèl·lula reproductora dels basidiomicets (el grup de fongs que formen bolets) on es formen les espores, anomenades basidiòspores."
     },
     {
       "id": "cili",
       "termino": "Cili",
-      "definicion": "prolongació cel·lular curta que pot intervenir en el moviment o el desplaçament de fluids."
+      "definicion": "prolongació cel·lular curta que pot intervenir en el moviment o el desplaçament de fluids.",
+      "apartado": "t4-3-2",
+      "sencilla": "Prolongació curta de la cèl·lula, com un filament molt petit, que batega i pot servir per desplaçar la cèl·lula o per moure el líquid i les partícules del voltant."
     },
     {
       "id": "cnidocit",
       "termino": "Cnidòcit",
-      "definicion": "cèl·lula característica dels cnidaris especialitzada en la captura de preses o la defensa."
+      "definicion": "cèl·lula característica dels cnidaris especialitzada en la captura de preses o la defensa.",
+      "apartado": "t4-6-4",
+      "sencilla": "Cèl·lula especialitzada dels cnidaris (meduses, anèmones) per capturar preses o defensar-se; moltes tenen nematocists, estructures urticants."
     },
     {
       "id": "cloroplast",
       "termino": "Cloroplast",
-      "definicion": "orgànul on té lloc la fotosíntesi en plantes i nombroses algues."
+      "definicion": "orgànul on té lloc la fotosíntesi en plantes i nombroses algues.",
+      "sencilla": "L'orgànul verd on es fa la fotosíntesi, a les plantes i a moltes algues."
     },
     {
       "id": "espora",
       "termino": "Espora",
-      "definicion": "unitat cel·lular reproductora o de dispersió capaç d'originar un nou organisme o una nova fase del cicle vital."
+      "definicion": "unitat cel·lular reproductora o de dispersió capaç d'originar un nou organisme o una nova fase del cicle vital.",
+      "sencilla": "Cèl·lula que serveix per reproduir-se o escampar-se i que pot originar un organisme nou o una nova fase del cicle vital (no és necessàriament una llavor)."
     },
     {
       "id": "estigma",
       "termino": "Estigma",
-      "definicion": "superfície receptora del pol·len a l'estructura reproductora femenina de la flor."
+      "definicion": "superfície receptora del pol·len a l'estructura reproductora femenina de la flor.",
+      "sencilla": "La part de dalt del pistil, on s'enganxa el pol·len."
     },
     {
       "id": "eucariota",
       "termino": "Eucariota",
-      "definicion": "organisme format per una o més cèl·lules amb organització eucariota, generalment amb nucli delimitat per membrana."
+      "definicion": "organisme format per una o més cèl·lules amb organització eucariota, generalment amb nucli delimitat per membrana.",
+      "apartado": "t4-1-1",
+      "sencilla": "Ésser viu amb cèl·lules que, generalment, tenen el material genètic tancat dins un nucli amb membrana. Ho són els animals, les plantes, els fongs i els protoctists."
     },
     {
       "id": "fecundacio",
       "termino": "Fecundació",
-      "definicion": "fusió de gàmetes o dels seus nuclis que dona lloc a un zigot."
+      "definicion": "fusió de gàmetes o dels seus nuclis que dona lloc a un zigot.",
+      "sencilla": "Quan dos gàmetes (o els seus nuclis) s'uneixen i formen un zigot, la primera cèl·lula del nou ésser."
     },
     {
       "id": "floema",
       "termino": "Floema",
-      "definicion": "teixit vascular que distribueix sucres i altres soluts orgànics entre els òrgans vegetals."
+      "definicion": "teixit vascular que distribueix sucres i altres soluts orgànics entre els òrgans vegetals.",
+      "sencilla": "Els «tubs» de la planta que reparteixen els sucres (i altres substàncies orgàniques) des dels llocs on es fabriquen o es guarden cap a les parts que els necessiten."
     },
     {
       "id": "fotosintesi",
       "termino": "Fotosíntesi",
-      "definicion": "procés de captació d'energia lluminosa per impulsar la síntesi de compostos orgànics a partir de carboni inorgànic."
+      "definicion": "procés de captació d'energia lluminosa per impulsar la síntesi de compostos orgànics a partir de carboni inorgànic.",
+      "sencilla": "Procés amb què plantes, algues i alguns bacteris aprofiten la llum per fabricar matèria orgànica a partir de CO₂."
     },
     {
       "id": "gameta",
       "termino": "Gàmeta",
-      "definicion": "cèl·lula reproductora que participa en la fecundació."
+      "definicion": "cèl·lula reproductora que participa en la fecundació.",
+      "apartado": "t4-5-10",
+      "sencilla": "Cèl·lula sexual (com l'òvul o l'espermatozoide) que s'uneix amb una altra a la fecundació."
     },
     {
       "id": "gametofit",
       "termino": "Gametòfit",
-      "definicion": "fase haploide del cicle de les plantes que produeix gàmetes."
+      "definicion": "fase haploide del cicle de les plantes que produeix gàmetes.",
+      "sencilla": "La fase de la vida d'una planta que té la meitat de cromosomes (n) i fa els gàmetes."
     },
     {
       "id": "heterotrof",
       "termino": "Heteròtrof",
-      "definicion": "organisme que obté carboni orgànic a partir de matèria orgànica disponible al medi o d'altres éssers vius."
+      "definicion": "organisme que obté carboni orgànic a partir de matèria orgànica disponible al medi o d'altres éssers vius.",
+      "sencilla": "Ésser viu que no es pot fabricar l'aliment i l'ha de treure d'altres éssers vius o de restes orgàniques, com els animals i els fongs."
     },
     {
       "id": "hifa",
       "termino": "Hifa",
-      "definicion": "filament que constitueix el cos de molts fongs."
+      "definicion": "filament que constitueix el cos de molts fongs.",
+      "apartado": "t4-4-1",
+      "sencilla": "Cada un dels filaments prims que formen el cos de molts fongs."
     },
     {
       "id": "liquen",
       "termino": "Liquen",
-      "definicion": "associació biològica estable formada, habitualment, per un fong i un soci fotosintètic."
+      "definicion": "associació biològica estable formada, habitualment, per un fong i un soci fotosintètic.",
+      "sencilla": "Associació estable, normalment d'un fong i una alga verda (o un cianobacteri), que viuen units i funcionen com un sol organisme."
     },
     {
       "id": "metamorfosi",
       "termino": "Metamorfosi",
-      "definicion": "procés de transformació de l'organització corporal durant el desenvolupament d'un animal."
+      "definicion": "procés de transformació de l'organització corporal durant el desenvolupament d'un animal.",
+      "apartado": "t4-6-8",
+      "sencilla": "El gran canvi de forma que fan alguns animals mentre creixen, com l'eruga que es torna papallona."
     },
     {
       "id": "miceli",
       "termino": "Miceli",
-      "definicion": "conjunt d'hifes d'un fong."
+      "definicion": "conjunt d'hifes d'un fong.",
+      "sencilla": "El conjunt d'hifes d'un fong, com una xarxa de fils, sovint amagada sota terra."
     },
     {
       "id": "notocordi",
       "termino": "Notocordi",
-      "definicion": "estructura flexible de suport característica dels cordats, present almenys en alguna etapa del desenvolupament."
+      "definicion": "estructura flexible de suport característica dels cordats, present almenys en alguna etapa del desenvolupament.",
+      "apartado": "t4-6-11",
+      "sencilla": "Una barra flexible a l'esquena que fa de suport als cordats, almenys en alguna etapa de la seva vida."
     },
     {
       "id": "ovari",
       "termino": "Ovari",
-      "definicion": "regió de la flor que conté els òvuls i que, en moltes angiospermes, contribueix a formar el fruit."
+      "definicion": "regió de la flor que conté els òvuls i que, en moltes angiospermes, contribueix a formar el fruit.",
+      "apartado": "t4-5-9",
+      "sencilla": "La part de baix del pistil que guarda els òvuls; en moltes plantes amb flor, després es converteix en el fruit."
     },
     {
       "id": "paret-cellular",
       "termino": "Paret cel·lular",
-      "definicion": "capa externa de moltes cèl·lules, amb composició variable segons el grup biològic."
+      "definicion": "capa externa de moltes cèl·lules, amb composició variable segons el grup biològic.",
+      "sencilla": "Capa dura per fora de la membrana que protegeix moltes cèl·lules (plantes, fongs, bacteris). Està feta de coses diferents segons el grup."
     },
     {
       "id": "pollinitzacio",
       "termino": "Pol·linització",
-      "definicion": "transferència del pol·len a la superfície receptora de l'estructura reproductora femenina."
+      "definicion": "transferència del pol·len a la superfície receptora de l'estructura reproductora femenina.",
+      "sencilla": "Quan el pol·len arriba a l'estigma de la flor (la part femenina), sovint gràcies al vent o als animals, com els insectes. No és el mateix que la fecundació."
     },
     {
       "id": "procariota",
       "termino": "Procariota",
-      "definicion": "organisme unicel·lular sense nucli delimitat per una membrana."
+      "definicion": "organisme unicel·lular sense nucli delimitat per una membrana.",
+      "sencilla": "Ésser viu d'una sola cèl·lula sense nucli: el material genètic està en una zona anomenada nucleoide, sense membrana. Ho són els bacteris i els arqueus."
     },
     {
       "id": "pseudopodi",
       "termino": "Pseudopodi",
-      "definicion": "prolongació temporal del citoplasma emprada en el desplaçament o en la captura d'aliment."
+      "definicion": "prolongació temporal del citoplasma emprada en el desplaçament o en la captura d'aliment.",
+      "apartado": "t4-3-2",
+      "sencilla": "«Peu fals»: una part de la cèl·lula que s'estira de manera temporal per moure's o per atrapar aliment, com fan les amebes."
     },
     {
       "id": "quitina",
       "termino": "Quitina",
-      "definicion": "polisacàrid estructural present en la paret de molts fongs i en l'exoesquelet dels artròpodes."
+      "definicion": "polisacàrid estructural present en la paret de molts fongs i en l'exoesquelet dels artròpodes.",
+      "sencilla": "Material dur que forma la paret de molts fongs i la closca (exoesquelet) dels insectes i altres artròpodes."
     },
     {
       "id": "rizoide",
       "termino": "Rizoide",
-      "definicion": "estructura de fixació present en diversos organismes, com les molses, que no equival anatòmicament a una arrel vascular veritable."
+      "definicion": "estructura de fixació present en diversos organismes, com les molses, que no equival anatòmicament a una arrel vascular veritable.",
+      "apartado": "t4-5-2",
+      "sencilla": "Filament que serveix per agafar-se al terra en organismes com les molses. No és una arrel de veritat."
     },
     {
       "id": "saba-bruta",
       "termino": "Saba bruta",
-      "definicion": "denominació tradicional de l'aigua i els minerals transportats principalment pel xilema."
+      "definicion": "denominació tradicional de l'aigua i els minerals transportats principalment pel xilema.",
+      "sencilla": "L'aigua amb sals minerals que puja des de les arrels pel xilema; és el nom tradicional d'aquest líquid."
     },
     {
       "id": "saba-elaborada",
       "termino": "Saba elaborada",
-      "definicion": "denominació tradicional de la solució de sucres i altres substàncies transportades pel floema."
+      "definicion": "denominació tradicional de la solució de sucres i altres substàncies transportades pel floema.",
+      "sencilla": "El líquid amb sucres que la planta reparteix pel floema des dels llocs on es fabriquen o es guarden cap als que els necessiten; és el nom tradicional d'aquest líquid."
     },
     {
       "id": "simbiosi",
       "termino": "Simbiosi",
-      "definicion": "associació estreta i duradora entre organismes d'espècies diferents; els seus efectes poden variar segons l'associació."
+      "definicion": "associació estreta i duradora entre organismes d'espècies diferents; els seus efectes poden variar segons l'associació.",
+      "sencilla": "Quan dos éssers vius d'espècies diferents viuen molt units durant molt de temps. Pot anar bé a tots dos o no, depèn del cas."
     },
     {
       "id": "esporofit",
       "termino": "Esporòfit",
-      "definicion": "fase diploide del cicle de les plantes que produeix espores per meiosi."
+      "definicion": "fase diploide del cicle de les plantes que produeix espores per meiosi.",
+      "sencilla": "La fase de la vida d'una planta que té els cromosomes doblats (2n) i fa espores per meiosi."
     },
     {
       "id": "xilema",
       "termino": "Xilema",
-      "definicion": "teixit vascular que condueix principalment aigua i minerals a través de la planta."
+      "definicion": "teixit vascular que condueix principalment aigua i minerals a través de la planta.",
+      "sencilla": "Els «tubs» de la planta que pugen l'aigua i els minerals des de les arrels."
     },
     {
       "id": "absorcio",
       "termino": "Absorció",
-      "definicion": "entrada de substàncies a través d'una superfície cel·lular o d'un teixit."
+      "definicion": "entrada de substàncies a través d'una superfície cel·lular o d'un teixit.",
+      "sencilla": "Quan una cèl·lula o un teixit fa entrar substàncies des de fora."
     },
     {
       "id": "bacteri",
       "termino": "Bacteri",
-      "definicion": "organisme procariota del domini *Bacteria*."
+      "definicion": "organisme procariota del domini *Bacteria*.",
+      "sencilla": "Ésser viu molt petit d'una sola cèl·lula sense nucli (procariota), del grup *Bacteria*."
     },
     {
       "id": "cariogamia",
       "termino": "Cariogàmia",
-      "definicion": "fusió de nuclis compatibles en una fase de reproducció sexual de molts fongs."
+      "definicion": "fusió de nuclis compatibles en una fase de reproducció sexual de molts fongs.",
+      "sencilla": "Quan s'uneixen dos nuclis compatibles en un pas de la reproducció sexual de molts fongs."
     },
     {
       "id": "cellula",
       "termino": "Cèl·lula",
-      "definicion": "unitat bàsica d'organització i funcionament dels éssers vius."
+      "definicion": "unitat bàsica d'organització i funcionament dels éssers vius.",
+      "sencilla": "La peça més petita que està viva: tots els éssers vius estan fets d'una o de moltes cèl·lules."
     },
     {
       "id": "cellulosa",
       "termino": "Cel·lulosa",
-      "definicion": "polisacàrid estructural abundant en parets de cèl·lules vegetals."
+      "definicion": "polisacàrid estructural abundant en parets de cèl·lules vegetals.",
+      "sencilla": "Material que fa forta la paret de les cèl·lules de les plantes. És un tipus de sucre molt llarg."
     },
     {
       "id": "celoma",
       "termino": "Celoma",
-      "definicion": "cavitat corporal revestida per mesoderma."
+      "definicion": "cavitat corporal revestida per mesoderma.",
+      "sencilla": "Una cavitat plena de líquid dins el cos d'alguns animals, on hi ha els òrgans, folrada per una capa de l'embrió (el mesoderma)."
     },
     {
       "id": "citoplasma",
       "termino": "Citoplasma",
-      "definicion": "contingut cel·lular dins la membrana plasmàtica, excloent habitualment el nucli en les eucariotes."
+      "definicion": "contingut cel·lular dins la membrana plasmàtica, excloent habitualment el nucli en les eucariotes.",
+      "sencilla": "Tot el que hi ha dins la membrana de la cèl·lula, sense comptar el nucli quan n'hi ha: el líquid i els orgànuls (en els procariotes, tot l'interior)."
     },
     {
       "id": "clade",
       "termino": "Clade",
-      "definicion": "conjunt monofilètic format per un ancestre i tots els descendents."
+      "definicion": "conjunt monofilètic format per un ancestre i tots els descendents.",
+      "sencilla": "Un grup format per un avantpassat i absolutament tots els seus descendents."
     },
     {
       "id": "cuticula",
       "termino": "Cutícula",
-      "definicion": "capa superficial protectora; en plantes sol ser cerosa, i en artròpodes forma part de l'exoesquelet, amb composicions diferents."
+      "definicion": "capa superficial protectora; en plantes sol ser cerosa, i en artròpodes forma part de l'exoesquelet, amb composicions diferents.",
+      "sencilla": "Capa protectora de la part de fora: a les plantes és com una cera, i als artròpodes forma part de la closca."
     },
     {
       "id": "dicariont-n-n",
       "termino": "Dicariont (n+n)",
-      "definicion": "estat amb dos nuclis haploides genèticament diferents en una mateixa cèl·lula o compartiment fúngic."
+      "definicion": "estat amb dos nuclis haploides genèticament diferents en una mateixa cèl·lula o compartiment fúngic.",
+      "apartado": "t4-4-3",
+      "sencilla": "Quan una cèl·lula d'un fong té dos nuclis diferents, cadascun amb la meitat de cromosomes (n+n), que encara no s'han unit."
     },
     {
       "id": "ecdisi",
       "termino": "Ecdisi",
-      "definicion": "muda periòdica de la cutícula en artròpodes i altres ecdisozous."
+      "definicion": "muda periòdica de la cutícula en artròpodes i altres ecdisozous.",
+      "sencilla": "La muda: quan un artròpode es treu la closca vella per poder créixer."
     },
     {
       "id": "endosperma",
       "termino": "Endosperma",
-      "definicion": "teixit de reserva de les llavors d'angiospermes, format habitualment en la doble fecundació."
+      "definicion": "teixit de reserva de les llavors d'angiospermes, format habitualment en la doble fecundació.",
+      "sencilla": "El «rebost» de la llavor de les plantes amb flor: teixit d'aliment guardat per a l'embrió, que habitualment es forma en la doble fecundació."
     },
     {
       "id": "epidermis",
       "termino": "Epidermis",
-      "definicion": "teixit extern protector de diferents òrgans."
+      "definicion": "teixit extern protector de diferents òrgans.",
+      "sencilla": "La «pell» que cobreix i protegeix diferents òrgans."
     },
     {
       "id": "fruit",
       "termino": "Fruit",
-      "definicion": "estructura que es desenvolupa generalment de l'ovari després de la reproducció d'angiospermes, amb possibles aportacions accessòries."
+      "definicion": "estructura que es desenvolupa generalment de l'ovari després de la reproducció d'angiospermes, amb possibles aportacions accessòries.",
+      "sencilla": "El que es forma, normalment a partir de l'ovari, després que la flor ha estat fecundada; guarda les llavors."
     },
     {
       "id": "llavor",
       "termino": "Llavor",
-      "definicion": "estructura reproductora de plantes amb llavor, amb embrió i teixits de protecció i reserva variables."
+      "definicion": "estructura reproductora de plantes amb llavor, amb embrió i teixits de protecció i reserva variables.",
+      "sencilla": "El paquet que fan les plantes amb llavor: porta l'embrió de la planta nova, protecció i aliment de reserva."
     },
     {
       "id": "llevat",
       "termino": "Llevat",
-      "definicion": "forma de creixement fúngic predominantment unicel·lular, no un únic llinatge taxonòmic."
+      "definicion": "forma de creixement fúngic predominantment unicel·lular, no un únic llinatge taxonòmic.",
+      "sencilla": "Fong que viu sobretot com a cèl·lules soles. És una manera de créixer, no un grup concret de fongs."
     },
     {
       "id": "meiosi",
       "termino": "Meiosi",
-      "definicion": "divisions cel·lulars especialitzades amb reducció de ploidia i recombinació genètica habitual."
+      "definicion": "divisions cel·lulars especialitzades amb reducció de ploidia i recombinació genètica habitual.",
+      "sencilla": "Divisió de la cèl·lula que fa cèl·lules amb la meitat de cromosomes i, normalment, barreja la informació genètica. Serveix per fer gàmetes o espores."
     },
     {
       "id": "membrana-plasmatica",
       "termino": "Membrana plasmàtica",
-      "definicion": "frontera lipídica i proteica que delimita la cèl·lula i controla intercanvis."
+      "definicion": "frontera lipídica i proteica que delimita la cèl·lula i controla intercanvis.",
+      "sencilla": "La «pell» de la cèl·lula: la tanca i decideix què entra i què surt."
     },
     {
       "id": "metabolisme",
       "termino": "Metabolisme",
-      "definicion": "conjunt de reaccions químiques d'un ésser viu."
+      "definicion": "conjunt de reaccions químiques d'un ésser viu.",
+      "sencilla": "Totes les reaccions químiques que passen dins un ésser viu."
     },
     {
       "id": "micorriza",
       "termino": "Micorriza",
-      "definicion": "associació entre fongs i arrels de plantes, amb diversos patrons d'intercanvi."
+      "definicion": "associació entre fongs i arrels de plantes, amb diversos patrons d'intercanvi.",
+      "sencilla": "Quan un fong i les arrels d'una planta viuen junts i s'intercanvien coses, normalment aigua i minerals per sucres."
     },
     {
       "id": "mitosi",
       "termino": "Mitosi",
-      "definicion": "procés eucariota de segregació dels cromosomes duplicats durant la divisió nuclear."
+      "definicion": "procés eucariota de segregació dels cromosomes duplicats durant la divisió nuclear.",
+      "sencilla": "Divisió del nucli en què els cromosomes copiats es reparteixen a parts iguals entre les dues cèl·lules filles."
     },
     {
       "id": "mixotrof",
       "termino": "Mixòtrof",
-      "definicion": "organisme que combina diferents estratègies tròfiques, segons l'espècie i les condicions."
+      "definicion": "organisme que combina diferents estratègies tròfiques, segons l'espècie i les condicions.",
+      "sencilla": "Ésser viu que pot fabricar-se l'aliment i també agafar-lo de fora, segons l'espècie i el moment."
     },
     {
       "id": "mutualisme",
       "termino": "Mutualisme",
-      "definicion": "interacció que aporta beneficis a tots dos participants en unes condicions determinades."
+      "definicion": "interacció que aporta beneficis a tots dos participants en unes condicions determinades.",
+      "sencilla": "Relació entre dos éssers vius en què tots dos hi guanyen, almenys en unes condicions determinades."
     },
     {
       "id": "nucleoide",
       "termino": "Nucleoide",
-      "definicion": "regió procariota que concentra el material genètic principal sense embolcall nuclear."
+      "definicion": "regió procariota que concentra el material genètic principal sense embolcall nuclear.",
+      "sencilla": "La zona dels procariotes on hi ha l'ADN principal, sense cap membrana que el tanqui."
     },
     {
       "id": "nucli",
       "termino": "Nucli",
-      "definicion": "compartiment eucariota delimitat per embolcall nuclear, amb la major part de l'ADN nuclear."
+      "definicion": "compartiment eucariota delimitat per embolcall nuclear, amb la major part de l'ADN nuclear.",
+      "sencilla": "La part de la cèl·lula eucariota tancada per una membrana que guarda la major part de l'ADN."
     },
     {
       "id": "osmosi",
       "termino": "Osmosi",
-      "definicion": "moviment net d'aigua a través d'una membrana segons diferències de potencial hídric."
+      "definicion": "moviment net d'aigua a través d'una membrana segons diferències de potencial hídric.",
+      "sencilla": "Quan l'aigua passa a través d'una membrana cap al costat on hi ha més substàncies dissoltes."
     },
     {
       "id": "peptidoglica",
       "termino": "Peptidoglicà",
-      "definicion": "polímer estructural de la paret de molts bacteris, constituït per cadenes de sucres connectades per pèptids."
+      "definicion": "polímer estructural de la paret de molts bacteris, constituït per cadenes de sucres connectades per pèptids.",
+      "sencilla": "El material de la paret de molts bacteris: cadenes de sucres lligades per fragments curts de proteïna (pèptids)."
     },
     {
       "id": "plasmogamia",
       "termino": "Plasmogàmia",
-      "definicion": "fusió del citoplasma de cèl·lules compatibles durant molts cicles sexuals fúngics."
+      "definicion": "fusió del citoplasma de cèl·lules compatibles durant molts cicles sexuals fúngics.",
+      "sencilla": "Fusió del citoplasma de dues cèl·lules compatibles de fong en la reproducció sexual de molts fongs; els nuclis es fusionen després."
     },
     {
       "id": "pollen",
       "termino": "Pol·len",
-      "definicion": "estructura que conté el gametòfit masculí de les plantes amb llavor."
+      "definicion": "estructura que conté el gametòfit masculí de les plantes amb llavor.",
+      "sencilla": "La pols que fan les plantes amb llavor; cada gra porta la part masculina que farà la fecundació."
     },
     {
       "id": "respiracio-aerobica",
       "termino": "Respiració aeròbica",
-      "definicion": "via catabòlica que fa servir oxigen com a acceptor final d'electrons."
+      "definicion": "via catabòlica que fa servir oxigen com a acceptor final d'electrons.",
+      "sencilla": "Manera de treure energia dels aliments fent servir oxigen."
     },
     {
       "id": "respiracio-anaerobica",
       "termino": "Respiració anaeròbica",
-      "definicion": "via respiratòria que utilitza acceptors finals d'electrons diferents de l'oxigen."
+      "definicion": "via respiratòria que utilitza acceptors finals d'electrons diferents de l'oxigen.",
+      "sencilla": "Manera de treure energia dels aliments sense oxigen, fent servir una altra substància en el seu lloc."
     },
     {
       "id": "sorus",
       "termino": "Sorus",
-      "definicion": "agrupació d'esporangis, habitualment al revers d'algunes frondes de falgueres."
+      "definicion": "agrupació d'esporangis, habitualment al revers d'algunes frondes de falgueres.",
+      "sencilla": "Els puntets que tenen moltes falgueres sota les fulles: grups de sacs on es fan les espores."
     },
     {
       "id": "vacuol",
       "termino": "Vacúol",
-      "definicion": "compartiment membranós eucariota amb funcions d'emmagatzematge, regulació i degradació."
+      "definicion": "compartiment membranós eucariota amb funcions d'emmagatzematge, regulació i degradació.",
+      "sencilla": "Una bossa dins la cèl·lula que guarda aigua i altres substàncies; també ajuda a regular l'aigua interna i a desfer coses."
     },
     {
       "id": "equinoderms",
       "termino": "Equinoderms",
-      "definicion": "Grup d'animals marins amb simetria radial de cinc parts i esquelet intern de plaques calcàries, com les estrelles i eriçons de mar."
+      "definicion": "Grup d'animals marins amb simetria radial de cinc parts i esquelet intern de plaques calcàries, com les estrelles i eriçons de mar.",
+      "sencilla": "Animals de mar que, de grans, tenen el cos en cinc parts iguals i un esquelet de plaques dures per dins, com les estrelles i els eriçons de mar."
     },
     {
       "id": "cnidaris",
       "termino": "Cnidaris",
-      "definicion": "Animals aquàtics amb cèl·lules urticants (cnidòcits) que viuen com a pòlip fix o com a medusa lliure, com les meduses, les anèmones i els coralls."
+      "definicion": "Animals aquàtics amb cèl·lules urticants (cnidòcits) que viuen com a pòlip fix o com a medusa lliure, com les meduses, les anèmones i els coralls.",
+      "sencilla": "Animals d'aigua amb cèl·lules urticants (cnidòcits), que viuen fixats (pòlip) o nedant (medusa), com les meduses, les anèmones i els coralls."
     },
     {
       "id": "esponges",
       "termino": "Esponges",
-      "definicion": "Animal senzill sense teixits veritables que filtra l'aigua per alimentar-se, fixat al fons marí o, en poques espècies, a aigua dolça."
+      "definicion": "Animal senzill sense teixits veritables que filtra l'aigua per alimentar-se, fixat al fons marí o, en poques espècies, a aigua dolça.",
+      "sencilla": "Animals molt senzills, sense teixits de veritat, que viuen fixats al fons i s'alimenten filtrant l'aigua."
     },
     {
       "id": "molluscs",
       "termino": "Mol·luscs",
-      "definicion": "Animals de cos tou, sovint amb closca calcària, com els cargols, les cloïsses, els musclos, els pops i els calamars. La majoria tenen ràdula."
+      "definicion": "Animals de cos tou, sovint amb closca calcària, com els cargols, les cloïsses, els musclos, els pops i els calamars. La majoria tenen ràdula.",
+      "sencilla": "Animals de cos tou, sovint amb closca, com els cargols, les cloïsses, els musclos, els pops i els calamars. La majoria tenen ràdula, una mena de llengua amb dents."
     },
     {
       "id": "artropodes",
       "termino": "Artròpodes",
-      "definicion": "Animal amb exoesquelet dur i potes articulades que muda la cutícula (ecdisi); inclou insectes, aràcnids, crustacis i milpeus."
+      "definicion": "Animal amb exoesquelet dur i potes articulades que muda la cutícula (ecdisi); inclou insectes, aràcnids, crustacis i milpeus.",
+      "sencilla": "Animals amb closca dura (exoesquelet) i potes articulades, que han de mudar per créixer, com els insectes, les aranyes, els crancs i els milpeus."
     },
     {
       "id": "cordats",
       "termino": "Cordats",
-      "definicion": "Animal amb notocorda, tub nerviós dorsal, fenedures faríngies i cua postanal en alguna etapa del desenvolupament, com els vertebrats, tunicats i amfiox."
+      "definicion": "Animal amb notocorda, tub nerviós dorsal, fenedures faríngies i cua postanal en alguna etapa del desenvolupament, com els vertebrats, tunicats i amfiox.",
+      "sencilla": "Animals que tenen notocorda, un cordó nerviós a l'esquena, escletxes a la gola i cua, almenys en alguna etapa de la vida, com els vertebrats."
     },
     {
       "id": "vertebrats",
       "termino": "Vertebrats",
-      "definicion": "Animal amb columna vertebral que protegeix el tub nerviós dorsal; inclou peixos, amfibis, rèptils, ocells i mamífers."
+      "definicion": "Animal amb columna vertebral que protegeix el tub nerviós dorsal; inclou peixos, amfibis, rèptils, ocells i mamífers.",
+      "sencilla": "Animals amb columna vertebral (l'espinada), que protegeix el cordó nerviós de l'esquena: peixos, amfibis, rèptils, ocells i mamífers."
     },
     {
       "id": "invertebrats",
       "termino": "Invertebrats",
-      "definicion": "Etiqueta que agrupa tots els animals sense columna vertebral; no és un grup natural ni un clade, sinó una descripció pràctica."
+      "definicion": "Etiqueta que agrupa tots els animals sense columna vertebral; no és un grup natural ni un clade, sinó una descripció pràctica.",
+      "sencilla": "Tots els animals que no tenen columna vertebral. És una manera pràctica d'agrupar-los, no un grup natural de parents."
     },
     {
       "id": "tunicats",
       "termino": "Tunicats",
-      "definicion": "Cordats marins que no són vertebrats, amb el cos cobert per una túnica, com les ascídies. Només la larva té notocorda i cua."
+      "definicion": "Cordats marins que no són vertebrats, amb el cos cobert per una túnica, com les ascídies. Només la larva té notocorda i cua.",
+      "sencilla": "Animals de mar com les ascídies, coberts per una mena de túnica. Són cordats, però només la larva té notocorda i cua."
     },
     {
       "id": "cefalocordats",
       "termino": "Cefalocordats",
-      "definicion": "Petit animal marí semblant a una fletxa, com l'amfiox, que conserva notocorda i tub nerviós dorsal durant tota la vida."
+      "definicion": "Petit animal marí semblant a una fletxa, com l'amfiox, que conserva notocorda i tub nerviós dorsal durant tota la vida.",
+      "sencilla": "Animals de mar petits en forma de fletxa, com l'amfiox, que tenen notocorda i cordó nerviós a l'esquena tota la vida."
     },
     {
       "id": "bivalves",
       "termino": "Bivalves",
-      "definicion": "Mol·luscs amb la closca formada per dues valves articulades, com les cloïsses i els musclos, que filtren partícules de l'aigua per alimentar-se."
+      "definicion": "Mol·luscs amb la closca formada per dues valves articulades, com les cloïsses i els musclos, que filtren partícules de l'aigua per alimentar-se.",
+      "sencilla": "Mol·luscs amb la closca formada per dues peces (valves) que s'obren i es tanquen, com les cloïsses i els musclos. Moltes espècies mengen filtrant l'aigua."
     },
     {
       "id": "aracnids",
       "termino": "Aràcnids",
-      "definicion": "Artròpode amb quatre parells de potes i sense antenes; inclou aranyes, escorpions i àcars, alguns amb verí però no tots perillosos."
+      "definicion": "Artròpode amb quatre parells de potes i sense antenes; inclou aranyes, escorpions i àcars, alguns amb verí però no tots perillosos.",
+      "sencilla": "Artròpodes amb vuit potes i sense antenes, com les aranyes, els escorpions i els àcars. Alguns tenen verí, però no tots són perillosos."
     },
     {
       "id": "amfibis",
       "termino": "Amfibis",
-      "definicion": "Vertebrats que solen néixer com a larva aquàtica i, després d'una metamorfosi, viuen com a adults també a terra, com les granotes i les salamandres."
+      "definicion": "Vertebrats que solen néixer com a larva aquàtica i, després d'una metamorfosi, viuen com a adults també a terra, com les granotes i les salamandres.",
+      "sencilla": "Vertebrats que solen néixer a l'aigua com a larva (el capgròs, en les granotes) i, després d'una metamorfosi, viuen també a terra, com les granotes i les salamandres."
     },
     {
       "id": "mamifers",
       "termino": "Mamífers",
-      "definicion": "Vertebrat amb glàndules mamàries per alletar les cries; inclou animals terrestres, aquàtics com els dofins, i voladors com els ratpenats."
+      "definicion": "Vertebrat amb glàndules mamàries per alletar les cries; inclou animals terrestres, aquàtics com els dofins, i voladors com els ratpenats.",
+      "sencilla": "Vertebrats que alleten les cries amb llet. N'hi ha de terra, d'aigua (dofins) i que volen (ratpenats)."
     },
     {
       "id": "monotremes",
       "termino": "Monotremes",
-      "definicion": "Mamífer ovípar que posa ous en lloc de ser vivípar; l'exemple més conegut és l'ornitorrinc."
+      "definicion": "Mamífer ovípar que posa ous en lloc de ser vivípar; l'exemple més conegut és l'ornitorrinc.",
+      "sencilla": "Els mamífers que ponen ous en lloc de parir cries, com l'ornitorrinc."
     },
     {
       "id": "sistema-ambulacral",
       "termino": "Sistema ambulacral",
-      "definicion": "Sistema hidràulic propi dels equinoderms que serveix per al moviment, la fixació, la captació d'aliments i l'intercanvi gasós."
+      "definicion": "Sistema hidràulic propi dels equinoderms que serveix per al moviment, la fixació, la captació d'aliments i l'intercanvi gasós.",
+      "sencilla": "Una xarxa de tubs plens d'aigua que tenen els equinoderms i que, segons el grup, serveix per moure's, agafar-se, menjar i respirar."
     },
     {
       "id": "radula",
       "termino": "Ràdula",
-      "definicion": "Estructura semblant a una llengua coberta de dentetes que fan servir molts mol·luscs, com els cargols, per raspar l'aliment."
+      "definicion": "Estructura semblant a una llengua coberta de dentetes que fan servir molts mol·luscs, com els cargols, per raspar l'aliment.",
+      "sencilla": "Una mena de llengua plena de dentetes que fan servir molts mol·luscs, com els cargols, per raspar el menjar."
     },
     {
       "id": "exoesquelet",
       "termino": "Exoesquelet",
-      "definicion": "Coberta dura externa, feta de cutícula amb quitina, que protegeix i sosté el cos dels artròpodes, com els escarabats i les aranyes."
+      "definicion": "Coberta dura externa, feta de cutícula amb quitina, que protegeix i sosté el cos dels artròpodes, com els escarabats i les aranyes.",
+      "sencilla": "La closca dura de fora dels artròpodes, amb quitina, que els protegeix i els aguanta el cos."
     },
     {
       "id": "mesoderma",
       "termino": "Mesoderma",
-      "definicion": "Capa de teixit embrionari intermèdia entre ectoderma i endoderma que en els animals triploblàstics origina músculs, ossos i sistemes interns."
+      "definicion": "Capa de teixit embrionari intermèdia entre ectoderma i endoderma que en els animals triploblàstics origina músculs, ossos i sistemes interns.",
+      "sencilla": "En els animals amb tres capes embrionàries, la capa del mig, entre l'ectoderma i l'endoderma, que acaba formant els músculs, els ossos i molts òrgans de dins."
     },
     {
       "id": "larves",
       "termino": "Larves",
-      "definicion": "Etapa inicial del desenvolupament, sovint aquàtica i amb forma diferent de l'adult, que passa per metamorfosi per convertir-se en l'animal adult."
+      "definicion": "Etapa inicial del desenvolupament, sovint aquàtica i amb forma diferent de l'adult, que passa per metamorfosi per convertir-se en l'animal adult.",
+      "sencilla": "La primera etapa de la vida d'alguns animals, sovint a l'aigua i amb una forma molt diferent de l'adult; es transformen amb la metamorfosi."
     },
     {
       "id": "glandules-mamaries",
       "termino": "Glàndules mamàries",
-      "definicion": "Glàndules que produeixen llet per alimentar les cries. Són exclusives dels mamífers, que en reben el nom."
+      "definicion": "Glàndules que produeixen llet per alimentar les cries. Són exclusives dels mamífers, que en reben el nom.",
+      "sencilla": "Les glàndules que fan llet per alimentar les cries. Només les tenen els mamífers, i d'aquí els ve el nom."
     },
     {
       "id": "collagen",
       "termino": "Col·lagen",
-      "definicion": "Proteïna estructural més abundant en animals, component principal de la matriu extracel·lular que dona resistència i suport als teixits."
+      "definicion": "Proteïna estructural més abundant en animals, component principal de la matriu extracel·lular que dona resistència i suport als teixits.",
+      "sencilla": "La proteïna més abundant dels animals: fa resistents i ferms els teixits, com la pell, els tendons o els ossos."
     },
     {
       "id": "vivipars",
       "termino": "Vivípars",
-      "definicion": "Animals en què l'embrió es desenvolupa dins del cos de la mare i les cries neixen vives, com la majoria de mamífers."
+      "definicion": "Animals en què l'embrió es desenvolupa dins del cos de la mare i les cries neixen vives, com la majoria de mamífers.",
+      "sencilla": "Animals en què la cria creix dins la mare i neix viva, com la majoria de mamífers."
     },
     {
       "id": "molses",
       "termino": "Molses",
-      "definicion": "Petites plantes terrestres sense vasos conductors ni arrels veritables que absorbeixen aigua directament per la superfície i necessiten humitat per reproduir-se."
+      "definicion": "Petites plantes terrestres sense vasos conductors ni arrels veritables que absorbeixen aigua directament per la superfície i necessiten humitat per reproduir-se.",
+      "sencilla": "Plantes petites sense tubs per portar l'aigua ni arrels de veritat. Absorbeixen l'aigua sobretot per tota la superfície i necessiten humitat per reproduir-se."
     },
     {
       "id": "falgueres",
       "termino": "Falgueres",
-      "definicion": "Plantes amb vasos conductors i fulles anomenades frondes que es reprodueixen per espores agrupades en sorus, sovint visibles al revers de les fulles."
+      "definicion": "Plantes amb vasos conductors i fulles anomenades frondes que es reprodueixen per espores agrupades en sorus, sovint visibles al revers de les fulles.",
+      "sencilla": "Plantes amb tubs per portar l'aigua i fulles anomenades frondes. Es reprodueixen per espores, que es fan en uns grups de puntets (sorus), sovint visibles a sota de les fulles."
     },
     {
       "id": "plastidis",
       "termino": "Plastidis",
-      "definicion": "Orgànuls amb ADN propi, com els cloroplasts que fan la fotosíntesi, presents en plantes i algues d'origen endosimbiòtic."
+      "definicion": "Orgànuls amb ADN propi, com els cloroplasts que fan la fotosíntesi, presents en plantes i algues d'origen endosimbiòtic.",
+      "sencilla": "Orgànuls amb ADN propi que tenen les plantes i les algues; el més conegut és el cloroplast. Venen de bacteris que van quedar a viure dins la cèl·lula."
     },
     {
       "id": "pressio-de-turgencia",
       "termino": "Pressió de turgència",
-      "definicion": "Pressió que fa l'aigua acumulada al vacúol contra la paret de la cèl·lula. Manté ferms els teixits vegetals tous, com les fulles."
+      "definicion": "Pressió que fa l'aigua acumulada al vacúol contra la paret de la cèl·lula. Manté ferms els teixits vegetals tous, com les fulles.",
+      "sencilla": "L'empenta que fa l'aigua del vacúol contra la paret de la cèl·lula. És el que manté fermes les parts toves de la planta, com les fulles."
     },
     {
       "id": "tub-pollinic",
       "termino": "Tub pol·línic",
-      "definicion": "Estructura que creix des del gra de pol·len després de la pol·linització, avançant cap a l'ovari per portar les cèl·lules espermàtiques fins a l'òvul."
+      "definicion": "Estructura que creix des del gra de pol·len després de la pol·linització, avançant cap a l'ovari per portar les cèl·lules espermàtiques fins a l'òvul.",
+      "sencilla": "Un tub que surt del gra de pol·len quan arriba a l'estigma d'una flor compatible i creix per l'estil fins a l'òvul per portar-hi les cèl·lules masculines."
     },
     {
       "id": "doble-fecundacio",
       "termino": "Doble fecundació",
-      "definicion": "Procés propi de les plantes amb flor: una cèl·lula espermàtica fecunda l'oosfera i forma l'embrió, i una altra forma l'endosperma, el teixit de reserva de la llavor."
+      "definicion": "Procés propi de les plantes amb flor: una cèl·lula espermàtica fecunda l'oosfera i forma l'embrió, i una altra forma l'endosperma, el teixit de reserva de la llavor.",
+      "sencilla": "El que passa a les plantes amb flor: una cèl·lula masculina fecunda la cèl·lula femenina (l'oosfera) i fa l'embrió, i una altra fa l'endosperma, el menjar de reserva de la llavor."
     },
     {
       "id": "embornal",
       "termino": "Embornal",
-      "definicion": "Teixit o òrgan (arrel, fruit, llavor) que rep sucres i nutrients transportats pel floema des de les parts productores de la planta."
+      "definicion": "Teixit o òrgan (arrel, fruit, llavor) que rep sucres i nutrients transportats pel floema des de les parts productores de la planta.",
+      "sencilla": "La part de la planta que rep els sucres del floema, com les arrels, els fruits o les llavors."
     },
     {
       "id": "frondes",
       "termino": "Frondes",
-      "definicion": "Fulles modificades de les falgueres, generalment llargues i dividides, on es poden veure els sorus —agrupacions d'esporangis— al revers."
+      "definicion": "Fulles modificades de les falgueres, generalment llargues i dividides, on es poden veure els sorus —agrupacions d'esporangis— al revers.",
+      "sencilla": "Les fulles de les falgueres, normalment llargues i retallades, amb els sorus a la part de sota."
     },
     {
       "id": "plantes-vasculars",
       "termino": "Plantes vasculars",
-      "definicion": "Plantes amb teixits de transport (floema i xilema) que distribueixen aigua i nutrients, incloent falgueres i plantes amb llavor."
+      "definicion": "Plantes amb teixits de transport (floema i xilema) que distribueixen aigua i nutrients, incloent falgueres i plantes amb llavor.",
+      "sencilla": "Plantes amb tubs (xilema i floema) per portar l'aigua i els aliments, com les falgueres i les plantes amb llavor."
     },
     {
       "id": "triploide",
       "termino": "Triploide",
-      "definicion": "Cèl·lula o teixit amb tres jocs de cromosomes (3n); per exemple, l'endosperma de la llavor, reserva nutritiva per a l'embrió."
+      "definicion": "Cèl·lula o teixit amb tres jocs de cromosomes (3n); per exemple, l'endosperma de la llavor, reserva nutritiva per a l'embrió.",
+      "sencilla": "Que té tres jocs de cromosomes (3n), com l'endosperma de la llavor."
     },
     {
       "id": "ergosterol",
       "termino": "Ergosterol",
-      "definicion": "Esterol present a les membranes cel·lulars dels fongs, equivalent funcional al colesterol dels animals, i objectiu d'alguns antifúngics."
+      "definicion": "Esterol present a les membranes cel·lulars dels fongs, equivalent funcional al colesterol dels animals, i objectiu d'alguns antifúngics.",
+      "sencilla": "El «colesterol dels fongs»: una molècula de les seves membranes. Alguns medicaments contra fongs l'ataquen."
     },
     {
       "id": "glucans",
       "termino": "Glucans",
-      "definicion": "Polisacàrids formats per cadenes de glucosa que, juntament amb la quitina, formen la paret de les cèl·lules dels fongs."
+      "definicion": "Polisacàrids formats per cadenes de glucosa que, juntament amb la quitina, formen la paret de les cèl·lules dels fongs.",
+      "sencilla": "Cadenes llargues de glucosa que, juntament amb la quitina, fan la paret de les cèl·lules dels fongs."
     },
     {
       "id": "fermentacio",
       "termino": "Fermentació",
-      "definicion": "Procés metabòlic anaerobi que descompon matèria orgànica per obtenir energia; molt utilitzat en la producció de pa, cervesa i iogurt."
+      "definicion": "Procés metabòlic anaerobi que descompon matèria orgànica per obtenir energia; molt utilitzat en la producció de pa, cervesa i iogurt.",
+      "sencilla": "Manera de treure energia dels aliments sense oxigen. La fem servir per fer pa, cervesa o iogurt."
     },
     {
       "id": "ascospores",
       "termino": "Ascòspores",
-      "definicion": "Espores sexuals que es formen dins d'estructures microscòpiques anomenades ascs, característiques dels ascomicets, generalment vuit per asc."
+      "definicion": "Espores sexuals que es formen dins d'estructures microscòpiques anomenades ascs, característiques dels ascomicets, generalment vuit per asc.",
+      "sencilla": "Espores sexuals que es fan dins d'unes bossetes (ascs) dels ascomicets, normalment vuit per bosseta."
     },
     {
       "id": "basidiospores",
       "termino": "Basidiòspores",
-      "definicion": "Espores sexuals que es formen a l'exterior de cèl·lules especialitzades anomenades basidis, típiques dels basidiomicets com els bolets."
+      "definicion": "Espores sexuals que es formen a l'exterior de cèl·lules especialitzades anomenades basidis, típiques dels basidiomicets com els bolets.",
+      "sencilla": "Espores sexuals que es formen a l'exterior d'unes cèl·lules especialitzades (els basidis), típiques dels basidiomicets, com els bolets."
     },
     {
       "id": "micobiont",
       "termino": "Micobiont",
-      "definicion": "Component fúngic d'un liquen, que proporciona estructura i protecció a la simbiosi mentre rep nutrients del fotobiont."
+      "definicion": "Component fúngic d'un liquen, que proporciona estructura i protecció a la simbiosi mentre rep nutrients del fotobiont.",
+      "sencilla": "El fong d'un liquen: hi posa l'estructura i la protecció, i a canvi rep aliment."
     },
     {
       "id": "fotobiont",
       "termino": "Fotobiont",
-      "definicion": "Organisme fotosintètic (una alga verda o un cianobacteri) que viu dins d'un liquen i proporciona aliment al fong company."
+      "definicion": "Organisme fotosintètic (una alga verda o un cianobacteri) que viu dins d'un liquen i proporciona aliment al fong company.",
+      "sencilla": "L'alga o el cianobacteri d'un liquen: fa la fotosíntesi i dona aliment al fong."
     },
     {
       "id": "opistoconts",
       "termino": "Opistoconts",
-      "definicion": "Grup d'eucariotes que inclou fongs i animals, compartint un avantpassat més recent entre ells que amb les plantes terrestres."
+      "definicion": "Grup d'eucariotes que inclou fongs i animals, compartint un avantpassat més recent entre ells que amb les plantes terrestres.",
+      "sencilla": "El grup que uneix fongs i animals: són més parents entre ells que de les plantes."
     },
     {
       "id": "heterotrofia-per-absorcio",
       "termino": "Heterotròfia per absorció",
-      "definicion": "Forma de nutrició on s'absorbeixen nutrients dissolts directament a través de la membrana, després de digerir la matèria fora de la cèl·lula."
+      "definicion": "Forma de nutrició on s'absorbeixen nutrients dissolts directament a través de la membrana, després de digerir la matèria fora de la cèl·lula.",
+      "sencilla": "Manera de nodrir-se de molts fongs: digereixen l'aliment fora de la cèl·lula i després n'absorbeixen, a través de la membrana, els nutrients dissolts."
     },
     {
       "id": "floridures",
       "termino": "Floridures",
-      "definicion": "Fongs formats per filaments que creixen com una capa de pèl blanc o de colors sobre el pa o la fruita humida. Ajuden a descompondre la matèria."
+      "definicion": "Fongs formats per filaments que creixen com una capa de pèl blanc o de colors sobre el pa o la fruita humida. Ajuden a descompondre la matèria.",
+      "sencilla": "Fongs de fils que fan una capa de «pèl» blanca o de colors sobre el pa o la fruita humida. Ajuden a descompondre la matèria."
     },
     {
       "id": "protozous",
       "termino": "Protozous",
-      "definicion": "Protists heteròtrofs unicel·lulars, sovint microscòpics i amb moviment actiu; és un terme funcional, no un grup filogenètic únic."
+      "definicion": "Protists heteròtrofs unicel·lulars, sovint microscòpics i amb moviment actiu; és un terme funcional, no un grup filogenètic únic.",
+      "sencilla": "Protists d'una sola cèl·lula que s'alimenten d'altres éssers vius o de matèria orgànica (heteròtrofs), sovint mòbils. És un nom pràctic, no un grup de parents."
     },
     {
       "id": "algues",
       "termino": "Algues",
-      "definicion": "Eucariotes fotosintètics molt diversificats, des de microalgues fins a algues marines grosses, que actuen com a productors primaris en ecosistemes aquàtics."
+      "definicion": "Eucariotes fotosintètics molt diversificats, des de microalgues fins a algues marines grosses, que actuen com a productors primaris en ecosistemes aquàtics.",
+      "sencilla": "Éssers vius amb nucli que fan la fotosíntesi, des de molt petits fins a algues grosses de mar. Són una part molt important dels productors primaris (la base de les cadenes alimentàries) de l'aigua."
     },
     {
       "id": "diatomees",
       "termino": "Diatomees",
-      "definicion": "Algues microscòpiques unicel·lulars que fabriquen una coberta de sílice amb dues parts encaixades, com Navicula. Són importants com a aliment dels ecosistemes aquàtics."
+      "definicion": "Algues microscòpiques unicel·lulars que fabriquen una coberta de sílice amb dues parts encaixades, com Navicula. Són importants com a aliment dels ecosistemes aquàtics.",
+      "sencilla": "Algues d'una sola cèl·lula, microscòpiques, tancades en una capseta de vidre (sílice) de dues peces. Són un aliment molt important a l'aigua."
     },
     {
       "id": "frustul",
       "termino": "Frústul",
-      "definicion": "Coberta de sílice que fabriquen les diatomees, formada per dues parts encaixades com una capsa. Protegeix la cèl·lula i li dona una forma característica."
+      "definicion": "Coberta de sílice que fabriquen les diatomees, formada per dues parts encaixades com una capsa. Protegeix la cèl·lula i li dona una forma característica.",
+      "sencilla": "La capseta de vidre (sílice) de les diatomees, de dues peces que encaixen com una capsa i la seva tapa."
     },
     {
       "id": "vacuoles-contractils",
       "termino": "Vacúoles contràctils",
-      "definicion": "Orgànuls que expulsen l'excés d'aigua que entra per osmosi, propis dels protists d'aigua dolça. Mantenen l'equilibri intern de la cèl·lula."
+      "definicion": "Orgànuls que expulsen l'excés d'aigua que entra per osmosi, propis dels protists d'aigua dolça. Mantenen l'equilibri intern de la cèl·lula.",
+      "sencilla": "Bosses que treuen l'aigua que sobra de la cèl·lula, en protists d'aigua dolça. Si no, la cèl·lula s'inflaria massa."
     },
     {
       "id": "feoficies",
       "termino": "Feofícies",
-      "definicion": "Algues marrones majoritàriament marines, moltes de grans dimensions i pluricel·lulars, com el Fucus i la Laminaria. Contenen fucoxantina com a pigment principal."
+      "definicion": "Algues marrones majoritàriament marines, moltes de grans dimensions i pluricel·lulars, com el Fucus i la Laminaria. Contenen fucoxantina com a pigment principal.",
+      "sencilla": "Les algues marrons, gairebé totes de mar i sovint grans, com el *Fucus* i la *Laminaria*. El seu color ve de la fucoxantina."
     },
     {
       "id": "fucoxantina",
       "termino": "Fucoxantina",
-      "definicion": "Pigment de color marró relacionat amb el color de les feofícies i altres algues. Forma part dels complexos que capturen la llum per a la fotosíntesi."
+      "definicion": "Pigment de color marró relacionat amb el color de les feofícies i altres algues. Forma part dels complexos que capturen la llum per a la fotosíntesi.",
+      "sencilla": "El pigment marró de les algues marrons; ajuda a captar la llum per a la fotosíntesi."
     },
     {
       "id": "amoebozoa",
       "termino": "Amoebozoa",
-      "definicion": "Gran grup d'eucariotes que inclou les amebes i els mixomicets. Es mouen i s'alimenten per ingestió mitjançant pseudòpodes, com el Physarum."
+      "definicion": "Gran grup d'eucariotes que inclou les amebes i els mixomicets. Es mouen i s'alimenten per ingestió mitjançant pseudòpodes, com el Physarum.",
+      "sencilla": "Grup de protists com les amebes i els mixomicets, que es mouen i atrapen el menjar amb pseudòpodes."
     },
     {
       "id": "euglenoides",
       "termino": "Euglenoides",
-      "definicion": "Protists unicel·lulars com l'Euglena que poden fer fotosíntesi quan hi ha llum i captar nutrients del medi quan no, segons les condicions."
+      "definicion": "Protists unicel·lulars com l'Euglena que poden fer fotosíntesi quan hi ha llum i captar nutrients del medi quan no, segons les condicions.",
+      "sencilla": "Protists d'una sola cèl·lula, com l'*Euglena*, que poden fer la fotosíntesi si hi ha llum i, si no, agafen l'aliment de fora."
     },
     {
       "id": "ficobilines",
       "termino": "Ficobilines",
-      "definicion": "Pigments vermells i blaus que tenen els cianobacteris i algunes algues vermelles. Ajuden a captar la llum per fer la fotosíntesi."
+      "definicion": "Pigments vermells i blaus que tenen els cianobacteris i algunes algues vermelles. Ajuden a captar la llum per fer la fotosíntesi.",
+      "sencilla": "Pigments vermells i blaus dels cianobacteris i d'algunes algues vermelles que ajuden a captar la llum per a la fotosíntesi."
     },
     {
       "id": "cianobacteris",
       "termino": "Cianobacteris",
-      "definicion": "Bacteris que realitzen fotosíntesi oxigènica sense tenir cloroplasts. Van ser claus en l'origen de l'oxigen de l'atmosfera terrestre."
+      "definicion": "Bacteris que realitzen fotosíntesi oxigènica sense tenir cloroplasts. Van ser claus en l'origen de l'oxigen de l'atmosfera terrestre.",
+      "sencilla": "Bacteris que fan la fotosíntesi i deixen anar oxigen, sense cloroplasts. Van ser claus perquè hi hagués oxigen a l'atmosfera de la Terra."
     },
     {
       "id": "metanogenesi",
       "termino": "Metanogènesi",
-      "definicion": "Producció de metà sense oxigen que fan alguns arqueus, per exemple als sediments dels pantans o al tub digestiu de les vaques."
+      "definicion": "Producció de metà sense oxigen que fan alguns arqueus, per exemple als sediments dels pantans o al tub digestiu de les vaques.",
+      "sencilla": "Quan alguns arqueus fan gas metà en llocs sense oxigen, com el fang dels pantans o la panxa de les vaques."
     },
     {
       "id": "fissio-binaria",
       "termino": "Fissió binària",
-      "definicion": "Reproducció asexual dels procariotes: la cèl·lula copia el seu ADN, creix i es divideix en dues cèl·lules filles iguals."
+      "definicion": "Reproducció asexual dels procariotes: la cèl·lula copia el seu ADN, creix i es divideix en dues cèl·lules filles iguals.",
+      "sencilla": "Reproducció asexual dels procariotes (com els bacteris): la cèl·lula copia l'ADN, creix i es parteix en dues cèl·lules filles iguals. No és una mitosi."
     },
     {
       "id": "transformacio",
       "termino": "Transformació",
-      "definicion": "Procés de transferència horitzontal de gens on una cèl·lula procariota capta ADN lliure del medi ambient i l'integra al seu genoma."
+      "definicion": "Procés de transferència horitzontal de gens on una cèl·lula procariota capta ADN lliure del medi ambient i l'integra al seu genoma.",
+      "sencilla": "Quan un bacteri agafa trossos d'ADN que troba solts pel medi i els incorpora."
     },
     {
       "id": "transduccio",
       "termino": "Transducció",
-      "definicion": "Procés de transferència horitzontal de gens mediada per virus bacterians. Un virus porta ADN d'una cèl·lula bacteriana a una altra."
+      "definicion": "Procés de transferència horitzontal de gens mediada per virus bacterians. Un virus porta ADN d'una cèl·lula bacteriana a una altra.",
+      "sencilla": "Quan un virus de bacteris porta, sense voler, ADN d'un bacteri a un altre."
     },
     {
       "id": "conjugacio",
       "termino": "Conjugació",
-      "definicion": "Intercanvi de material genètic entre dues cèl·lules bacterianes en contacte, habitualment mitjançant estructures especialitzades. No equival a reproducció sexual."
+      "definicion": "Intercanvi de material genètic entre dues cèl·lules bacterianes en contacte, habitualment mitjançant estructures especialitzades. No equival a reproducció sexual.",
+      "sencilla": "Quan dos bacteris es toquen i un passa ADN a l'altre, sovint per un tub. No és reproducció sexual."
     },
     {
       "id": "endospora",
       "termino": "Endòspora",
-      "definicion": "Estructura de resistència que produeixen certs bacteris com el Bacillus i el Clostridium per sobreviure en situacions desfavorables. No és un mecanisme reproductiu."
+      "definicion": "Estructura de resistència que produeixen certs bacteris com el Bacillus i el Clostridium per sobreviure en situacions desfavorables. No és un mecanisme reproductiu.",
+      "sencilla": "Una forma de resistència que fan alguns bacteris, com *Bacillus* o *Clostridium*, per aguantar quan les coses van malament. No serveix per reproduir-se."
     },
     {
       "id": "bacils",
       "termino": "Bacils",
-      "definicion": "Bacteris amb cèl·lules allargades en forma de bastonet, com l'Escherichia coli o el Bacillus subtilis."
+      "definicion": "Bacteris amb cèl·lules allargades en forma de bastonet, com l'Escherichia coli o el Bacillus subtilis.",
+      "sencilla": "Bacteris en forma de bastonet, com *Escherichia coli*."
     },
     {
       "id": "vibrions",
       "termino": "Vibrions",
-      "definicion": "Bacteris amb forma de bastonet corbat, semblants a una coma. Un exemple conegut és el Vibrio cholerae, causant del còlera."
+      "definicion": "Bacteris amb forma de bastonet corbat, semblants a una coma. Un exemple conegut és el Vibrio cholerae, causant del còlera.",
+      "sencilla": "Bacteris en forma de coma (bastonet corbat), com el del còlera, *Vibrio cholerae*."
     },
     {
       "id": "micoplasmes",
       "termino": "Micoplasmes",
-      "definicion": "Bacteris sense paret cel·lular, a diferència de la majoria. Això els fa resistents a antibiòtics que ataquen la paret, com la penicil·lina."
+      "definicion": "Bacteris sense paret cel·lular, a diferència de la majoria. Això els fa resistents a antibiòtics que ataquen la paret, com la penicil·lina.",
+      "sencilla": "Bacteris sense paret, cosa rara. Per això els antibiòtics que ataquen la paret, com la penicil·lina, no els fan res."
     },
     {
       "id": "archaea",
       "termino": "Archaea",
-      "definicion": "Domini de microorganismes procariotes diferents dels bacteris, amb membranes especials. Molts viuen en llocs extrems, com fonts termals o aigües molt salades."
+      "definicion": "Domini de microorganismes procariotes diferents dels bacteris, amb membranes especials. Molts viuen en llocs extrems, com fonts termals o aigües molt salades.",
+      "sencilla": "Un dels tres grans grups de la vida: procariotes que no són bacteris, amb membranes diferents. Molts viuen en llocs extrems, com aigües molt calentes o molt salades."
     },
     {
       "id": "bacteria",
       "termino": "Bacteria",
-      "definicion": "Domini de microorganismes unicel·lulars amb cèl·lula procariota, amb paret de peptidoglicà i sense nucli definit."
+      "definicion": "Domini de microorganismes unicel·lulars amb cèl·lula procariota, amb paret de peptidoglicà i sense nucli definit.",
+      "sencilla": "Un dels tres grans grups de la vida: els bacteris, d'una sola cèl·lula sense nucli i, en la majoria, amb paret de peptidoglicà."
     },
     {
       "id": "eukarya",
       "termino": "Eukarya",
-      "definicion": "Domini que agrupa tots els organismes amb cèl·lules eucariotes: animals, plantes, fongs i protists."
+      "definicion": "Domini que agrupa tots els organismes amb cèl·lules eucariotes: animals, plantes, fongs i protists.",
+      "sencilla": "Un dels tres grans grups de la vida: tots els que tenen cèl·lules amb nucli, és a dir, animals, plantes, fongs i protists."
     },
     {
       "id": "enllacos-eter",
       "termino": "Enllaços èter",
-      "definicion": "Tipus d'unió química dels lípids de la membrana dels arqueus. És més resistent que la dels bacteris i els eucariotes (enllaços èster)."
+      "definicion": "Tipus d'unió química dels lípids de la membrana dels arqueus. És més resistent que la dels bacteris i els eucariotes (enllaços èster).",
+      "sencilla": "Tipus d'enllaç químic (èter) que uneix les parts dels lípids de les membranes dels arqueus. És més resistent que els enllaços èster dels bacteris i els eucariotes."
     },
     {
       "id": "fototrof",
       "termino": "Fotòtrof",
-      "definicion": "Organisme que obté l'energia de la llum, com les plantes, les algues i els cianobacteris."
+      "definicion": "Organisme que obté l'energia de la llum, com les plantes, les algues i els cianobacteris.",
+      "sencilla": "Ésser viu que treu l'energia de la llum, com les plantes, les algues i els cianobacteris."
     },
     {
       "id": "quimiotrof",
       "termino": "Quimiòtrof",
-      "definicion": "Organisme que obté energia de reaccions químiques en lloc de la llum, com molts bacteris i fongs."
+      "definicion": "Organisme que obté energia de reaccions químiques en lloc de la llum, com molts bacteris i fongs.",
+      "sencilla": "Ésser viu que treu l'energia de reaccions químiques, no de la llum, com molts bacteris i els fongs."
     },
     {
       "id": "quimioautotrof",
       "termino": "Quimioautòtrof",
-      "definicion": "Organisme que usa energia química i carboni inorgànic per créixer, com certs bacteris de les fonts termals."
+      "definicion": "Organisme que usa energia química i carboni inorgànic per créixer, com certs bacteris de les fonts termals.",
+      "sencilla": "Ésser viu que treu l'energia de reaccions químiques i fabrica el seu aliment a partir de CO₂, com alguns bacteris de fonts termals."
     },
     {
       "id": "monofiletic",
       "termino": "Monofilètic",
-      "definicion": "Grup biològic que inclou un ancestre i tots els seus descendents, també anomenat clade."
+      "definicion": "Grup biològic que inclou un ancestre i tots els seus descendents, també anomenat clade.",
+      "sencilla": "Es diu d'un grup que té un avantpassat i tots els seus descendents, sense deixar-ne cap. És el mateix que un clade."
     },
     {
       "id": "nomenclatura-binomial",
       "termino": "Nomenclatura binomial",
-      "definicion": "Sistema per anomenar les espècies amb dues paraules en llatí: el gènere i l'epítet específic, per exemple Homo sapiens."
+      "definicion": "Sistema per anomenar les espècies amb dues paraules en llatí: el gènere i l'epítet específic, per exemple Homo sapiens.",
+      "apartado": "t4-1-1",
+      "sencilla": "La manera de posar nom a les espècies amb dues paraules en llatí: el gènere i una segona paraula (l'epítet) que identifica l'espècie, com *Homo sapiens*."
     },
     {
       "id": "teoria-endosimbiotica",
       "termino": "Teoria endosimbiòtica",
-      "definicion": "Explica que els mitocondris i els cloroplasts provenen de bacteris que van entrar a viure dins d'una cèl·lula més gran i s'hi van quedar."
+      "definicion": "Explica que els mitocondris i els cloroplasts provenen de bacteris que van entrar a viure dins d'una cèl·lula més gran i s'hi van quedar.",
+      "sencilla": "La idea que els mitocondris i els cloroplasts eren bacteris que van entrar dins una cèl·lula més gran i s'hi van quedar a viure."
     },
     {
       "id": "model-dels-tres-dominis",
       "termino": "Model dels tres dominis",
-      "definicion": "Classificació de la vida en tres grans grups: Bacteria, Archaea i Eukarya."
+      "definicion": "Classificació de la vida en tres grans grups: Bacteria, Archaea i Eukarya.",
+      "sencilla": "La manera de dividir tota la vida en tres grans grups: Bacteria, Archaea i Eukarya."
     },
     {
       "id": "lipids",
       "termino": "Lípids",
-      "definicion": "Molècules que no es dissolen en aigua, com els greixos, els olis i el colesterol. Formen les membranes i guarden energia."
+      "definicion": "Molècules que no es dissolen en aigua, com els greixos, els olis i el colesterol. Formen les membranes i guarden energia.",
+      "sencilla": "Molècules que no es barregen amb l'aigua, com els greixos, els olis i el colesterol. Formen les membranes i guarden energia."
     },
     {
       "id": "citosol",
       "termino": "Citosol",
-      "definicion": "Líquid intern de la cèl·lula on floten els orgànuls i tenen lloc moltes reaccions químiques."
+      "definicion": "Líquid intern de la cèl·lula on floten els orgànuls i tenen lloc moltes reaccions químiques.",
+      "sencilla": "El líquid de dins la cèl·lula on suren els orgànuls i passen moltes reaccions."
     },
     {
       "id": "colesterol",
       "termino": "Colesterol",
-      "definicion": "Tipus de lípid present a les membranes animals que ajuda a mantenir-ne la fluïdesa."
+      "definicion": "Tipus de lípid present a les membranes animals que ajuda a mantenir-ne la fluïdesa.",
+      "sencilla": "Un lípid de les membranes de les cèl·lules animals que les manté prou flexibles."
     },
     {
       "id": "glicogen",
       "termino": "Glicogen",
-      "definicion": "Molècula de reserva d'energia formada per glucosa, emmagatzemada al fetge i els músculs dels animals."
+      "definicion": "Molècula de reserva d'energia formada per glucosa, emmagatzemada al fetge i els músculs dels animals.",
+      "sencilla": "La reserva d'energia dels animals: moltes glucoses enganxades, guardades al fetge i als músculs."
     }
   ],
   "actividades": [
@@ -3871,7 +4029,8 @@
       "verdadera": false,
       "explicacion": "Fals: són un llinatge propi i molts viuen en ambients habituals.",
       "conceptos": [],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4029,7 +4188,8 @@
         "cellula",
         "dicariont-n-n"
       ],
-      "estado": "borrador"
+      "estado": "borrador",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4064,7 +4224,8 @@
       "conceptos": [
         "saba-elaborada"
       ],
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4199,7 +4360,8 @@
         "larves"
       ],
       "estado": "aprobado",
-      "pasaje": "Els adults de molts equinoderms mostren una simetria radial organitzada al voltant de cinc sectors o múltiples de cinc, mentre que les larves presenten habitualment **simetria bilateral**."
+      "pasaje": "Els adults de molts equinoderms mostren una simetria radial organitzada al voltant de cinc sectors o múltiples de cinc, mentre que les larves presenten habitualment **simetria bilateral**.",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4210,7 +4372,8 @@
       "explicacion": "Fals: els quimioautòtrofs obtenen energia de reaccions químiques.",
       "conceptos": [],
       "estado": "aprobado",
-      "pasaje": "Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*."
+      "pasaje": "Si utilitza l'energia de la llum, practica la *fotoautotròfia*; si utilitza energia de reaccions químiques, la *quimioautotròfia*.",
+      "rebuscada": true
     },
     {
       "tipo": "vf",
@@ -4224,6 +4387,332 @@
       ],
       "estado": "aprobado",
       "pasaje": "Les cèl·lules animals no tenen paret cel·lular."
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf01",
+      "apartado": "t4-1-1",
+      "afirmacion": "Les cèl·lules procariotes no tenen el material genètic envoltat per una membrana nuclear.",
+      "verdadera": true,
+      "explicacion": "Cert: el DNA dels procariotes és al citoplasma (nucleoide), sense nucli delimitat.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf02",
+      "apartado": "t4-1-1",
+      "afirmacion": "Un organisme heteròtrof obté la matèria orgànica d'altres éssers vius o de les seves restes.",
+      "verdadera": true,
+      "explicacion": "Cert: no la fabrica a partir de matèria inorgànica, com fan els autòtrofs.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf03",
+      "apartado": "t4-1-2",
+      "afirmacion": "La classificació en cinc regnes és útil per estudiar, però no reflecteix exactament les relacions evolutives.",
+      "verdadera": true,
+      "explicacion": "Cert: alguns regnes, com els protoctists, agrupen organismes poc emparentats.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf04",
+      "apartado": "t4-2-1",
+      "afirmacion": "Els bacteris es reprodueixen principalment per divisió binària.",
+      "verdadera": true,
+      "explicacion": "Cert: la cèl·lula copia el DNA i es divideix en dues cèl·lules filles iguals.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf05",
+      "apartado": "t4-2-2",
+      "afirmacion": "Els cianobacteris fan la fotosíntesi i alliberen oxigen.",
+      "verdadera": true,
+      "explicacion": "Cert: són bacteris fotosintètics i van enriquir d'oxigen l'atmosfera.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf06",
+      "apartado": "t4-2-3",
+      "afirmacion": "Hi ha arqueus que viuen en ambients corrents, com el sòl o l'oceà.",
+      "verdadera": true,
+      "explicacion": "Cert: molts arqueus són extremòfils, però també n'hi ha en ambients no extrems.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf07",
+      "apartado": "t4-2-4",
+      "afirmacion": "Bacteris i arqueus són procariotes, però la composició de la seva paret i de les seves membranes és diferent.",
+      "verdadera": true,
+      "explicacion": "Cert: s'assemblen per fora, però químicament són grups molt diferents.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf08",
+      "apartado": "t4-3-1",
+      "afirmacion": "Els protoctists són eucariotes.",
+      "verdadera": true,
+      "explicacion": "Cert: tenen nucli i orgànuls envoltats de membrana, encara que molts siguin unicel·lulars.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf09",
+      "apartado": "t4-3-2",
+      "afirmacion": "Moltes amebes es desplacen i capturen l'aliment amb pseudòpodes.",
+      "verdadera": true,
+      "explicacion": "Cert: els pseudòpodes són prolongacions del citoplasma.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf10",
+      "apartado": "t4-3-3",
+      "afirmacion": "Les algues fan la fotosíntesi, però no tenen arrels, tiges ni fulles veritables.",
+      "verdadera": true,
+      "explicacion": "Cert: no tenen l'organització de les plantes terrestres vasculars.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf11",
+      "apartado": "t4-3-4",
+      "afirmacion": "Els mixomicets s'assemblen als fongs, però no es classifiquen dins el regne dels fongs.",
+      "verdadera": true,
+      "explicacion": "Cert: són «pseudofongs» i als apunts es tracten dins els protoctists.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf12",
+      "apartado": "t4-4-1",
+      "afirmacion": "La paret cel·lular dels fongs conté quitina.",
+      "verdadera": true,
+      "explicacion": "Cert: no és de cel·lulosa, com la de les plantes.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf13",
+      "apartado": "t4-4-2",
+      "afirmacion": "Els fongs digereixen l'aliment fora del cos i després n'absorbeixen els nutrients.",
+      "verdadera": true,
+      "explicacion": "Cert: alliberen enzims al medi (digestió extracel·lular) i absorbeixen el que en resulta.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf14",
+      "apartado": "t4-4-3",
+      "afirmacion": "Molts fongs es reprodueixen per espores.",
+      "verdadera": true,
+      "explicacion": "Cert: les espores es dispersen i, en un lloc adequat, originen un nou fong.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf15",
+      "apartado": "t4-4-6",
+      "afirmacion": "Els llevats són fongs unicel·lulars.",
+      "verdadera": true,
+      "explicacion": "Cert: per exemple, el llevat del pa i de la cervesa.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf16",
+      "apartado": "t4-4-8",
+      "afirmacion": "Un liquen és una associació entre un fong i una alga o un cianobacteri.",
+      "verdadera": true,
+      "explicacion": "Cert: el fong aporta protecció i aigua; l'alga o el cianobacteri, matèria orgànica.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf17",
+      "apartado": "t4-5-1",
+      "afirmacion": "Les plantes són pluricel·lulars, tenen paret de cel·lulosa i, en general, són autòtrofes.",
+      "verdadera": true,
+      "explicacion": "Cert: són les característiques generals del regne; hi ha poques excepcions, com algunes plantes paràsites que no fan la fotosíntesi.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf18",
+      "apartado": "t4-5-2",
+      "afirmacion": "Les molses no tenen vasos conductors.",
+      "verdadera": true,
+      "explicacion": "Cert: són plantes no vasculars i per això solen ser petites i viure en llocs humits.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf19",
+      "apartado": "t4-5-3",
+      "afirmacion": "Les falgueres tenen vasos conductors però no fan llavors.",
+      "verdadera": true,
+      "explicacion": "Cert: són vasculars i es reprodueixen per espores.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf20",
+      "apartado": "t4-5-7",
+      "afirmacion": "A la fotosíntesi, la planta capta CO₂ i allibera O₂.",
+      "verdadera": true,
+      "explicacion": "Cert: amb l'energia de la llum fabrica matèria orgànica a partir de CO₂ i aigua.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf21",
+      "apartado": "t4-5-8",
+      "afirmacion": "El xilema transporta la saba bruta, d'aigua i sals minerals, des de les arrels cap a les fulles.",
+      "verdadera": true,
+      "explicacion": "Cert: la saba elaborada va pel floema.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf22",
+      "apartado": "t4-5-9",
+      "afirmacion": "L'antera és la part de l'estam on es forma el pol·len.",
+      "verdadera": true,
+      "explicacion": "Cert: l'estam està format pel filament i l'antera.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf23",
+      "apartado": "t4-6-1",
+      "afirmacion": "Els animals són heteròtrofs i les seves cèl·lules no tenen paret cel·lular.",
+      "verdadera": true,
+      "explicacion": "Cert: s'alimenten d'altres éssers vius i les cèl·lules només tenen membrana.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf24",
+      "apartado": "t4-6-3",
+      "afirmacion": "Les esponges són animals, encara que els adults visquin fixos al fons i no es desplacin.",
+      "verdadera": true,
+      "explicacion": "Cert: són porífers, animals senzills que filtren l'aigua; les seves larves sí que neden.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf25",
+      "apartado": "t4-6-8",
+      "afirmacion": "Els artròpodes tenen exoesquelet i potes articulades.",
+      "verdadera": true,
+      "explicacion": "Cert: per créixer han de mudar l'exoesquelet.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf26",
+      "apartado": "t4-6-11",
+      "afirmacion": "Tots els cordats tenen notocordi en algun moment del seu desenvolupament.",
+      "verdadera": true,
+      "explicacion": "Cert: en molts vertebrats només és present a l'embrió i després el substitueix la columna vertebral.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf27",
+      "apartado": "t4-6-12",
+      "afirmacion": "Els ratpenats són mamífers, encara que volin.",
+      "verdadera": true,
+      "explicacion": "Cert: tenen pèl i alimenten les cries amb llet.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf28",
+      "apartado": "t4-2-1",
+      "afirmacion": "Els bacteris tenen mitocondris per fer la respiració.",
+      "verdadera": false,
+      "explicacion": "Fals: els procariotes no tenen mitocondris; en els bacteris que respiren, la cadena respiratòria és a la membrana plasmàtica.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf29",
+      "apartado": "t4-4-2",
+      "afirmacion": "Els fongs fan la fotosíntesi.",
+      "verdadera": false,
+      "explicacion": "Fals: són heteròtrofs; no tenen clorofil·la.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf30",
+      "apartado": "t4-5-4",
+      "afirmacion": "Totes les plantes amb llavor fan flors.",
+      "verdadera": false,
+      "explicacion": "Fals: les gimnospermes, com el pi, tenen llavors però no formen fruits ni tenen flors en el sentit propi de les angiospermes.",
+      "conceptos": [],
+      "estado": "aprobado",
+      "rebuscada": true
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf31",
+      "apartado": "t4-6-7",
+      "afirmacion": "Els cucs de terra són insectes.",
+      "verdadera": false,
+      "explicacion": "Fals: són anèl·lids, cucs amb el cos dividit en anells.",
+      "conceptos": [],
+      "estado": "aprobado"
+    },
+    {
+      "tipo": "vf",
+      "id": "t4-vf32",
+      "apartado": "t4-6-4",
+      "afirmacion": "Els coralls són plantes marines.",
+      "verdadera": false,
+      "explicacion": "Fals: són cnidaris, animals; la majoria viuen en colònies de pòlips.",
+      "conceptos": [],
+      "estado": "aprobado"
     },
     {
       "tipo": "clasificar",

@@ -1,4 +1,4 @@
-/* Dibujo mudo (variante A «al lado»): chapas numeradas sobre el dibujo y opciones fijas debajo. */
+/* Dibujo mudo: chapas numeradas sobre el dibujo y opciones fijas debajo. */
 .p-mudo{max-width:720px;margin:0 auto;padding:0 var(--s4) calc(var(--s7) + env(safe-area-inset-bottom))}
 .mv-titulo{flex:1;min-width:0;font:700 16px/1.25 var(--display)}
 .mv-lienzo{padding:var(--s2)}
@@ -40,3 +40,31 @@
 .mv-est.repaso{color:var(--aviso-fg)}
 @media (max-width:480px){ .mv-op:last-child:nth-child(odd):not(.larga){grid-column:1/-1} }
 @media (prefers-reduced-motion:reduce){ .mv-op{transition:none} .mv-op:active{transform:none} }
+
+/* #61 · números que aparecen, foco y avisos */
+.p-mudo .mv-juego{display:flex;flex-direction:column}
+.p-mudo .mv-op{overflow-wrap:normal;word-break:normal;hyphens:none}
+.p-mudo .mv-dibujo svg [data-parte]{transition:opacity .25s,filter .25s}
+.p-mudo .mv-aviso{display:flex;align-items:center;justify-content:center;gap:var(--s2);text-align:left}
+.p-mudo .mv-aviso-ico{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;color:var(--on-accent);font:700 13px/1 var(--font)}
+.p-mudo .mv-aviso.ok .mv-aviso-ico{background:var(--ok)}
+.p-mudo .mv-aviso.mal .mv-aviso-ico{background:var(--err)}
+.p-mudo .mv-op.mal{background:var(--err-soft);border:2px solid var(--err)}
+.p-mudo .mv-op.mal .mv-ico{color:var(--err)}
+@keyframes mv-sacude{0%,100%{translate:0}25%{translate:-4px}75%{translate:4px}}
+
+/* #61 · resto del dibujo en gris y aviso debajo de las opciones */
+.p-mudo .mv-dibujo.foco svg [data-parte]:not(.act){opacity:.25;filter:grayscale(1)}
+.p-mudo .mv-dibujo.foco svg [data-parte].act{filter:drop-shadow(0 0 4px var(--accent))}
+.p-mudo .mv-opciones{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.p-mudo .mv-op{justify-content:flex-start;text-align:left}
+.p-mudo .mv-op .mv-ico{margin-left:auto}
+.p-mudo .mv-aviso{order:1;min-height:44px;margin:var(--s3) 0 0;padding:var(--s2) var(--s4);border-radius:var(--r-md);font:600 15px/1.3 var(--font);color:var(--fg)}
+.p-mudo .mv-aviso.ok{background:var(--ok-soft)}
+.p-mudo .mv-aviso.mal{background:var(--err-soft)}
+[data-theme="dark"] .p-mudo{--ok-soft:color-mix(in srgb,var(--ok) 16%,var(--surface));--err-soft:color-mix(in srgb,var(--err) 16%,var(--surface))}
+
+
+@media (prefers-reduced-motion:no-preference){
+  .p-mudo .mv-op.mal{animation:mv-sacude .3s}
+}

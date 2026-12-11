@@ -2,6 +2,10 @@ import { useEffect, useRef, useState, useCallback } from 'preact/hooks';
 import { cargarSvg } from './svgs.ts';
 import { colocarChapas } from '../estudio/etiquetas.ts';
 import { createPortal } from 'preact/compat';
+import { EtiquetasMargen } from './EtiquetasMargen.tsx';
+import { EtiquetasBandas } from './EtiquetasBandas.tsx';
+import { repartirBandas, repartirMixto } from '../estudio/etiquetas-bandas.ts';
+import { azarDe, barajar } from '../estudio/juego.ts';
 import './diagrama.css';
 import type { Diagrama as DatosDiagrama } from '../contenido/esquema.ts';
 
@@ -32,7 +36,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   const svgRef = useRef<HTMLDivElement>(null);
   const partesRef = useRef<Map<string, { nombre: string; x: number; y: number; info: string }>>(new Map());
   const viewBoxRef = useRef<{ w: number; h: number } | null>(null);
-  const [, setVbListo] = useState(false);   // fuerza repintar las etiquetas al conocer el viewBox
+  const [vbListo, setVbListo] = useState(false);   // fuerza repintar las etiquetas al conocer el viewBox
 
   // Cargar SVG y resetear estado
   useEffect(() => {
@@ -151,11 +155,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   };
 
   const iniciarJuego = () => {
-    const ids = d.partes.map(p => p.id);
-    for (let i = ids.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [ids[i], ids[j]] = [ids[j]!, ids[i]!];
-    }
+    const ids = barajar(d.partes.map(p => p.id), azarDe(new URLSearchParams(location.search)));
     setRetoLista(ids);
     setRetoIdx(0);
     setJugando(true);
@@ -178,7 +178,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     return () => window.removeEventListener('keydown', alEscape);
   }, [jugando]);
 
-  const numeroDe = (id: string): number => d.partes.findIndex(p => p.id === id) + 1;
+  const numeroDe = (id: string): number => retoLista.indexOf(id) + 1;
   const nombreDe = (id: string): string => partesRef.current.get(id)?.nombre ?? '';
 
   const confirmar = (id: string): void => {
@@ -292,7 +292,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
         if (!hecha && !esReto) return;
         const g = document.createElementNS(NS, 'g');
         g.setAttribute('class', 'num vis' + (esReto && !hecha ? ' res' : '') + (hecha ? ' hecho' : ''));
-        g.setAttribute('data-n', String(i + 1));
+        g.setAttribute('data-n', String(numeroDe(p.id)));
         g.setAttribute('aria-hidden', 'true');
         const centro = centros[i]!;
         const guia = document.createElementNS(NS, 'line');
@@ -318,7 +318,7 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
         t.setAttribute('x', String(centro.x));
         t.setAttribute('y', String(centro.y));
         t.style.fontSize = `${13 * k}px`;
-        t.textContent = String(i + 1);
+        t.textContent = String(numeroDe(p.id));
         g.append(guia, punto, c, t);
         capa.append(g);
       });
@@ -337,8 +337,17 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
     };
   }, [svg, jugando, retoActual, hechas]);
 
+  const margen = !jugando && !juego;
+  const vbv = viewBoxRef.current;
+  const puntos = d.partes.map(p => ({ id: p.id, x: p.x, y: p.y }));
+  const mixto = margen && vbv ? repartirMixto(puntos, vbv.w, 3) : null;
+  const ladosIds = mixto ? mixto.lados : null;
+  const repBandas = margen
+    ? repartirBandas(mixto ? puntos.filter(p => mixto.centro.includes(p.id)) : puntos)
+    : { arriba: [] as string[], abajo: [] as string[] };
+
   // --- Etiquetas ---
-  const etiquetas = nombres && !jugando && viewBoxRef.current
+  const etiquetas = nombres && !margen && !jugando && viewBoxRef.current
     ? d.partes.map(p => ({
         ...p,
         izq: (p.x / viewBoxRef.current!.w) * 100,
@@ -350,13 +359,14 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
   if (sel) claseFig.push('con-sel');
   if (jugando) claseFig.push('jugando');
   if (jugando && retoActual) claseFig.push('hay-res');
+  if (margen) claseFig.push('dg-margen', 'dg-v-i');
 
   return (
     <>
       <figure class={claseFig.join(' ')}>
         <div class="dg-cab">
           <p class="dg-titulo">{d.titulo}</p>
-          {!jugando && (
+          {!jugando && !margen && (
             <label class="dg-sw">
               <input type="checkbox" role="switch" checked={nombres} onChange={e => setNombres((e.target as HTMLInputElement).checked)} />
               Nombres
@@ -382,18 +392,23 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
         )}
 
         <div class="dg-lienzo" ref={lienzoRef}>
+          {margen && viewBoxRef.current && repBandas.arriba.length > 0 && <EtiquetasBandas partes={d.partes} banda="arriba" ids={repBandas.arriba} vb={viewBoxRef.current} listo={vbListo && svg !== null} svgRef={svgRef} lienzoRef={lienzoRef} sel={sel} onSel={seleccionar} />}
           {!svg && <p class="dg-cargando" role="status">{falloSvg ? 'No se pudo cargar el dibujo.' : 'Cargando dibujo…'}</p>}
           <div class="dg-svg" ref={svgRef} dangerouslySetInnerHTML={{ __html: svg ?? '' }} />
+          {margen && viewBoxRef.current && repBandas.abajo.length > 0 && <EtiquetasBandas partes={d.partes} banda="abajo" ids={repBandas.abajo} vb={viewBoxRef.current} listo={vbListo && svg !== null} svgRef={svgRef} lienzoRef={lienzoRef} sel={sel} onSel={seleccionar} />}
 
           {etiquetas.map(p => (
             <span
               key={p.id}
               class="dg-etq"
               style={{ left: `${p.izq}%`, top: `${p.arr}%` }}
+              {...(sel === p.id ? { 'data-sel': '' } : {})}
             >
               <b class="dg-n">{d.partes.indexOf(d.partes.find(x => x.id === p.id)!) + 1}</b><span class="dg-t">{p.nombre}</span>
             </span>
           ))}
+
+          {margen && <EtiquetasMargen ids={ladosIds ?? undefined} partes={d.partes} vb={viewBoxRef.current} listo={vbListo && svg !== null} svgRef={svgRef} lienzoRef={lienzoRef} sel={sel} onSel={seleccionar} />}
         </div>
 
         {jugando && (
@@ -413,18 +428,20 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
           </>
         )}
 
-          <div class="dg-chips" role="group" aria-label="Partes">
-            {d.partes.map(p => (
-              <button
-                key={p.id}
-                class="dg-chip"
-                aria-pressed={sel === p.id ? 'true' : undefined}
-                onClick={() => seleccionar(p.id)}
-              >
-                {nombres && <b class="dg-n">{d.partes.indexOf(p) + 1}</b>}{p.nombre}
-              </button>
-            ))}
-          </div>
+          {!margen && (
+            <div class="dg-chips" role="group" aria-label="Partes">
+              {d.partes.map(p => (
+                <button
+                  key={p.id}
+                  class="dg-chip"
+                  aria-pressed={sel === p.id ? 'true' : undefined}
+                  onClick={() => seleccionar(p.id)}
+                >
+                  {nombres && <b class="dg-n">{d.partes.indexOf(p) + 1}</b>}{p.nombre}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div class="dg-info" aria-live="polite">
             {sel && !jugando && (() => {
@@ -432,9 +449,8 @@ export function Diagrama({ d, md, juego }: { d: DatosDiagrama; md: (texto: strin
               if (!info) return null;
               return (
                 <>
-                  <h4>{info.nombre}</h4>
+                  <div class="dg-tit"><h4>{info.nombre}</h4><button class="dg-x" type="button" aria-label="Quitar selección" onClick={() => setSel(null)}>✕</button></div>
                   {md(info.info)}
-                  <button class="dg-quitar" type="button" onClick={() => setSel(null)}>Quitar selección ✕</button>
                 </>
               );
             })()}

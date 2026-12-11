@@ -13,6 +13,7 @@ import { racha } from '../estudio/semana.ts';
 import { minutosSemana } from '../estudio/tiempo.ts';
 import { alPulsarEnlace } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
+import { TarjetaAvisos } from './TarjetaAvisos.tsx';
 import { sugerencias } from '../estudio/simulacros.ts';
 import { temasLectura, nombreApartado } from './Examenes.tsx';
 import { plan } from '../estudio/plan.ts';
@@ -177,6 +178,8 @@ export function Inicio({ datos }: { datos: Datos }) {
           </ul>
         </section>
       </div>
+
+      <TarjetaAvisos />
 
       <div class="section-h">
         <h2>Mis asignaturas</h2>

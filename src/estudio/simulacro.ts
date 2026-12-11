@@ -1,9 +1,9 @@
 // Exámenes de práctica: «Examen por temas» (test y V/F, nota con penalización) y «Simulacro con tiempo»
 // (lo mismo con cronómetro y, si las hay, preguntas abiertas que se autoevalúan con la rúbrica).
 import type { Actividad } from '../contenido/esquema.ts';
-import { barajar, corregir } from './juego.ts';
+import { barajar, corregir, opcionesTest, porHistorial, type Visto } from './juego.ts';
 
-export interface PreguntaExamen { actividad: Actividad; opciones?: string[] }
+export interface PreguntaExamen { actividad: Actividad; opciones?: string[]; orden?: number[] }
 /** Respuesta: texto de la opción (test), boolean (V/F) o índices de la rúbrica marcados (abierta y caso). */
 export type RespuestaExamen = string | boolean | number[] | undefined;
 
@@ -14,11 +14,13 @@ export const APROBADO = 5;
 const cerrada = (a: Actividad) => a.tipo === 'test' || a.tipo === 'vf';
 const abierta = (a: Actividad) => a.tipo === 'abierta' || a.tipo === 'caso';
 
-/** Elige `n` preguntas al azar (test y V/F; en simulacro también abiertas, como mucho una de cada cinco). */
-export function prepararExamen(acts: Actividad[], n: number, simulacro: boolean, azar: () => number = Math.random): PreguntaExamen[] {
-  const abiertas = simulacro ? barajar(acts.filter(abierta), azar).slice(0, Math.floor(n / 5)) : [];
-  const cerradas = barajar(acts.filter(cerrada), azar).slice(0, n - abiertas.length);
-  return [...cerradas, ...abiertas].map(a => a.tipo === 'test' ? { actividad: a, opciones: barajar([a.correcta, ...a.distractores], azar) } : { actividad: a });
+
+/** Elige `n` preguntas (test y V/F; en simulacro también abiertas, como mucho una de cada cinco). Según el historial `h`,
+ *  primero las no vistas y las falladas, y luego las vistas hace más tiempo; en test, las opciones no repiten el orden de la última vez. */
+export function prepararExamen(acts: Actividad[], n: number, simulacro: boolean, azar: () => number = Math.random, h: Map<string, Visto> = new Map()): PreguntaExamen[] {
+  const abiertas = simulacro ? porHistorial(acts.filter(abierta), a => a.id, h, azar).slice(0, Math.floor(n / 5)) : [];
+  const cerradas = porHistorial(acts.filter(cerrada), a => a.id, h, azar).slice(0, n - abiertas.length);
+  return [...barajar(cerradas, azar), ...abiertas].map(a => a.tipo === 'test' ? { actividad: a, ...opcionesTest(a, h.get(a.id)?.orden, azar) } : { actividad: a });
 }
 
 /** Minutos del simulacro según sus preguntas. */

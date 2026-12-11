@@ -67,7 +67,7 @@ test('desde teoría, botón volver apunta al apartado actual con título del tem
   await page.locator('.toc-vistas a').first().click();
   await page.waitForURL(url => url.pathname === '/esquema/t4' && url.searchParams.get('desde') === 't4-1-2');
 
-  const volver = page.locator('.p-esquema .volver');
+  const volver = page.locator('.p-esquema .nvc');
   await expect(volver).toHaveAttribute('href', '/teoria/t4-1-2');
 
   const tituloTema = (await page.locator('.es-h1').textContent()) ?? '';
@@ -79,7 +79,7 @@ test('accediendo directo a esquema, botón volver apunta al primer apartado', as
   test.skip(info.project.name !== '1280');
   await page.goto('/esquema/t4');
 
-  const volver = page.locator('.p-esquema .volver');
+  const volver = page.locator('.p-esquema .nvc');
   await expect(volver).toHaveAttribute('href', '/teoria/t4-1-1');
 });
 

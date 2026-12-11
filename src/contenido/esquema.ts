@@ -74,7 +74,7 @@ const comun = {
 const Test = z.object({ tipo: z.literal('test'), ...comun, pregunta: md, correcta: md, distractores: z.array(md).min(2).max(5), explicacion: md, pista: md.optional() })
   .refine(a => !a.distractores.includes(a.correcta), 'la respuesta correcta no puede repetirse entre los distractores')
   .refine(a => new Set(a.distractores).size === a.distractores.length, 'distractores repetidos');
-const VerdaderoFalso = z.object({ tipo: z.literal('vf'), ...comun, afirmacion: md, verdadera: z.boolean(), explicacion: md });
+const VerdaderoFalso = z.object({ tipo: z.literal('vf'), ...comun, afirmacion: md, verdadera: z.boolean(), explicacion: md, rebuscada: z.boolean().optional() });
 const Clasificar = z.object({
   tipo: z.literal('clasificar'), ...comun, enunciado: md,
   categorias: z.array(z.object({ id, nombre: z.string().min(1) })).min(2),

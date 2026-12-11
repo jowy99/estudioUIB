@@ -1,28 +1,10 @@
 // Mudo (variante A): todos los números a la vista; al acertar, la opción queda marcada con ✓ y avanza el número activo.
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import { DIAGRAMAS, activas, acertarTodas } from './mudo-util.ts';
 
-const activas = (page: Page) => page.locator('.mv-opciones .mv-op:not(:disabled)');
-const DIAGRAMAS = { flor: 9, saba: 7, bolet: 6, 'cel-procariota': 9, 'cel-vegetal': 11, 'cel-animal': 12 };
-
-async function acertarTodas(page: Page, N: number) {
-  for (let k = 1; k <= N; k++) {
-    for (let i = 0; i <= N - k; i++) {
-      await activas(page).nth(i).click();
-      await page.waitForTimeout(120);
-      if (await page.locator('.mv-op.hecha').count() === k) break;
-    }
-    if (k === N) {
-      await expect(page.locator('.mv-total')).toBeVisible();
-    } else {
-      await expect(page.locator('.mv-op.hecha')).toHaveCount(k);
-    }
-  }
-}
-
-test('Mudo: todos los números se ven desde el inicio, el 1 está activo y un fallo no avanza', async ({ page }) => {
+test('Mudo: al inicio solo se ve el 1, que está activo, y un fallo no avanza', async ({ page }) => {
   await page.goto('/jugar?tipo=mudo&diagrama=flor');
-  await expect(page.locator('.mv-zona .mv-chapa')).toHaveCount(DIAGRAMAS.flor);
+  await expect(page.locator('.mv-zona .mv-chapa')).toHaveCount(1);
   await expect(page.locator('.mv-chapa.act')).toHaveText('1');
   await expect(page.locator('.mv-op')).toHaveCount(DIAGRAMAS.flor);
   await expect(page.locator('.or-comprobar')).toHaveCount(0);
@@ -32,9 +14,11 @@ test('Mudo: todos los números se ven desde el inicio, el 1 está activo y un fa
     await expect(page.locator('.mv-aviso')).toContainText('No es');
     await expect(page.locator('.mv-op.mal')).toHaveCount(1);
     await expect(activas(page)).toHaveCount(DIAGRAMAS.flor);
+    await expect(page.locator('.mv-zona .mv-chapa')).toHaveCount(1);
   } else {
     await expect(page.locator('.mv-chapa.act')).toHaveText('2');
     await expect(activas(page)).toHaveCount(DIAGRAMAS.flor - 1);
+    await expect(page.locator('.mv-zona .mv-chapa')).toHaveCount(2);
   }
 });
 

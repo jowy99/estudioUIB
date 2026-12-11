@@ -6,9 +6,12 @@ import type { Paquete, Diagrama } from '../contenido/esquema.ts';
 import { disponibles } from '../estudio/juego.ts';
 import { erroresPendientes, ultimoApartado } from '../estudio/resumen.ts';
 import { paraRepasar, partidas, progresoJuego, record, semana } from '../estudio/actividad.ts';
+import type { Registro } from '../estudio/registro.ts';
+import { guardarRegistro, leerRegistro } from '../estudio/registro.ts';
 import { alPulsarEnlace, navegar } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { NavContexto } from '../ui/NavContexto.tsx';
 
 /* ── Catálogo de juegos ───────────────────────────────────── */
 
@@ -60,11 +63,18 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
   const { frase: fraseCrono, ...resto } = JUEGOS.find(j => j.id === 'contrarreloj') ?? {};
   const rec = resto ? record(datos.eventos, 'contrarreloj') : null;
 
+  const [registro, setRegistro] = useState<Registro>(() => leerRegistro());
+  const cambiar = (r: Registro) => { setRegistro(r); guardarRegistro(r); };
+
   return (
     <div class="p-juegos">
       <header class="jg-top">
         <h1 class="jg-h1">Juegos</h1>
         <p class="jg-sub">Aprende jugando con lo que estudias</p>
+        <div class="jg-reg" role="group" aria-label="Estilo de las definiciones">
+          <button type="button" aria-pressed={registro === 'coloquial'} onClick={() => cambiar('coloquial')}><Icono id="i-coloquial" />Coloquial</button>
+          <button type="button" aria-pressed={registro === 'tecnico'} onClick={() => cambiar('tecnico')}><Icono id="i-tecnico" />Técnico</button>
+        </div>
       </header>
 
       <div class="jg-dos">
@@ -194,7 +204,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
     if (!ds.length) return <Estado tipo="vacio" titulo="Aún no hay dibujos" texto="Este juego usa los dibujos de tus apuntes." acciones={[{ texto: 'Ver juegos', href: '/juegos', principal: true }]} />;
     return (
       <div class="p-juegos" style={{ '--c': '#7a5c12', '--cd': '#e0c07a', '--t': '#f6efdc' }}>
-        <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <NavContexto href="/juegos" texto="Juegos" />
         <div class="jg-cab">
           <span class="jg-mono"><Icono id="g-mudo" /></span>
           <span><b>Dibujo mudo</b><small>Pon nombre a cada número del dibujo</small></span>
@@ -229,7 +239,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
 
     return (
       <div class="p-juegos" style={{ '--c': '#0b7a75', '--cd': '#7fd3cc', '--t': '#e3f0ef' }}>
-        <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+        <NavContexto href="/juegos" texto="Juegos" />
         <div class="jg-cab">
           <span class="jg-mono"><Icono id="g-parte" /></span>
           <span><b>Encuentra la parte</b><small>Identifica las partes del diagrama</small></span>
@@ -302,7 +312,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
 
   return (
     <div class="p-juegos" style={{ '--c': juego.c, '--cd': juego.cd, '--t': juego.t }}>
-      <a class="volver" href="/juegos" onClick={alPulsarEnlace}><Icono id="i-arrow" /> Juegos</a>
+      <NavContexto href="/juegos" texto="Juegos" />
       <div class="jg-cab">
         <span class="jg-mono"><Icono id={juego.icono} /></span>
         <span><b>{juego.nombre}</b><small>{juego.frase}</small></span>

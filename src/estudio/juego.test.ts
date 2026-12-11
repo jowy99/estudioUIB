@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import type { Paquete } from '../contenido/esquema.ts';
-import { actividades, azarDe, conSemilla, corregir, disponibles, nota, partida } from './juego.ts';
+import type { Actividad } from '../contenido/esquema.ts';
+import type { Evento } from '../datos/eventos.ts';
+import { actividades, azarDe, conceptos, conSemilla, corregir, disponibles, nota, partida, equilibrarVF, historial, opcionesTest, porHistorial } from './juego.ts';
+import type { Visto } from './juego.ts';
 
 const test = (id: string, apartado: string, estado = 'aprobado') => ({ tipo: 'test', id, apartado, conceptos: ['c1'], dificultad: 2, origen: 'original', estado, pregunta: `¿${id}?`, correcta: 'sí', distractores: ['no', 'quizá'], explicacion: 'x' });
 const vf = (id: string, apartado: string) => ({ tipo: 'vf', id, apartado, conceptos: [], dificultad: 2, origen: 'original', estado: 'aprobado', afirmacion: id, verdadera: true, explicacion: 'x' });
@@ -61,5 +65,105 @@ describe('azarDe', () => {
     expect(azarDe(new URLSearchParams(''))).toBe(Math.random);
     expect(azarDe(new URLSearchParams('semilla='))).toBe(Math.random);
     expect(azarDe(new URLSearchParams('semilla=abc'))).toBe(Math.random);
+  });
+});
+
+describe('selector con historial', () => {
+  it('historial: filtra eventos respuesta y queda con el más reciente por fecha', () => {
+    const eventos = [
+      { id: 'e1', tipo: 'respuesta' as const, fecha: '2026-12-02T10:00:00Z', dispositivo: 'm', datos: { actividad: 'q1', acierto: false, orden: [3, 2, 1, 0] } } as Evento,
+      { id: 'e2', tipo: 'respuesta' as const, fecha: '2026-12-01T10:00:00Z', dispositivo: 'm', datos: { actividad: 'q1', acierto: true, orden: [0, 1, 2, 3] } } as Evento,
+      { id: 'e3', tipo: 'sesion' as const, fecha: '2026-12-03T10:00:00Z', dispositivo: 'm', datos: {} } as Evento,
+    ];
+    const h = historial(eventos);
+    expect(h.get('q1')).toEqual({ fecha: '2026-12-02T10:00:00Z', fallo: true, orden: [3, 2, 1, 0] });
+    expect(h.size).toBe(1);
+  });
+
+  it('porHistorial: no vistas y falladas primero, luego vistas por antigüedad', () => {
+    const items = [
+      { id: 'a', tipo: 'test' as const, apartado: 's1', conceptos: [], dificultad: 2, origen: 'original' as const, estado: 'aprobado' as const, pregunta: 'a?', correcta: 'x', distractores: ['y'], explicacion: 'x' },
+      { id: 'b', tipo: 'test' as const, apartado: 's1', conceptos: [], dificultad: 2, origen: 'original' as const, estado: 'aprobado' as const, pregunta: 'b?', correcta: 'x', distractores: ['y'], explicacion: 'x' },
+      { id: 'c', tipo: 'test' as const, apartado: 's1', conceptos: [], dificultad: 2, origen: 'original' as const, estado: 'aprobado' as const, pregunta: 'c?', correcta: 'x', distractores: ['y'], explicacion: 'x' },
+      { id: 'd', tipo: 'test' as const, apartado: 's1', conceptos: [], dificultad: 2, origen: 'original' as const, estado: 'aprobado' as const, pregunta: 'd?', correcta: 'x', distractores: ['y'], explicacion: 'x' },
+    ] as Actividad[];
+    const h = new Map([
+      ['b', { fecha: '2026-12-05T00:00:00Z', fallo: true }],
+      ['c', { fecha: '2026-12-03T00:00:00Z', fallo: false }],
+      ['d', { fecha: '2026-12-01T00:00:00Z', fallo: false }],
+    ]);
+    const r = porHistorial(items, x => x.id, h, conSemilla(1));
+    expect(r.slice(0, 2).map(x => x.id).sort()).toEqual(['a', 'b']);
+    expect(r.slice(2, 4).map(x => x.id)).toEqual(['d', 'c']);
+  });
+
+  it('opcionesTest nunca repite el orden', () => {
+    const a = {
+      id: 't1', tipo: 'test' as const, apartado: 's1', conceptos: [], dificultad: 2, origen: 'original' as const, estado: 'aprobado' as const,
+      pregunta: '¿?', correcta: 'A', distractores: ['B', 'C', 'D'], explicacion: 'x',
+    } as Extract<Actividad, { tipo: 'test' }>;
+    for (let s = 1; s <= 200; s++) {
+      const r = opcionesTest(a, [0, 1, 2, 3], conSemilla(s));
+      expect(r.orden).not.toEqual([0, 1, 2, 3]);
+      expect(r.opciones).toEqual(r.orden.map(i => ['A', 'B', 'C', 'D'][i]));
+    }
+  });
+
+  it('equilibrarVF: equilibra verdaderas, falsas y rebuscadas', () => {
+    const falsas: Actividad[] = Array.from({ length: 15 }, (_, i) => ({
+      id: `f${i}`, tipo: 'vf' as const, apartado: 's1', conceptos: [], dificultad: 2, origen: 'original' as const, estado: 'aprobado' as const,
+      afirmacion: `f${i}`, verdadera: false, explicacion: 'x', rebuscada: i < 3 ? true : undefined,
+    }));
+    const verdaderas: Actividad[] = Array.from({ length: 5 }, (_, i) => ({
+      id: `v${i}`, tipo: 'vf' as const, apartado: 's1', conceptos: [], dificultad: 2, origen: 'original' as const, estado: 'aprobado' as const,
+      afirmacion: `v${i}`, verdadera: true, explicacion: 'x', rebuscada: i === 0 ? true : undefined,
+    }));
+    const lista = [...falsas, ...verdaderas];
+    const r = equilibrarVF(lista, 10);
+    expect(r).toHaveLength(10);
+    expect(r.filter(a => a.tipo === 'vf' && a.verdadera).length).toBe(5);
+    expect(r.filter(a => a.tipo === 'vf' && a.rebuscada === true).length).toBe(2);
+  });
+
+  it('partida no repite preguntas y respeta historial', () => {
+    const acts: Actividad[] = Array.from({ length: 12 }, (_, i) => ({
+      id: `q${i}`, tipo: 'test' as const, apartado: 's1', conceptos: [], dificultad: 2, origen: 'original' as const, estado: 'aprobado' as const,
+      pregunta: `¿${i}?`, correcta: 'x', distractores: ['y'], explicacion: 'x',
+    }));
+    const r1 = partida(acts, 'test', 10, [], conSemilla(3));
+    const ids1 = r1.map(p => p.actividad.id);
+    expect(new Set(ids1).size).toBe(10);
+
+    const h = new Map<string, Visto>();
+    for (let i = 0; i < 10; i++) {
+      h.set(`q${i}`, { fecha: '2026-12-07T00:00:00Z', fallo: false });
+    }
+    const r2 = partida(acts, 'test', 2, [], conSemilla(3), h);
+    expect(r2.map(p => p.actividad.id)).toEqual(['q10', 'q11']);
+  });
+});
+
+describe('V/F con el banco real', () => {
+  const paquete = JSON.parse(readFileSync('contenido/22123-ciencies-experimentals-1/paquete.json', 'utf8')) as Paquete;
+  it('cada partida de 10 trae 5 verdaderas y 2 rebuscadas, sin repetir', () => {
+    for (let s = 1; s <= 50; s++) {
+      const r = partida(paquete.actividades, 'vf', 10, [], conSemilla(s));
+      const vf = r.map(p => p.actividad).filter((a): a is Extract<Actividad, { tipo: 'vf' }> => a.tipo === 'vf');
+      expect(vf).toHaveLength(10);
+      expect(new Set(vf.map(a => a.id)).size).toBe(10);
+      expect(vf.filter(a => a.verdadera).length).toBe(5);
+      expect(vf.filter(a => a.rebuscada === true).length).toBe(2);
+    }
+  });
+});
+
+describe('Relaciona con el banco real', () => {
+  const paquete = JSON.parse(readFileSync('contenido/22123-ciencies-experimentals-1/paquete.json', 'utf8')) as Paquete;
+  const conDefinicion = paquete.conceptos.filter(c => c.estado !== 'borrador' && c.definicion).map(c => c.id).sort();
+  it('con tema elegido salen todos sus términos con definición', () => {
+    expect(conceptos([paquete], { temas: ['t4'] }).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
+  });
+  it('sin tema salen los de todos los temas', () => {
+    expect(conceptos([paquete]).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
   });
 });

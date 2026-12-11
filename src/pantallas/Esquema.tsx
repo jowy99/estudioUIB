@@ -11,6 +11,7 @@ import { alPulsarEnlace } from '../router.ts';
 import { Estado } from '../ui/Estado.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Idea } from '../ui/TablaMd.tsx';
+import { NavContexto } from '../ui/NavContexto.tsx';
 
 
 type Foco = { nivel: 'tema' } | { nivel: 'subtema'; s: NodoSubtema } | { nivel: 'apartado'; s: NodoSubtema; a: NodoApartado };
@@ -50,7 +51,7 @@ export function Esquema({ datos, tema }: { datos: Datos; tema: string }): preact
 
   return (
     <div class="p-esquema" style={estilo}>
-      <a class="volver" href={vaAsignatura ? `/asignatura/${p.asignatura.id}` : `/teoria/${apartado}`} onClick={alPulsarEnlace}><Icono id="i-arrow" />{vaAsignatura ? p.asignatura.nombreCorto : ar.tema.titulo}</a>
+      <NavContexto href={vaAsignatura ? `/asignatura/${p.asignatura.id}` : `/teoria/${apartado}`} texto={vaAsignatura ? p.asignatura.nombreCorto : ar.tema.titulo} />
       <h1 class="es-h1">{ar.tema.numero}. {ar.tema.titulo}</h1>
       <div class="segmentos es-pestanas" role="tablist" aria-label="Vista">
         <button role="tab" aria-selected={vista === 'esquema'} onClick={() => cambiar('esquema')}>Esquema</button>

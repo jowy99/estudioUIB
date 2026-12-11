@@ -1,59 +1,78 @@
 # Estado · estudio-uib
-Actualizado: 2026-12-07 noche. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`, antes de este commit).
+Actualizado: 2026-12-09. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
 
 ## Dónde estamos
-- Publicado y desplegado en producción (https://brot.joelarnaud.com): modo oscuro (#37), modo claro (#39), Mudo (#26), Encuentra la parte (#27), PDF en servidor (#29), foco bajo la barra en móvil (#45). `main` = 5e14402, «Desplegar» en verde.
-- Sin issues abiertos. `retries: 1` en CI ya existía (#31). Dependabot (npm + Actions, semanal, hacia `desarrollo`) en el PR #49 (CI en verde, sin fusionar).
+- `main` (producción, https://brot.joelarnaud.com) = 61cccd6 (8-12). `desarrollo` va por delante: bloques 1 y 2 fusionados el 9-12 (PR #65-#68): selector de preguntas con historial (#58-#60), Encuentra la parte (#62), Mudo (#61), botón de vuelta, interruptor Coloquial|Técnico, dibujos de Teoría con nombres en los lados y términos que se parten (#63/#64). Sin publicar a `main`.
+- Comprobado en `desarrollo` (9-12): typecheck 0, vitest 386/386. El e2e completo no se ha pasado tras la fusión (~20 min en CI).
+- Abierto: #63 (cerrar cuando el usuario confirme el selector Coloquial|Técnico de Juegos) y los PR de Dependabot #56 (@types/node 24→26, salto mayor) y #57 (@babel/core, patch).
 
 ## Ramas y publicación
-- `desarrollo` recibe los PR (squash). `desarrollo` → `main` con MERGE COMMIT (el squash separa historiales y da conflicto). `main` despliega.
-- Predeterminada en GitHub: `main`. `master` y las 12 ramas ya fusionadas, borradas (7-12). Quedan en local `feature/modo-claro` y `fix/api-dev-sin-tope-cuentas` (worktrees con cambios sin commitear del usuario, sin tocar) y `preview-cambios` (sin commits propios).
+- Las ramas `feature/*`, `fix/*`, `chore/*` salen de `desarrollo` y vuelven por PR (squash). `desarrollo` → `main` con MERGE COMMIT (el squash separa historiales y da conflicto). `main` despliega.
 - Sin push, PR ni fusión sin permiso del usuario.
+- En local quedan `feature/modo-claro` y `fix/api-dev-sin-tope-cuentas` (worktrees con cambios del usuario, sin tocar) y `preview-cambios`.
 
 ## Pendiente del usuario
-- Probar «Guardar en PDF» en su iPhone real (cualquier `/api/*` sin clave da 401: eso no demuestra la ruta del PDF).
-- Ver en pantalla oscuro y claro completos; Safari/PWA en iPhone/iPad (barra de estado, `theme-color`, safe areas).
-- Pasar apuntes coloquiales de otros temas (campo `sencillo`; `scripts/aplicar-coloquial.ts <md> <ids> --escribir`).
+- Mirar el selector Coloquial|Técnico en Juegos y los dibujos de Teoría a 320 px (nombres partidos tipo «Citoesq-uelet»: posible mejora con columnas más anchas o `hyphenate-limit-chars`).
+- Probar «Guardar en PDF» en su iPhone real; Safari/PWA en iPhone/iPad (barra de estado, `theme-color`, safe areas).
+- Pasar apuntes coloquiales de otros temas (`scripts/aplicar-coloquial.ts <md> <ids> --escribir`).
 - API del servidor con usuario sin privilegios (si no admite sandbox de Chromium, el PDF da 503).
 
 ## Decisiones abiertas
 - Privacidad de los exámenes hechos (sin aclarar).
 - «¿Por qué?» en coloquial cuando el término solo está en el técnico.
-- Hook `PreToolUse` global «delega a claude-local» (aprobado el 6-12; toca `~/.claude/settings.json`, pide petición expresa en la sesión).
-- `.datos-dev` con cuentas basura de pasadas antiguas (sin borrar).
+- Hook `PreToolUse` global «delega a claude-local» (aprobado el 6-12; toca `~/.claude/settings.json`, pide petición expresa).
 
 ## Cómo se comprueba (ruido conocido)
-- `pantallas.mjs` con `PW=node_modules/.pnpm/playwright@1.65.0/node_modules` y rutas como array; servidores vite 5199 y `pnpm api` 8787.
-- Ruido aceptado: R-01 en `/jugar` y `/examen` (preguntas al azar), pie solo de escritorio (`pantallas.excepciones.json`), `networkidle` agota 30 s en Chromium. No usar `--zona body` (~300 falsos por elementos fijos y carruseles).
+- `pantallas.mjs` con `PW=node_modules/.pnpm/playwright@1.65.0/node_modules` y rutas como array; servidores vite 5199 y `pnpm api` 8787; URLs con `?` entre comillas.
+- Ruido aceptado: R-01 en `/jugar` y `/examen` (preguntas al azar), pie solo de escritorio (`pantallas.excepciones.json`), `networkidle` agota 30 s en Chromium. No usar `--zona body`. Zonas útiles: `main`, `.diagrama`, `.p-examen .screen.on`.
+- Falsos positivos conocidos: `svg.jg-fondo` de Juegos (la tarjeta recorta con `overflow:hidden`); carruseles de `dm-rejilla`, `es-conceptos`, `div.lectura` (anteriores, no clasificados).
 - Reglas de diseño: `docs/diseno/dark-mode.md` y `docs/diseno/light-mode.md`.
-- e2e completo en CI tarda ~20 min (19m26s y 19m34s el 7-12).
+
+## Lecciones
+- `claude-local` puede dar por hecho un cambio sin hacerlo: dictar `Edit` con old/new exactos. Tras acabar puede seguir generando: comprobar el archivo y cortarlo.
+- Dentro de `@scope (.p-juegos)` no se antepone `.p-juegos`: la regla deja de casar y `pantallas.mjs` no lo detecta (el e2e ahora lo comprueba).
+- El lienzo de los dibujos es claro también en oscuro: todo texto sobre él lleva colores propios.
 
 ## Siguiente paso
-Rediseño UX/UI del Mudo (prompt del usuario del 7-12, en la sesión). Decisiones tomadas el 7-12:
-- Todos los números visibles desde el inicio; el activo en morado (`--accent`), mismo sitio, distinto aspecto.
-- Opciones acertadas se quedan en su sitio, deshabilitadas con ✓ (la cuadrícula no se mueve).
-- Sin leyenda durante la partida (solo en resultados, lista numerada con estado).
-- Idiomas: se deja como está (sin sistema i18n).
-- Color del juego: morado de Brot (fuera el #0b7a75); éxito/advertencia con tokens.
-- (x, y) = anclaje exacto + campo opcional por parte con posición preferente de la chapa; revisar los 6 dibujos.
-- Antes de implementar: 3 variantes lado a lado (claude-local) con el actual; el usuario elige.
-- Pruebas con 2-3 SVG solo de prueba (vertical, denso, nombres largos).
-Hecho el 7-12/8-12 (sin commit; rama local `feature/50-mudo-rediseno`):
-- Issue #50 creado el 8-12 (repo público, con permiso).
-- 13 de 54 anclajes no caen en su estructura; corregidos al punto propio más cercano en `propuestas/mudo/datos.js` (ignorado vía `.git/info/exclude`).
-- `propuestas/mudo/colocar.js`: variantes A (al lado), B (a los lados), C (arriba y abajo); 0 choques en los 6 dibujos a 288/358/640 px.
-- `propuestas/mudo/index.html`: comparación actual + A/B/C (dibujo, partida/resultados, claro/oscuro).
-- MUDO-P1 hecho por local el 8-12 (4 intentos; JS revisado por Claude). HTML y CSS = lo dictado. Sonda `propuestas/mudo/sonda.mjs <urls.txt> <ancho>` (dibujo, chapas dentro, choques, scroll): 0 de 36 mal a 320 y 1280.
-- MUDO-P2 (local, 1 intento, 8-12): `.mv-op` padding `--s2 --s4`; `.hecha` con `color-mix(--ok 14%, --surface)`; `.mal` con `--warn-soft`/`--warn`. `pantallas.mjs` 36 URLs `--zona ".p-mudo"`: salida 0 (159 s). Señales sin bloquear: palabras partidas por `hyphens:auto` (peptidoglicà, corol, calze), i04 en huecos.
-- 8-12: el usuario eligió **A (al lado)** y aprobó implementarla en esta rama (3 encargos). Guionado: `hyphens:manual` (antes partía «corol·la»).
-- I1 hecho por Claude (script determinista): 13 anclajes corregidos en `diagramas-celulas.json` (8), `diagramas-t4.json` (5) y `paquete.json` (13); solo cambian x/y; `pnpm validar` OK.
-- I2 (local, intento 1, agotó 80 turnos): `src/estudio/chapas-mudo.ts` + `.test.ts` y campo `chapa` opcional en `esquema.ts:115` hechos; FALLA: typecheck (`chapas-mudo.ts:100-101`, `noUncheckedIndexedAccess`) y 1 de 5 pruebas; falta el comentario de `esquema.ts:112`.
-- I2 HECHO 8-12 (local intento 2 + 1 import quitado por Claude): vitest 5/5 (la de «preferente» fallaba antes), typecheck 0, `pnpm validar` OK.
-- I3 HECHO 8-12 (local intento 3): `Estado` «No encontramos ese dibujo», `tams` como estado, ancho medido una vez, `(fallos ?? 0)`. typecheck 0 (antes TS2578), vitest 354/354. Quedan 10 `d!` innecesarios (sin efecto).
-- I4 HECHO 8-12: local agotó 4 intentos (turnos/tiempo); la última línea (`mudo.spec.ts:52`, `toHaveText` con array) con encargo mínimo `.equipo/mudo-i4b.md`. Causas: bucle de `acertarTodas` sin la última opción; 24 px depende del ancho del lienzo (≥600), no del viewport; `expect.poll` tras `setViewportSize`. typecheck 0, sin `.mu-`, e2e mudo×5 a 390+1280: 64/64.
-- Verificado 8-12 por Claude: `pantallas.spec.ts` 390/1280 96/96; fidelidad por estilos (script propio, app a media partida vs `variante.html?v=a&d=cel-animal`, Chromium+WebKit, 320/1280/1512, claro/oscuro): idéntico salvo letra de chapas 13 px vs 12 (decidido). `fidelidad.mjs` directo no sirve: la variante está a media partida (estructura distinta). `pantallas.mjs` 8 rutas mudo (+375,768,1920): salida 0, 80 s; señales: `.mv-op` solapado/tapado por `nav.tabs` fija (×29/×4), chapas sobre svg (a01Revisar ×3).
-- 8-12: repaso del diff OK; typecheck 0, vitest 354/354, `pnpm validar` 0. Commits aa12c4e (contenido), 926e607 (chapas+esquema), 140752c (Mudo.tsx+css, con el borrado de `mudo-oscuro.test.ts`), cc9bd25 (e2e). PR a `desarrollo` abierto el 8-12 (ver `gh pr list`).
-- 8-12 tarde: CI del PR #51 en verde (comprobar 21 s, e2e 15m3s). Lección e2e anotada en `encargo-local.md`. `.datos-dev`: 50 cuentas vacías borradas (queda `brot-3jhw5j5wcg`, la única con datos; copia en el scratchpad de la sesión) y `pnpm api` relanzado.
-Siguiente:
-1. HECHO 8-12: local quitó los 5 `d!` (1 intento, diff +5/-5 exacto, typecheck 0); commit en la rama, falta push al PR #51 (con permiso).
-2. Con permiso: fusionar #51 a `desarrollo` (squash) y luego `desarrollo` → `main` (merge commit).
+1. Publicar `desarrollo` → `main` (merge commit) tras pasar el e2e completo; requiere permiso expreso.
+2. Decidir Dependabot #56/#57 y cerrar #63.
+
+### #70 avisos push (rama `feature/70-notificaciones`, 9-12 noche)
+- HECHO backend (6ec86a5, local intento 1): `server/push.ts` + `push.test.ts` + endpoints `/api/push`, `/api/push/baja`, `/api/push/clave` y envío cada minuto; sin `BROT_VAPID_PUBLICA/PRIVADA/CONTACTO` queda desactivado (404). typecheck 0, vitest server 59/59.
+- DECIDIDO 10-12 por el usuario: interruptor en una tarjeta en Inicio; una hora por día de la semana (L-D, cada día puede ir sin aviso); las horas por defecto las fija el usuario (constante editable, provisional 19:00 todos los días) y cada persona cambia la suya. Implica cambiar el servidor: `suscripciones.hora` pasa de una hora a 7 (migración de tabla + `guardar` + `enviarDebidos` por día de la semana en la zona del usuario).
+- HECHO 10-12: servidor con horario semanal (fba56af; vitest server 69/69), lógica `src/estudio/avisos.ts` (67ef952; 26 tests; `HORARIO_DEFECTO` = las horas que dio el usuario), `public/push-sw.js` + `importScripts` en `vite.config.ts` (verde, sin commit).
+- HECHO 10-12: cliente push (commit «feat(avisos): service worker…»: `push-cliente.ts` 14/14 tests, `push-sw.js`, `importScripts`). Tarjeta «Avisos» generada (`TarjetaAvisos.tsx` 191 líneas, `avisos.css`, 2 líneas en `Inicio.tsx`; intento 2, typecheck 0; SIN commit y SIN revisar contra el encargo).
+- HECHO 10-12: tarjeta «Avisos» (intento 3 añadió `class="av-hor"`; typecheck 0; commit). Revisada la estructura (interruptor `role=switch`, `<details class="av-hor">`, chips, textos por estado); única diferencia con el encargo: nota de activado «N avisos por semana.» (sin «Activados:»).
+- HECHO 10-12: sonda de la tarjeta (sin `BROT_VAPID_*` no se pinta en dev). En `.equipo/sondas/` (ignorada por git): `mock-push.js` (simula `/api/push/clave`, service worker, `Notification` y abre el `<details>`; estado por `?av=activado|desactivado|bloqueado|instalar`), `pantallas-init.mjs` (copia de `pantallas.mjs` que carga `PANTALLAS_INIT`; la ruta de la sonda va fija) y `comprueba.mjs`. Uso: `PW=node_modules/.pnpm/playwright@1.65.0/node_modules PANTALLAS_INIT=.equipo/sondas/mock-push.js node .equipo/sondas/pantallas-init.mjs "http://localhost:5199/?av=activado" … --zona .av --anchos 375,768,1920`. Resultado (4 estados, 320-1920, ambos motores, claro y oscuro): salida 0, sin fallos de carga, CSS, A-01, I-01 ni R-01; solo la señal I-02 (días de `ul.av-dias` separados por línea, 0 px entre bloques). `comprueba.mjs`: la tarjeta se pinta en los 4 estados y 2 motores a 320 y 1280, sin scroll horizontal; interruptor 44 px de alto; con horario por defecto 15 chips y el despliegue mide ~1365 px a 320 (~1261 a 1280).
+- DECIDIDO 10-12 por el usuario: hay que compactar el horario (a una página aparte o un panel; «se ve feo»). Encargo `.equipo/70-prop-horario.md` lanzado a `claude-local` (10-12, en curso o por revisar): crea `propuestas/avisos/index.html` + `prop.css` con Actual, A panel inferior, B página propia, C selector de día. Al acabar: mirar diff, `pantallas.mjs` de la página (con `--zona .movil`), abrir a ver al usuario (`http://localhost:5199/propuestas/avisos/index.html`), que elija; aplicar la elegida, borrar `propuestas/avisos/` y repetir sonda `.equipo/sondas/`. Ventana de prueba con simulación: `node .equipo/sondas/ver.mjs`.
+- HECHO 10-12: propuestas del horario sin fallos (`pantallas.mjs --zona .movil`, 0) en `propuestas/avisos/index.html` (A, B, C) y `mezcla.html` (A+C sobre el Inicio real vía `inicio.html` + `mock-inicio.js`). El usuario propuso la mezcla A+C y dijo «comprueba y avanza»: se toma como elegida (si no, avisar).
+- HECHO 10-12: `copiarADias` en `src/estudio/avisos.ts` + 4 tests (vitest 30/30; typecheck 0), commit aparte.
+- HECHO 10-12: `70-hoja` aplicado (local intento 1, tras ~25 min en cola): `TarjetaAvisos.tsx` (botón «Cambiar horario ›» + `<dialog class="av-hoja">` con selector de día, panel, copiar a todos, por defecto, Listo) y `avisos.css`; se borra `.av-hor`. typecheck 0, vitest src/estudio+datos 226/226. Sonda propia (Chromium y WebKit, 320 y 1280, claro y oscuro): abre, botones ≥44, sin desborde ni solape con el pie, cambiar de día, copiar y cerrar funcionan. `pantallas.mjs --zona .av` (activado y desactivado, +375/768/1920): sin fallos. `propuestas/avisos/` borrada. Sin ver por el usuario.
+- HECHO 10-12: regla `.av-horas` (lista de horas sin viñetas, `avisos.css`) que faltaba; typecheck 0 y `pantallas.mjs --zona .av` (activado/desactivado, +375/768/1920) salida 0.
+- HECHO 10-12 (ad0d0d9, encargo `70-hoja-botones`, local intento 1): campo de hora y «Añadir» como píldoras de la web (48 px, `--surface-2`; «Añadir» desactivado gris) y pie con «Copiar a todos» / «Por defecto» (`aria-label` con el texto largo) y «Listo» a fila completa. Medido en 2 motores, 320/390/1280, claro y oscuro (48 px, sin desborde); typecheck 0, vitest src/estudio 190/190. El usuario lo vio a 390: el selector de hora nativo (`--:--` + reloj) «no pega»; falta decidir cómo selecciona la hora (propuestas a generar: chips de hora rápida + «Otra hora», dos selectores hora/minutos, campo HH:MM con -/+). VAPID: par generado en `~/.config/brot/vapid.env` (fuera del repo); falta ponerlo en `/etc/apps/brot.env` del servidor (paso 7 de `docs/despliegue.md`).
+- SIGUIENTE: que el usuario mire la hoja (`.equipo/sondas/ver.mjs` abre la ventana con simulación; hay que pulsar «Cambiar horario»); luego PR de #70 (sin permiso aún).
+- FALTA además: claves VAPID en el entorno del servidor (`BROT_VAPID_*`, no en el repo; el usuario las genera/pone) y prueba manual en Android y iOS (solo PWA instalada).
+
+<!-- AUTO:INICIO (generado por estado-sync.sh; no editar a mano) -->
+_Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede estar desactualizada._
+
+## Issues abiertos
+- #63 Los juegos ofrecen definiciones en coloquial y una vuelta a Juegos más clara · feat, area:juegos, area:ui, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+
+## Cerrados recientes (10)
+- #37 Rehacer el modo oscuro como sistema propio, con foco visible y tema Sistema · feat, area:ui, prio:alta · hito: Modo oscuro (dic 2026)
+- #39 El modo claro usa una paleta neutra con jerarquía según las HIG de Apple · feat, area:ui, prio:media, para-local · hito: Modo claro (dic 2026)
+- #45 En móvil, la barra de pestañas tapa «Siguiente» al terminar una ronda de Relaciona · bug, area:ui, prio:alta
+- #50 El juego Mudo se rediseña para que el número activo destaque y las chapas no se descoloquen · feat, area:juegos, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+- #58 Las preguntas del tipo test no se repiten tanto y sus respuestas cambian de orden · feat, area:juegos, prio:alta, para-local · hito: Revisión de juegos (dic 2026)
+- #59 Verdadero/falso equilibra verdaderas y falsas e incluye preguntas rebuscadas · feat, area:juegos, prio:alta, para-local · hito: Revisión de juegos (dic 2026)
+- #60 Relaciona incluye todos los términos del tema y se ve bien en móvil · feat, area:juegos, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+- #61 El Mudo enseña los números al avanzar, resalta la zona activa y se leen bien los nombres · feat, area:juegos, prio:alta, para-local · hito: Revisión de juegos (dic 2026)
+- #62 Encuentra la parte hace parpadear lo indicado y no muestra el número de la parte · feat, area:juegos, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+- #64 La teoría evita saltos en los términos y muestra los dibujos con nombres · feat, area:apuntes, area:ui, prio:media, para-local · hito: Revisión de juegos (dic 2026)
+
+## Aprendizajes recientes (10)
+- (ninguno)
+<!-- AUTO:FIN -->
+- HECHO 10-12: selector de hora = propuesta C elegida por el usuario (botones +/− hora de 1 y minutos de 5, «Añadir HH:MM», inicial 19:00; `70-pasos.md`, local intento 1). typecheck 0; `pantallas.mjs --zona .av` (activado/desactivado, +375/768/1920) salida 0; sonda `.equipo/sondas/pasos.mjs` (2 motores, 320/390/1280, claro y oscuro): valores, envuelve minutos, añade y «Esa hora ya está», objetivos ≥44, sin scroll horizontal. `propuestas/hora/` borrada. Sin ver por el usuario. SIGUIENTE: que lo mire; PR de #70 (sin permiso aún); VAPID en el servidor.
+- RELEVO 10-12 noche: #70 queda así. Falta (1) PR a `desarrollo` con `Closes #70` (rama 19 commits sin push; pide permiso al usuario), (2) antes del PR, contrastar el aviso de repaso con el criterio del issue (no verificado), (3) usuario: poner el par VAPID (`~/.config/brot/vapid.env`) en `/etc/apps/brot.env` del servidor (paso 7 de `docs/despliegue.md`) y probar en Android real con la PWA instalada (todo probado hasta ahora con `mock-push.js`). Pendientes anteriores sin cambios: PR #65-#68 apilados sin fusionar, #63 por mirar el usuario. Ventana `ver.mjs` cerrada; `claude-local` libre.
