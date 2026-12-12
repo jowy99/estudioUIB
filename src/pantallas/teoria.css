@@ -49,7 +49,7 @@ body:has(.p-teoria.focus) main{padding-top:80px}
 .toc .toc-vistas a.vista-btn{display:inline-flex;grid-template-columns:none;padding:var(--s2) var(--s4);color:var(--fg)}
 .toc .toc-vistas a.vista-btn:hover{background:var(--accent-soft);color:var(--fg)}
   .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.toc a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--s2);align-items:start;padding:8px 10px;border-radius:var(--r-sm);font-size:14.5px;line-height:1.35;color:var(--muted)}
+.toc a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--s2);align-items:start;padding:8px var(--s4);border-radius:var(--r-sm);font-size:14.5px;line-height:1.35;color:var(--muted)}
 .toc a:hover{background:var(--surface-2);color:var(--fg)}
 .toc a[aria-current="true"]{background:color-mix(in srgb,var(--cx) var(--tint),var(--surface));color:var(--fg);font-weight:700}
 .toc .st{width:18px;height:18px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center}
@@ -119,6 +119,8 @@ mark.exam{background:none;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--ac
 .compare th,.compare td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 .compare thead th{border-top:0;background:color-mix(in srgb,var(--cx) var(--tint),var(--surface));font-weight:700}
 .compare tbody th{font-weight:600;color:var(--muted);width:30%}
+.compare thead th:first-child{width:40%}
+@media (min-width:700px){.compare thead th:first-child{width:28%}}
 .hide-answers .compare tbody td{color:transparent;background:repeating-linear-gradient(-45deg,var(--surface-2) 0 8px,var(--surface) 8px 16px);cursor:pointer;user-select:none}
 .hide-answers .compare tbody td.shown{color:inherit;background:none}
 .small-btn{min-height:36px;padding:0 var(--s3);border-radius:999px;background:var(--surface-2);font:600 13.5px var(--font);color:var(--fg)}
@@ -214,9 +216,9 @@ dialog.sheet .toc{display:block}
 .esquema{margin:var(--s4) 0;padding:var(--s4);border-radius:var(--r-md);background:var(--surface-2);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto}
 
 /* Tablas markdown genéricas (no .compare) */
-.prose table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.45;background:var(--surface);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow);margin:var(--s4) 0}
+.prose table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.45;background:var(--surface);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow);margin:var(--s4) 0}
 .prose thead th{padding:10px 14px;text-align:left;font-weight:700;background:color-mix(in srgb,var(--cx) var(--tint),var(--surface));border-bottom:2px solid var(--line);font-size:14.5px}
-.prose tbody td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose tbody td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .prose tbody tr:last-child td{border-bottom:none}
 .prose tbody td:first-child{font-weight:600;color:var(--muted)}
 

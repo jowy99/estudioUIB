@@ -46,9 +46,9 @@ function Tabla({ b, g }: { b: Extract<Bloque, { tipo: 'tabla' }>; g: Abrir }) {
   const [vistas, setVistas] = useState<Set<string>>(new Set());
   const ver = (k: string) => setVistas(v => new Set(v).add(k));
   return (
-    <div class={`cmp-wrap${ocultas ? ' hide-answers' : ''}`}>
-      <div class="cmp-head"><h3>{b.titulo}</h3>
-        <button class="small-btn" aria-pressed={ocultas} onClick={() => { setOcultas(!ocultas); setVistas(new Set()); }}>{ocultas ? 'Mostrar respuestas' : 'Ocultar respuestas'}</button></div>
+    <div class={`cmp-wrap${b.plano ? ' plano' : ''}${ocultas ? ' hide-answers' : ''}`}>
+      {!b.plano && (<div class="cmp-head"><h3>{b.titulo}</h3>
+        <button class="small-btn" aria-pressed={ocultas} onClick={() => { setOcultas(!ocultas); setVistas(new Set()); }}>{ocultas ? 'Mostrar respuestas' : 'Ocultar respuestas'}</button></div>)}
       <div style={{ overflowX: 'auto' }}>
         <table class="compare">
           <thead><tr><th scope="col">{b.esquina ?? ''}</th>{b.columnas.map(c => <th scope="col"><Md md={c} glosario={g} /></th>)}</tr></thead>
