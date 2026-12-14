@@ -102,7 +102,7 @@
    "id": "t1-c-nivells-responsabilitat",
    "apartado": "t1-1-6",
    "termino": "Nivells de responsabilitat",
-   "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (de l'I al V), que van del respecte fins a la transferència de valors fora de l'aula, a partir d'un nivell 0 de conductes irresponsables.",
+   "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (de l'I al V), que van del respecte fins a la transferència de valors fora de l'aula.",
    "sencilla": "Hi ha 5 passos de responsabilitat: comences respectant, després esforçant-te, sent autònom, ajudant els altres i finalment portant aquests valors fora de classe."
   }
  ],
@@ -260,8 +260,8 @@
     "6 nivells, del 0 al VI",
     "3 nivells, bàsic, mitjà i avançat"
    ],
-   "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, de l'I al V; el nivell 0 (conductes irresponsables) és el punt de partida.",
-   "pasaje": "S'estructura en 5 nivells de responsabilitat, de l'I al V, a partir d'un nivell 0 de conductes irresponsables."
+   "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, de l'I al V.",
+   "pasaje": "S'estructura en 5 nivells de responsabilitat, de l'I al V."
   },
   {
    "tipo": "test",

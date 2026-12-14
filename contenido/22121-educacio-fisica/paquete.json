@@ -229,7 +229,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El model de [[ef-t1-c-responsabilitat-personal-social|responsabilitat personal i social]] fa servir l'E.F. i l'A.F. com a eines per al desenvolupament integral de l'alumnat i el treball de valors com el respecte, l'esforç i l'autonomia. S'estructura en 5 [[ef-t1-c-nivells-responsabilitat|nivells de responsabilitat]], de l'I al V, a partir d'un nivell 0 de conductes irresponsables."
+                  "md": "El model de [[ef-t1-c-responsabilitat-personal-social|responsabilitat personal i social]] fa servir l'E.F. i l'A.F. com a eines per al desenvolupament integral de l'alumnat i el treball de valors com el respecte, l'esforç i l'autonomia. S'estructura en 5 [[ef-t1-c-nivells-responsabilitat|nivells de responsabilitat]], de l'I al V."
                 },
                 {
                   "tipo": "lista",
@@ -256,12 +256,6 @@
                     "Contingut"
                   ],
                   "filas": [
-                    {
-                      "cabecera": "Nivell 0",
-                      "celdas": [
-                        "Conductes i actituds irresponsables"
-                      ]
-                    },
                     {
                       "cabecera": "Nivell I",
                       "celdas": [
@@ -5261,7 +5255,7 @@
       "id": "ef-t1-c-nivells-responsabilitat",
       "apartado": "ef-t1-1-6",
       "termino": "Nivells de responsabilitat",
-      "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (de l'I al V), que van del respecte fins a la transferència de valors fora de l'aula, a partir d'un nivell 0 de conductes irresponsables.",
+      "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (de l'I al V), que van del respecte fins a la transferència de valors fora de l'aula.",
       "sencilla": "Hi ha 5 passos de responsabilitat: comences respectant, després esforçant-te, sent autònom, ajudant els altres i finalment portant aquests valors fora de classe.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -6417,10 +6411,10 @@
         "6 nivells, del 0 al VI",
         "3 nivells, bàsic, mitjà i avançat"
       ],
-      "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, de l'I al V; el nivell 0 (conductes irresponsables) és el punt de partida.",
+      "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, de l'I al V.",
       "origen": "ampliacion",
       "estado": "aprobado",
-      "pasaje": "S'estructura en 5 nivells de responsabilitat, de l'I al V, a partir d'un nivell 0 de conductes irresponsables."
+      "pasaje": "S'estructura en 5 nivells de responsabilitat, de l'I al V."
     },
     {
       "tipo": "test",
