@@ -57,7 +57,7 @@ body:has(.p-teoria.focus) main{padding-top:80px}
 .toc .st.ok svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .toc .st.now{box-shadow:inset 0 0 0 5px var(--cx)}
 
-article{max-width:700px;width:100%;margin:0 auto;min-width:0}
+article{max-width:700px;width:100%;margin:0 auto;min-width:0;overflow-wrap:anywhere}
 article h1{font:700 clamp(28px,5vw,38px)/1.12 var(--display);letter-spacing:-.02em;margin-top:var(--s2)}
 .meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3);font-size:14px;color:var(--muted)}
 .seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;max-width:100%;margin-top:var(--s3);padding:4px;border-radius:999px;background:var(--surface-2)}
@@ -121,6 +121,19 @@ mark.exam{background:none;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--ac
 .compare tbody th{font-weight:600;color:var(--muted);width:30%}
 .compare thead th:first-child{width:40%}
 @media (min-width:700px){.compare thead th:first-child{width:28%}}
+.compare .et{display:none}
+@media (max-width:480px){
+  .compare.fichas,.compare.fichas tbody,.compare.fichas tr,.compare.fichas tbody th,.compare.fichas td{display:block;width:auto}
+  .compare.fichas{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+  .compare.fichas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .compare.fichas tbody tr{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden}
+  .compare.fichas tbody tr + tr{margin-top:var(--s3)}
+  .compare.fichas tbody th{border-top:0;background:color-mix(in srgb,var(--cx) var(--tint),var(--surface));color:var(--fg);font-weight:700;padding:var(--s3) var(--s4)}
+  .compare.fichas tbody td{padding:var(--s3) var(--s4)}
+  .compare.fichas tbody th + td{border-top:0}
+  .compare.fichas .et{display:block;margin-bottom:var(--s1);font-size:12px;font-weight:700;color:var(--muted)}
+  .hide-answers .compare.fichas tbody td:not(.shown) .et{color:var(--muted)}
+}
 .hide-answers .compare tbody td{color:transparent;background:repeating-linear-gradient(-45deg,var(--surface-2) 0 8px,var(--surface) 8px 16px);cursor:pointer;user-select:none}
 .hide-answers .compare tbody td.shown{color:inherit;background:none}
 .small-btn{min-height:36px;padding:0 var(--s3);border-radius:999px;background:var(--surface-2);font:600 13.5px var(--font);color:var(--fg)}

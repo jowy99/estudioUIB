@@ -50,10 +50,10 @@ function Tabla({ b, g }: { b: Extract<Bloque, { tipo: 'tabla' }>; g: Abrir }) {
       {!b.plano && (<div class="cmp-head"><h3>{b.titulo}</h3>
         <button class="small-btn" aria-pressed={ocultas} onClick={() => { setOcultas(!ocultas); setVistas(new Set()); }}>{ocultas ? 'Mostrar respuestas' : 'Ocultar respuestas'}</button></div>)}
       <div style={{ overflowX: 'auto' }}>
-        <table class="compare">
+        <table class={`compare${b.columnas.length >= 2 ? ' fichas' : ''}`}>
           <thead><tr><th scope="col">{b.esquina ?? ''}</th>{b.columnas.map(c => <th scope="col"><Md md={c} glosario={g} /></th>)}</tr></thead>
           <tbody>{b.filas.map((f, i) => <tr><th scope="row"><Md md={f.cabecera} glosario={g} /></th>
-            {f.celdas.map((c, j) => { const k = `${i}-${j}`; return <td class={vistas.has(k) ? 'shown' : ''} onClick={() => ocultas && ver(k)}><Md md={c} glosario={g} /></td>; })}</tr>)}</tbody>
+            {f.celdas.map((c, j) => { const k = `${i}-${j}`; return <td class={vistas.has(k) ? 'shown' : ''} onClick={() => ocultas && ver(k)}>{b.columnas.length >= 2 ? <span class="et" aria-hidden="true"><Md md={b.columnas[j]!} glosario={g} /></span> : null}<Md md={c} glosario={g} /></td>; })}</tr>)}</tbody>
         </table>
       </div>
     </div>
