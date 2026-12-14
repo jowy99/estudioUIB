@@ -69,6 +69,8 @@ Actualizado: 2026-12-09. El histórico detallado de relevos está en git (`git l
 
 - 14-12 (cierre): el usuario revisó dibujos, tema 6, Juegos y dudas (niveles del I al V sin nivel 0; dos dibujos cambiados). typecheck 0, vitest 477, e2e completo 1470 ✓ (564 omitidos). PR a desarrollo abierto. Siguiente: fusionar y publicar a main solo con permiso expreso.
 
+- 14-12 noche: PR #82 abierto; e2e falla en CI (dialogos:4 [1280] y /semana dark [1920]), en local pasa. Siguiente: diagnosticar. Detalle en .equipo/estado.md.
+
 <!-- AUTO:INICIO (generado por estado-sync.sh; no editar a mano) -->
 _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede estar desactualizada._
 
