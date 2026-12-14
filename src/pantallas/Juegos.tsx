@@ -30,6 +30,33 @@ const JUEGOS = [
 
 const unidad = (id: string, n = 2) => { const u = id === 'relaciona' ? 'término' : id === 'explica' ? 'concepto' : id === 'huecos' ? 'frase' : id === 'clasificar' || id === 'ordenar' ? 'actividad' : 'pregunta'; return n === 1 ? u : u === 'actividad' ? 'actividades' : u + 's'; };
 
+// Errores pendientes que son actividades de los paquetes a la vista
+function erroresDe(paquetes: Paquete[], eventos: Datos['eventos']): number {
+  const propias = new Set(paquetes.flatMap(p => p.actividades.map(a => a.id)));
+  return erroresPendientes(eventos).filter(id => propias.has(id)).length;
+}
+
+/* ── Elegir asignatura ────────────────────────────────────── */
+
+export function ElegirAsignatura({ paquetes, elegir }: { paquetes: Paquete[]; elegir: (id: string) => void }): preact.JSX.Element {
+  return (
+    <div class="p-juegos">
+      <header class="jg-top">
+        <h1 class="jg-h1">Juegos</h1>
+        <p class="jg-sub">¿De qué asignatura quieres jugar?</p>
+      </header>
+      <div class="jg-rejilla">
+        {paquetes.map(p => (
+          <button type="button" class="jg-tarjeta" style={{ '--c': p.asignatura.color.claro, '--cd': p.asignatura.color.oscuro, '--t': 'color-mix(in srgb, var(--c) 12%, var(--surface))' }} onClick={() => elegir(p.asignatura.id)}>
+            <span class="jg-tt"><b>{p.asignatura.nombreCorto}</b><small>{p.asignatura.nombre}</small></span>
+            <span class="jg-pie"><span class="jg-jugar">Elegir <Icono id="i-arrow" /></span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function primerApartadoConDiagrama(paquetes: Paquete[], d: Diagrama): string | null {
   for (const p of paquetes) {
     for (const t of p.temas) for (const s of t.subtemas) {
@@ -43,7 +70,7 @@ function primerApartadoConDiagrama(paquetes: Paquete[], d: Diagrama): string | n
 
 /* ── Catálogo de juegos ───────────────────────────────────── */
 
-export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
+export function Juegos({ datos, selector }: { datos: Datos; selector?: { actual: string; todas: Paquete[]; elegir: (id: string) => void } }): preact.JSX.Element {
   const { paquetes } = datos;
   const disp = disponibles(paquetes);
 
@@ -55,9 +82,9 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
     : null;
   if (!temaActual && primerTema) temaActual = primerTema;
 
-  const errores = erroresPendientes(datos.eventos).length;
+  const errores = erroresDe(paquetes, datos.eventos);
   const s = semana(datos.eventos, new Date());
-  const rep = paraRepasar(datos.paquetes, datos.eventos);
+  const rep = paraRepasar(paquetes, datos.eventos);
   const ult = partidas(datos.eventos).slice(0, 4);
   const NOMBRE: Record<string, string> = { clasificar: 'Clasifica', ordenar: 'Ordena', explica: 'Explícalo a un niño', mudo: 'Dibujo mudo', examen: 'Examen', simulacro: 'Simulacro', repaso: 'Repaso', test: 'Test', vf: 'Verdadero o falso', contrarreloj: 'Contrarreloj', relaciona: 'Relaciona', huecos: 'Completa los huecos' };
   const { frase: fraseCrono, ...resto } = JUEGOS.find(j => j.id === 'contrarreloj') ?? {};
@@ -71,6 +98,13 @@ export function Juegos({ datos }: { datos: Datos }): preact.JSX.Element {
       <header class="jg-top">
         <h1 class="jg-h1">Juegos</h1>
         <p class="jg-sub">Aprende jugando con lo que estudias</p>
+        {selector && selector.todas.length > 1 && (
+          <div class="jg-reg jg-asig" role="group" aria-label="Asignatura" style={{ '--n': selector.todas.length, '--i': selector.todas.findIndex(p => p.asignatura.id === selector.actual) }}>
+            {selector.todas.map(p => (
+              <button type="button" aria-pressed={p.asignatura.id === selector.actual} onClick={() => selector.elegir(p.asignatura.id)}>{p.asignatura.nombreCorto}</button>
+            ))}
+          </div>
+        )}
         <div class="jg-reg" role="group" aria-label="Estilo de las definiciones">
           <button type="button" aria-pressed={registro === 'coloquial'} onClick={() => cambiar('coloquial')}><Icono id="i-coloquial" />Coloquial</button>
           <button type="button" aria-pressed={registro === 'tecnico'} onClick={() => cambiar('tecnico')}><Icono id="i-tecnico" />Técnico</button>
@@ -294,7 +328,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
     );
   }
 
-  const errores = erroresPendientes(datos.eventos).length;
+  const errores = erroresDe(paquetes, datos.eventos);
   const [elegidos, setElegidos] = useState<Set<string>>(new Set());
 
   function alternar(id: string): void {

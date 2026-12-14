@@ -27,7 +27,7 @@
 .jg-ult li:last-child{border-bottom:0}
 .jg-barra{display:block;height:6px;border-radius:6px;background:color-mix(in srgb,var(--c) 15%,transparent)}
 .jg-barra i{display:block;height:100%;border-radius:6px;background:var(--c)}
-.jg-tarjeta{position:relative;overflow:hidden;display:grid;gap:10px;align-content:start;min-height:168px;padding:var(--s4);border-radius:var(--r-lg);background:var(--t);color:var(--fg);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.jg-tarjeta{position:relative;overflow:hidden;display:grid;gap:10px;align-content:start;min-height:168px;padding:var(--s4);border-radius:var(--r-lg);background:var(--t);color:var(--fg);text-decoration:none;text-align:left;font:inherit;cursor:pointer;border:none;transition:transform .15s,box-shadow .15s}
 .jg-tarjeta:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 20%,transparent)}
 .jg-tarjeta:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .jg-fondo{position:absolute;right:-18px;bottom:-18px;width:110px;height:110px;color:var(--c);opacity:.12;fill:none;stroke:currentColor;stroke-width:1.4}
@@ -72,6 +72,11 @@
 .jg-reg:has(button:last-child[aria-pressed="true"])::before{transform:translateX(100%)}
 .jg-reg svg.i{width:18px;height:18px;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.jg-reg::before{transition:none}}
+
+/* Selector de asignatura: el mismo segmentado que Coloquial | Técnico, en su propia línea y para n opciones */
+.jg-asig{display:grid;width:max-content;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.jg-reg.jg-asig button{text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.jg-reg.jg-asig::before{width:calc((100% - 8px)/var(--n));transform:translateX(calc(var(--i)*100%))}
 }
 
 /* Tema oscuro */

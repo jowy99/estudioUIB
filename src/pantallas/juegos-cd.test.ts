@@ -15,7 +15,7 @@ describe('Juegos.tsx da --cd en oscuro (#37)', () => {
   });
   it('cada style con --c lleva también --cd', () => {
     const estilos = [...src.matchAll(/style=\{\{ '--c': ([^,]+), ([^}]*)\}\}/g)];
-    expect(estilos.length).toBe(9);
+    expect(estilos.length).toBe(10); // 9 de juegos + la tarjeta de «elegir asignatura»
     for (const e of estilos) {
       const fijo = /^'(?:light-dark\(#[0-9a-f]{6}, )?(#[0-9a-f]{6})\)?'$/.exec(e[1]!);
       const cd = /'--cd': ([^,]+),/.exec(e[2]!);
