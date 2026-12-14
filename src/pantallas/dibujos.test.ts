@@ -21,14 +21,16 @@ describe('tarjetas de Educació Física', () => {
     }
   });
 
-  it('da un dibujo distinto y existente a cada tarjeta de los temas 1 y 6', () => {
-    const usados = [...tema('ef-t1').subtemas, ...tema('ef-t6').subtemas].map(s => dibujoDe('ef', s.id, 0));
-    expect(new Set(usados).size).toBe(11);
+  it('da un dibujo distinto y existente a cada tarjeta de todos los temas', () => {
+    const subtemas = ef.temas.flatMap(t => t.subtemas);
+    const usados = subtemas.map(s => dibujoDe('ef', s.id, 0));
+    expect(usados.filter(Boolean).length).toBe(subtemas.length);
+    expect(new Set(usados).size).toBe(subtemas.length);
     for (const id of usados) expect(iconos).toContain(`<symbol id="${id}"`);
   });
 
-  it('deja sin dibujo los temas sin decidir y no cambia Ciències', () => {
-    expect(dibujoDe('ef', 'ef-t2-1', 0)).toBeUndefined();
+  it('no inventa dibujo para tarjetas desconocidas y no cambia Ciències', () => {
+    expect(dibujoDe('ef', 'ef-t9-1', 0)).toBeUndefined();
     expect(dibujoDe('ce1', 't1-1', 8)).toBe('d-1');
   });
 });
