@@ -9,22 +9,29 @@ const DESTINO = 'contenido/22121-educacio-fisica/paquete.json';
 
 // Un archivo = un tema (T1…T5). El tema 6 reunirá sus cuatro partes como subtemas cuando se importen.
 const archivos = readdirSync(DIR).filter(f => /^T\d+_.*\.md$/.test(f)).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+// Prefijo de la asignatura: «t4» ya existe en Ciències y los identificadores no pueden repetirse.
+const PREFIJO = 'ef-';
 const temas = archivos.map(f => {
   const n = parseInt(f.slice(1));
-  const t = importarMarkdown(readFileSync(`${DIR}/${f}`, 'utf8'), `t${n}`);
+  const t = importarMarkdown(readFileSync(`${DIR}/${f}`, 'utf8'), `${PREFIJO}t${n}`);
   return { ...t.tema, subtemas: t.tema.subtemas.map(s => ({ ...s, apartados: s.apartados.map(a => ({ ...a, bloques: a.bloques.map(b => (b.tipo === 'tabla' ? { ...b, plano: true } : b)), origen: 'original', estado: 'aprobado' })) })) };
 });
 
 // Preguntas y glosario, un JSON por tema (o por subtema en T6). El «pasaje» solo se conserva si es literal del apartado.
 const EXTRAS = 'contenido/22121-educacio-fisica/actividades';
-type Pieza = { apartado: string; pasaje?: string } & Record<string, unknown>;
+type Pieza = { id: string; apartado: string; conceptos?: string[]; pasaje?: string } & Record<string, unknown>;
 const plano = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 const textos = (v: unknown): string[] => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(textos)
   : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => k === 'sencillo' ? [] : textos(x)) : [];
 const delApartado = new Map(temas.flatMap(t => t.subtemas.flatMap(s => s.apartados.map(a => [a.id, plano(textos(a.bloques).join(' '))] as const))));
 const extras = (existsSync(EXTRAS) ? readdirSync(EXTRAS).filter(f => f.endsWith('.json')).sort() : [])
   .map(f => JSON.parse(readFileSync(`${EXTRAS}/${f}`, 'utf8')) as { conceptos: Pieza[]; actividades: Pieza[] });
-const marcar = (x: Pieza) => ({ ...x, origen: 'ampliacion', estado: 'aprobado' });
+// Los JSON usan los ids sin prefijo (t4-4-1, t4-q1…): aquí se les añade.
+const marcar = (x: Pieza) => ({
+  ...x, id: PREFIJO + x.id, apartado: PREFIJO + x.apartado,
+  ...(x.conceptos ? { conceptos: x.conceptos.map(c => PREFIJO + c) } : {}),
+  origen: 'ampliacion', estado: 'aprobado',
+});
 const conceptos = extras.flatMap(e => e.conceptos.map(marcar));
 const actividades = extras.flatMap(e => e.actividades.map(marcar)).map(({ pasaje, ...a }) =>
   pasaje && pasaje.trim().length >= 12 && delApartado.get(a.apartado)?.includes(plano(pasaje)) ? { ...a, pasaje } : a);

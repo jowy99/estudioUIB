@@ -2,7 +2,7 @@
   "formato": 1,
   "generado": {
     "por": "importación de las presentaciones del profesor (transcripción fiel)",
-    "fecha": "2026-12-13",
+    "fecha": "2026-12-14",
     "fuentes": [
       "fuentes/22121/T1_Els_models_pedagogics_EF.md",
       "fuentes/22121/T2_El_model_ensenyanca_EF_salut.md",
@@ -30,12 +30,12 @@
   },
   "temas": [
     {
-      "id": "t1",
+      "id": "ef-t1",
       "numero": 1,
       "titulo": "Els models pedagògics per a l'ensenyament de l'Educació Física",
       "subtemas": [
         {
-          "id": "t1-1",
+          "id": "ef-t1-1",
           "numero": "1",
           "titulo": "Els models pedagògics (MP)",
           "ideas": [
@@ -43,7 +43,7 @@
           ],
           "apartados": [
             {
-              "id": "t1-1-1",
+              "id": "ef-t1-1-1",
               "numero": "1.1",
               "titulo": "Què són els MP?",
               "bloques": [
@@ -68,7 +68,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-2",
+              "id": "ef-t1-1-2",
               "numero": "1.2",
               "titulo": "Quins models existeixen en EF?",
               "bloques": [
@@ -105,7 +105,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-3",
+              "id": "ef-t1-1-3",
               "numero": "1.3",
               "titulo": "Aprenentatge cooperatiu",
               "bloques": [
@@ -129,7 +129,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-4",
+              "id": "ef-t1-1-4",
               "numero": "1.4",
               "titulo": "Educació Esportiva",
               "bloques": [
@@ -167,7 +167,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-5",
+              "id": "ef-t1-1-5",
               "numero": "1.5",
               "titulo": "Comprensiu d'iniciació esportiva",
               "bloques": [
@@ -207,7 +207,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-6",
+              "id": "ef-t1-1-6",
               "numero": "1.6",
               "titulo": "Responsabilitat personal i social",
               "bloques": [
@@ -285,7 +285,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-7",
+              "id": "ef-t1-1-7",
               "numero": "1.7",
               "titulo": "Educació en Aventura",
               "bloques": [
@@ -319,7 +319,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-8",
+              "id": "ef-t1-1-8",
               "numero": "1.8",
               "titulo": "Alfabetització motora",
               "bloques": [
@@ -464,7 +464,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-9",
+              "id": "ef-t1-1-9",
               "numero": "1.9",
               "titulo": "Estil actitudinal",
               "bloques": [
@@ -489,7 +489,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-10",
+              "id": "ef-t1-1-10",
               "numero": "1.10",
               "titulo": "Model ludotècnic",
               "bloques": [
@@ -518,7 +518,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-11",
+              "id": "ef-t1-1-11",
               "numero": "1.11",
               "titulo": "Autoconstrucció de material",
               "bloques": [
@@ -546,7 +546,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-12",
+              "id": "ef-t1-1-12",
               "numero": "1.12",
               "titulo": "Educació per a la salut",
               "bloques": [
@@ -570,7 +570,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t1-1-13",
+              "id": "ef-t1-1-13",
               "numero": "1.13",
               "titulo": "Hibridació de models",
               "bloques": [
@@ -596,18 +596,18 @@
       ]
     },
     {
-      "id": "t2",
+      "id": "ef-t2",
       "numero": 2,
       "titulo": "El model d’ensenyança de l’educació física optimitzat per a la salut",
       "subtemas": [
         {
-          "id": "t2-1",
+          "id": "ef-t2-1",
           "numero": "1",
           "titulo": "El model d’ensenyança de l’educació física optimitzat per a la salut",
           "ideas": [],
           "apartados": [
             {
-              "id": "t2-2-1",
+              "id": "ef-t2-2-1",
               "numero": "2.1",
               "titulo": "Conceptes d’activitat física, exercici, condició física i salut",
               "bloques": [
@@ -630,7 +630,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t2-2-2",
+              "id": "ef-t2-2-2",
               "numero": "2.2",
               "titulo": "Informe 2018: activitat física en infants i adolescents a Espanya",
               "bloques": [
@@ -792,7 +792,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t2-2-3",
+              "id": "ef-t2-2-3",
               "numero": "2.3",
               "titulo": "Inactivitat física, condició física i salut futura",
               "bloques": [
@@ -826,7 +826,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t2-2-4",
+              "id": "ef-t2-2-4",
               "numero": "2.4",
               "titulo": "Educació per a la salut",
               "bloques": [
@@ -844,7 +844,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t2-2-5",
+              "id": "ef-t2-2-5",
               "numero": "2.5",
               "titulo": "Centres educatius promotors de salut (CEPS)",
               "bloques": [
@@ -927,7 +927,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t2-2-6",
+              "id": "ef-t2-2-6",
               "numero": "2.6",
               "titulo": "Programa CSPAP",
               "bloques": [
@@ -968,7 +968,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t2-2-7",
+              "id": "ef-t2-2-7",
               "numero": "2.7",
               "titulo": "Programes CATCH i SPARK",
               "bloques": [
@@ -1004,7 +1004,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t2-2-8",
+              "id": "ef-t2-2-8",
               "numero": "2.8",
               "titulo": "Educació física optimitzada per a la salut: objectius, accions i reptes",
               "bloques": [
@@ -1054,18 +1054,18 @@
       ]
     },
     {
-      "id": "t3",
+      "id": "ef-t3",
       "numero": 3,
       "titulo": "El paper de l’educació física en la promoció dels hàbits de vida saludables",
       "subtemas": [
         {
-          "id": "t3-1",
+          "id": "ef-t3-1",
           "numero": "1",
           "titulo": "El paper de l’educació física en la promoció dels hàbits de vida saludables",
           "ideas": [],
           "apartados": [
             {
-              "id": "t3-3-1",
+              "id": "ef-t3-3-1",
               "numero": "3.1",
               "titulo": "Educació per a la salut",
               "bloques": [
@@ -1079,7 +1079,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-2",
+              "id": "ef-t3-3-2",
               "numero": "3.2",
               "titulo": "Activitat física i salut: dimensions",
               "bloques": [
@@ -1103,7 +1103,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-3",
+              "id": "ef-t3-3-3",
               "numero": "3.3",
               "titulo": "Intensitat",
               "bloques": [
@@ -1146,7 +1146,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-4",
+              "id": "ef-t3-3-4",
               "numero": "3.4",
               "titulo": "Mode",
               "bloques": [
@@ -1160,7 +1160,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-5",
+              "id": "ef-t3-3-5",
               "numero": "3.5",
               "titulo": "Freqüència i durada",
               "bloques": [
@@ -1178,7 +1178,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-6",
+              "id": "ef-t3-3-6",
               "numero": "3.6",
               "titulo": "Obesitat",
               "bloques": [
@@ -1209,7 +1209,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-7",
+              "id": "ef-t3-3-7",
               "numero": "3.7",
               "titulo": "Estratègies de temps de compromís motor (TCM)",
               "bloques": [
@@ -1231,7 +1231,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-8",
+              "id": "ef-t3-3-8",
               "numero": "3.8",
               "titulo": "Estratègies de competència motriu (CM)",
               "bloques": [
@@ -1279,7 +1279,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-9",
+              "id": "ef-t3-3-9",
               "numero": "3.9",
               "titulo": "Promoció d’hàbits",
               "bloques": [
@@ -1293,7 +1293,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-10",
+              "id": "ef-t3-3-10",
               "numero": "3.10",
               "titulo": "Recursos",
               "bloques": [
@@ -1325,7 +1325,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-11",
+              "id": "ef-t3-3-11",
               "numero": "3.11",
               "titulo": "Currículum i salut",
               "bloques": [
@@ -1353,7 +1353,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t3-3-12",
+              "id": "ef-t3-3-12",
               "numero": "3.12",
               "titulo": "Recurs complementari",
               "bloques": [
@@ -1374,18 +1374,18 @@
       ]
     },
     {
-      "id": "t4",
+      "id": "ef-t4",
       "numero": 4,
       "titulo": "Programes d’activitat física en els centres escolars",
       "subtemas": [
         {
-          "id": "t4-1",
+          "id": "ef-t4-1",
           "numero": "1",
           "titulo": "Programes d’activitat física en els centres escolars",
           "ideas": [],
           "apartados": [
             {
-              "id": "t4-4-1",
+              "id": "ef-t4-4-1",
               "numero": "4.1",
               "titulo": "Programa CSPAP",
               "bloques": [
@@ -1414,7 +1414,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-2",
+              "id": "ef-t4-4-2",
               "numero": "4.2",
               "titulo": "Factors predictius i models socioecològics",
               "bloques": [
@@ -1451,7 +1451,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-3",
+              "id": "ef-t4-4-3",
               "numero": "4.3",
               "titulo": "Activitat física a l’escola",
               "bloques": [
@@ -1471,7 +1471,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-4",
+              "id": "ef-t4-4-4",
               "numero": "4.4",
               "titulo": "Patis actius",
               "bloques": [
@@ -1568,7 +1568,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-5",
+              "id": "ef-t4-4-5",
               "numero": "4.5",
               "titulo": "Pauses actives",
               "bloques": [
@@ -1582,7 +1582,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-6",
+              "id": "ef-t4-4-6",
               "numero": "4.6",
               "titulo": "Activitat física abans i després de l’escola: transport actiu",
               "bloques": [
@@ -1949,7 +1949,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-7",
+              "id": "ef-t4-4-7",
               "numero": "4.7",
               "titulo": "Deures actius",
               "bloques": [
@@ -1971,7 +1971,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-8",
+              "id": "ef-t4-4-8",
               "numero": "4.8",
               "titulo": "Activitats extraescolars i oci actiu",
               "bloques": [
@@ -2002,7 +2002,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-9",
+              "id": "ef-t4-4-9",
               "numero": "4.9",
               "titulo": "Recomanacions i requisits per a l’activitat extraescolar",
               "bloques": [
@@ -2061,7 +2061,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-10",
+              "id": "ef-t4-4-10",
               "numero": "4.10",
               "titulo": "Educació física de qualitat",
               "bloques": [
@@ -2082,7 +2082,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t4-4-11",
+              "id": "ef-t4-4-11",
               "numero": "4.11",
               "titulo": "Activitat de classe",
               "bloques": [
@@ -2111,18 +2111,18 @@
       ]
     },
     {
-      "id": "t5",
+      "id": "ef-t5",
       "numero": 5,
       "titulo": "Metodologia per a l’ensenyança de l’educació física orientada a la salut",
       "subtemas": [
         {
-          "id": "t5-1",
+          "id": "ef-t5-1",
           "numero": "1",
           "titulo": "Metodologia per a l’ensenyança de l’educació física orientada a la salut",
           "ideas": [],
           "apartados": [
             {
-              "id": "t5-5-1",
+              "id": "ef-t5-5-1",
               "numero": "5.1",
               "titulo": "Principis d’intervenció",
               "bloques": [
@@ -2136,7 +2136,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-2",
+              "id": "ef-t5-5-2",
               "numero": "5.2",
               "titulo": "Tècniques i estils d’ensenyança",
               "bloques": [
@@ -2154,7 +2154,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-3",
+              "id": "ef-t5-5-3",
               "numero": "5.3",
               "titulo": "Instrucció directa",
               "bloques": [
@@ -2189,7 +2189,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-4",
+              "id": "ef-t5-5-4",
               "numero": "5.4",
               "titulo": "Descobriment",
               "bloques": [
@@ -2211,7 +2211,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-5",
+              "id": "ef-t5-5-5",
               "numero": "5.5",
               "titulo": "Disseny de l’alumne",
               "bloques": [
@@ -2237,7 +2237,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-6",
+              "id": "ef-t5-5-6",
               "numero": "5.6",
               "titulo": "Estratègies d’ensenyança",
               "bloques": [
@@ -2358,7 +2358,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-7",
+              "id": "ef-t5-5-7",
               "numero": "5.7",
               "titulo": "Gestió de la classe",
               "bloques": [
@@ -2406,7 +2406,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-8",
+              "id": "ef-t5-5-8",
               "numero": "5.8",
               "titulo": "Avaluació de l’educació física",
               "bloques": [
@@ -2470,7 +2470,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-9",
+              "id": "ef-t5-5-9",
               "numero": "5.9",
               "titulo": "Avaluació autèntica",
               "bloques": [
@@ -2491,7 +2491,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-10",
+              "id": "ef-t5-5-10",
               "numero": "5.10",
               "titulo": "Avaluació de l’alumnat",
               "bloques": [
@@ -2520,7 +2520,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-11",
+              "id": "ef-t5-5-11",
               "numero": "5.11",
               "titulo": "Avaluació del professorat",
               "bloques": [
@@ -2551,7 +2551,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-12",
+              "id": "ef-t5-5-12",
               "numero": "5.12",
               "titulo": "Avaluació de la sessió: SOFIT",
               "bloques": [
@@ -2570,7 +2570,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-13",
+              "id": "ef-t5-5-13",
               "numero": "5.13",
               "titulo": "Instruments d’avaluació",
               "bloques": [
@@ -2590,7 +2590,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t5-5-14",
+              "id": "ef-t5-5-14",
               "numero": "5.14",
               "titulo": "Activitat de classe",
               "bloques": [
@@ -2613,18 +2613,18 @@
       ]
     },
     {
-      "id": "t6",
+      "id": "ef-t6",
       "numero": 6,
       "titulo": "Activitat física i salut",
       "subtemas": [
         {
-          "id": "t6-1",
+          "id": "ef-t6-1",
           "numero": "1",
           "titulo": "Capacitat cardiorespiratòria",
           "ideas": [],
           "apartados": [
             {
-              "id": "t6-6-1-1",
+              "id": "ef-t6-6-1-1",
               "numero": "6.1.1",
               "titulo": "Model per a la salut",
               "bloques": [
@@ -2656,7 +2656,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-2",
+              "id": "ef-t6-6-1-2",
               "numero": "6.1.2",
               "titulo": "Concepte de salut",
               "bloques": [
@@ -2673,7 +2673,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-3",
+              "id": "ef-t6-6-1-3",
               "numero": "6.1.3",
               "titulo": "Activitat física, exercici físic i condició física",
               "bloques": [
@@ -2846,7 +2846,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-4",
+              "id": "ef-t6-6-1-4",
               "numero": "6.1.4",
               "titulo": "Capacitat cardiorespiratòria",
               "bloques": [
@@ -2884,7 +2884,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-5",
+              "id": "ef-t6-6-1-5",
               "numero": "6.1.5",
               "titulo": "Sistemes energètics: ATP, PCr i reserves",
               "bloques": [
@@ -3042,7 +3042,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-6",
+              "id": "ef-t6-6-1-6",
               "numero": "6.1.6",
               "titulo": "Sistema ATP-PCr (fosfagen)",
               "bloques": [
@@ -3067,7 +3067,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-7",
+              "id": "ef-t6-6-1-7",
               "numero": "6.1.7",
               "titulo": "Sistema glucolític",
               "bloques": [
@@ -3091,7 +3091,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-8",
+              "id": "ef-t6-6-1-8",
               "numero": "6.1.8",
               "titulo": "Sistema de betaoxidació (aeròbic)",
               "bloques": [
@@ -3220,7 +3220,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-9",
+              "id": "ef-t6-6-1-9",
               "numero": "6.1.9",
               "titulo": "Desenvolupament de la capacitat cardiorespiratòria",
               "bloques": [
@@ -3257,7 +3257,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-10",
+              "id": "ef-t6-6-1-10",
               "numero": "6.1.10",
               "titulo": "Capacitat anaeròbica",
               "bloques": [
@@ -3277,7 +3277,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-11",
+              "id": "ef-t6-6-1-11",
               "numero": "6.1.11",
               "titulo": "Capacitat aeròbica",
               "bloques": [
@@ -3320,7 +3320,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-12",
+              "id": "ef-t6-6-1-12",
               "numero": "6.1.12",
               "titulo": "Disseny d’activitats",
               "bloques": [
@@ -3397,7 +3397,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-13",
+              "id": "ef-t6-6-1-13",
               "numero": "6.1.13",
               "titulo": "Activitat de classe",
               "bloques": [
@@ -3418,7 +3418,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-1-14",
+              "id": "ef-t6-6-1-14",
               "numero": "6.1.14",
               "titulo": "Recurs complementari",
               "bloques": [
@@ -3437,13 +3437,13 @@
           ]
         },
         {
-          "id": "t6-2",
+          "id": "ef-t6-2",
           "numero": "2",
           "titulo": "La força",
           "ideas": [],
           "apartados": [
             {
-              "id": "t6-6-2-1",
+              "id": "ef-t6-6-2-1",
               "numero": "6.2.1",
               "titulo": "Recordatori de conceptes",
               "bloques": [
@@ -3474,7 +3474,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-2-2",
+              "id": "ef-t6-6-2-2",
               "numero": "6.2.2",
               "titulo": "Força i fitness muscular",
               "bloques": [
@@ -3510,7 +3510,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-2-3",
+              "id": "ef-t6-6-2-3",
               "numero": "6.2.3",
               "titulo": "Mites de la força i evidències",
               "bloques": [
@@ -3598,7 +3598,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-2-4",
+              "id": "ef-t6-6-2-4",
               "numero": "6.2.4",
               "titulo": "Sistema musculoesquelètic",
               "bloques": [
@@ -3660,7 +3660,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-2-5",
+              "id": "ef-t6-6-2-5",
               "numero": "6.2.5",
               "titulo": "Desenvolupament evolutiu",
               "bloques": [
@@ -3709,7 +3709,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-2-6",
+              "id": "ef-t6-6-2-6",
               "numero": "6.2.6",
               "titulo": "Disseny d’activitats",
               "bloques": [
@@ -3787,7 +3787,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-2-7",
+              "id": "ef-t6-6-2-7",
               "numero": "6.2.7",
               "titulo": "Recomanacions específiques i pliometria",
               "bloques": [
@@ -3894,7 +3894,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-2-8",
+              "id": "ef-t6-6-2-8",
               "numero": "6.2.8",
               "titulo": "Fundamental Integrative Training",
               "bloques": [
@@ -3911,7 +3911,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-2-9",
+              "id": "ef-t6-6-2-9",
               "numero": "6.2.9",
               "titulo": "Activitat de classe",
               "bloques": [
@@ -3932,13 +3932,13 @@
           ]
         },
         {
-          "id": "t6-3",
+          "id": "ef-t6-3",
           "numero": "3",
           "titulo": "Velocitat i agilitat",
           "ideas": [],
           "apartados": [
             {
-              "id": "t6-6-3-1",
+              "id": "ef-t6-6-3-1",
               "numero": "6.3.1",
               "titulo": "Recordatori",
               "bloques": [
@@ -3957,7 +3957,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-2",
+              "id": "ef-t6-6-3-2",
               "numero": "6.3.2",
               "titulo": "Conceptes de velocitat i agilitat",
               "bloques": [
@@ -3975,7 +3975,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-3",
+              "id": "ef-t6-6-3-3",
               "numero": "6.3.3",
               "titulo": "Velocitat: fases",
               "bloques": [
@@ -3994,7 +3994,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-4",
+              "id": "ef-t6-6-3-4",
               "numero": "6.3.4",
               "titulo": "Desenvolupament evolutiu de la velocitat",
               "bloques": [
@@ -4169,7 +4169,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-5",
+              "id": "ef-t6-6-3-5",
               "numero": "6.3.5",
               "titulo": "Disseny d’activitats de velocitat",
               "bloques": [
@@ -4244,7 +4244,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-6",
+              "id": "ef-t6-6-3-6",
               "numero": "6.3.6",
               "titulo": "Recomanacions",
               "bloques": [
@@ -4261,7 +4261,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-7",
+              "id": "ef-t6-6-3-7",
               "numero": "6.3.7",
               "titulo": "Agilitat",
               "bloques": [
@@ -4335,7 +4335,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-8",
+              "id": "ef-t6-6-3-8",
               "numero": "6.3.8",
               "titulo": "Desenvolupament evolutiu de l’agilitat",
               "bloques": [
@@ -4364,7 +4364,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-9",
+              "id": "ef-t6-6-3-9",
               "numero": "6.3.9",
               "titulo": "Disseny d’activitats d’agilitat",
               "bloques": [
@@ -4444,7 +4444,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-3-10",
+              "id": "ef-t6-6-3-10",
               "numero": "6.3.10",
               "titulo": "Activitat de classe",
               "bloques": [
@@ -4465,13 +4465,13 @@
           ]
         },
         {
-          "id": "t6-4",
+          "id": "ef-t6-4",
           "numero": "4",
           "titulo": "Ensenyança de la condició física en l’àmbit escolar",
           "ideas": [],
           "apartados": [
             {
-              "id": "t6-6-4-1",
+              "id": "ef-t6-6-4-1",
               "numero": "6.4.1",
               "titulo": "Recordatori",
               "bloques": [
@@ -4491,7 +4491,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-4-2",
+              "id": "ef-t6-6-4-2",
               "numero": "6.4.2",
               "titulo": "Etapes maduratives, motivació, indicacions i feedback",
               "bloques": [
@@ -4655,7 +4655,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-4-3",
+              "id": "ef-t6-6-4-3",
               "numero": "6.4.3",
               "titulo": "Decàleg pedagògic",
               "bloques": [
@@ -4681,7 +4681,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-4-4",
+              "id": "ef-t6-6-4-4",
               "numero": "6.4.4",
               "titulo": "Model per al desenvolupament de les capacitats condicionals",
               "bloques": [
@@ -4726,7 +4726,7 @@
               "estado": "aprobado"
             },
             {
-              "id": "t6-6-4-5",
+              "id": "ef-t6-6-4-5",
               "numero": "6.4.5",
               "titulo": "Activitat de classe",
               "bloques": [
