@@ -87,6 +87,39 @@ const conceptos = extras.flatMap(e => e.conceptos.map(marcar));
 const actividades = extras.flatMap(e => e.actividades.map(marcar)).map(({ pasaje, ...a }) =>
   pasaje && pasaje.trim().length >= 12 && delApartado.get(a.apartado)?.includes(plano(pasaje)) ? { ...a, pasaje } : a);
 
+// Términos enlazados, como en Ciències: la primera vez que sale en cada apartado un término del vocabulario de su tema.
+// No entra en enlaces ya puestos ni en direcciones web; los términos largos van antes para no partirlos.
+const escapar = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+for (const t of temas) {
+  const vistos = new Set<string>();
+  const terminos = (conceptos as unknown as { id: string; apartado: string; termino: string }[])
+    .filter(c => t.subtemas.some(s => s.apartados.some(a => a.id === c.apartado)))
+    .filter(c => !vistos.has(c.termino.toLowerCase()) && vistos.add(c.termino.toLowerCase()))
+    .sort((a, b) => b.termino.length - a.termino.length)
+    .map(c => ({ id: c.id, re: new RegExp(`(?<![\\p{L}·/._=-])(${escapar(c.termino)})(?![\\p{L}·/_=-])`, 'iu') }));
+  for (const s of t.subtemas) for (const a of s.apartados) {
+    const usados = new Set<string>();
+    const enlazar = (md: string) => {
+      const trozos = md.split(/(\[\[[^\]]*\]\]|https?:\/\/\S+)/);
+      for (const x of terminos) {
+        if (usados.has(x.id)) continue;
+        for (let i = 0; i < trozos.length; i += 2) {
+          if (!x.re.test(trozos[i]!)) continue;
+          const partes = trozos[i]!.replace(x.re, `\u0000[[${x.id}|$1]]\u0000`).split('\u0000');
+          trozos.splice(i, 1, ...partes);
+          usados.add(x.id);
+          break;
+        }
+      }
+      return trozos.join('');
+    };
+    for (const b of a.bloques as unknown as Record<string, unknown>[]) {
+      if ((b.tipo === 'texto' || b.tipo === 'idea') && typeof b.md === 'string') b.md = enlazar(b.md);
+      if (b.tipo === 'lista') b.items = (b.items as string[]).map(enlazar);
+    }
+  }
+}
+
 const paquete = {
   formato: 1,
   generado: { por: 'importación de las presentaciones del profesor (transcripción fiel)', fecha: new Date().toISOString().slice(0, 10), fuentes: archivos.map(f => `${DIR}/${f}`) },
