@@ -113,3 +113,6 @@ _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede e
 
 - 14-12 ~16:40: cierre de EF en curso (contenido, intros, juegos por asignatura en cadenas sueltas). Relevo en `.equipo/estado.md` (manda sobre lo anterior de esta sección).
 - 14-12 noche (cierre, manda sobre las notas anteriores de EF): 22121 completo y commiteado sin push (actividades revisadas, juegos por asignatura, huecos); vitest 474, e2e 320+1280 366 ✓. Pendiente del usuario en `.equipo/estado.md`.
+
+## 14-12 tarde · EF
+- Dibujos en todas las tarjetas, 62 conceptos corregidos y página de dudas (commits, sin push). Siguiente: rediseñar el selector de asignatura de Juegos (ver .equipo/estado.md).
