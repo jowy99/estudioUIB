@@ -31,6 +31,7 @@ function Md({ md, glosario }: { md: string; glosario: Abrir }) {
   return <>{trocear(md).map(t => {
     let el: preact.ComponentChild = t.texto;
     if (t.concepto) { const id = t.concepto; el = <span class="term" role="button" tabIndex={0} data-concepto={id} onClick={e => glosario(id, e.currentTarget)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); glosario(id, e.currentTarget); } }}>{t.texto}</span>; }
+    if (t.url) el = <a href={t.url} target="_blank" rel="noopener noreferrer">{t.texto}</a>;
     if (t.cursiva) el = <em>{el}</em>;
     if (t.negrita) el = <strong>{el}</strong>;
     return el;
