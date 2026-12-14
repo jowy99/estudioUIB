@@ -1,0 +1,819 @@
+{
+ "conceptos": [
+  {
+   "id": "t4-c-programa-cspap",
+   "apartado": "t4-4-1",
+   "termino": "Programa CSPAP",
+   "definicion": "Aproximació multisectorial en la que els centres escolars cerquen emprar totes les possibilitats per a què la comunitat educativa sigui més activa, amb l'objectiu d'assolir 60 minuts d'activitat física de moderada a vigorosa (MVPA).",
+   "sencilla": "Un pla per fer que tota la gent de l'escola es mogui més, buscant que els nins facin una hora d'exercici intens."
+  },
+  {
+   "id": "t4-c-pilars-del-model-per-a-la-salut",
+   "apartado": "t4-4-1",
+   "termino": "Pilars del model per a la salut",
+   "definicion": "Elements clau del model que inclouen l'educació física de qualitat, l'activitat física abans i després de l'escola, l'activitat física durant el temps de l'escola, la promoció de l'activitat física dins la comunitat educativa i la participació del personal del centre escolar.",
+   "sencilla": "Les bases per estar sa a l'escola: bona classe d'educació física, moure's abans i després de classes, moure's durant l'escola, animar la família i que els professors participin."
+  },
+  {
+   "id": "t4-c-models-socioecologics",
+   "apartado": "t4-4-2",
+   "termino": "Models socioecològics",
+   "definicion": "Marcos que agrupen els factors predictius de l'activitat física en dominis (com intrapersonals, interpersonals, medi ambient, context cultural, social i polític) per orientar el disseny de les intervencions i obtenir més èxit pedagògic.",
+   "sencilla": "Estructures que classifiquen les causes de l'exercici en diferents nivells (personal, social, entorn...) per saber millor com actuar."
+  },
+  {
+   "id": "t4-c-escoles-facilitadores-d-af-i-promotores-de-salut",
+   "apartado": "t4-4-3",
+   "termino": "Escoles facilitadores d’AF i promotores de salut",
+   "definicion": "Centres educatius que, fonamentats en models de Sallis i Bauman, reconeixen la importància de l'entorn i actuen com a espais que faciliten l'activitat física i promouen la salut de l'alumnat.",
+   "sencilla": "Escoles que ajuden a moure's i cuidar la salut, mirant bé com és l'entorn on estan."
+  },
+  {
+   "id": "t4-c-patis-actius",
+   "apartado": "t4-4-4",
+   "termino": "Patis actius",
+   "definicion": "Eina per augmentar el temps de conducta motora global, reduir el sedentarisme i la inactivitat física, i treballar temes clau, que han d'integrar-se en el Projecte Educatiu de Centre (PEC) i requereixen una transformació en l'organització i estructura dels patis.",
+   "sencilla": "Reformar els patis perquè els nins es moguin més, estiguin més estona actius i juguin millor, posant-ho al pla de l'escola."
+  },
+  {
+   "id": "t4-c-projecte-de-patis-actius",
+   "apartado": "t4-4-4",
+   "termino": "Projecte de patis actius",
+   "definicion": "Conjunt d'actuacions que inclou identificar els àmbits d'actuació, oferir pautes als agents involucrats, reflexionar amb la comunitat educativa i definir un sistema d'avaluació, per facilitar la creació d'espais actius i dinàmics.",
+   "sencilla": "El pla complet per organitzar el pati: decidir què fer, donar instruccions, parlar amb tothom i avaluar si funciona."
+  },
+  {
+   "id": "t4-c-variables-de-transformacio-del-pati",
+   "apartado": "t4-4-4",
+   "termino": "Variables de transformació del pati",
+   "definicion": "Huit passos per millorar el pati: diagnòstic, relevància, participació, planificació, treball en equip, avaluació, sostenibilitat i transferència, que permeten detectar necessitats i consolidar millores.",
+   "sencilla": "Els vuit passos per arreglar el pati: mirar què cal, decidir què importa, implicar tothom, planificar, treballar junts, avaluar, mantenir-ho i compartir-ho."
+  },
+  {
+   "id": "t4-c-pauses-actives",
+   "apartado": "t4-4-5",
+   "termino": "Pauses actives",
+   "definicion": "Interrupcions breus de 3–5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts, on s'hi realitzen dinàmiques actives que permeten desconnectar, relaxar o activar l'alumnat.",
+   "sencilla": "Petits descansos de 3 a 5 minuts entre classes per fer alguna cosa activa i desconnectar."
+  },
+  {
+   "id": "t4-c-transport-escolar-actiu",
+   "apartado": "t4-4-6",
+   "termino": "Transport escolar actiu",
+   "definicion": "Mitjans de transport no motoritzats per a l'accés al centre educatiu.",
+   "sencilla": "Anar a l'escola caminant o en bicicleta."
+  },
+  {
+   "id": "t4-c-desplacament-actiu",
+   "apartado": "t4-4-6",
+   "termino": "Desplaçament actiu",
+   "definicion": "Opció de transport escolar basada en factors personals, socials i ambientals que implica l'ús de mitjans no motoritzats.",
+   "sencilla": "La manera de moure's a peu o en bici per arribar a classe."
+  },
+  {
+   "id": "t4-c-deures-actius",
+   "apartado": "t4-4-7",
+   "termino": "Deures actius",
+   "definicion": "Tasques d'execució pràctica fora de l'horari lectiu que fomenten la salut i la pràctica regular d'exercici físic per reduir el sedentarisme.",
+   "sencilla": "Feines pràctiques de moviment que es fan a casa fora de les hores de classe."
+  },
+  {
+   "id": "t4-c-oci-actiu",
+   "apartado": "t4-4-8",
+   "termino": "Oci actiu",
+   "definicion": "Dedicar temps d'oci a l'activitat física, complint les condicions d'autonomia, autotelisme i vivència agradable.",
+   "sencilla": "Gaudir del temps lliure fent exercici que ens agradi."
+  },
+  {
+   "id": "t4-c-autotelisme",
+   "apartado": "t4-4-8",
+   "termino": "Autotelisme",
+   "definicion": "Condició de l'oci en què la finalitat està en l'oci mateix i en el gaudi de l'activitat.",
+   "sencilla": "Fer alguna cosa només per gaudir-ho."
+  },
+  {
+   "id": "t4-c-mvpa",
+   "apartado": "t4-4-9",
+   "termino": "MVPA",
+   "definicion": "Activitat física de moderada a vigorosa, recomanada en programes extraescolars segons diferents organitzacions.",
+   "sencilla": "Fer exercici que et deixi una mica ofegat o amb suor."
+  },
+  {
+   "id": "t4-c-joc-a-l-aire-lliure",
+   "apartado": "t4-4-9",
+   "termino": "Joc a l'aire lliure",
+   "definicion": "Activitat social integrada dins el grup d'amics i de família, dinamitzant espais que afavoreixin el joc.",
+   "sencilla": "Jugar fora a fora amb els amics i la família."
+  },
+  {
+   "id": "t4-c-educacio-fisica-de-qualitat",
+   "apartado": "t4-4-10",
+   "termino": "Educació física de qualitat",
+   "definicion": "Un dels pilars del model per a la salut dins del programa CSPAP, centrat en el disseny de sessions.",
+   "sencilla": "Classes d'educació física ben planificades i ben fetes."
+  }
+ ],
+ "actividades": [
+  {
+   "tipo": "test",
+   "id": "t4-q1",
+   "apartado": "t4-4-1",
+   "conceptos": [
+    "t4-c-programa-cspap",
+    "t4-c-pilars-del-model-per-a-la-salut"
+   ],
+   "pregunta": "Quin és l'objectiu principal d'assoliment del Programa CSPAP (Comprehensive School Physical Activity Program)?",
+   "correcta": "Assolir 60 minuts d'activitat física de moderada a vigorosa (MVPA).",
+   "distractores": [
+    "Incrementar la duració de les sessions d'educació física a un màxim de 90 minuts diaris.",
+    "Garantitzar que tot l'alumnat participi en competicions esportives intercentres.",
+    "Assegurar la presència de monitors externs en tots els patis durant les pauses actives."
+   ],
+   "explicacion": "El programa CSPAP estableix com a objectiu d'assoliment la consecució d'un temps concret d'activitat física d'intensitat moderada o vigorosa.",
+   "pasaje": "OBJECTIU D’ASSOLIMENT DE 60’ D’ACTIVITAT FÍSICA MVPA."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q2",
+   "apartado": "t4-4-1",
+   "conceptos": [
+    "t4-c-pilars-del-model-per-a-la-salut"
+   ],
+   "pregunta": "Segons els pilars del model per a la salut, quina de les següents opcions NO es considera un pilar fonamental del programa?",
+   "correcta": "La substitució de les hores d'educació física per activitats lúdiques al pati.",
+   "distractores": [
+    "L'activitat física abans i després de l'escola, sempre que sigui supervisada per un monitor extern especialitzat en activitats físiques.",
+    "La promoció de l'activitat física dins la comunitat educativa, especialment a través de la participació obligatòria de les famílies.",
+    "L'activitat física durant el temps de l'escola, prioritzant sempre la intensitat alta per sobre de la participació generalitzada."
+   ],
+   "explicacion": "Els pilars inclouen l'EF de qualitat, l'AF abans/després, l'AF durant l'escola i la promoció comunitària. La substitució de l'EF està expressament desaconsellada per la NASPE.",
+   "pasaje": "Pilars del model per a la salut: E.F. de qualitat... A.F. abans i després de l’escola... A.F. durant el temps de l’escola... Promoció de A.F. dins la comunitat educativa."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q3",
+   "apartado": "t4-4-2",
+   "conceptos": [
+    "t4-c-models-socioecologics"
+   ],
+   "pregunta": "Quina diferència clau existeix entre el model de Sallis (2006) i el model de Bauman (2012) en la classificació dels dominis?",
+   "correcta": "El model de Bauman inclou un domini 'Global' que abasta mitjans de comunicació i desenvolupament econòmic, absent en Sallis.",
+   "distractores": [
+    "El model de Sallis (2006) estructura la seva anàlisi en cinc dominis diferents per classificar els factors predictius, mentre que el model de Bauman (2012) simplifica aquesta classificació reduint-la a quatre dominis principals per facilitar la seva aplicació pedagògica en els centres educatius.",
+    "El model de Bauman (2012) suprimeix completament el domini interpersonal de la seva classificació per evitar la duplicitat d'informació, centrant-se exclusivament en l'entorn físic i els factors polítics per determinar els nivells d'activitat física de l'alumnat.",
+    "El model de Sallis (2006) integra el context cultural, social i polític dins de la categoria de característiques intrapersonals, considerant que les decisions individuals estan determinades per factors interns, sense establir un domini separat per a les influències externes."
+   ],
+   "explicacion": "Sallis té quatre dominis, mentre que Bauman en té cinc, afegint explícitament el domini 'Global' amb factors com mitjans i màrqueting.",
+   "pasaje": "El model de Bauman (2012) diferencia cinc dominis:... Global: mitjans de comunicació, promoció, màrqueting i desenvolupament econòmic."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q4",
+   "apartado": "t4-4-2",
+   "conceptos": [
+    "t4-c-models-socioecologics"
+   ],
+   "pregunta": "En l'estudi de Mallorca amb adolescents de 12–16 anys, quins factors es van relacionar amb els nivells d'activitat física més elevats?",
+   "correcta": "Pares d'estil de vida actiu, nivell socioeconòmic i d'estudis més alt, i un nombre d'amistats elevat.",
+   "distractores": [
+    "La distància geogràfica al centre escolar i la topografia de la zona residencial van ser els únics factors determinants per als nivells d'activitat física més elevats, sense influència de l'entorn social ni de les pràctiques familiars.",
+    "L'ús exclusiu de mitjans de transport motoritzats per reduir el temps de desplaçament i la participació en activitats sedentàries a casa van ser les variables clau relacionades amb una major activitat física en l'estudi de Mallorca.",
+    "La participació exclusiva en esports competitius organitzats pel club local, sense cap implicació familiar ni escolar, va ser el factor principal que va determinar els nivells d'activitat física més elevats entre els adolescents estudiats."
+   ],
+   "explicacion": "Fals: L'activitat física elevada s'associa directament amb el context familiar actiu, el nivell socioeconòmic alt i la xarxa social d'amistats.",
+   "pasaje": "es relacionen els nivells d’activitat física més elevats amb pares d’estil de vida actiu, un nivell socioeconòmic i d’estudis més alt... i un nombre d’amistats elevat."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q5",
+   "apartado": "t4-4-2",
+   "conceptos": [
+    "t4-c-models-socioecologics"
+   ],
+   "pregunta": "Quina funció principal atribueixen els models socioecològics, com els de Sallis i Bauman, en l'àmbit educatiu?",
+   "correcta": "Aportar informació per orientar el disseny de les intervencions i obtenir més èxit pedagògic.",
+   "distractores": [
+    "Serveixen per classificar els alumnes segons el seu nivell de gras corporal i complexió física.",
+    "Estableixen obligacions legals per als centres educatius sobre la planificació urbanística municipal.",
+    "Proporcionen criteris per avaluar únicament el rendiment acadèmic en matèries científiques."
+   ],
+   "explicacion": "L'aportació d'aquests models és orientativa per al disseny d'intervencions pedagògiques més efectives.",
+   "pasaje": "Els models socioecològics aporten informació per orientar el disseny de les intervencions i obtenir més èxit pedagògic."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q6",
+   "apartado": "t4-4-3",
+   "conceptos": [
+    "t4-c-escoles-facilitadores-d-af-i-promotores-de-salut",
+    "t4-c-models-socioecologics"
+   ],
+   "pregunta": "Quina és la funció principal que s’atribueix als centres educatius en el disseny d’intervencions per augmentar l’activitat física?",
+   "correcta": "Ser facilitadores d’activitat física i promotores de salut mitjançant la millora de l’entorn.",
+   "distractores": [
+    "Actuar únicament com a espais de pràctica esportiva sense influir en la comunitat educativa.",
+    "Centrar-se exclusivament en la prevenció de malalties cròniques sense intervenir en l’entorn.",
+    "Limitar el seu paper a la supervisió de l’activitat física durant les hores de classe."
+   ],
+   "explicacion": "Els models de Sallis i Bauman fonamenten mesures que reconeixen la importància de l’entorn i el paper dels centres educatius com a escoles facilitadores d’activitat física i promotores de salut.",
+   "pasaje": "Importància de l’entorn (paper dels centres educatius). Escoles facilitadores d’A.F. i promotores de salut."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q7",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-patis-actius",
+    "t4-c-projecte-de-patis-actius"
+   ],
+   "pregunta": "Quina de les següents afirmacions reflecteix correctament la necessitat d’integrar el projecte de patis actius en el projecte educatiu del centre?",
+   "correcta": "Permet organitzar-lo millor, amb més recursos i especialment humans gràcies a la participació del professorat.",
+   "distractores": [
+    "Per substituir les hores d'educació física per activitats lúdiques durant tota la jornada, ja que el pati actiu es considera una recompensa o càstig que ha de substituir l'assignatura curricular.",
+    "Per limitar la participació de les famílies i centrar-se només en la decisió del director, evitant així la implicació de les comissions relacionades amb els patis, el medi ambient i la convivència.",
+    "Per garantir que l'activitat física sigui exclusiva dels alumnes amb millor rendiment acadèmic, excluent la resta de l'alumnat per assegurar un control estricte dels espais i les zones delimitades."
+   ],
+   "explicacion": "Incloure el projecte de patis actius al PEC (Projecte Educatiu de Centre) permet organitzar-lo millor, comptar amb més recursos, especialment humans, gràcies a la participació del professorat i les comissions.",
+   "pasaje": "Incloure el projecte de patis actius al PEC permet organitzar-lo millor, amb més recursos, especialment humans gràcies a la participació del professorat."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q8",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-variables-de-transformacio-del-pati",
+    "t4-c-patis-actius"
+   ],
+   "pregunta": "Segons les variables de transformació del pati (GCAT, 2017), quina acció correspon a la fase de planificació?",
+   "correcta": "Determinar objectius reals i assumibles, actuacions, recursos i temps necessari per a la programació.",
+   "distractores": [
+    "Determinar objectius reals i assumibles, actuacions, recursos i temps necessari per a la programació i temporalització de les intervencions al pati.",
+    "Detectar les necessitats de canvi o millora, considerant la realitat única de cada centre educatiu i identificant els àmbits d'actuació prioritaris.",
+    "Implicar tots els agents educatius, comissions i dissenyar propostes conjuntes per al centre, fomentant la participació i el treball cooperatiu."
+   ],
+   "explicacion": "La variable de 'Planificació' es defineix com la determinació d’objectius reals i assumibles, actuacions, recursos i temps necessari (programació i temporalització), mentre que les altres opcions corresponen a diagnòstic, participació i sostenibilitat respectivament.",
+   "pasaje": "Planificació: determinar objectius reals i assumibles, actuacions, recursos i temps necessari (programació i temporalització)."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q9",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-patis-actius",
+    "t4-c-variables-de-transformacio-del-pati"
+   ],
+   "pregunta": "Quina de les recomanacions institucionals indica explícitament que el pati actiu no ha de substituir el temps d’educació física?",
+   "correcta": "La NASPE (National Association for Sport & Physical Education).",
+   "distractores": [
+    "La NCCDPHP (National Center for Chronic Disease Prevention and Health Promotion).",
+    "El model RE-AIM (Reach, Efficacy, Adoption, Implementation & Maintenance).",
+    "Les directrius del Programa CSPAP (Comprehensive School Physical Activity Program)."
+   ],
+   "explicacion": "La NASPE recomana no substituir el temps d'educació física ni utilitzar el pati actiu com a recompensa o càstig, sinó considerar-lo una part important del procés educatiu.",
+   "pasaje": "NASPE (National Association for Sport & Physical Education): no substituir el temps d’EF ni utilitzar el pati actiu com a recompensa o càstig; ha de ser part important del procés i del projecte educatiu."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q10",
+   "apartado": "t4-4-5",
+   "conceptos": [
+    "t4-c-pauses-actives",
+    "t4-c-patis-actius"
+   ],
+   "pregunta": "Quina és la durada aproximada i la freqüència recomanada per a les pauses actives?",
+   "correcta": "Interrupcions breus de 3–5 minuts, aproximadament cada 50 minuts.",
+   "distractores": [
+    "Interrupcions de 10–15 minuts, realitzades un cop al dia durant el pati.",
+    "Interrupcions de 15–20 minuts, realitzades cada dues hores de classe.",
+    "Interrupcions de 5–10 minuts, realitzades només al final de la jornada lectiva."
+   ],
+   "explicacion": "Les pauses actives són interrupcions breus de 3 a 5 minuts, entre classes o desplaçaments, aproximadament cada 50 minuts.",
+   "pasaje": "Les pauses actives són interrupcions breus de 3–5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q11",
+   "apartado": "t4-4-6",
+   "conceptos": [
+    "t4-c-transport-escolar-actiu",
+    "t4-c-desplacament-actiu"
+   ],
+   "pregunta": "Segons el marc conceptual sobre les opcions de transport escolar, quins factors ambientals influeixen en la decisió de desplaçament dels infants?",
+   "correcta": "Àrea de residència, distància al centre escolar i percepció de seguretat.",
+   "distractores": [
+    "Motivacions, barreres, patrons de comportament i variables sociodemogràfiques.",
+    "Suport social, recursos familiars i variables del centre escolar.",
+    "Sistemes de transport, planificació urbanística, sanitat i educació."
+   ],
+   "explicacion": "Els factors ambientals específics es classifiquen en aquests tres elements, mentre que les altres opcions corresponen als factors personals o socials, o bé a dominis polítics de models diferents.",
+   "pasaje": "Ambientals: àrea de residència, distància al centre escolar i percepció de seguretat."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q12",
+   "apartado": "t4-4-6",
+   "conceptos": [
+    "t4-c-desplacament-actiu"
+   ],
+   "pregunta": "En l’estudi de Gelabert Carulla et al. (2019) sobre desplaçament actiu, quina variable de composició corporal va mostrar una diferència estadísticament significativa (P < 0,05) entre el grup amb 0–2 desplaçaments i el grup amb 3–7 desplaçaments?",
+   "correcta": "El perímetre de cintura i l’índex cintura/altura.",
+   "distractores": [
+    "El perímetre de maluc.",
+    "L’IMC.",
+    "El greix corporal."
+   ],
+   "explicacion": "Segons la taula de comparacions per parelles, tant el perímetre de cintura com l’índex cintura/altura presenten un asterisc (P < 0,05) en la comparació 0–2 vs 3–7, mentre que les altres variables no mostren significació estadística en aquesta comparació específica.",
+   "pasaje": "Cintura | −4,875; [−9,375; −0,374]*"
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q13",
+   "apartado": "t4-4-6",
+   "conceptos": [
+    "t4-c-desplacament-actiu"
+   ],
+   "pregunta": "D’acord amb l’estudi de Martinez-Gomez et al. (2010), quina va ser la troballa principal respecte al rendiment cognitiu dels adolescents que es desplaçaven activament a l’escola?",
+   "correcta": "Les nines que es desplaçaven activament obtenien millors resultats en proves cognitives.",
+   "distractores": [
+    "Els nens que es desplaçaven en cotxe tenien millors habilitats verbals.",
+    "No hi va haver diferències significatives entre els grups d’estudi.",
+    "L’ús de bicicleta millorava exclusivament les habilitats numèriques."
+   ],
+   "explicacion": "Fals: En un estudi de 1.700 adolescents, van ser els nens els que van obtenir millors resultats en proves de habilitats verbals, numèriques i de raonament si feien desplaçament actiu.",
+   "pasaje": "les nines que es desplaçaven activament a l’escola (ACS), a peu o amb bicicleta, obtenien millors resultats en proves cognitives (habilitats verbals, numèriques i de raonament) que les que no ho feien."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q14",
+   "apartado": "t4-4-7",
+   "conceptos": [
+    "t4-c-deures-actius"
+   ],
+   "pregunta": "Quina és la finalitat principal dels deures actius dins l’educació física?",
+   "correcta": "Fomentar la salut i la pràctica regular d’exercici físic per reduir el sedentarisme.",
+   "distractores": [
+    "Substituir les classes presencials d’educació física per tasques a casa.",
+    "Servir com a càstig per a l’alumnat que no compleix les normes del pati.",
+    "Avaluar exclusivament el rendiment acadèmic de les matemàtiques."
+   ],
+   "explicacion": "L'educació física utilitza els deures actius per fomentar la salut, la pràctica regular i reduir el sedentarisme i la inactivitat, no per substituir les classes ni com a càstig.",
+   "pasaje": "l’EF pot utilitzar els deures actius per fomentar la salut i la pràctica regular d’exercici físic, i reduir el sedentarisme, la inactivitat i el temps d’oci sedentari."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q15",
+   "apartado": "t4-4-7",
+   "conceptos": [
+    "t4-c-deures-actius"
+   ],
+   "pregunta": "Com es classifiquen els deures actius segons la seva obligatorietat i quina és la funció de cada tipus?",
+   "correcta": "Obligatoris, per assegurar una pràctica mínima, i voluntaris, per incidir en la motivació intrínseca.",
+   "distractores": [
+    "Obligatoris, per avaluar el coneixement teòric, i voluntaris, per guanyar punts extra.",
+    "Estructurats, per seguir un pla rigorós, i lliures, per fer activitat sense supervisió.",
+    "Individuals, per treballar la competència personal, i col·lectius, per fer equips."
+   ],
+   "explicacion": "Fals: Els obligatoris asseguren la pràctica mínima, mentre que els voluntaris busquen treballar la motivació interna de l’alumne.",
+   "pasaje": "Poden ser obligatoris (asseguren una pràctica d’AF mínima) o voluntaris (incideixen en la motivació intrínseca de l’alumnat)."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q16",
+   "apartado": "t4-4-8",
+   "conceptos": [
+    "t4-c-oci-actiu",
+    "t4-c-autotelisme"
+   ],
+   "pregunta": "Quina de les següents afirmacions descriu correctament les condicions que ha de complir una ocupació voluntària per ser considerada oci?",
+   "correcta": "Ha d’implicar autonomia, autotelisme i una vivència agradable.",
+   "distractores": [
+    "Ha de garantir una duració mínima de 60 minuts i estar supervisada per professionals qualificats.",
+    "S’ha de centrar exclusivament en l’adquisició d’hàbits saludables i la reducció del sedentarisme.",
+    "Cal que presenti un objectiu competitiu clar i una finalitat externa al gaudi de l’activitat."
+   ],
+   "explicacion": "Perquè una ocupació es consideri oci, ha de complir tres condicions concretes: autonomia, autotelisme i vivència agradable.",
+   "pasaje": "Perquè una ocupació voluntària i de gaudi del temps lliure es consideri oci, ha de complir tres condicions: autonomia, autotelisme i vivència agradable."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q17",
+   "apartado": "t4-4-8",
+   "conceptos": [
+    "t4-c-oci-actiu",
+    "t4-c-autotelisme"
+   ],
+   "pregunta": "Quina definició correspon al concepte d’autotelisme en el context de l’oci actiu?",
+   "correcta": "La finalitat de l’activitat resideix en l’oci mateix i en el gaudi de l’activitat.",
+   "distractores": [
+    "La capacitat de triar lliurement l’activitat i desenvolupar-la sense imposicions externes.",
+    "La sensació de satisfacció i gaudi intrínsec que s’experimenta en realitzar l’activitat.",
+    "L’educació en els àmbits motriu, cognitiu i afectiu per afavorir l’aprenentatge significatiu."
+   ],
+   "explicacion": "L’autotelisme es defineix específicament com el fet que la finalitat estigui en l’oci mateix i en el gaudi de l’activitat, a diferència de l’autonomia o la vivència agradable.",
+   "pasaje": "Autotelisme: la finalitat està en l’oci mateix i en el gaudi de l’activitat."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q18",
+   "apartado": "t4-4-9",
+   "conceptos": [
+    "t4-c-mvpa",
+    "t4-c-joc-a-l-aire-lliure"
+   ],
+   "pregunta": "Segons la YMCA of USA, quants minuts d’oportunitats d’activitat física s’han d’oferir en els programes extraescolars de mitja jornada?",
+   "correcta": "30 minuts.",
+   "distractores": [
+    "60 minuts diaris en programes de jornada completa.",
+    "El 20% del temps diari del programa dedicat a activitat física.",
+    "30–60 minuts de MVPA independentment de la jornada."
+   ],
+   "explicacion": "La YMCA of USA marca 60 minuts diaris en jornada completa i 30 minuts en mitja jornada.",
+   "pasaje": "YMCA of USA: ... 30 minuts en mitja jornada. / National Afterschool Association: ... 30 minuts del programa matinal o extraescolar ... (60 minuts en jornada completa)."
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q19",
+   "apartado": "t4-4-9",
+   "conceptos": [
+    "t4-c-joc-a-l-aire-lliure",
+    "t4-c-mvpa"
+   ],
+   "pregunta": "Quin d’aquests és un dels requisits d’organitzacions dels EUA sobre activitat física extraescolar?",
+   "correcta": "Dinamitzar espais que afavoreixin el joc.",
+   "distractores": [
+    "Utilitzar el pati actiu com a recompensa o càstig per a l’alumnat.",
+    "Oferir únicament activitats esportives competitives per motivar l’alumnat.",
+    "Substituir el temps d’educació física per activitats extraescolars."
+   ],
+   "explicacion": "Dinamitzar espais que afavoreixin el joc és un requisit, mentre que utilitzar el pati com a càstig o recompensa, o substituir l’Educació Física, són accions contràries a les recomanacions.",
+   "pasaje": "Algunes de les evidències i requisits... 3. Dinamitzar espais que afavoreixin el joc."
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf1",
+   "apartado": "t4-4-1",
+   "conceptos": [
+    "t4-c-programa-cspap",
+    "t4-c-mvpa"
+   ],
+   "afirmacion": "El Programa CSPAP és una aproximació multisectorial que té com a objectiu d'assoliment de 60 minuts d'activitat física de nivell MVPA.",
+   "explicacion": "El Programa CSPAP (Comprehensive School Physical Activity Program) és una aproximació multisectorial en la qual els centres escolars busquen aprofitar totes les possibilitats perquè la comunitat educativa sigui més activa, amb l'objectiu d'assolir 60 minuts d'activitat física de nivell MVPA.",
+   "pasaje": "PROGRAMA CSPAP (Comprehensive School Physical Activity Program): OBJECTIU D’ASSOLIMENT DE 60’ D’ACTIVITAT FÍSICA MVPA.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf2",
+   "apartado": "t4-4-2",
+   "conceptos": [
+    "t4-c-models-socioecologics"
+   ],
+   "afirmacion": "Els models socioecològics de Sallis i Bauman agrupen els factors predictius de l'activitat física en dominis com els intrapersonals, interpersonals, de l'entorn i polítics.",
+   "explicacion": "Els models socioecològics de Sallis (2006) i Bauman (2012) agrupen els factors predictius en dominis. Sallis diferencia característiques intrapersonals, relacions interpersonals, medi ambient físic i context cultural, social i polític, mentre que Bauman diferencia dominis individual, interpersonal, entorn, polític i global.",
+   "pasaje": "Els models socioecològics de Sallis (2006) i Bauman (2012) els agrupen en dominis.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf3",
+   "apartado": "t4-4-3",
+   "conceptos": [
+    "t4-c-escoles-facilitadores-d-af-i-promotores-de-salut"
+   ],
+   "afirmacion": "Les escoles han de funcionar com a facilitadores d'activitat física i promotores de salut, donant importància a l'entorn i al paper dels centres educatius.",
+   "explicacion": "Des de les mesures fonamentades en els models de Sallis i Bauman, és important la consideració de l'entorn i el paper dels centres educatius, els quals han de ser escoles facilitadores d'AF i promotores de salut.",
+   "pasaje": "Importància de l’entorn (paper dels centres educatius). Escoles facilitadores d’A.F. i promotores de salut.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf4",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-patis-actius",
+    "t4-c-projecte-de-patis-actius"
+   ],
+   "afirmacion": "Els patis actius són una eina que ha d'integrar-se en el PEC per augmentar el temps de moviment, reduir el sedentarisme i treballar temes clau.",
+   "explicacion": "Els patis actius són una eina per augmentar el temps de conducta motriu global, reduir el sedentarisme i la inactivitat física, i treballar temes clau, i han d'integrar-se en el PEC (Projecte Educatiu de Centre).",
+   "pasaje": "Els patis actius són una eina per augmentar el TCM global, reduir el sedentarisme i la inactivitat física, i treballar temes clau. Han d’integrar-se en el PEC.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf5",
+   "apartado": "t4-4-5",
+   "conceptos": [
+    "t4-c-pauses-actives"
+   ],
+   "afirmacion": "Les pauses actives són interrupcions breus de 3 a 5 minuts que es realitzen entre classes o durant els desplaçaments, aproximadament cada 50 minuts.",
+   "explicacion": "Les pauses actives són interrupcions breus de 3 a 5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts, on s'hi realitzen dinàmiques actives per permetre desconnectar, relaxar o activar l'alumnat.",
+   "pasaje": "Les pauses actives són interrupcions breus de 3–5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf6",
+   "apartado": "t4-4-6",
+   "conceptos": [
+    "t4-c-transport-escolar-actiu",
+    "t4-c-desplacament-actiu"
+   ],
+   "afirmacion": "El transport escolar actiu utilitza mitjans de transport no motoritzats i es considera una opció per afavorir l'adquisició d'hàbits saludables que conformen l'estil de vida de l'alumnat.",
+   "explicacion": "L'apartat 4.6 defineix el transport escolar actiu com l'ús de mitjans de transport no motoritzats. Aquesta pràctica s'ha de fomentar per afavorir l'adquisició d'hàbits que es transformen en un estil de vida actiu, implicant tant els agents educatius com la gestió pública.",
+   "pasaje": "El transport escolar actiu: Mitjans de transport no motoritzats. Fomentar el transport actiu com a docents. Afavorir adquisició d’hàbits → estil de vida. Agents educatius + gestió pública.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf7",
+   "apartado": "t4-4-6",
+   "conceptos": [
+    "t4-c-desplacament-actiu"
+   ],
+   "afirmacion": "Un estudi realitzat per investigadors de la Universitat de les Illes Balears va concloure que hi ha una associació entre el desplaçament actiu a l'escola, la composició corporal i el rendiment acadèmic en escolars de 10 a 12 anys.",
+   "explicacion": "L'apartat 4.6 cita explícitament l'estudi de Jaume Gelabert Carulla, Adrià Muntaner-Mas i Pere Palou Sampol (2019) publicat a la revista *Retos*, titulat «Asociación entre el desplazamiento activo al colegio y la composición corporal y el rendimiento académico en escolares de 10–12 años», que analitza aquests tres factors.",
+   "pasaje": "Estudi de Jaume Gelabert Carulla, Adrià Muntaner-Mas i Pere Palou Sampol (Universitat de les Illes Balears), Retos, 2019, 36, 376–383: «Asociación entre el desplazamiento activo al colegio y la composición corporal y el rendimiento académico en escolares de 10–12 años».",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf8",
+   "apartado": "t4-4-6",
+   "conceptos": [
+    "t4-c-desplacament-actiu"
+   ],
+   "afirmacion": "Un estudi de Martinez-Gomez et al. (2010) va detectar que les nines adolescents que es desplaçaven activament a l'escola a peu o en bicicleta obtenien millors resultats en proves cognitives que les que no ho feien.",
+   "explicacion": "Segons l'apartat 4.6, l'estudi realitzat amb 1.700 adolescents a Espanya va demostrar que les nines amb desplaçament actiu (ACS) a peu o amb bicicleta presentaven millors resultats en habilitats verbals, numèriques i de raonament en comparació amb el grup que no feia aquest tipus de desplaçament.",
+   "pasaje": "Martinez-Gomez D. et al., «Active Commuting to School and Cognitive Performance in Adolescents», Archives of Pediatric and Adolescent Medicine... En un estudi de 1.700 adolescents a Espanya, les nines que es desplaçaven activament a l’escola (ACS), a peu o amb bicicleta, obtenien millors resultats en proves cognitives (habilitats verbals, numèriques i de raonament) que les que no ho feien.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf9",
+   "apartado": "t4-4-7",
+   "conceptos": [
+    "t4-c-deures-actius"
+   ],
+   "afirmacion": "Els deures actius són tasques d'execució pràctica fora de l'horari lectiu que poden ser obligatoris per assegurar una pràctica mínima o voluntaris per incidir en la motivació intrínseca de l'alumnat.",
+   "explicacion": "L'apartat 4.7 defineix els deures actius com a tasques pràctiques fora de l'horari lectiu. Es classifiquen en obligatoris, els quals asseguren una pràctica d'activitat física mínima, i voluntaris, que busquen fomentar la motivació intrínseca de l'alumnat per adquirir hàbits saludables.",
+   "pasaje": "Els deures actius són tasques d’execució pràctica fora de l’horari lectiu que poden adoptar variants segons l’objectiu... Poden ser obligatoris (asseguren una pràctica d’AF mínima) o voluntaris (incideixen en la motivació intrínseca de l’alumnat).",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf10",
+   "apartado": "t4-4-8",
+   "conceptos": [
+    "t4-c-oci-actiu",
+    "t4-c-autotelisme"
+   ],
+   "afirmacion": "Perquè una ocupació voluntària es consideri oci, ha de complir tres condicions: autonomia, autotelisme i vivència agradable.",
+   "explicacion": "L'apartat 4.8 estableix que l'oci actiu requereix que l'activitat compleixi tres condicions específiques: autonomia (llibertat de triar), autotelisme (la finalitat està en el gaudi de l'activitat mateixa) i vivència agradable (satisfacció intrínseca).",
+   "pasaje": "Perquè una ocupació voluntària i de gaudi del temps lliure es consideri oci, ha de complir tres condicions: Autonomia: llibertat de triar i desenvolupar l’activitat. Autotelisme: la finalitat està en l’oci mateix i en el gaudi de l’activitat. Vivència agradable: satisfacció i gaudi intrínsec de realitzar-la.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf11",
+   "apartado": "t4-4-1",
+   "conceptos": [
+    "t4-c-programa-cspap",
+    "t4-c-pilars-del-model-per-a-la-salut"
+   ],
+   "afirmacion": "El Programa CSPAP estableix com a objectiu d'assoliment 30 minuts d'activitat física de nivell MVPA diari.",
+   "explicacion": "Fals: El Programa CSPAP té com a objectiu d'assoliment de 60' d'activitat física MVPA.",
+   "pasaje": "PROGRAMA CSPAP (Comprehensive School Physical Activity Program): OBJECTIU D’ASSOLIMENT DE 60’ D’ACTIVITAT FÍSICA MVPA.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf12",
+   "apartado": "t4-4-2",
+   "conceptos": [
+    "t4-c-models-socioecologics"
+   ],
+   "afirmacion": "El model de Bauman (2012) diferencia quatre dominis: individual, interpersonal, entorn, polític i global.",
+   "explicacion": "Fals: El model de Bauman (2012) diferencia cinc dominis.",
+   "pasaje": "El model de Bauman (2012) diferencia cinc dominis:",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf13",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-patis-actius",
+    "t4-c-projecte-de-patis-actius"
+   ],
+   "afirmacion": "Els patis representen un 20% de l’horari anual del centre.",
+   "explicacion": "Fals: Els patis representen un 10% de l’horari anual del centre.",
+   "pasaje": "Els patis representen un **10% de l’horari anual del centre**.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf14",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-variables-de-transformacio-del-pati"
+   ],
+   "afirmacion": "La variable de transformació del pati que consisteix a mesurar i valorar el procés i els resultats s'anomena transferència.",
+   "explicacion": "Fals: La variable que consisteix a mesurar i valorar el procés i els resultats és l'avaluació; la transferència és la darrera variable, referida a difondre i transferir pràctiques de referència.",
+   "pasaje": "6. **Avaluació:** mesurar i valorar el procés i els resultats.\n8. **Transferència:** difondre i transferir pràctiques de referència, compartint l’experiència amb altres centres.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf15",
+   "apartado": "t4-4-6",
+   "conceptos": [
+    "t4-c-desplacament-actiu"
+   ],
+   "afirmacion": "En l'estudi de Jaume Gelabert Carulla et al. (2019), el perímetre de cintura va ser l'únic indicador de composició corporal que va mostrar una diferència estadísticament significativa (P < 0,05) en les comparacions per parelles entre el grup de 0-2 desplaçaments i el de 3-7 desplaçaments.",
+   "explicacion": "Fals: La taula de comparacions per parelles mostra que tant el perímetre de cintura com l'índex cintura/altura presenten significació estadística (P < 0,05) en la comparació entre els grups de 0-2 i 3-7 desplaçaments, per la qual cosa no és l'únic indicador rellevant.",
+   "pasaje": "Comparacions per parelles (diferència; IC del 95%):\n| Indicador | 0–2 vs 3–7 | 0–2 vs 8–10 | 3–7 vs 8–10 |\n|---|---|---|---|\n| Cintura | −4,875; [−9,375; −0,374]* | −1,672; [−5,731; 2,387] | 3,203; [−1,306; 7,711] |\n| Cintura/altura | −0,026; [−0,052; 0,000]* | −0,008; [−0,032; 0,015] | 0,018; [−0,008; 0,044] |",
+   "verdadera": false
+  },
+  {
+   "tipo": "ordenar",
+   "id": "t4-or1",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-variables-de-transformacio-del-pati"
+   ],
+   "enunciado": "Ordena les variables de transformació del pati (GCAT, 2017)",
+   "pasos": [
+    "Diagnòstic",
+    "Rellevància",
+    "Participació",
+    "Planificació",
+    "Treball en equip",
+    "Avaluació",
+    "Sostenibilitat",
+    "Transferència"
+   ],
+   "explicacion": "L’ordre és: Diagnòstic, Rellevància, Participació, Planificació, Treball en equip, Avaluació, Sostenibilitat, Transferència."
+  },
+  {
+   "tipo": "clasificar",
+   "id": "t4-cl1",
+   "apartado": "t4-4-2",
+   "conceptos": [
+    "t4-c-models-socioecologics"
+   ],
+   "enunciado": "Model de Sallis (2006) o de Bauman (2012)?",
+   "categorias": [
+    {
+     "id": "a",
+     "nombre": "Sallis (2006)"
+    },
+    {
+     "id": "b",
+     "nombre": "Bauman (2012)"
+    }
+   ],
+   "elementos": [
+    {
+     "texto": "Característiques intrapersonals",
+     "categoria": "a",
+     "explicacion": "Domini del model de Sallis (2006)."
+    },
+    {
+     "texto": "Relacions interpersonals",
+     "categoria": "a",
+     "explicacion": "Domini del model de Sallis (2006)."
+    },
+    {
+     "texto": "Medi ambient físic",
+     "categoria": "a",
+     "explicacion": "Domini del model de Sallis (2006)."
+    },
+    {
+     "texto": "Context cultural, social i polític",
+     "categoria": "a",
+     "explicacion": "Domini del model de Sallis (2006)."
+    },
+    {
+     "texto": "Individual",
+     "categoria": "b",
+     "explicacion": "Domini del model de Bauman (2012)."
+    },
+    {
+     "texto": "Interpersonal",
+     "categoria": "b",
+     "explicacion": "Domini del model de Bauman (2012)."
+    },
+    {
+     "texto": "Entorn",
+     "categoria": "b",
+     "explicacion": "Domini del model de Bauman (2012)."
+    },
+    {
+     "texto": "Polític",
+     "categoria": "b",
+     "explicacion": "Domini del model de Bauman (2012)."
+    },
+    {
+     "texto": "Global",
+     "categoria": "b",
+     "explicacion": "Domini del model de Bauman (2012)."
+    }
+   ]
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf16",
+   "apartado": "t4-4-10",
+   "conceptos": [
+    "t4-c-educacio-fisica-de-qualitat"
+   ],
+   "afirmacion": "L'educació física de qualitat és un dels pilars del model per a la salut dins del programa CSPAP.",
+   "explicacion": "Aquesta afirmació és vertadera perquè la qualitat de les sessions d'educació física es considera un dels eixos fonamentals per aconseguir els objectius de salut, juntament amb altres mesures com les activitats abans i després de l'escola.",
+   "pasaje": "Pilars del model per a la salut: E.F. de qualitat (disseny sessions).",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf17",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-patis-actius",
+    "t4-c-projecte-de-patis-actius"
+   ],
+   "afirmacion": "Els patis actius són una eina per augmentar el TCM global, reduir el sedentarisme i la inactivitat física, i han d’integrar-se en el PEC, però no cal involucrar les comissions relacionades ni la participació del professorat per organitzar-lo millor.",
+   "explicacion": "Fals: Cal involucrar les comissions relacionades (patis, medi ambient, convivència, etc.) i la participació del professorat per organitzar-lo millor, amb més recursos, especialment humans.",
+   "pasaje": "Incloure el projecte de patis actius al PEC permet organitzar-lo millor, amb més recursos, especialment humans gràcies a la participació del professorat. Cal involucrar les comissions relacionades (patis, medi ambient, convivència, etc.).",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf18",
+   "apartado": "t4-4-1",
+   "conceptos": [
+    "t4-c-programa-cspap"
+   ],
+   "afirmacion": "El Programa CSPAP és una aproximació monosectorial que busca que la comunitat educativa sigui més activa mitjançant cinc pilars per assolir 60 minuts d'activitat física moderada a vigorosa.",
+   "explicacion": "Fals: El programa CSPAP és una aproximació multisectorial, en la que els centres escolars cerquen emprar totes les possibilitats per a què la comunitat educativa sigui més activa.",
+   "pasaje": "El programa CSPAP és una aproximació multisectorial que busca que la comunitat educativa sigui més activa mitjançant cinc pilars per assolir 60 minuts d'activitat física moderada a vigorosa.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf19",
+   "apartado": "t4-4-2",
+   "conceptos": [
+    "t4-c-models-socioecologics"
+   ],
+   "afirmacion": "El model de Sallis (2006) diferencia cinc dominis: característiques intrapersonals, relacions interpersonals, medi ambient físic, context cultural i global.",
+   "explicacion": "Fals: El model de Sallis (2006) diferencia quatre dominis: característiques intrapersonals, relacions interpersonals, medi ambient físic i context cultural, social i polític.",
+   "pasaje": "El model de Sallis (2006) diferencia quatre dominis: característiques intrapersonals, relacions interpersonals, medi ambient físic i context cultural, social i polític.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf20",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-projecte-de-patis-actius"
+   ],
+   "afirmacion": "El projecte de patis actius és necessari per transformar l’organització i estructura dels patis, però no cal definir un sistema d’avaluació ni reflexionar amb la comunitat educativa.",
+   "explicacion": "Fals: El projecte de patis actius implica identificar els àmbits d’actuació, oferir pautes als diferents agents involucrats, reflexionar amb la comunitat educativa i definir un sistema d’avaluació.",
+   "pasaje": "Projecte de patis actius → necessari la transformació en l’organització i estructura dels patis que faciliti la creació d’espais actius i dinàmics i que contribueixi a millorar la salut de l’alumnat: Identificar els àmbits d’actuació. Oferir pautes als diferents agents involucrats. Reflexionar amb la comunitat educativa. Definir un sistema d’avaluació.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t4-vf21",
+   "apartado": "t4-4-9",
+   "conceptos": [
+    "t4-c-joc-a-l-aire-lliure"
+   ],
+   "afirmacion": "Una de les recomanacions d’organitzacions responsables a EUA sobre activitat física extraescolar és integrar el joc a l’aire lliure com a activitat individual dins del grup d’amics.",
+   "explicacion": "Fals: Una de les recomanacions és integrar el joc a l’aire lliure com a activitat social dins el grup d’amics i de família.",
+   "pasaje": "4. Integrar el joc a l’aire lliure com activitat social dins el grup d’amics i de família.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "test",
+   "id": "t4-q21",
+   "apartado": "t4-4-4",
+   "conceptos": [
+    "t4-c-projecte-de-patis-actius"
+   ],
+   "pregunta": "En quins moments s’ha d’avaluar un projecte de patis actius?",
+   "correcta": "A l’inici, durant i al final del projecte.",
+   "distractores": [
+    "Només quan el projecte ja ha acabat i se’n poden valorar tots els resultats.",
+    "Només a l’inici, per detectar les necessitats.",
+    "Una vegada cada dos cursos."
+   ],
+   "explicacion": "Cal avaluar a l’inici, durant i al final mitjançant un registre exhaustiu de la informació.",
+   "pasaje": "Cal avaluar a l’inici, durant i al final del projecte mitjançant un registre exhaustiu de la informació."
+  }
+ ]
+}

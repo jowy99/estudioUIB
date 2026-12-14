@@ -17,25 +17,56 @@ const temas = archivos.map(f => {
   return { ...t.tema, subtemas: t.tema.subtemas.map(s => ({ ...s, apartados: s.apartados.map(a => ({ ...a, bloques: a.bloques.map(b => (b.tipo === 'tabla' ? { ...b, plano: true } : b)), origen: 'original', estado: 'aprobado' })) })) };
 });
 
-// El tema 1 llega como un solo bloque: se reparte en 7 tarjetas (los ids de apartado no cambian).
-const TARJETAS_T1: [string, string[]][] = [
-  ['Què són i quins hi ha', ['1.1', '1.2']],
-  ['Cooperatiu i Educació Esportiva', ['1.3', '1.4']],
-  ['Comprensiu i Responsabilitat', ['1.5', '1.6']],
-  ['Aventura i alfabetització motora', ['1.7', '1.8']],
-  ['Actituds i salut', ['1.9', '1.12']],
-  ['Tècnica amb joc i material propi', ['1.10', '1.11']],
-  ['Hibridació de models', ['1.13']],
-];
-const t1 = temas.find(t => t.id === `${PREFIJO}t1`)!;
-const apartadosT1 = t1.subtemas.flatMap(s => s.apartados);
-const ideasT1 = t1.subtemas.flatMap(s => s.ideas);
-const repartidos = TARJETAS_T1.flatMap(([, nums]) => nums);
-if (repartidos.length !== apartadosT1.length || apartadosT1.some(a => !repartidos.includes(a.numero))) throw new Error('T1: las tarjetas no cubren todos los apartados');
-t1.subtemas = TARJETAS_T1.map(([titulo, nums], i) => ({
-  id: `${t1.id}-${i + 1}`, numero: String(i + 1), titulo, ideas: i === 0 ? ideasT1 : [],
-  apartados: nums.map(n => apartadosT1.find(a => a.numero === n)!),
-}));
+// Los temas 1 a 5 llegan como un solo bloque: se reparten en tarjetas (los ids de apartado no cambian).
+const TARJETAS: Record<number, [string, string[]][]> = {
+  1: [
+    ['Què són i quins hi ha', ['1.1', '1.2']],
+    ['Cooperatiu i Educació Esportiva', ['1.3', '1.4']],
+    ['Comprensiu i Responsabilitat', ['1.5', '1.6']],
+    ['Aventura i alfabetització motora', ['1.7', '1.8']],
+    ['Actituds i salut', ['1.9', '1.12']],
+    ['Tècnica amb joc i material propi', ['1.10', '1.11']],
+    ['Hibridació de models', ['1.13']],
+  ],
+  2: [
+    ['Conceptes i situació actual', ['2.1', '2.2', '2.3']],
+    ['Educació per a la salut i CEPS', ['2.4', '2.5']],
+    ['Programes CSPAP, CATCH i SPARK', ['2.6', '2.7']],
+    ['Educació física optimitzada', ['2.8']],
+  ],
+  3: [
+    ['Educació per a la salut', ['3.1', '3.2']],
+    ['Intensitat, mode i freqüència', ['3.3', '3.4', '3.5']],
+    ['Obesitat i temps de compromís', ['3.6', '3.7']],
+    ['Competència motriu i hàbits', ['3.8', '3.9']],
+    ['Recursos i currículum', ['3.10', '3.11', '3.12']],
+  ],
+  4: [
+    ['CSPAP i factors predictius', ['4.1', '4.2']],
+    ['Escola, patis i pauses actives', ['4.3', '4.4', '4.5']],
+    ['Transport i deures actius', ['4.6', '4.7']],
+    ['Extraescolars i oci actiu', ['4.8', '4.9']],
+    ['Educació física de qualitat', ['4.10', '4.11']],
+  ],
+  5: [
+    ['Principis i estils d’ensenyança', ['5.1', '5.2']],
+    ['Instrucció, descobriment i disseny', ['5.3', '5.4', '5.5']],
+    ['Estratègies i gestió de la classe', ['5.6', '5.7']],
+    ['Avaluació de l’educació física', ['5.8', '5.9']],
+    ['Alumnat, professorat i instruments', ['5.10', '5.11', '5.12', '5.13', '5.14']],
+  ],
+};
+for (const [n, tarjetas] of Object.entries(TARJETAS)) {
+  const t = temas.find(x => x.id === `${PREFIJO}t${n}`)!;
+  const apartados = t.subtemas.flatMap(s => s.apartados);
+  const ideas = t.subtemas.flatMap(s => s.ideas);
+  const repartidos = tarjetas.flatMap(([, nums]) => nums);
+  if (repartidos.length !== apartados.length || apartados.some(a => !repartidos.includes(a.numero))) throw new Error(`T${n}: las tarjetas no cubren todos los apartados`);
+  t.subtemas = tarjetas.map(([titulo, nums], i) => ({
+    id: `${t.id}-${i + 1}`, numero: String(i + 1), titulo, ideas: i === 0 ? ideas : [],
+    apartados: nums.map(x => apartados.find(a => a.numero === x)!),
+  }));
+}
 
 // Preguntas y glosario, un JSON por tema (o por subtema en T6). El «pasaje» solo se conserva si es literal del apartado.
 const EXTRAS = 'contenido/22121-educacio-fisica/actividades';

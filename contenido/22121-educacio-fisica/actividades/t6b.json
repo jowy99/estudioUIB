@@ -1,0 +1,538 @@
+{
+ "conceptos": [
+  {
+   "id": "t6b-c-cc",
+   "apartado": "t6-6-2-1",
+   "termino": "CC",
+   "definicion": "Capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+   "sencilla": "La capacitat del cor i els pulmons per fer exercici fort durant molt de temps."
+  },
+  {
+   "id": "t6b-c-fosfagen-atp-pcr",
+   "apartado": "t6-6-2-1",
+   "termino": "Fosfagen (ATP-PCr)",
+   "definicion": "Molècula ATP es romp i allibera energia, mentre la PCr renova els magatzems d'ATP ràpidament mitjançant la reacció ADP per alliberar PCr i formar ATP.",
+   "sencilla": "Un sistema que trenca l'ATP per treure energia i la PCr la reposa ràpidament perquè tornem a començar."
+  },
+  {
+   "id": "t6b-c-potencia-muscular",
+   "apartado": "t6-6-2-2",
+   "termino": "Potència muscular",
+   "definicion": "Rati del temps utilitzat per aplicar una determinada força, és a dir, capacitat de realitzar un treball en el menor temps possible.",
+   "sencilla": "La capacitat de fer un treball el més ràpid possible."
+  },
+  {
+   "id": "t6b-c-resistencia-muscular",
+   "apartado": "t6-6-2-2",
+   "termino": "Resistència muscular",
+   "definicion": "Habilitat dels grups musculars per a mantenir accions musculars repetides en un període de temps determinat.",
+   "sencilla": "La capacitat dels músculs per repetir moviments durant un temps."
+  },
+  {
+   "id": "t6b-c-risc-real-o-mite",
+   "apartado": "t6-6-2-3",
+   "termino": "Risc real o mite",
+   "definicion": "Afirmacions tractades com a mites sobre el treball de força en edat escolar, com ara que impedeix el creixement ossi, que no es pot iniciar abans dels 12 anys o que no s'hauria de fer a l'escola, les quals són refutades per evidències científiques quan hi ha supervisió adequada.",
+   "sencilla": "Idees falses que diuen que la força fa mal als ossos o que no es pot fer a l'escola, però que són veritat si està ben supervisat."
+  },
+  {
+   "id": "t6b-c-stiffness-muscular",
+   "apartado": "t6-6-2-4",
+   "termino": "Stiffness muscular",
+   "definicion": "Capacitat biomecànica del conjunt musculotendó per resistir la deformació quan rep una força externa, funcionant de forma similar a un ressort o moll que absorbeix energia durant l'impacte i la torna ràpidament per impulsar el moviment.",
+   "sencilla": "La capacitat dels músculs i tendons de no deformar-se massa i actuar com un moll que absorbeix i torna energia."
+  },
+  {
+   "id": "t6b-c-androgens",
+   "apartado": "t6-6-2-5",
+   "termino": "andrògens",
+   "definicion": "Hormona masculina responsable del creixement i dels canvis maduratius en l’evolució de l’infant.",
+   "sencilla": "Hormona masculina que fa créixer i madurar el nen."
+  },
+  {
+   "id": "t6b-c-reclutament-d-unitats-motores",
+   "apartado": "t6-6-2-5",
+   "termino": "reclutament d’unitats motores",
+   "definicion": "Mecanisme neuromuscular que permet activar les fibres musculars necessàries en funció de la força requerida.",
+   "sencilla": "Activar les fibres musculars que cal per fer un esforç."
+  },
+  {
+   "id": "t6b-c-intensitat",
+   "apartado": "t6-6-2-6",
+   "termino": "intensitat",
+   "definicion": "Variable del disseny d’activitats mesurada a través de la percepció de l’esforç.",
+   "sencilla": "Com se sent l'esforç durant l'exercici."
+  },
+  {
+   "id": "t6b-c-frequencia",
+   "apartado": "t6-6-2-6",
+   "termino": "freqüència",
+   "definicion": "Variable del disseny d’activitats que estableix dues classes per setmana.",
+   "sencilla": "Fer dues classes a la setmana."
+  },
+  {
+   "id": "t6b-c-pliometria",
+   "apartado": "t6-6-2-7",
+   "termino": "pliometria",
+   "definicion": "Tipus d’exercicis que es recomana combinar amb activitats de força, progressant en càrrega i dificultat segons l’evolució de l’infant.",
+   "sencilla": "Exercicis de salts que es combinen amb força."
+  },
+  {
+   "id": "t6b-c-fundamental-integrative-training",
+   "apartado": "t6-6-2-8",
+   "termino": "Fundamental Integrative Training",
+   "definicion": "Mètode de millora de la força muscular en l’àmbit escolar.",
+   "sencilla": "Mètode per millorar la força a l'escola."
+  }
+ ],
+ "actividades": [
+  {
+   "tipo": "test",
+   "id": "t6b-q1",
+   "apartado": "t6-6-2-1",
+   "conceptos": [
+    "t6b-c-cc",
+    "t6b-c-fosfagen-atp-pcr"
+   ],
+   "pregunta": "Quin sistema energètic es basa en la ruptura de la molècula ATP per alliberar energia i en la renovació ràpida dels magatzems d'ATP gràcies a la PCr?",
+   "correcta": "Fosfagen (ATP-PCr)",
+   "distractores": [
+    "Glucòlisi anaeròbica",
+    "Glucòlisi aeròbica",
+    "Cicle de Krebs"
+   ],
+   "explicacion": "El sistema fosfagen (ATP-PCr) es defineix precisament per la ruptura de l'ATP per alliberar energia i la renovació ràpida dels seus magatzems mitjançant la PCr, mentre que la glucòlisi anaeròbica allibera àcid làctic i la glucòlisi aeròbica utilitza principalment glucosa i greixos.",
+   "pasaje": "Fosfagen (ATP-PCr) → Molècula ATP es romp i allibera energia. PCr renova magatzems ATP ràpidament."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q2",
+   "apartado": "t6-6-2-2",
+   "conceptos": [
+    "t6b-c-potencia-muscular",
+    "t6b-c-resistencia-muscular"
+   ],
+   "pregunta": "Com es defineix la potència muscular en el context del fitness muscular?",
+   "correcta": "Capacitat de realitzar un treball en el menor temps possible.",
+   "distractores": [
+    "Habilitat dels grups musculars per a mantenir accions musculars repetides en un període de temps determinat.",
+    "Quantitat màxima de força que es pot generar a una velocitat específica.",
+    "Suma de força muscular, potència muscular i resistència muscular."
+   ],
+   "explicacion": "La potència muscular es defineix com la relació del temps utilitzat per aplicar una força, és a dir, la capacitat de realitzar un treball en el menor temps possible. La resistència muscular fa referència a mantenir accions repetides, la força muscular a la quantitat màxima de força, i la suma d'aquestes tres constitueix el fitness muscular.",
+   "pasaje": "Potència muscular: rati del temps utilitzat per aplicar una determinada força, és a dir, capacitat de realitzar un treball en el menor temps possible."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q3",
+   "apartado": "t6-6-2-1",
+   "conceptos": [
+    "t6b-c-cc"
+   ],
+   "pregunta": "Què representa la capacitat cardiorespiratòria (CC)?",
+   "correcta": "La capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+   "distractores": [
+    "La capacitat d'una persona de realitzar activitat física i/o de suportar una sobrecàrrega física, la qual inclou dimensions com la musculoesquelètica, la cardiorespiratòria, la hematocirulatòria, l'endocrinometabòlica i la psiconeurològica.",
+    "El resultat d’una acció muscular iniciada i sincronitzada a través del sistema nerviós, que permet que un múscul o grup muscular produeixi tensió baix unes determinades condicions segons Verkhoshansky.",
+    "L'habilitat dels grups musculars per a mantenir accions musculars repetides en un període de temps determinat, la qual es considera una de les components del fitness muscular juntament amb la força i la potència."
+   ],
+   "explicacion": "La capacitat cardiorespiratòria (CC) es defineix específicament com la capacitat general dels sistemes cardiovascular i respiratori per realitzar exercici vigorós de manera prolongada. La primera opció defineix la força en general, la segona correspon a la definició de força segons Verkhoshansky i la tercera correspon a la resistència muscular.",
+   "pasaje": "CC: és la capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q4",
+   "apartado": "t6-6-2-2",
+   "conceptos": [
+    "t6b-c-potencia-muscular",
+    "t6b-c-resistencia-muscular"
+   ],
+   "pregunta": "Quina qualitat física es defineix com l'habilitat dels grups musculars per a mantenir accions musculars repetides en un període de temps determinat?",
+   "correcta": "Resistència muscular",
+   "distractores": [
+    "Potència muscular",
+    "Força muscular",
+    "Fitness muscular"
+   ],
+   "explicacion": "La resistència muscular es defineix com l'habilitat per mantenir accions repetides durant un temps. La potència muscular es refereix a realitzar el treball en el menor temps possible, la força muscular a la quantitat màxima de força generada a una velocitat específica, i el fitness muscular és la suma de les tres qualitats.",
+   "pasaje": "Resistència muscular: habilitat dels grups musculars per a mantenir accions musculars repetides en un període de temps determinat."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q6",
+   "apartado": "t6-6-2-3",
+   "conceptos": [
+    "t6b-c-risc-real-o-mite"
+   ],
+   "pregunta": "Quina de les afirmacions següents reflecteix correctament les recomanacions actuals sobre l'entrenament de força en edat escolar?",
+   "correcta": "L'entrenament és segur i beneficiós per a la salut i el rendiment quan es respecten les normes de seguretat, tècnica i progressió.",
+   "distractores": [
+    "Hi ha evidència científica que un programa de millora del fitness muscular en nins i joves correctament supervisat evita el creixement en nens i nenes.",
+    "Les activitats de força impedeixen el correcte creixement dels ossos i no es poden iniciar abans dels 12 anys.",
+    "L'especialització precoç i els programes centrats només en rendiment i resultats són els més recomanables per a infants."
+   ],
+   "explicacion": "Segons l'apartat de mites, no hi ha evidència que el treball supervisat eviti el creixement, i els documents recents (com AAP 2020) indiquen que és segur si es respecten les normes. Les altres opcions són mites refutats o recomanacions contràries als textos.",
+   "pasaje": "Força segura i beneficiosa per a la salut i el rendiment quan es respecten les normes de seguretat, tècnica i progressió."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q7",
+   "apartado": "t6-6-2-4",
+   "conceptos": [
+    "t6b-c-stiffness-muscular"
+   ],
+   "pregunta": "Com es defineix el concepte de stiffness muscular?",
+   "correcta": "És la capacitat biomecànica del conjunt musculotendó per resistir la deformació quan rep una força externa.",
+   "distractores": [
+    "És la quantitat màxima de força que es pot generar a una velocitat específica durant una contracció muscular.",
+    "És la capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+    "És la ràtio del temps utilitzat per aplicar una determinada força, és a dir, la capacitat de realitzar un treball en el menor temps possible."
+   ],
+   "explicacion": "El stiffness muscular és la capacitat de resistir la deformació. Les altres opcions corresponen a la força muscular, la capacitat cardiorespiratòria i la potència muscular, respectivament.",
+   "pasaje": "El stiffness muscular (o rigidesa mecànica) és la capacitat biomecànica del conjunt musculotendó per resistir la deformació quan rep una força externa."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q8",
+   "apartado": "t6-6-2-5",
+   "conceptos": [
+    "t6b-c-androgens",
+    "t6b-c-reclutament-d-unitats-motores"
+   ],
+   "pregunta": "Quin factor principal determina els guanys en força durant la infància, abans de la pubertat?",
+   "correcta": "El predomini de mecanismes i factors neuromusculars amb un nivell baix d'andrògens.",
+   "distractores": [
+    "L'augment dràstic de testosterona associat a la secreció hormonal de la pubertat.",
+    "L'hipertrofia muscular extrema provocada per càrregues màximes i volum elevat.",
+    "La transformació genètica de fibres de contracció lenta en fibres de contracció ràpida."
+   ],
+   "explicacion": "Durant la infància predomina el desenvolupament neuromuscular (reclutament, activació) perquè els nivells d'andrògens són baixos. La hipertrofia i la testosterona són més rellevants post-pubertat, i no es pot canviar la composició genètica de les fibres.",
+   "pasaje": "En infants principalment predomini de mecanismes i factors neuromusculars (poc nivell d'andrògens)."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q9",
+   "apartado": "t6-6-2-3",
+   "conceptos": [
+    "t6b-c-risc-real-o-mite"
+   ],
+   "pregunta": "Quina és la conclusió principal del document AAP 2008 sobre l'entrenament de força en infants i adolescents?",
+   "correcta": "Recomana l'entrenament supervisat, progressiu i ben planificat, desaconsellant màxims i culturisme.",
+   "distractores": [
+    "Indica que no hi ha risc de lesions si l'infant supera els 12 anys i utilitza tècniques correctes.",
+    "Suggereix que l'especialització precoç en halterofília és segura per millorar el rendiment esportiu.",
+    "Afirma que el culturisme i els càrregues màximes són essencials per a la millora de la densitat òssia."
+   ],
+   "explicacion": "La taula de l'apartat 6.2.3 indica que l'AAP 2008 identifica riscos per a males tècniques i falta de supervisió, recomanant un entrenament ben planificat i desaconsellant màxims/culturisme.",
+   "pasaje": "Entrenament supervisat, progressiu i ben planificat; continua desaconsellant màxims i culturisme."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q10",
+   "apartado": "t6-6-2-4",
+   "conceptos": [
+    "t6b-c-stiffness-muscular"
+   ],
+   "pregunta": "Quina funció biomecànica descriu correctament el comportament del stiffness muscular?",
+   "correcta": "Absorbeix energia durant l'impacte i la torna ràpidament per impulsar el moviment, com un ressort.",
+   "distractores": [
+    "Genera una contracció lenta i resistents a la fatiga amb poca mioglobina per a activitats aeròbiques.",
+    "Limita la capacitat del sistema nerviós per sincronitzar l'acció muscular i produir tensió.",
+    "Augmenta la deformació dels teixits implicats per reduir el temps entre l'ordre i la producció de força."
+   ],
+   "explicacion": "El stiffness es compara amb un ressort que absorbeix i retorna energia. Les altres opcions confonen el concepte amb tipus de fibres musculars, definició de força o altres adaptacions neuromusculars.",
+   "pasaje": "Funciona de forma similar a un ressort o moll que absorbeix energia durant l'impacte i la torna ràpidament per impulsar el moviment."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q11",
+   "apartado": "t6-6-2-6",
+   "conceptos": [
+    "t6b-c-intensitat",
+    "t6b-c-frequencia"
+   ],
+   "pregunta": "En el disseny d'activitats de força muscular per a infants, quina variable s'ha de considerar principalment per determinar la càrrega de treball?",
+   "correcta": "Percepció de l'esforç",
+   "distractores": [
+    "Pes corporal o càrrega externa",
+    "Nombre de sèries per exercici",
+    "Freqüència de dues classes per setmana"
+   ],
+   "explicacion": "Les taules de disseny d'activitats estableixen que la intensitat es valora mitjançant la percepció de l’esforç, mentre que el pes corporal o la càrrega externa corresponen a la selecció d’activitats, les sèries indiquen el nombre de repeticions per grup muscular i la freqüència fa referència a la periodicitat setmanal.",
+   "pasaje": "Intensitat | Percepció de l'esforç"
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q12",
+   "apartado": "t6-6-2-6",
+   "conceptos": [
+    "t6b-c-frequencia"
+   ],
+   "pregunta": "Quina és la freqüència setmanal recomanada per al disseny d'activitats de força?",
+   "correcta": "Dues classes per setmana",
+   "distractores": [
+    "Una classe per setmana",
+    "Tres classes per setmana",
+    "Cinc classes per setmana"
+   ],
+   "explicacion": "La taula de variables de disseny d'activitats indica explícitament que la freqüència és de dues classes per setmana.",
+   "pasaje": "Freqüència | Dues classes per setmana"
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q13",
+   "apartado": "t6-6-2-7",
+   "conceptos": [
+    "t6b-c-pliometria"
+   ],
+   "pregunta": "Quina recomanació específica s'ha de tenir en compte en el disseny d'activitats que combinen força i pliometria?",
+   "correcta": "Combinar activitats de força amb exercicis pliomètrics, progressant en càrrega i dificultat",
+   "distractores": [
+    "Realitzar només exercicis pliomètrics sense càrrega externa",
+    "Evitar els salts laterals a una cama fins als 14 anys",
+    "Utilitzar càrregues màximes per accelerar la maduració"
+   ],
+   "explicacion": "El temari recomana combinar activitats de força amb exercicis pliomètrics, fent una progressió en càrrega i dificultat segons l'evolució de l'infant, no evitar-los ni utilitzar càrregues màximes.",
+   "pasaje": "Es recomana combinar activitats de força amb exercicis pliomètrics, progressant en càrrega i dificultat segons l’evolució de l’infant."
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q14",
+   "apartado": "t6-6-2-7",
+   "conceptos": [
+    "t6b-c-pliometria"
+   ],
+   "pregunta": "Amb una experiència moderada, quins són els exemples d'exercicis pliomètrics recomanats?",
+   "correcta": "Salts cap enrere, flexions amb pilota medicinal, salt sobre calaix elevat",
+   "distractores": [
+    "Salt, passades de pit amb pilota medicinal, salt des d’un calaix",
+    "Salts laterals a una cama, flexions amb salt, combinacions de salts",
+    "Salt, passades de pit amb pilota medicinal, flexions amb salt"
+   ],
+   "explicacion": "La taula corresponent a l'experiència moderada llista com a exemples els salts cap enrere, les flexions amb pilota medicinal i el salt sobre calaix elevat.",
+   "pasaje": "Exemples | Salts cap enrere, flexions amb pilota medicinal, salt sobre calaix elevat"
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q15",
+   "apartado": "t6-6-2-8",
+   "conceptos": [
+    "t6b-c-fundamental-integrative-training"
+   ],
+   "pregunta": "Quin és el context d'aplicació del mètode Fundamental Integrative Training?",
+   "correcta": "Mètode de millora de la força muscular en l’àmbit escolar",
+   "distractores": [
+    "Programa de hipertròfia extrema per a adolescents",
+    "Mètode de recuperació de lesions en adults",
+    "Estratègia exclusiva per a l'entrenament de velocitat"
+   ],
+   "explicacion": "El mètode de millora de la força muscular específicament en l'àmbit escolar es denomina Fundamental Integrative Training.",
+   "pasaje": "Mètode de millora de la força muscular en l’àmbit escolar."
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf1",
+   "apartado": "t6-6-2-1",
+   "conceptos": [
+    "t6b-c-fosfagen-atp-pcr"
+   ],
+   "afirmacion": "El sistema fosfàgen (ATP-PCr) actua com un mecanisme de recuperació ràpida de l'ATP mitjançant la renovació dels seus magatzems gràcies a la molècula PCr.",
+   "explicacion": "L'afirmació és correcta., en aquest sistema la molècula ATP es trenca i allibera energia, i la PCr renova els magatzems d'ATP ràpidament a través d'una reacció que combina ADP per alliberar PCr i formar ATP, reiniciant així el procés.",
+   "pasaje": "Fosfagen (ATP-PCr) → Molècula ATP es romp i allibera energia. PCr renova magatzems ATP ràpidament. ADP + reacció per alliberar PCr = ATP. I comencem de nou el procés.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf2",
+   "apartado": "t6-6-2-2",
+   "conceptos": [
+    "t6b-c-potencia-muscular",
+    "t6b-c-resistencia-muscular"
+   ],
+   "afirmacion": "La potència muscular es defineix com la capacitat de realitzar un treball en el menor temps possible, mentre que la resistència muscular és l'habilitat per mantenir accions repetides durant un període determinat.",
+   "explicacion": "La potència muscular és el ràtio del temps utilitzat per aplicar una força, és a dir, la capacitat de realitzar treball en el menor temps possible. D'altra banda, la resistència muscular és l'habilitat dels grups musculars per mantenir accions repetides en un període de temps determinat.",
+   "pasaje": "Potència muscular: rati del temps utilitzat per aplicar una determinada força, és a dir, capacitat de realitzar un treball en el menor temps possible. Resistència muscular: habilitat dels grups musculars per a mantenir accions musculars repetides en un període de temps determinat.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf3",
+   "apartado": "t6-6-2-3",
+   "conceptos": [
+    "t6b-c-risc-real-o-mite"
+   ],
+   "afirmacion": "No hi ha evidència científica que un programa de millora del fitness muscular en nins i joves correctament supervisat freni el creixement dels infants.",
+   "explicacion": "Verdader: No existeix evidència científica que un programa de millora del fitness muscular, quan està correctament supervisat, eviti el creixement en nens i nenes, sinó que millora la densitat i el contingut òssi.",
+   "pasaje": "No hi ha evidència científica que un programa de millora de fitness muscular en nins i joves correctament supervisat eviti el creixement en nens i nenes.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf4",
+   "apartado": "t6-6-2-4",
+   "conceptos": [
+    "t6b-c-stiffness-muscular"
+   ],
+   "afirmacion": "El stiffness muscular és la capacitat biomecànica del conjunt musculotendinós per resistir la deformació quan rep una força externa, funcionant de manera similar a un ressort que absorbeix i retorna energia.",
+   "explicacion": "L'afirmació és correcta., el stiffness muscular o rigidesa mecànica permet al conjunt musculotendinós resistir la deformació sota força externa, actuant com un ressort que absorbeix energia durant l'impacte i la torna ràpidament per impulsar el moviment.",
+   "pasaje": "El stiffness muscular (o rigidesa mecànica) és la capacitat biomecànica del conjunt musculotendó per resistir la deformació quan rep una força externa. Funciona de forma similar a un ressort o moll que absorbeix energia durant l'impacte i la torna ràpidament per impulsar el moviment.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf5",
+   "apartado": "t6-6-2-5",
+   "conceptos": [
+    "t6b-c-androgens",
+    "t6b-c-reclutament-d-unitats-motores"
+   ],
+   "afirmacion": "Els guanys en la força durant la infància es deuen principalment a mecanismes neuromusculars, com l'increment en el reclutament, activació i coordinació de les unitats motores, més que no pas a factors hormonals.",
+   "explicacion": "En la infància predomina el predomini de mecanismes i factors neuromusculars degut al poc nivell d'andrògens. La millora de la força ve determinada per l'increment maduratiu en el reclutament, activació i coordinació d'UMs, mentre que els guanys associats a la hipertròfia i influències hormonals (com la testosterona) són més rellevants durant i després de la pubertat.",
+   "pasaje": "En infants principalment predomini de mecanismes i factors neuromusculars (poc nivell d’andrògens). Increment maduratiu en el reclutament, activació i coordinació d’UMs.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf6",
+   "apartado": "t6-6-2-6",
+   "conceptos": [
+    "t6b-c-intensitat",
+    "t6b-c-frequencia"
+   ],
+   "afirmacion": "El disseny d'un programa de millora de la força muscular requereix considerar variables com la intensitat, mesurada a través de la percepció de l'esforç, i una freqüència de dues classes per setmana.",
+   "explicacion": "Les taules de variables per al disseny d'activitats estableixen que la intensitat s'ha de valorar mitjançant la percepció de l'esforç i que la freqüència recomanada és de dues classes per setmana. Aquestes variables s'han de manipular amb cura per optimitzar les adaptacions.",
+   "pasaje": "Intensitat: Percepció de l’esforç. Freqüència: Dues classes per setmana. Tenir clar que un programa de millora de la FM necessita dissenyar-se de forma adequada i haurà de ser manipulat amb molta cura...",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf7",
+   "apartado": "t6-6-2-7",
+   "conceptos": [
+    "t6b-c-pliometria"
+   ],
+   "afirmacion": "Es recomana combinar activitats de força amb exercicis pliomètrics, progressant en càrrega i dificultat segons l'evolució de l'infant.",
+   "explicacion": "Les recomanacions específiques indiquen explícitament la necessitat de combinar activitats de força amb exercicis pliomètrics. Aquesta combinació s'ha d'acompanyar d'una progressió en la càrrega i la dificultat que s'ajusti a l'evolució de l'infant.",
+   "pasaje": "Es recomana combinar activitats de força amb exercicis pliomètrics, progressant en càrrega i dificultat segons l’evolució de l’infant.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf8",
+   "apartado": "t6-6-2-8",
+   "conceptos": [
+    "t6b-c-fundamental-integrative-training"
+   ],
+   "afirmacion": "El mètode Fundamental Integrative Training és una proposta de millora de la força muscular en l'àmbit escolar basada en les recerques d'autors com Faigenbaum i Bruno.",
+   "explicacion": "Aquest mètode es defineix com una estratègia de millora de la força muscular específica per a l'àmbit escolar. La seva validació i desenvolupament es recolzen en la bibliografia acadèmica citada, que inclou treballs de Faigenbaum, Bruno, Myer i altres autors.",
+   "pasaje": "Mètode de millora de la força muscular en l’àmbit escolar. Bruno & Faigenbaum (2019), Bruno & Farrell (2017), Bukowsky, Faigenbaum, & Myer (2014), Faigenbaum & Bruno (2017).",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf9",
+   "apartado": "t6-6-2-1",
+   "conceptos": [
+    "t6b-c-cc",
+    "t6b-c-fosfagen-atp-pcr"
+   ],
+   "afirmacion": "La capacitat cardiorespiratòria es defineix com la quantitat màxima de força que es pot generar a una velocitat específica mitjançant el sistema fosfàgen.",
+   "explicacion": "Fals: La capacitat cardiorespiratòria és la capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada. La quantitat màxima de força a una velocitat específica correspon a la força muscular.",
+   "pasaje": "Capacitat cardiorespiratòria, força, velocitat-agilitat i flexibilitat.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf10",
+   "apartado": "t6-6-2-1",
+   "conceptos": [
+    "t6b-c-fosfagen-atp-pcr"
+   ],
+   "afirmacion": "La glucòlisi aeròbica és el procés que allibera àcid làctic quan l'oxigen és insuficient a la cèl·lula muscular per renovar els magatzems d'ATP.",
+   "explicacion": "Fals: La glucòlisi anaeròbica és el procés que allibera àcid làctic quan l'oxigen és insuficient. La glucòlisi aeròbica fa servir sobretot hidrats de carboni i greixos a través del Cicle de Krebs.",
+   "pasaje": "GLUCÒLISI ANAERÒBICA → Glucogen muscular, sistema de recuperació ràpid de ATP. Oxigen insuficient a la cèl·lula muscular. El procés allibera àcid làctic.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf11",
+   "apartado": "t6-6-2-2",
+   "conceptos": [
+    "t6b-c-potencia-muscular",
+    "t6b-c-resistencia-muscular"
+   ],
+   "afirmacion": "El fitness muscular es defineix com la suma de força muscular, resistència muscular i flexibilitat.",
+   "explicacion": "Fals: El fitness muscular és la suma de força muscular, potència muscular i resistència muscular.",
+   "pasaje": "El fitness muscular és la suma de força muscular, potència muscular i resistència muscular (FM + PM + RM).",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf13",
+   "apartado": "t6-6-2-1",
+   "conceptos": [
+    "t6b-c-cc"
+   ],
+   "afirmacion": "La capacitat cardiorespiratòria és la capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera intermitent.",
+   "explicacion": "Fals: La capacitat cardiorespiratòria es defineix com la capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+   "pasaje": "Capacitat cardiorespiratòria, força, velocitat-agilitat i flexibilitat. - **CC**: és la capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf15",
+   "apartado": "t6-6-2-2",
+   "conceptos": [
+    "t6b-c-potencia-muscular"
+   ],
+   "afirmacion": "La potència muscular es defineix com la quantitat màxima de força que es pot generar a una velocitat específica.",
+   "explicacion": "Fals: La potència muscular és la relació del temps utilitzat per aplicar una determinada força, és a dir, la capacitat de realitzar un treball en el menor temps possible. La quantitat màxima de força a una velocitat específica correspon a la força muscular.",
+   "pasaje": "La **força** és una qualitat física i capacitat condicional. El fitness muscular és la suma de força muscular, potència muscular i resistència muscular (FM + PM + RM). ... - **Força muscular**: quantitat màxima de força que es pot generar a una velocitat específica. - **Potència muscular**: rati del temps utilitzat per aplicar una determinada força, és a dir, capacitat de realitzar un treball en el menor temps possible.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf16",
+   "apartado": "t6-6-2-3",
+   "conceptos": [
+    "t6b-c-risc-real-o-mite"
+   ],
+   "afirmacion": "El document de l'American Academy of Pediatrics (AAP) de 1990 admet l'entrenament de força en infants sempre que es realitzi amb càrregues màximes i sota supervisió experta.",
+   "explicacion": "Fals: El document de l'AAP de 1990 recomana gran prudència, evitar esports de força competitius i càrregues màximes en menors, alertant del risc de lesions a les plaques de creixement.",
+   "pasaje": "| Article o document | Riscos o advertiments | Recomanacions o conclusions |\n|---|---|---|\n| AAP 1990 — *Strength training* | Risc de lesions a les plaques de creixement, sobretot en halterofília, powerlifting i culturisme en infants. | Gran prudència; evitar esports de força competitius i càrregues màximes en menors. |",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "test",
+   "id": "t6b-q16",
+   "apartado": "t6-6-2-2",
+   "conceptos": [
+    "t6b-c-resistencia-muscular"
+   ],
+   "pregunta": "Com es defineix la força muscular?",
+   "correcta": "La quantitat màxima de força que es pot generar a una velocitat específica.",
+   "distractores": [
+    "La capacitat de realitzar un treball en el menor temps possible.",
+    "L’habilitat dels grups musculars per mantenir accions repetides durant un període de temps determinat.",
+    "La capacitat del conjunt musculotendó per resistir la deformació."
+   ],
+   "explicacion": "La força muscular és la quantitat màxima de força a una velocitat específica.",
+   "pasaje": "Força muscular: quantitat màxima de força que es pot generar a una velocitat específica."
+  },
+  {
+   "tipo": "vf",
+   "id": "t6b-vf17",
+   "apartado": "t6-6-2-5",
+   "conceptos": [
+    "t6b-c-androgens"
+   ],
+   "afirmacion": "Durant i després de la pubertat, els guanys de força s’associen més a la hipertròfia muscular i a les influències hormonals.",
+   "verdadera": true,
+   "explicacion": "Cert: hi ha més secreció de testosterona i augmenta la massa lliure de greix.",
+   "pasaje": "Guanys en la força més associats a canvis en la hipertròfia muscular i altres influències hormonals."
+  }
+ ]
+}

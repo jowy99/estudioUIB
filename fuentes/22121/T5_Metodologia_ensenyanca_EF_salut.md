@@ -45,6 +45,8 @@ En l’**autoensenyança**, els rols de professor i alumne recauen en la mateixa
 
 ### 5.6. Estratègies d’ensenyança
 
+Les estratègies d'ensenyança inclouen les modalitats global, analítica i mixta, amb variants com la pura, seqüencial, progressiva i polaritzant l'atenció per estructurar les tasques.
+
 - Estratègia global (Delgado Noguera, 1991):
 - Hem de considerar es concepte d’estratègia com aquella forma de presentar les activitats a realitzar. Ses estratègies poden ser de naturalesa global, analítica i mixta.
 - **Global**: es presenta l’activitat com un tot, de forma completa.
@@ -114,6 +116,8 @@ Recursos: https://www.youtube.com/watch?v=NNgRSEIr5C4 i https://www.youtube.com/
 
 ### 5.9. Avaluació autèntica
 
+L'avaluació autèntica és significativa i funcional, amb tres dimensions: realisme, repte cognitiu i judici avaluador.
+
 - Avaluació significativa i funcional.
 - 3 dimensions (Villarroel & Bruma, 2019):
 - Realisme → inclusió de contexts del dia a dia a l’alumnat.
@@ -121,6 +125,8 @@ Recursos: https://www.youtube.com/watch?v=NNgRSEIr5C4 i https://www.youtube.com/
 - Judici avaluador → incloure feedback per tal d’integrar criteris de qualitat.
 
 ### 5.10. Avaluació de l’alumnat
+
+L'avaluació de l'alumnat es regeix per decrets autonòmics, segueix una jerarquia de centres i inclou avaluacions inicial, contínua i final segons Contreras Jordán (2009).
 
 - Determinada als Decrets autonòmics.
 - C.C. → C.E. → C.A. → S.B.
@@ -132,6 +138,8 @@ Recursos: https://www.youtube.com/watch?v=NNgRSEIr5C4 i https://www.youtube.com/
 - Final → resultat del procés d’aprenentatge.
 
 ### 5.11. Avaluació del professorat
+
+L'avaluació del professorat d'educació física busca detectar aspectes positius i a millorar, amb funció educativa, analitzant qualitats crítiques, tècniques i aspectes com el disseny d'espais, tasques i la intervenció docent.
 
 - Objectiu → detectar aspectes positius i altres a millorar.
 - IMPORTANT!! Funció educativa de ciutadans.
@@ -146,11 +154,15 @@ Recursos: https://www.youtube.com/watch?v=NNgRSEIr5C4 i https://www.youtube.com/
 
 ### 5.12. Avaluació de la sessió: SOFIT
 
+L'eina SOFIT és un mètode d'observació objectiva i directa per avaluar la qualitat de les classes d'Educació Física mesurant l'activitat física dels alumnes, el context de la classe i les intervencions del docent.
+
 - https://www.youtube.com/watch?v=HiYTB_ee3t0
 - L'eina SOFIT és un mètode d'observació objectiva i directa dissenyat per avaluar la qualitat de les classes d'Educació Física. El seu propòsit fonamental és mesurar simultàniament els nivells dactivitat física dels alumnes, el context de la classe i les intervencions del docent.
 - https://www.researchgate.net/publication/340054788_Clases_de_Educacion_Fisicas_activas_mediante_evaluacion_SOFIT
 
 ### 5.13. Instruments d’avaluació
+
+Els instruments d'avaluació inclouen les escales d'observació, les rúbriques, les entrevistes i les proves específiques.
 
 - Instruments d'observació sistemàtica (escales d’observació, llistes de controls, plantilles, etc.).
 - Instruments d’anàlisi de produccions de l’alumnat (monografies, resums, quaderns, rúbriques, etc.).
@@ -159,7 +171,8 @@ Recursos: https://www.youtube.com/watch?v=NNgRSEIr5C4 i https://www.youtube.com/
 
 ### 5.14. Activitat de classe
 
+Activitat de classe amb grups de tres per escollir un contingut i determinar tècnica, estil, estratègia, gestió i avaluació.
+
 - Grups de 3.
 - Escollir un contingut/SB.
 - **Determinar i argumentar**: tècnica i estil d’ensenyança, estratègia, gestió del grup/classe, avaluació.
-

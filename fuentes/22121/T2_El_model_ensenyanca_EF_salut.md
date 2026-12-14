@@ -4,6 +4,8 @@
 
 ### 2.1. Conceptes d’activitat física, exercici, condició física i salut
 
+Es presenten els conceptes d'activitat física, exercici físic, condició física i salut, incloent-hi els seus indicadors i determinants.
+
 - **Activitat física (AF):** qualsevol moviment corporal que provoqui un consum energètic.
 - **Exercici físic (EF):** activitat física planificada, estructurada i repetitiva, amb l’objectiu de millorar o mantenir un o més indicadors de condició física i composició corporal.
 - **Condició física (CF):** capacitat d’una persona de dur a terme activitats físiques que requereixin resistència, força i flexibilitat. En relació amb la composició corporal s’esmenta l’IMC (índex de massa corporal).
@@ -11,6 +13,8 @@
 La **salut** és un estat de benestar o equilibri físic, psicològic, socioafectiu, laboral, etc. La determinen el component genètic, l’entorn físic, el component familiar, les característiques individuals (estil de vida) i el component econòmic i social.
 
 ### 2.2. Informe 2018: activitat física en infants i adolescents a Espanya
+
+L'Informe 2018 analitza el compliment de les recomanacions d'activitat física i sedentarisme en infants i adolescents espanyols mitjançant la metodologia Active Healthy Kids.
 
 - https://www.activehealthykids.org/spain/
 
@@ -64,6 +68,8 @@ El model d’**educació per a la salut** planteja la salut com a objectiu princ
 Això implica escoles promotores de salut, projectes de centre, treball amb altres àrees, continguts alternatius, implicació de les famílies i anàlisi de l’evolució.
 
 ### 2.5. Centres educatius promotors de salut (CEPS)
+
+El programa CEPS promou hàbits saludables en 51 centres de les Illes Balears mitjançant cinc eixos temàtics i sis àrees d'intervenció.
 
 - https://www.youtube.com/watch?v=1YXvT0gK7nQ&feature=emb_logo
 - https://www.youtube.com/channel/UCJG-YwSFTYn814438W3jDuQ/videos
@@ -146,4 +152,3 @@ L’educació física optimitzada per a la salut pretén proporcionar eines perq
 - **Repte IV:** afavorir la diversió.
 
 El propòsit final és formar estudiants independents, capaços de decidir, elegir, organitzar i participar en activitats físiques durant les classes i traslladar-les al temps lliure fora de l’àmbit escolar o acadèmic.
-

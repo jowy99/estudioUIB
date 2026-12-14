@@ -1,0 +1,780 @@
+{
+ "conceptos": [
+  {
+   "id": "t2-c-activitat-fisica",
+   "apartado": "t2-2-1",
+   "termino": "Activitat física",
+   "definicion": "Qualsevol moviment corporal que provoqui un consum energètic.",
+   "sencilla": "Moure el cos i gastar energia, encara que sigui fer una cosa quotidiana."
+  },
+  {
+   "id": "t2-c-exercici-fisic",
+   "apartado": "t2-2-1",
+   "termino": "Exercici físic",
+   "definicion": "Activitat física planificada, estructurada i repetitiva, amb l'objectiu de millorar o mantenir un o més indicadors de condició física i composició corporal.",
+   "sencilla": "Un entrenament que es fa de manera organitzada per millorar la forma física."
+  },
+  {
+   "id": "t2-c-condicio-fisica",
+   "apartado": "t2-2-1",
+   "termino": "Condició física",
+   "definicion": "Capacitat d'una persona de dur a terme activitats físiques que requereixin resistència, força i flexibilitat. En relació amb la composició corporal s'esmenta l'IMC.",
+   "sencilla": "La forma del cos per fer esport, que depèn de la resistència, la força i la flexibilitat."
+  },
+  {
+   "id": "t2-c-salut",
+   "apartado": "t2-2-1",
+   "termino": "Salut",
+   "definicion": "Un estat de benestar o equilibri físic, psicològic, socioafectiu, laboral, etc. La determinen el component genètic, l'entorn físic, el component familiar, les característiques individuals i el component econòmic i social.",
+   "sencilla": "Estar bé per dins i per fora, no només no estar malalt."
+  },
+  {
+   "id": "t2-c-inactivitat-fisica",
+   "apartado": "t2-2-3",
+   "termino": "Inactivitat física",
+   "definicion": "No arribar a les recomanacions d'activitat física establertes.",
+   "sencilla": "No fer prou exercici o moviment durant el dia."
+  },
+  {
+   "id": "t2-c-sedentarisme",
+   "apartado": "t2-2-3",
+   "termino": "Sedentarisme",
+   "definicion": "Conductes de baix consum energètic realitzats en posició asseguda o estirada.",
+   "sencilla": "Estar assegut o estirat sense fer gairebé res."
+  },
+  {
+   "id": "t2-c-capacitat-cardiorespiratoria",
+   "apartado": "t2-2-3",
+   "termino": "Capacitat cardiorespiratòria",
+   "definicion": "La capacitat del sistema cardiovascular i respiratori de subministrar oxigen durant un exercici sostingut moderat a vigoros.",
+   "sencilla": "Poder fer esport molt de temps sense quedar sense alè."
+  },
+  {
+   "id": "t2-c-forca-muscular",
+   "apartado": "t2-2-3",
+   "termino": "Força muscular",
+   "definicion": "La força mitjançant la prensió manual i el salt de longitud, relacionada amb un risc metabòlic inferior.",
+   "sencilla": "Tener força amb els músculs, com prémer bé amb la mà o saltar lluny."
+  },
+  {
+   "id": "t2-c-educacio-per-la-salut",
+   "apartado": "t2-2-4",
+   "termino": "Educació per a la salut",
+   "definicion": "Model que planteja la salut com a objectiu principal de l'EF, davant la preocupació creixent per l'aparició en infants i joves de malalties tradicionalment pròpies d'edats avançades. Es pretén fomentar la motivació intrínseca i construir un estil de vida actiu i saludable que minimitzi l'aparició d'aquestes malalties: conducta → hàbit → estil de vida.",
+   "sencilla": "Aprendre a cuidar la salut des de petits per no tenir malalties després."
+  },
+  {
+   "id": "t2-c-ceps",
+   "apartado": "t2-2-5",
+   "termino": "CEPS",
+   "definicion": "Centres educatius promotors de salut. Programa dirigit als centres educatius adscrits a la Conselleria d'Educació i Universitat tant sostinguts amb fons públics com de titularitat privada, amb l'objectiu que tota la comunitat educativa adopti hàbits de vida saludable i que el centre educatiu es converteixi en un entorn afavoridor per a la salut i el benestar.",
+   "sencilla": "Escoles que cuiden la salut de tothom que hi estudia o hi treballa."
+  },
+  {
+   "id": "t2-c-eix-tematic",
+   "apartado": "t2-2-5",
+   "termino": "Eix temàtic",
+   "definicion": "Cal triar almenys un eix temàtic: alimentació i vida activa, benestar emocional, educació afectiva i sexual, prevenció d'addiccions, prevenció de riscos i accidents.",
+   "sencilla": "El tema principal que l'escola escull per treballar la salut."
+  },
+  {
+   "id": "t2-c-area-intervencio",
+   "apartado": "t2-2-5",
+   "termino": "Àrea d'intervenció",
+   "definicion": "Projecte de centre, entorn físic, ambient social, competències per a la vida, comunitat i equip del centre.",
+   "sencilla": "Els camps on l'escola actua per millorar la salut, com les instal·lacions o el tracte entre persones."
+  },
+  {
+   "id": "t2-c-cspap",
+   "apartado": "t2-2-6",
+   "termino": "CSPAP",
+   "definicion": "Comprehensive School Physical Activity Program. Model global en què els centres escolars aprofiten totes les possibilitats disponibles perquè la comunitat educativa sigui més activa.",
+   "sencilla": "Un programa perquè l'escola aprovegi tots els moments del dia per moure's més."
+  },
+  {
+   "id": "t2-c-met",
+   "apartado": "t2-2-6",
+   "termino": "MET",
+   "definicion": "Unitat metabòlica de repòs, indicador de la intensitat de la tasca o de la despesa energètica; equival a 1 kcal/kg/h, com quan una persona està asseguda tranquil·lament.",
+   "sencilla": "Una unitat per saber quantes calories es gasten en cada activitat."
+  },
+  {
+   "id": "t2-c-ef-optimitzada",
+   "apartado": "t2-2-8",
+   "termino": "Educació física optimitzada per a la salut",
+   "definicion": "Pretén proporcionar eines perquè l'alumnat sigui físicament actiu durant tota la vida. L'objectiu és desenvolupar estils de vida saludables més enllà de l'àmbit escolar.",
+   "sencilla": "Aprendre a fer esport de veritat per seguir movent-se tota la vida."
+  }
+ ],
+ "actividades": [
+  {
+   "tipo": "test",
+   "id": "t2-q1",
+   "apartado": "t2-2-1",
+   "conceptos": [
+    "t2-c-activitat-fisica",
+    "t2-c-exercici-fisic"
+   ],
+   "pregunta": "Quina diferència hi ha entre activitat física i exercici físic?",
+   "correcta": "L'activitat física és qualsevol moviment corporal que provoqui un consum energètic; l'exercici físic és una activitat física planificada, estructurada i repetitiva, amb l’objectiu de millorar o mantenir un o més indicadors de condició física i composició corporal.",
+   "distractores": [
+    "L'exercici físic és qualsevol moviment corporal amb consum energètic, mentre que l'activitat física és planificada, estructurada i repetitiva amb l'objectiu de millorar indicadors de condició física.",
+    "Tots dos termes són equivalents i descriuen el mateix concepte sense cap diferència.",
+    "L'activitat física només es refereix a l'esport competitiu i l'exercici físic només a caminar."
+   ],
+   "explicacion": "L'activitat física és qualsevol moviment corporal que provoqui consum energètic, mentre que l'exercici físic és una activitat física planificada, estructurada i repetitiva amb l’objectiu de millorar o mantenir indicadors de condició física i composició corporal.",
+   "pasaje": "Activitat física (AF): qualsevol moviment corporal que provoqui un consum energètic. Exercici físic (EF): activitat física planificada, estructurada i repetitiva, amb l'objectiu de millorar o mantenir un o més indicadors de condició física i composició corporal."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q2",
+   "apartado": "t2-2-1",
+   "conceptos": [
+    "t2-c-condicio-fisica"
+   ],
+   "pregunta": "Què inclou la definició de condició física?",
+   "correcta": "Capacitat de realitzar activitats físiques que requereixin resistència, força i flexibilitat.",
+   "distractores": [
+    "La mesura de la capacitat aeròbica i la velocitat de reacció davant estímuls sensorials en situacions de moviment.",
+    "La quantitat de pes corporal expressada exclusivament a través de la proporció greix-muscle.",
+    "La flexibilitat articular mesurada només mitjançant proves de composició corporal."
+   ],
+   "explicacion": "La condició física és la capacitat de dur a terme activitats que requereixin resistència, força i flexibilitat. L'IMC es relaciona amb la composició corporal.",
+   "pasaje": "Condició física (CF): capacitat d'una persona de dur a terme activitats físiques que requereixin resistència, força i flexibilitat. En relació amb la composició corporal s'esmenta l'IMC (índex de massa corporal)."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q3",
+   "apartado": "t2-2-1",
+   "conceptos": [
+    "t2-c-salut"
+   ],
+   "pregunta": "Quins factors determinen la salut?",
+   "correcta": "Genètic, entorn físic, familiar, estil de vida i component econòmic i social.",
+   "distractores": [
+    "L'accessibilitat als serveis sanitaris, la qualitat de l'atenció mèdica preventiva i la disponibilitat de medicaments.",
+    "La pràctica regular d'exercici físic, una alimentació equilibrada i el son suficient exclusivament.",
+    "El nivell d'ingressos econòmics, l'accés a instal·lacions esportives públiques i l'educació."
+   ],
+   "explicacion": "La salut està determinada per cinc components: genètic, entorn físic, familiar, característiques individuals (estil de vida) i component econòmic i social.",
+   "pasaje": "La salut és un estat de benestar o equilibri físic, psicològic, socioafectiu, laboral, etc. La determinen el component genètic, l'entorn físic, el component familiar, les característiques individuals (estil de vida) i el component econòmic i social."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q4",
+   "apartado": "t2-2-2",
+   "conceptos": [
+    "t2-c-salut"
+   ],
+   "pregunta": "Quina puntuació correspondria a un compliment del 72 % segons l'escala de l'informe?",
+   "correcta": "B (60–79 %, concretament B: 67–73 %).",
+   "distractores": [
+    "C+: 54–59 %.",
+    "A+: 94–100 %.",
+    "D: 27–33 %."
+   ],
+   "explicacion": "Una puntuació del 72 % cau dins del rang B (60–79 %), concretament a la categoria B (67–73 %).",
+   "pasaje": "B: 60–79 % (B+: 74–79 %; B: 67–73 %; B−: 60–66 %)"
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q5",
+   "apartado": "t2-2-2",
+   "conceptos": [
+    "t2-c-salut"
+   ],
+   "pregunta": "Segons les dades de transport actiu de l'informe 2018, quin percentatge d'infants de 6–9 anys caminen a l'escola?",
+   "correcta": "El 55 % caminen a l'escola i el 57 % de tornada, segons ALADINO 2015.",
+   "distractores": [
+    "El 61 % fan tots dos trajectes a peu, segons les dades d'ALADINO 2015.",
+    "El 73 % caminen a l'escola i el 66 % de tornada, segons ESCA 2016.",
+    "El 40 % caminen a l'escola i el 33 % de tornada, segons ALADINO 2015."
+   ],
+   "explicacion": "Les dades d'ALADINO 2015 indiquen que el 55 % dels infants de 6–9 anys caminen a l'escola i el 57 % de tornada.",
+   "pasaje": "55 % dels infants de 6–9 anys caminen a l'escola i 57 % de tornada (ALADINO, 2015)."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q6",
+   "apartado": "t2-2-2",
+   "conceptos": [
+    "t2-c-salut"
+   ],
+   "pregunta": "Quina és la recomanació per al comportament sedentari en menors de 5 anys?",
+   "correcta": "Menys d'una hora diària d'activitats sedentàries (TV, videojocs, ordinador, mòbil, etc.).",
+   "distractores": [
+    "No existir cap recomanació específica sobre comportament sedentari en cap grup d'edat segons l'informe 2018.",
+    "Superar les dues hores diàries d'activitats sedentàries és beneficiós per a menors de 5 anys.",
+    "Màxim tres hores diàries de continguts educatius adaptats per a la edat preescolar."
+   ],
+   "explicacion": "La recomanació per a menors de 5 anys és d'una hora diària, mentre que per a la resta és menys de dues hores.",
+   "pasaje": "Menys de dues hores diàries d'activitats sedentàries (TV, videojocs, ordinador, mòbil, etc.); en menors de 5 anys, una hora diària."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q7",
+   "apartado": "t2-2-2",
+   "conceptos": [
+    "t2-c-salut"
+   ],
+   "pregunta": "Quin percentatge d'infants de 6–10 anys compleixen el valor de referència de capacitat aeròbica segons l'informe?",
+   "correcta": "El 37 % dels nins i el 70 % de les nines.",
+   "distractores": [
+    "El 73 % dels nins i el 66 % de les nines, segons ALADINO 2015.",
+    "El 52 % dels nins i el 40 % de les nines de 6–9 anys, segons ANIVA.",
+    "El 24 % de les escoles a 1r i 2n de primària, segons ALADINO 2015."
+   ],
+   "explicacion": "Les dades de l'estudi UP & DOWN mostren que el 37 % dels nins i el 70 % de les nines de 6–10 anys compleixen el valor de referència de 42 i 35 ml/kg/min respectivament.",
+   "pasaje": "37 % dels nins i 70 % de les nines de 6–10 anys (UP & DOWN)."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q8",
+   "apartado": "t2-2-3",
+   "conceptos": [
+    "t2-c-inactivitat-fisica",
+    "t2-c-sedentarisme"
+   ],
+   "pregunta": "Quina és la relació entre inactivitat física i sedentarisme?",
+   "correcta": "No són equivalents; són conceptes diferents que s'analitzen per separat.",
+   "distractores": [
+    "Són sinònims i es poden utilitzar indistintament en qualsevol context.",
+    "El sedentarisme és una causa directa i exclusiva de la inactivitat física.",
+    "La inactivitat física és un subconjunt del sedentarisme en població infantil."
+   ],
+   "explicacion": "La inactivitat física i el sedentarisme no són equivalents ni són el mateix.",
+   "pasaje": "La presentació planteja si inactivitat física i sedentarisme són equivalents i mostra que no són el mateix."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q9",
+   "apartado": "t2-2-3",
+   "conceptos": [
+    "t2-c-capacitat-cardiorespiratoria"
+   ],
+   "pregunta": "Què van trobar Castro-Piñero et al. (2012) sobre la relació entre capacitat cardiorespiratòria i queixes de salut?",
+   "correcta": "Una relació negativa entre CRF i queixes de salut.",
+   "distractores": [
+    "Una relació positiva: millor capacitat cardiorespiratòria, més queixes de salut.",
+    "No van trobar cap relació significativa entre ambdós variables estudiades.",
+    "Una relació inversa només significativa en adolescents, no en infants."
+   ],
+   "explicacion": "Castro-Piñero et al. van mostrar una relació negativa en infants i adolescents espanyols: millor CRF, menys queixes de salut.",
+   "pasaje": "mostren una relació negativa en infants i adolescents espanyols: infants B = −0,149, P = 0,005; adolescents B = −0,176, P = 0,002."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q10",
+   "apartado": "t2-2-3",
+   "conceptos": [
+    "t2-c-capacitat-cardiorespiratoria"
+   ],
+   "pregunta": "Quina relació van trobar Jimenez et al. (2013) entre la capacitat cardiorespiratòria i la felicitat?",
+   "correcta": "Una relació positiva entre CRF, felicitat i satisfacció amb la vida.",
+   "distractores": [
+    "Una relació negativa: millor capacitat cardiorespiratòria, menor satisfacció amb la vida.",
+    "Cap relació significativa entre la capacitat física i les mètriques de benestar emocional.",
+    "Una relació exclusiva amb la satisfacció amb la vida, sense vincle amb la felicitat."
+   ],
+   "explicacion": "Jimenez et al. van mostrar una relació positiva en infants i adolescents espanyols entre CRF i satisfacció amb la vida i felicitat.",
+   "pasaje": "mostren una relació positiva en infants i adolescents espanyols: satisfacció amb la vida B = 0,388, P = 0,022; felicitat B = 0,086, P = 0,013."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q11",
+   "apartado": "t2-2-4",
+   "conceptos": [
+    "t2-c-educacio-per-la-salut"
+   ],
+   "pregunta": "Quin és l'objectiu principal del model d'educació per a la salut en el context de l'educació física?",
+   "correcta": "Fomentar la motivació intrínseca i construir un estil de vida actiu i saludable per minimitzar malalties.",
+   "distractores": [
+    "Millorar exclusivament la capacitat cardiorespiratòria de l'alumnat en edat escolar mitjançant proves mèdiques periòdiques.",
+    "Augmentar el temps dedicat a l'entrenament competitiu dins l'horari lectiu habitual per obtenir resultats mesurables.",
+    "Desenvolupar habilitats tècniques específiques per a la pràctica esportiva d'alt rendiment en centres seleccionats."
+   ],
+   "explicacion": "El model d'educació per a la salut pretén fomentar la motivació intrínseca i construir un estil de vida actiu i saludable que minimitzi l'aparició de malalties.",
+   "pasaje": "Es pretén fomentar la motivació intrínseca i construir un estil de vida actiu i saludable que minimitzi l'aparició d'aquestes malalties: conducta → hàbit → estil de vida."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q12",
+   "apartado": "t2-2-5",
+   "conceptos": [
+    "t2-c-ceps"
+   ],
+   "pregunta": "A quins centres educatius va dirigit el programa CEPS?",
+   "correcta": "Centres adscrits a la Conselleria d'Educació, públics i privats.",
+   "distractores": [
+    "Exclusivament als centres públics sostinguts amb fons públics.",
+    "A tots els centres educatius de les Illes Balears sense cap requisit d'adscripció.",
+    "Només als centres de primària que ofereixen més de dues hores setmanals d'educació física."
+   ],
+   "explicacion": "El programa CEPS està dirigit als centres adscrits a la Conselleria d'Educació, tant sostinguts amb fons públics com de titularitat privada.",
+   "pasaje": "El programa CEPS està dirigit als centres educatius adscrits a la Conselleria d'Educació i Universitat tant sostinguts amb fons públics com de titularitat privada."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q13",
+   "apartado": "t2-2-6",
+   "conceptos": [
+    "t2-c-cspap",
+    "t2-c-met"
+   ],
+   "pregunta": "Segons el programa CSPAP, quina intensitat es considera moderada i vigorosa en termes de MET?",
+   "correcta": "Moderada: superior a 3 MET; vigorosa: superior a 6 MET.",
+   "distractores": [
+    "Moderada: superior a 5 MET; vigorosa: superior a 8 MET.",
+    "Moderada: superior a 2 MET; vigorosa: superior a 4 MET.",
+    "Moderada: igual o superior a 3 MET; vigorosa: igual o superior a 6 MET."
+   ],
+   "explicacion": "El CSPAP considera moderada la intensitat superior a 3 MET i vigorosa la superior a 6 MET.",
+   "pasaje": "La diapositiva considera moderada la intensitat superior a 3 MET i vigorosa la superior a 6 MET."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q14",
+   "apartado": "t2-2-7",
+   "conceptos": [
+    "t2-c-cspap"
+   ],
+   "pregunta": "Què signifiquen les sigles CATCH en el context dels programes de salut escolar?",
+   "correcta": "Coordinated Approach To Child Health.",
+   "distractores": [
+    "Comprehensive Approach To Child Health.",
+    "Coordinated Activity And Training for Children.",
+    "Children's Active Training and Health Campaign."
+   ],
+   "explicacion": "CATCH significa Coordinated Approach To Child Health.",
+   "pasaje": "Coordinated Approach To Child Health"
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q15",
+   "apartado": "t2-2-8",
+   "conceptos": [
+    "t2-c-ef-optimitzada"
+   ],
+   "pregunta": "Quin és el propòsit final del model d'educació física optimitzada per a la salut?",
+   "correcta": "Formar estudiants independents, capaços de decidir i traslladar l'activitat al temps lliure.",
+   "distractores": [
+    "Assegurar que tots els alumnes aconsegueixin un nivell mínim de capacitat aeròbica de 42 ml/kg/min.",
+    "Prioritzar la competició esportiva escolar com a principal eina de promoció de la salut.",
+    "Garantir que el 100 % de l'alumnat practiqui esport fora de l'horari escolar obligatòriament."
+   ],
+   "explicacion": "El propòsit final és formar estudiants independents, capaços de decidir, elegir, organitzar i participar en activitats físiques i traslladar-les al temps lliure.",
+   "pasaje": "El propòsit final és formar estudiants independents, capaços de decidir, elegir, organitzar i participar en activitats físiques durant les classes i traslladar-les al temps lliure fora de l'àmbit escolar o acadèmic."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q16",
+   "apartado": "t2-2-8",
+   "conceptos": [
+    "t2-c-ef-optimitzada"
+   ],
+   "pregunta": "Quina és la primera de les quatre accions fonamentals per desenvolupar l'educació física saludable?",
+   "correcta": "Promoure l'activitat física en totes les classes amb alt grau d'intensitat.",
+   "distractores": [
+    "Crear un ambient d'aprenentatge que satisfaci les necessitats i expectatives de l'alumnat.",
+    "Desenvolupar pràctiques intel·ligents perquè els alumnes aprenguin els beneficis de l'AF per a la salut.",
+    "Unir els esforços de l'escola, la família i la comunitat educativa per promoure hàbits saludables."
+   ],
+   "explicacion": "La primera acció fonamental és promoure l'activitat física en totes les classes, mostrar passió i animar la participació amb alt grau d'intensitat.",
+   "pasaje": "Promoure l'activitat física en totes les classes, mostrar passió per l'AF i animar l'alumnat a participar amb un alt grau d'intensitat."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q17",
+   "apartado": "t2-2-8",
+   "conceptos": [
+    "t2-c-ef-optimitzada"
+   ],
+   "pregunta": "Quin és el tercer repte del model d'educació física optimitzada per a la salut?",
+   "correcta": "Estimular la competència motriu en totes les tasques.",
+   "distractores": [
+    "Introduir coneixements sobre activitat física i salut.",
+    "Afavorir la diversió com a element central de totes les activitats.",
+    "Unir els esforços de l'escola, la família i la comunitat educativa."
+   ],
+   "explicacion": "Els reptes són: I) introduir coneixements, II) fer classes més actives, III) estimular la competència motriu, IV) afavorir la diversió.",
+   "pasaje": "Repte III: estimular la competència motriu en totes les tasques."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q18",
+   "apartado": "t2-2-8",
+   "conceptos": [
+    "t2-c-ef-optimitzada"
+   ],
+   "pregunta": "Quina és la segona de les quatre accions fonamentals per desenvolupar l'educació física saludable?",
+   "correcta": "Desenvolupar pràctiques intel·ligents sobre beneficis de l'AF per a la salut.",
+   "distractores": [
+    "Promoure l'activitat física en totes les classes, mostrar passió per l'AF i animar la participació.",
+    "Unir els esforços de l'escola, la família i la comunitat educativa per promoure hàbits de vida saludables.",
+    "Crear un ambient d'aprenentatge que satisfaci les necessitats i expectatives de l'alumnat."
+   ],
+   "explicacion": "La segona acció fonamental és desenvolupar pràctiques intel·ligents perquè els alumnes aprenguin els beneficis de l'AF per a la salut a partir d'evidències científiques.",
+   "pasaje": "Desenvolupar pràctiques intel·ligents perquè els alumnes aprenguin els beneficis de l'AF per a la salut a partir d'evidències científiques."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q19",
+   "apartado": "t2-2-8",
+   "conceptos": [
+    "t2-c-ef-optimitzada"
+   ],
+   "pregunta": "Quina és la quarta de les quatre accions fonamentals per desenvolupar l'educació física saludable?",
+   "correcta": "Unir escola, família i comunitat per promoure hàbits de vida saludables.",
+   "distractores": [
+    "Estimular la competència motriu en totes les tasques d'aprenentatge.",
+    "Introduir coneixements sobre activitat física i salut com a eix transversal.",
+    "Afavorir la diversió com a element central de totes les activitats físiques."
+   ],
+   "explicacion": "La quarta acció fonamental és unir els esforços de l'escola, la família i la comunitat educativa per promoure hàbits de vida saludables.",
+   "pasaje": "Unir els esforços de l'escola, la família i la comunitat educativa per promoure hàbits de vida saludables."
+  },
+  {
+   "tipo": "test",
+   "id": "t2-q20",
+   "apartado": "t2-2-6",
+   "conceptos": [
+    "t2-c-cspap"
+   ],
+   "pregunta": "Quin és l'objectiu principal del programa CSPAP en termes de temps d'activitat física diari?",
+   "correcta": "Que els infants facin 60 minuts diaris d'activitat física moderada o vigorosa.",
+   "distractores": [
+    "Que els infants facin 30 minuts diaris d'activitat física moderada com a mínim.",
+    "Que els infants facin 90 minuts diaris d'activitat física de qualsevol intensitat.",
+    "Que els infants facin 120 minuts setmanals d'activitat física organitzada."
+   ],
+   "explicacion": "L'objectiu del CSPAP és que els infants facin 60 minuts diaris d'activitat física moderada o vigorosa.",
+   "pasaje": "L'objectiu és que els infants facin 60 minuts diaris d'activitat física moderada o vigorosa."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf1",
+   "apartado": "t2-2-1",
+   "conceptos": [
+    "t2-c-activitat-fisica",
+    "t2-c-exercici-fisic"
+   ],
+   "afirmacion": "L'activitat física és qualsevol moviment corporal que provoqui un consum energètic, mentre que l'exercici físic és una activitat física planificada, estructurada i repetitiva.",
+   "verdadera": true,
+   "explicacion": "Verdader: aquesta és la definició exacta que dona el temari per a cada concepte.",
+   "pasaje": "Activitat física (AF): qualsevol moviment corporal que provoqui un consum energètic. Exercici físic (EF): activitat física planificada, estructurada i repetitiva, amb l'objectiu de millorar o mantenir un o més indicadors de condició física i composició corporal."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf2",
+   "apartado": "t2-2-1",
+   "conceptos": [
+    "t2-c-condicio-fisica"
+   ],
+   "afirmacion": "La condició física inclou la capacitat de realitzar activitats que requereixin resistència, força i flexibilitat, i en relació amb la composició corporal s'esmenta l'IMC.",
+   "verdadera": true,
+   "explicacion": "Verdader: aquesta és la definició.",
+   "pasaje": "Condició física (CF): capacitat d'una persona de dur a terme activitats físiques que requereixin resistència, força i flexibilitat. En relació amb la composició corporal s'esmenta l'IMC (índex de massa corporal)."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf3",
+   "apartado": "t2-2-3",
+   "conceptos": [
+    "t2-c-inactivitat-fisica",
+    "t2-c-sedentarisme"
+   ],
+   "afirmacion": "Inactivitat física i sedentarisme són conceptes equivalents que descriuen la mateixa realitat.",
+   "verdadera": false,
+   "explicacion": "Fals: no són equivalents; són conceptes diferents. La inactivitat física consisteix a no arribar a les recomanacions d'activitat física, mentre que el sedentarisme fa referència a conductes de baix consum energètic en posició asseguda o estirada.",
+   "pasaje": "La presentació planteja si inactivitat física i sedentarisme són equivalents i mostra que no són el mateix."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf4",
+   "apartado": "t2-2-2",
+   "conceptos": [
+    "t2-c-salut"
+   ],
+   "afirmacion": "Segons les dades de transport actiu de l'informe 2018, el 57 % dels infants de 6–9 anys caminen a l'escola i el 57 % de tornada.",
+   "verdadera": false,
+   "explicacion": "Fals: el 55 % caminen a l'escola i el 57 % de tornada, segons ALADINO 2015.",
+   "rebuscada": true,
+   "pasaje": "55 % dels infants de 6–9 anys caminen a l'escola i 57 % de tornada (ALADINO, 2015)."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf5",
+   "apartado": "t2-2-2",
+   "conceptos": [
+    "t2-c-salut"
+   ],
+   "afirmacion": "La recomanació per al comportament sedentari és menys de dues hores diàries d'activitats sedentàries, i en menors de 5 anys, una hora diària.",
+   "verdadera": true,
+   "explicacion": "Verdader: aquesta és la recomanació que estableix l'informe.",
+   "pasaje": "Menys de dues hores diàries d'activitats sedentàries (TV, videojocs, ordinador, mòbil, etc.); en menors de 5 anys, una hora diària."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf6",
+   "apartado": "t2-2-2",
+   "conceptos": [
+    "t2-c-salut"
+   ],
+   "afirmacion": "Segons l'informe 2018, el valor de referència de capacitat aeròbica és de 42 ml/kg/min en nines i 35 ml/kg/min en nins.",
+   "verdadera": false,
+   "explicacion": "Fals: els valors estan intercanviats. El valor de referència és de 42 ml/kg/min en nins i 35 ml/kg/min en nines.",
+   "rebuscada": true,
+   "pasaje": "Capacitat aeròbica de referència de 42 ml/kg/min en nins i 35 ml/kg/min en nines."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf7",
+   "apartado": "t2-2-4",
+   "conceptos": [
+    "t2-c-educacio-per-la-salut"
+   ],
+   "afirmacion": "El model d'educació per a la salut planteja la salut com a objectiu principal de l'educació física.",
+   "verdadera": true,
+   "explicacion": "Verdader: aquest model planteja la salut com a objectiu principal de l'educació física.",
+   "pasaje": "El model d'educació per a la salut planteja la salut com a objectiu principal de l'EF, davant la preocupació creixent per l'aparició en infants i joves de malalties tradicionalment pròpies d'edats avançades."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf8",
+   "apartado": "t2-2-5",
+   "conceptos": [
+    "t2-c-area-intervencio"
+   ],
+   "afirmacion": "Les àrees d'intervenció del CEPS són: projecte de centre, entorn físic, ambient social, competències per a la vida, comunitat, equip del centre i orientació acadèmica.",
+   "verdadera": false,
+   "explicacion": "Fals: les sis àrees d'intervenció són projecte de centre, entorn físic, ambient social, competències per a la vida, comunitat i equip del centre. L'orientació acadèmica no és una àrea del CEPS.",
+   "pasaje": "Projecte de centre, entorn físic, ambient social, competències per a la vida, comunitat i equip del centre."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf10",
+   "apartado": "t2-2-6",
+   "conceptos": [
+    "t2-c-met"
+   ],
+   "afirmacion": "El MET (Unitat metabòlica de repòs) equival a 3 kcal/kg/h, com quan una persona està asseguda tranquil·lament.",
+   "verdadera": false,
+   "explicacion": "Fals: el MET equival a 1 kcal/kg/h, no a 3 kcal/kg/h.",
+   "rebuscada": true,
+   "pasaje": "el MET (Metabolic Equivalent of Task, unitat metabòlica de repòs) és un indicador de la intensitat de la tasca o de la despesa energètica; equival a 1 kcal/kg/h, com quan una persona està asseguda tranquil·lament."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf11",
+   "apartado": "t2-2-6",
+   "conceptos": [
+    "t2-c-cspap",
+    "t2-c-met"
+   ],
+   "afirmacion": "Segons el CSPAP, la intensitat moderada es considera superior a 5 MET i la vigorosa superior a 8 MET.",
+   "verdadera": false,
+   "explicacion": "Fals: la intensitat moderada es considera superior a 3 MET i la vigorosa superior a 6 MET.",
+   "pasaje": "La diapositiva considera moderada la intensitat superior a 3 MET i vigorosa la superior a 6 MET."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf12",
+   "apartado": "t2-2-7",
+   "conceptos": [
+    "t2-c-cspap"
+   ],
+   "afirmacion": "CATCH significa Coordinated Approach To Child Health i mostra materials didàctics amb fitxes, guies i propostes d'activitats.",
+   "verdadera": true,
+   "explicacion": "Verdader: CATCH significa Coordinated Approach To Child Health i es mostra amb materials didàctics.",
+   "pasaje": "Coordinated Approach To Child Health. La presentació mostra materials didàctics del CATCH, amb fitxes, guies i propostes d'activitats."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf13",
+   "apartado": "t2-2-5",
+   "conceptos": [
+    "t2-c-ceps"
+   ],
+   "afirmacion": "El programa CEPS està dirigit als centres educatius adscrits a la Conselleria d'Educació tant sostinguts amb fons públics com de titularitat privada.",
+   "verdadera": true,
+   "explicacion": "Verdader: aquesta és l'abast del programa CEPS.",
+   "pasaje": "El programa CEPS està dirigit als centres educatius adscrits a la Conselleria d'Educació i Universitat tant sostinguts amb fons públics com de titularitat privada."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf14",
+   "apartado": "t2-2-3",
+   "conceptos": [
+    "t2-c-capacitat-cardiorespiratoria"
+   ],
+   "afirmacion": "Segons Jimenez et al. (2013), hi ha una relació positiva entre la capacitat cardiorespiratòria i la satisfacció amb la vida en infants i adolescents espanyols.",
+   "verdadera": true,
+   "explicacion": "Verdader: Jimenez et al. van mostrar una relació positiva entre CRF i satisfacció amb la vida.",
+   "pasaje": "mostren una relació positiva en infants i adolescents espanyols: satisfacció amb la vida B = 0,388, P = 0,022."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf15",
+   "apartado": "t2-2-6",
+   "conceptos": [
+    "t2-c-cspap"
+   ],
+   "afirmacion": "Els cinc components del programa CSPAP inclouen l'educació física de qualitat com a primer component.",
+   "verdadera": true,
+   "explicacion": "Verdader: l'educació física de qualitat és el primer dels cinc components del programa.",
+   "pasaje": "Els cinc components del programa són: 1. Educació física de qualitat."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf16",
+   "apartado": "t2-2-8",
+   "conceptos": [
+    "t2-c-ef-optimitzada"
+   ],
+   "afirmacion": "Les quatre accions fonamentals per desenvolupar l'EF saludable inclouen crear un ambient d'aprenentatge que satisfaci les necessitats de l'alumnat com a primera acció.",
+   "verdadera": false,
+   "explicacion": "Fals: la primera acció fonamental és promoure l'activitat física en totes les classes. Crear un ambient d'aprenentatge és la tercera acció.",
+   "rebuscada": true,
+   "pasaje": "1. Promoure l'activitat física en totes les classes, mostrar passió per l'AF i animar l'alumnat a participar amb un alt grau d'intensitat."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf18",
+   "apartado": "t2-2-5",
+   "conceptos": [
+    "t2-c-area-intervencio"
+   ],
+   "afirmacion": "Les àrees d'intervenció del CEPS inclouen l'ambient social com a espai de convivència i relacions positives.",
+   "verdadera": true,
+   "explicacion": "Verdader: l'ambient social es defineix com a convivència i relacions positives.",
+   "pasaje": "Ambient social: convivència i relacions positives."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf19",
+   "apartado": "t2-2-8",
+   "conceptos": [
+    "t2-c-ef-optimitzada"
+   ],
+   "afirmacion": "Les quatre accions fonamentals per desenvolupar l'EF saludable inclouen unir els esforços de l'escola, la família i la comunitat educativa com a tercera acció.",
+   "verdadera": false,
+   "explicacion": "Fals: la tercera acció fonamental és crear un ambient d'aprenentatge. Unir els esforços de l'escola, la família i la comunitat és la quarta acció.",
+   "rebuscada": true,
+   "pasaje": "3. Crear un ambient d'aprenentatge que satisfaci les necessitats i expectatives de l'alumnat i tengui en compte els seus interessos en l'elecció dels continguts curriculars."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf20",
+   "apartado": "t2-2-5",
+   "conceptos": [
+    "t2-c-eix-tematic"
+   ],
+   "afirmacion": "Els eixos temàtics del CEPS inclouen la prevenció d'addiccions com a un dels cinc eixos.",
+   "verdadera": true,
+   "explicacion": "Verdader: la prevenció d'addiccions és un dels cinc eixos temàtics del CEPS.",
+   "pasaje": "Prevenció d'addiccions: estils de vida lliures de conductes addictives i bon ús de les tecnologies digitals."
+  },
+  {
+   "tipo": "clasificar",
+   "id": "t2-cl1",
+   "apartado": "t2-2-5",
+   "conceptos": [
+    "t2-c-eix-tematic",
+    "t2-c-area-intervencio"
+   ],
+   "enunciado": "Quin eix temàtic o àrea d'intervenció del CEPS és cadascun?",
+   "categorias": [
+    {
+     "id": "eix",
+     "nombre": "Eix temàtic"
+    },
+    {
+     "id": "area",
+     "nombre": "Àrea d'intervenció"
+    }
+   ],
+   "elementos": [
+    {
+     "texto": "Alimentació i vida activa",
+     "categoria": "eix",
+     "explicacion": "És un dels cinc eixos temàtics del CEPS."
+    },
+    {
+     "texto": "Benestar emocional",
+     "categoria": "eix",
+     "explicacion": "És un dels cinc eixos temàtics del CEPS."
+    },
+    {
+     "texto": "Educació afectiva i sexual",
+     "categoria": "eix",
+     "explicacion": "És un dels cinc eixos temàtics del CEPS."
+    },
+    {
+     "texto": "Prevenció d'addiccions",
+     "categoria": "eix",
+     "explicacion": "És un dels cinc eixos temàtics del CEPS."
+    },
+    {
+     "texto": "Prevenció de riscs i accidents",
+     "categoria": "eix",
+     "explicacion": "És un dels cinc eixos temàtics del CEPS."
+    },
+    {
+     "texto": "Projecte de centre",
+     "categoria": "area",
+     "explicacion": "És una de les sis àrees d'intervenció del CEPS."
+    },
+    {
+     "texto": "Entorn físic",
+     "categoria": "area",
+     "explicacion": "És una de les sis àrees d'intervenció del CEPS."
+    },
+    {
+     "texto": "Ambient social",
+     "categoria": "area",
+     "explicacion": "És una de les sis àrees d'intervenció del CEPS."
+    },
+    {
+     "texto": "Competències per a la vida",
+     "categoria": "area",
+     "explicacion": "És una de les sis àrees d'intervenció del CEPS."
+    },
+    {
+     "texto": "Comunitat",
+     "categoria": "area",
+     "explicacion": "És una de les sis àrees d'intervenció del CEPS."
+    },
+    {
+     "texto": "Equip del centre",
+     "categoria": "area",
+     "explicacion": "És una de les sis àrees d'intervenció del CEPS."
+    }
+   ]
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf21",
+   "apartado": "t2-2-2",
+   "conceptos": [
+    "t2-c-activitat-fisica"
+   ],
+   "afirmacion": "La recomanació d’activitat física global per a infants i adolescents és d’un mínim de 30 minuts diaris d’intensitat moderada a vigorosa.",
+   "verdadera": false,
+   "explicacion": "Fals: el mínim recomanat és de 60 minuts diaris.",
+   "pasaje": "Mínim 60 minuts diaris d’AF moderada a vigorosa."
+  },
+  {
+   "tipo": "vf",
+   "id": "t2-vf22",
+   "apartado": "t2-2-3",
+   "conceptos": [
+    "t2-c-condicio-fisica"
+   ],
+   "afirmacion": "Segons l’esquema de Ruiz et al. (2009), està demostrat que la capacitat motora durant la infància prediu la salut en l’edat adulta.",
+   "verdadera": false,
+   "explicacion": "Fals: hi ha evidència per a la capacitat cardiorespiratòria, la musculoesquelètica i la composició corporal; la capacitat motora queda amb un interrogant.",
+   "rebuscada": true,
+   "pasaje": "la capacitat motora queda amb un interrogant."
+  }
+ ]
+}

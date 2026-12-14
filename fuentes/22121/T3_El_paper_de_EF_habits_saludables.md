@@ -37,6 +37,8 @@ Recurs: https://www.who.int/es/news-room/fact-sheets/detail/physical-activity
 
 ### 3.6. Obesitat
 
+L'evolució de l'obesitat mundial entre 1975 i 2014, la inactivitat física del 70-80% dels adolescents i els determinants de la salut com l’IMC.
+
 - Evolució de l’obesitat en el món (1975-2014).
 
 - 70-80% població adolescent inactius físicament.
@@ -45,12 +47,12 @@ Recurs: https://www.who.int/es/news-room/fact-sheets/detail/physical-activity
 - Condicions ambientals (entorn físic).
 - Condicions genètiques.
 - Estil de vida i característiques individuals.
-- IMC → IMC = peso (kg) / estatura al cuadrado (m²) = 18,5_24,9
+- IMC = pes (kg) / estatura al quadrat (m²). Interval normal: 18,5–24,9
 - https://www.laverdaddesupeso.es/diagnostico-herramientas/calculadora-imc.html?cid=pse-rz1qd945qw&s_kwcid=AL!10025!3!720739717188!p!!g!!calcula%20el%20imc&gad_source=1&gad_campaignid=21860194040
 
 ### 3.7. Estratègies de temps de compromís motor (TCM)
 
-El **temps de compromís motor (TCM)** és un indicador de l’èxit pedagògic i l’aprenentatge. La presentació situa l’objectiu per sobre del 50% del temps i recomana recórrer a eines útils per controlar-lo. Hi influeixen l’edat, la motivació, els continguts, l’estil d’ensenyança, les instal·lacions, el tipus de sessió i l’organització de les tasques.
+El **temps de compromís motor (TCM)** és un indicador de l’èxit pedagògic i l’aprenentatge. L’objectiu és que superi el 50 % del temps; es recomana recórrer a eines útils per controlar-lo. Hi influeixen l’edat, la motivació, els continguts, l’estil d’ensenyança, les instal·lacions, el tipus de sessió i l’organització de les tasques.
 
 Recurs: https://www.youtube.com/watch?v=Xajt-8tYNAY
 
@@ -85,6 +87,8 @@ L’educació física té un paper crucial en la promoció d’hàbits saludable
 
 ### 3.10. Recursos
 
+Recursos bibliogràfics i enllaços web sobre qualitat de l'educació física, activitat física i salut, i estratègies metodològiques per al compromís i la competència motrius.
+
 - Documental sobre la calidad de la Educación Física:
 - https://www.supportrealteachers.org/no-excuses-a-film-on-quality-physical-education.html
 - Web de la ‘National Association Sport and Physical Education’: https://www.shapeamerica.org/
@@ -99,6 +103,8 @@ L’educació física té un paper crucial en la promoció d’hàbits saludable
 
 ### 3.11. Currículum i salut
 
+La salut és un objectiu transversal del currículum que promou hàbits saludables des de les dimensions física, psicològica i social, estretament vinculat al desenvolupament competencial.
+
 - La salut ocupa un lloc rellevant en el currículum general (Objectiu transversal → Des de les diferents matèries impartir uns coneixements i hàbits saludables des de la dimensió física, psicològica i social).
 - La salut manté una estreta relació amb les competències i contribueix al desenvolupament d’aquestes.
 
@@ -108,5 +114,7 @@ L’educació física té un paper crucial en la promoció d’hàbits saludable
 - 10 minuts.
 
 ### 3.12. Recurs complementari
-- https://www.unebook.es/es/ebook/educacio-fisica-i-habits-saludables_E1000025709
 
+Recurs complementari en línia sobre educació física i hàbits saludables disponible a unebook.es.
+
+- https://www.unebook.es/es/ebook/educacio-fisica-i-habits-saludables_E1000025709

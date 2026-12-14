@@ -1,0 +1,581 @@
+{
+ "conceptos": [
+  {
+   "id": "t6c-c-condicio-fisica",
+   "apartado": "t6-6-3-1",
+   "termino": "Condició física",
+   "definicion": "Capacitat o aptitud per a la realització d'una activitat física.",
+   "sencilla": "La capacitat que tens per fer activitat física."
+  },
+  {
+   "id": "t6c-c-capacitat-cardiorespiratoria",
+   "apartado": "t6-6-3-1",
+   "termino": "Capacitat cardiorespiratòria",
+   "definicion": "Capacitat del sistema circulatori i respiratori per subministrar oxigen als músculs durant l'exercici.",
+   "sencilla": "La capacitat del cor i els pulmons per donar oxigen als músculs quan faig exercici."
+  },
+  {
+   "id": "t6c-c-sistemes-energetics",
+   "apartado": "t6-6-3-1",
+   "termino": "Sistemes energètics",
+   "definicion": "Conjunt de processos metabòlics que permeten la producció d'energia (ATP) per al moviment muscular.",
+   "sencilla": "Els processos del cos que generen energia per poder moure'm."
+  },
+  {
+   "id": "t6c-c-velocitat",
+   "apartado": "t6-6-3-2",
+   "termino": "Velocitat",
+   "definicion": "Capacitat de moure el cos o parts del cos el més ràpid possible.",
+   "sencilla": "Moure el cos o les parts del cos el més ràpid que puc."
+  },
+  {
+   "id": "t6c-c-agilitat",
+   "apartado": "t6-6-3-2",
+   "termino": "Agilitat",
+   "definicion": "Capacitat de moure’s ràpidament i de canviar de direcció mentre es manté el control i l’equilibri.",
+   "sencilla": "Moure'm ràpid i canviar de direcció sense perdre l'equilibri ni el control."
+  },
+  {
+   "id": "t6c-c-fase-d-acceleracio",
+   "apartado": "t6-6-3-3",
+   "termino": "Fase d'acceleració",
+   "definicion": "Fase en la qual s’assoleix la velocitat màxima, que s'esdevé entre els 15 i 30 metres.",
+   "sencilla": "La fase en què aconsegueixo la meva velocitat màxima, entre 15 i 30 metres."
+  },
+  {
+   "id": "t6c-c-habilitats-motrius-fonamentals",
+   "apartado": "t6-6-3-5",
+   "termino": "Habilitats motrius fonamentals",
+   "definicion": "Conjunt de moviments bàsics que es treballen durant la primera infància (0–7 anys) com a prioritat per a l'alfabetització física, la força i el joc actiu que fomenti una bona tècnica de carrera.",
+   "sencilla": "Moviments bàsics que s'aprenen de petits per aprendre a moure's bé."
+  },
+  {
+   "id": "t6c-c-activitats-assistides",
+   "apartado": "t6-6-3-6",
+   "termino": "Activitats assistides",
+   "definicion": "Mètode bàsic de millora de la velocitat que consisteix en l'execució d'esprints amb assistència, juntament amb activitats de tècnica, treball de força/potència i mobilitat.",
+   "sencilla": "Correr ajudat per anar més ràpid."
+  },
+  {
+   "id": "t6c-c-agilitat-reactiva",
+   "apartado": "t6-6-3-7",
+   "termino": "Agilitat reactiva",
+   "definicion": "Capacitat de realitzar moviments ràpids del cos que requereixen canvis de direcció, de velocitat o ambdues, com a resposta a un estímul amb incertesa espacial i temporal.",
+   "sencilla": "Canviar de direcció ràpidament quan ho exigeix la situació."
+  },
+  {
+   "id": "t6c-c-presio-d-androgens",
+   "apartado": "t6-6-3-8",
+   "termino": "Concentració d’andrògens",
+   "definicion": "Increment de la concentració d'andrògens durant la pubertat, un dels mecanismes que explica l'evolució en els canvis de direcció i les diferències entre sexes.",
+   "sencilla": "Augment d'hormones masculines a la pubertat."
+  },
+  {
+   "id": "t6c-c-cods",
+   "apartado": "t6-6-3-9",
+   "termino": "CODS",
+   "definicion": "Velocitat de canvi de direcció (Change of Direction Speed), habilitat que es treballa amb un 40% del temps d'entrenament en l'etapa circumpuberal i amb incidència durant la pubertat per millorar qualitats com accelerar, desaccelerar i equilibrar-se.",
+   "sencilla": "Anar ràpid canviant de direcció."
+  },
+  {
+   "id": "t6c-c-rat",
+   "apartado": "t6-6-3-9",
+   "termino": "RAT",
+   "definicion": "Entrenament de l'agilitat reactiva (Reactive Agility Training), que representa el 60% del temps d'entrenament en l'etapa postpuberal, amb un nivell d'estructuració alt.",
+   "sencilla": "Entrenar per reaccionar ràpid davant imprevistos."
+  }
+ ],
+ "actividades": [
+  {
+   "tipo": "test",
+   "id": "t6c-q1",
+   "apartado": "t6-6-3-2",
+   "conceptos": [
+    "t6c-c-velocitat",
+    "t6c-c-agilitat"
+   ],
+   "pregunta": "Quina definició s'ajusta al concepte d'agilitat?",
+   "correcta": "Capacitat de moure’s ràpidament i de canviar de direcció mentre es manté el control i l’equilibri.",
+   "distractores": [
+    "Capacitat de moure el cos o parts del cos el més ràpid possible, sent la força un element fonamental en la velocitat inicial.",
+    "Habilitat de realitzar rutines planificades sense incertesa espacial ni temporal, com una rutina de terra de gimnàstica.",
+    "Conjunt de moviments ràpids que requereixen canvis de velocitat o direcció com a resposta a un estímul extern immediat."
+   ],
+   "explicacion": "L'agilitat es defineix específicament per la combinació de moviment ràpid, canvi de direcció i manteniment del control i l'equilibri. La primera opció descriu la velocitat. La segona descriu l'agilitat simple. La tercera descriu l'agilitat en context esportiu o reactiva.",
+   "pasaje": "Agilitat → capacitat de moure’s ràpidament i de canviar de direcció mentre es manté el control i l’equilibri."
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q2",
+   "apartado": "t6-6-3-3",
+   "conceptos": [
+    "t6c-c-fase-d-acceleracio"
+   ],
+   "pregunta": "Durant quina fase de la velocitat s'assoleix la velocitat màxima, segons l'abast de metres indicat?",
+   "correcta": "Fase d'acceleració, entre els 15 i els 30 metres.",
+   "distractores": [
+    "Fase de reacció, que abasta des de la situació estàtica fins als primers 5 metres de desplaçament.",
+    "Fase de desacceleració, que ocorre just després d'haver superat el punt de velocitat màxima assolida.",
+    "Fase de velocitat màxima, on el desplaçament ja no pot ser més ràpid i s'ha superat la distància de 30 metres."
+   ],
+   "explicacion": "Fals: La fase d'acceleració és aquella en la qual s'assoleix la velocitat màxima i que abasta aproximadament entre els 15 i els 30 metres. La fase de reacció és l'inici estàtic, i la fase de màxima és el punt final on ja no es pot augmentar més la velocitat.",
+   "pasaje": "acceleració (fase en la qual s’assoleix la velocitat màxima, 15-30 metres)"
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q3",
+   "apartado": "t6-6-3-2",
+   "conceptos": [
+    "t6c-c-velocitat"
+   ],
+   "pregunta": "Quina afirmació descriu correctament la velocitat com a capacitat física?",
+   "correcta": "Capacitat de moure el cos o parts del cos el més ràpid possible.",
+   "distractores": [
+    "Capacitat de mantenir l'equilibri i el control mentre es canvien de direcció ràpidament en un entorn dinàmic.",
+    "Habilitat per generar la màxima força en el menor temps possible durant un moviment explosiu inicial.",
+    "Capacitat de reaccionar ràpidament davant d'un estímul temporal incert sense planificació prèvia del moviment."
+   ],
+   "explicacion": "La definició bàsica de velocitat als apunts és la capacitat de moure el cos o parts del cos el més ràpid possible. Les altres opcions confonen la velocitat amb agilitat (equilibri/control), potència (força/temps) o temps de reacció (resposta a estímul).",
+   "pasaje": "Velocitat → Capacitat de moure el cos o parts del cos el més ràpid possible."
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q4",
+   "apartado": "t6-6-3-3",
+   "conceptos": [
+    "t6c-c-fase-d-acceleracio"
+   ],
+   "pregunta": "Com es caracteritza la fase de reacció dins del cicle de la velocitat?",
+   "correcta": "És la fase inicial que va des de la situació estàtica fins als primers 5 metres.",
+   "distractores": [
+    "És la fase final on el desplaçament ja no pot ser més ràpid i s'ha assolit el límit de velocitat.",
+    "És la fase intermèdia on s'assoleix la velocitat màxima abans dels 15 metres de cursa.",
+    "És la fase de desacceleració que segueix immediatament a l'assoliment de la velocitat màxima."
+   ],
+   "explicacion": "Fals: La fase de reacció és la primera de les tres fases i cobreix l'inici des de l'estat estàtic fins als primers 5 metres. Les altres opcions descriuen erròniament la fase de màxima, confonen l'acceleració o descriuen la desacceleració.",
+   "pasaje": "reacció / inicial (de situació en estàtic als primers 5 metres)"
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q5",
+   "apartado": "t6-6-3-2",
+   "conceptos": [
+    "t6c-c-agilitat"
+   ],
+   "pregunta": "Quins elements combina l'agilitat segons la seva definició bàsica?",
+   "correcta": "Combina elements de força, velocitat, equilibri, potència i coordinació.",
+   "distractores": [
+    "Combina exclusivament la capacitat cardiorespiratòria i els sistemes energètics anaeròbics per al moviment ràpid.",
+    "Depèn únicament de la longitud i freqüència de la gambada sense necessitat de control postural.",
+    "Es basa només en la maduració del sistema nerviós per millorar el reclutament motor sense força."
+   ],
+   "explicacion": "L'agilitat es defineix com una combinació complexa que inclou força, velocitat, equilibri, potència i coordinació. Les altres opcions es refereixen a aspectes fisiològics generals (sistemes energètics), aspectes biomecànics de la velocitat (gambada) o factors de desenvolupament neurològic, però no capturen la definició integral de l'agilitat.",
+   "pasaje": "Combinació d’elements de força, velocitat, equilibri, potència i coordinació."
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q6",
+   "apartado": "t6-6-3-4",
+   "conceptos": [
+    "t6c-c-velocitat"
+   ],
+   "pregunta": "Quina afirmació descriu correctament el segon pic d'evolució de la velocitat durant l'adolescència?",
+   "correcta": "Es produeix per l'augment de massa corporal i el desenvolupament del metabolisme anaeròbic.",
+   "distractores": [
+    "Es deu principalment a la millora del reclutament motor i dels patrons de coordinació.",
+    "Es caracteritza per una disminució de la força vertical absoluta en comparació amb l'etapa pre-PHV.",
+    "No presenta diferències significatives entre els sexes fins a l'etapa post-PHV."
+   ],
+   "explicacion": "Els primers pics (5-9 anys i prepubertat) es donen per maduració del sistema nerviós, mentre que l'adolescència es caracteritza per canvis biomecànics i metabòlics com l'augment de massa i el metabolisme anaeròbic, moment en què també apareixen diferències entre sexes.",
+   "pasaje": "ADOLESCÈNCIA millora per creixement d’extremitats, augment massa corporal i desenvolupament metabolisme anaeròbic. En aquest segon pic es comencen a veure diferències entre sexes."
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q7",
+   "apartado": "t6-6-3-4",
+   "conceptos": [
+    "t6c-c-velocitat"
+   ],
+   "pregunta": "En l’esprint màxim, quina característica biomècnica predomina durant l'etapa al voltant del PHV?",
+   "correcta": "La longitud de la passa.",
+   "distractores": [
+    "La freqüència de la passa, ja que mostra una tendència a augmentar significativament.",
+    "El temps de contacte a terra, que disminueix dràsticament en aquesta etapa.",
+    "La força vertical relativa, que augmenta consistentment fins al seu màxim."
+   ],
+   "explicacion": "La taula indica que al voltant del PHV el factor de passa predominant és la longitud. La freqüència es manté estable (≈), el temps de contacte no mostra tendència a disminuir (≈), i la força vertical relativa tendeix a disminuir o mantenir-se (≈ o ↓), no a augmentar.",
+   "pasaje": "Factor de passa predominant | Longitud"
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q8",
+   "apartado": "t6-6-3-5",
+   "conceptos": [
+    "t6c-c-habilitats-motrius-fonamentals"
+   ],
+   "pregunta": "Quina prioritat d'entrenament s'ha de donar a l'etapa de primera infància (0–7 anys) segons la planificació a llarg termini?",
+   "correcta": "Habilitats motrius fonamentals i alfabetització física.",
+   "distractores": [
+    "Tècnica d'esprint mitjançant exercicis formals centrats en la velocitat.",
+    "Esprints màxims combinats amb entrenament complex i hipertròfia.",
+    "Treball de força màxima i pliometria avançada per a adaptacions estructurals."
+   ],
+   "explicacion": "Per a la primera infància, la prioritat rau en les habilitats motrius fonamentals, l'alfabetització física i el joc actiu per a la tècnica de carrera, evitant càrregues de força o tècnica d'esprint específica que corresponen a etapes posteriors.",
+   "pasaje": "Primera infància (0–7 anys) | Habilitats motrius fonamentals | Alfabetització física i força; joc actiu que fomenti una bona tècnica de carrera."
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q9",
+   "apartado": "t6-6-3-6",
+   "conceptos": [
+    "t6c-c-activitats-assistides"
+   ],
+   "pregunta": "Quins són els tres mètodes bàsics recomanats per a la millora de la velocitat?",
+   "correcta": "Activitats de tècnica, habilitats d'esprints assistits o amb resistència, i treball de força/potència.",
+   "distractores": [
+    "Entrenament continu de baixa intensitat, estiraments passius i exercicis d'equilibri estàtic.",
+    "Únicament l'ús de càrregues pesades per a la hipertrofia muscular i exercicis de flexibilitat.",
+    "Competicions constants sense descans, treball de resistència anaeròbia i mobilitat articular."
+   ],
+   "explicacion": "Els mètodes per a la millora de la velocitat són la tècnica, les habilitats d'esprints (amb resistència o assistits) i la força, la potència i la mobilitat. La resistència i els estiraments passius no són mètodes principals per a aquesta millora.",
+   "pasaje": "3 mètodes bàsics per a la millora: activitats de tècnica, habilitats d'esprints (amb resistència i/o assistits), treball de força/potència i de la mobilitat."
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q10",
+   "apartado": "t6-6-3-4",
+   "conceptos": [
+    "t6c-c-velocitat"
+   ],
+   "pregunta": "Com afecta la maduració a la rigidesa vertical absoluta durant les etapes pre-PHV, al voltant del PHV i post-PHV?",
+   "correcta": "Té una tendència a augmentar en totes les etapes.",
+   "distractores": [
+    "Augmenta fins al voltant del PHV, però disminueix dràsticament en l'etapa post-PHV.",
+    "Es manté estable sense canvis significatius durant tot el procés de maduració.",
+    "Disminueix en l'etapa pre-PHV i només comença a augmentar després de la pubertat."
+   ],
+   "explicacion": "La taula mostra que la 'Rigidesa vertical absoluta' té una tendència a augmentar (↑) en les tres columnes (Pre-PHV, Al voltant del PHV, Post-PHV). Per tant, la descripció d'augment constant és l'única correcta segons les dades.",
+   "pasaje": "Rigidesa vertical absoluta | ↑ | ↑ | ↑"
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q12",
+   "apartado": "t6-6-3-7",
+   "conceptos": [
+    "t6c-c-agilitat"
+   ],
+   "pregunta": "Com es classifica l'agilitat quan hi ha incertesa espacial però el moment de l'acció està planificat?",
+   "correcta": "Espacial.",
+   "distractores": [
+    "Simple.",
+    "Temporal.",
+    "Universal."
+   ],
+   "explicacion": "Segons la classificació de Chelladurai, l'agilitat espacial es caracteritza per tenir certesa temporal (moment planificat) però incertesa espacial (no es sap cap on es mourà l'estímul).",
+   "pasaje": "Espacial | Incertesa espacial amb moment planificat (certesa temporal)."
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q13",
+   "apartado": "t6-6-3-8",
+   "conceptos": [
+    "t6c-c-presio-d-androgens"
+   ],
+   "pregunta": "Quins mecanismes expliquen l'evolució dels canvis de direcció a mesura que s'entra a la pubertat?",
+   "correcta": "Adaptacions del SNC, increment de la concentració d’andrògens i augment de la capacitat de generar força.",
+   "distractores": [
+    "Únicament la millora de la freqüència de la gambada sense canvis fisiològics significatius.",
+    "La disminució de la massa magra i l'augment del greix corporal com a factors determinants.",
+    "L'absència de canvis significatius fins a la post-pubertat en les respostes motrius."
+   ],
+   "explicacion": "L'evolució respon a adaptacions del SNC, increment d'andrògens, augment de força, àrea muscular i diferenciació de fibres.",
+   "pasaje": "ELS MECANISMES que expliquen aquesta evolució responen a: adaptacions del SNC, increment de la concentració d’andrògens, augment de la capacitat de generar força..."
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q14",
+   "apartado": "t6-6-3-9",
+   "conceptos": [
+    "t6c-c-cods",
+    "t6c-c-rat"
+   ],
+   "pregunta": "Quina distribució orientativa del temps d’entrenament correspon a l’etapa postpuberal?",
+   "correcta": "20% habilitats motrius fonamentals, 20% CODS i 60% RAT.",
+   "distractores": [
+    "60% habilitats motrius fonamentals, 25% CODS i 15% RAT.",
+    "30% habilitats motrius fonamentals, 40% CODS i 30% RAT.",
+    "100% d'entrenament en agilitat reactiva amb alta estructuració."
+   ],
+   "explicacion": "La taula de distribució mostra que a l'etapa postpuberal l'agilitat reactiva (RAT) té el pes majoritari (60%), mentre que les habilitats fonamentals i els canvis de direcció es redueixen al 20% cada una.",
+   "pasaje": "Postpuberal | 20% | 20% | 60% | Alt"
+  },
+  {
+   "tipo": "test",
+   "id": "t6c-q15",
+   "apartado": "t6-6-3-9",
+   "conceptos": [
+    "t6c-c-habilitats-motrius-fonamentals"
+   ],
+   "pregunta": "Quin enfocament es recomana durant la pre-pubertat per al desenvolupament de l'agilitat?",
+   "correcta": "Millora dels patrons de moviment per evolucionar cap a habilitats obertes o situacions esportives.",
+   "distractores": [
+    "Inici immediat de l'entrenament de l'agilitat reactiva amb alta complexitat.",
+    "Únicament treball de força màxima sense considerar la tècnica de canvi de direcció.",
+    "Eliminació de les habilitats motrius fonamentals per centrar-se només en la velocitat."
+   ],
+   "explicacion": "A la pre-pubertat, l'objectiu és millorar els patrons de moviment que permeten moure's de forma segura, evolucionant cap a patrons més complexos i situacions obertes.",
+   "pasaje": "PREPUBER (HABILITATS MOTRIUS): millora dels patrons de moviment que han d’evolucionar per ajudar-nos a moure’ns de forma segura i sòlida."
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf1",
+   "apartado": "t6-6-3-1",
+   "conceptos": [
+    "t6c-c-condicio-fisica",
+    "t6c-c-capacitat-cardiorespiratoria"
+   ],
+   "afirmacion": "La condició física engloba aspectes com les funcions, estructures i qualitats, incloent-hi la capacitat cardiorespiratòria i els sistemes energètics.",
+   "explicacion": "La condició física abasta les funcions, estructures i qualitats del cos. Dins d'aquest marc, es troben la capacitat cardiorespiratòria, els sistemes energètics, el desenvolupament evolutiu i maduratiu, així com la força i la composició del sistema musculoesquelètic.",
+   "pasaje": "Condició física, funcions, estructures i qualitats. Capacitat cardiorespiratòria, sistemes energètics, desenvolupament evolutiu i maduratiu.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf2",
+   "apartado": "t6-6-3-2",
+   "conceptos": [
+    "t6c-c-velocitat",
+    "t6c-c-agilitat"
+   ],
+   "afirmacion": "La velocitat es defineix com la capacitat de moure el cos o parts del cos el més ràpid possible, mentre que l'agilitat implica moure's ràpidament i canviar de direcció mantenint el control i l'equilibri.",
+   "explicacion": "La velocitat es refereix a la rapidesa de moviment del cos o de les seves parts. En canvi, l'agilitat combina elements de força, velocitat, equilibri, potència i coordinació per permetre canvis de direcció ràpids amb control.",
+   "pasaje": "Velocitat → Capacitat de moure el cos o parts del cos el més ràpid possible. Agilitat → capacitat de moure’s ràpidament i de canviar de direcció mentre es manté el control i l’equilibri.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf3",
+   "apartado": "t6-6-3-3",
+   "conceptos": [
+    "t6c-c-fase-d-acceleracio"
+   ],
+   "afirmacion": "La fase d'acceleració és el període en què s'assoleix la velocitat màxima, situant-se aproximadament entre els 15 i els 30 metres del desplaçament.",
+   "explicacion": "El recorregut de la velocitat es divideix en tres fases: reacció, inicial (primers 5 metres) i acceleració. La fase d'acceleració és aquella en la qual s'assoleix la velocitat màxima, cobrint una distància d'entre 15 i 30 metres.",
+   "pasaje": "acceleració (fase en la qual s’assoleix la velocitat màxima, 15-30 metres)",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf4",
+   "apartado": "t6-6-3-4",
+   "conceptos": [
+    "t6c-c-fase-d-acceleracio"
+   ],
+   "afirmacion": "El primer pic d'evolució de la velocitat es produeix entre els 5 i els 9 anys, abans de la pubertat, i està motivat principalment per la maduració del sistema nerviós.",
+   "explicacion": "La velocitat presenta dos pics d'evolució. El primer ocorre en la prepubertat (5-9 anys) i es deu sobretot a la maduració del sistema nerviós, la millora del reclutament motor i dels patrons de coordinació.",
+   "pasaje": "Dos pics d’evolució, dels 5 als 9 anys, abans de la pubertat (donada sobretot per la maduració del sistema nerviós, millora del reclutament motor i dels patrons de coordinació).",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf5",
+   "apartado": "t6-6-3-5",
+   "conceptos": [
+    "t6c-c-habilitats-motrius-fonamentals",
+    "t6c-c-condicio-fisica"
+   ],
+   "afirmacion": "En la primera infància (0-7 anys), la prioritat de velocitat se centra en el desenvolupament d'habilitats motrius fonamentals i l'alfabetització física.",
+   "explicacion": "La planificació a llarg termini de la velocitat indica que en l'etapa de primera infància (0-7 anys) la prioritat és el desenvolupament d'habilitats motrius fonamentals, acompanyada d'alfabetització física i força mitjançant joc actiu que fomenti una bona tècnica de carrera.",
+   "pasaje": "Primera infancia (0–7 años) | Prioridad de velocidad: Habilidades motrices fundamentales | Entrenamiento complementario y recomendaciones: Alfabetización física y fuerza; juego activo que fomente una buena técnica de carrera.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf6",
+   "apartado": "t6-6-3-6",
+   "conceptos": [
+    "t6c-c-activitats-assistides",
+    "t6c-c-velocitat"
+   ],
+   "afirmacion": "Entre els mètodes bàsics per a la millora de la velocitat s'inclouen les activitats de tècnica i les habilitats d'esprints, tant amb resistència com assistits.",
+   "explicacion": "Els tres mètodes bàsics per a la millora de la velocitat són: activitats de tècnica, habilitats d'esprints (amb resistència i/o assistits) i el treball de força/potència i de la mobilitat.",
+   "pasaje": "3 métodos básicos para la mejora: actividades de técnica, habilidades de esprints (con resistencia y/o asistidos), trabajo de fuerza/potencia y de la movilidad.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf7",
+   "apartado": "t6-6-3-7",
+   "conceptos": [
+    "t6c-c-agilitat",
+    "t6c-c-agilitat-reactiva"
+   ],
+   "afirmacion": "L'agilitat universal es caracteritza per presentar incertesa tant espacial com temporal, com ocorre en esports com el futbol o l'hoquei sobre gel.",
+   "explicacion": "La classificació de l'agilitat defineix el tipus universal com aquell amb incertesa espacial i temporal, on no es pot anticipar amb certesa quan ni on es mouran els contraris, com passa en l'hoquei sobre gel o el futbol.",
+   "pasaje": "Universal | Incertidumbre espacial y temporal. | Ejemplo deportivo: Hockey sobre hielo o fútbol: en jugadas ofensivas y defensivas no se puede anticipar con certeza cuándo ni dónde se moverán los contrarios.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf8",
+   "apartado": "t6-6-3-4",
+   "conceptos": [
+    "t6c-c-velocitat"
+   ],
+   "afirmacion": "El segon pic d'evolució de la velocitat durant l'adolescència es deu principalment a la maduració del sistema nerviós i a la millora del reclutament motor.",
+   "explicacion": "Fals: El segon pic d'evolució de la velocitat durant l'adolescència es dona per creixement d'extremitats, augment de massa corporal i desenvolupament del metabolisme anaeròbic. La maduració del sistema nerviós i el reclutament motor són les causes del primer pic d'evolució (5-9 anys).",
+   "pasaje": "ADOLESCÈNCIA millora per creixement d’extremitats, augment massa corporal i desenvolupament metabolisme anaeròbic.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf9",
+   "apartado": "t6-6-3-5",
+   "conceptos": [
+    "t6c-c-habilitats-motrius-fonamentals",
+    "t6c-c-activitats-assistides"
+   ],
+   "afirmacion": "Durant l'etapa de prepuberal (nines 7–11; nins 7–12), la prioritat de velocitat se centra exclusivament en l'alfabetització física i el joc actiu per fomentar la tècnica de carrera.",
+   "explicacion": "Fals: Durant l'etapa de prepuberal, la prioritat de velocitat és la tècnica d'esprint, amb exercicis més formals centrats en aquesta tècnica, pliomètria, força, coordinació i HMB. L'alfabetització física i el joc actiu són prioritats de la primera infància (0–7 anys).",
+   "pasaje": "Prepuberal (nines 7–11; nins 7–12) | Tècnica d’esprint | Pliometria, força, coordinació i HMB; exercicis més formals centrats en la tècnica.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf10",
+   "apartado": "t6-6-3-9",
+   "conceptos": [
+    "t6c-c-cods",
+    "t6c-c-rat"
+   ],
+   "afirmacion": "En l'etapa postpuberal, la distribució orientativa del temps d'entrenament de l'agilitat estableix que el 60% del temps s'ha de dedicar a les habilitats motrius fonamentals i només un 20% a l'entrenament de l'agilitat reactiva.",
+   "explicacion": "Fals: En l'etapa postpuberal, el 60% del temps s'ha de dedicar a l'entrenament de l'agilitat reactiva (RAT) i només un 20% a les habilitats motrius fonamentals (FMS). La distribució descrita correspon a l'etapa prepuberal.",
+   "pasaje": "Postpuberal | 20% | 20% | 60% | Alt",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf12",
+   "apartado": "t6-6-3-9",
+   "conceptos": [
+    "t6c-c-cods"
+   ],
+   "afirmacion": "Durant l'etapa prepuberal, la distribució orientativa del temps d'entrenament de l’agilitat estableix que el 25% del temps s'ha de dedicar a la velocitat de canvi de direcció (CODS).",
+   "explicacion": "Veritable: La taula del punt 6.3.9 estableix que, en l'etapa prepuberal, el 25% del temps d'entrenament s'ha de dedicar a la velocitat de canvi de direcció (CODS).",
+   "pasaje": "Prepuberal | 60% | 25% | 15%",
+   "verdadera": true,
+   "rebuscada": true
+  },
+  {
+   "tipo": "clasificar",
+   "id": "t6c-cl1",
+   "apartado": "t6-6-3-7",
+   "conceptos": [
+    "t6c-c-velocitat",
+    "t6c-c-agilitat"
+   ],
+   "enunciado": "Quin tipus d’agilitat és?",
+   "categorias": [
+    {
+     "id": "s",
+     "nombre": "Simple"
+    },
+    {
+     "id": "t",
+     "nombre": "Temporal"
+    },
+    {
+     "id": "e",
+     "nombre": "Espacial"
+    },
+    {
+     "id": "u",
+     "nombre": "Universal"
+    }
+   ],
+   "elementos": [
+    {
+     "texto": "Sense incertesa espacial ni temporal",
+     "categoria": "s",
+     "explicacion": "Agilitat simple: tot està planificat."
+    },
+    {
+     "texto": "Rutina de terra d’un gimnasta",
+     "categoria": "s",
+     "explicacion": "L’esportista la inicia quan vol, amb moviments preparats."
+    },
+    {
+     "texto": "Moviment planificat, moment desconegut",
+     "categoria": "t",
+     "explicacion": "Agilitat temporal: incertesa temporal i certesa espacial."
+    },
+    {
+     "texto": "Sortida d’un esprint d’atletisme",
+     "categoria": "t",
+     "explicacion": "No se sap el moment exacte del senyal de sortida."
+    },
+    {
+     "texto": "Moment planificat, direcció desconeguda",
+     "categoria": "e",
+     "explicacion": "Agilitat espacial: incertesa espacial i certesa temporal."
+    },
+    {
+     "texto": "Recepció del servei de voleibol",
+     "categoria": "e",
+     "explicacion": "El marge de temps és estret, però no se sap on anirà la pilota."
+    },
+    {
+     "texto": "Incertesa espacial i temporal",
+     "categoria": "u",
+     "explicacion": "Agilitat universal: no se sap quan ni on."
+    },
+    {
+     "texto": "Jugades de futbol o d’hoquei sobre gel",
+     "categoria": "u",
+     "explicacion": "No es pot anticipar quan ni on es mouran els contraris."
+    }
+   ]
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf13",
+   "apartado": "t6-6-3-4",
+   "conceptos": [
+    "t6c-c-condicio-fisica",
+    "t6c-c-capacitat-cardiorespiratoria"
+   ],
+   "afirmacion": "El primer pic d'evolució de la velocitat es produeix durant l'adolescència, donat sobretot pel creixement d'extremitats i l'augment de la massa corporal.",
+   "explicacion": "Fals: El primer pic d'evolució de la velocitat es produeix dels 5 als 9 anys, abans de la pubertat, i està donat sobretot per la maduració del sistema nerviós. El creixement d'extremitats i l'augment de massa corporal corresponen al segon pic durant l'adolescència.",
+   "pasaje": "Dos pics d’evolució, dels 5 als 9 anys, abans de la pubertat (donada sobretot per la maduració del sistema nerviós, millora del reclutament motor i dels patrons de coordinació). ADOLESCÈNCIA millora per creixement d’extremitats, augment massa corporal i desenvolupament metabolisme anaeròbic.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf14",
+   "apartado": "t6-6-3-7",
+   "conceptos": [
+    "t6c-c-agilitat",
+    "t6c-c-agilitat-reactiva"
+   ],
+   "afirmacion": "L'agilitat temporal es caracteritza per presentar incertesa espacial amb un moment planificat, com ocorre en la recepció del servei de voleibol.",
+   "explicacion": "Fals: L'agilitat temporal presenta incertesa temporal amb moviment planificat (certesa espacial). La recepció del servei de voleibol és un exemple d'agilitat espacial, que té incertesa espacial amb moment planificat.",
+   "pasaje": "Temporal | Incertesa temporal amb moviment planificat (certesa espacial). | Sortida d’un esprint d’atletisme... Espacial | Incertesa espacial amb moment planificat (certesa temporal). | Recepció del servei de voleibol o esports de raqueta...",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6c-vf15",
+   "apartado": "t6-6-3-3",
+   "conceptos": [
+    "t6c-c-fase-d-acceleracio"
+   ],
+   "afirmacion": "La fase de reacció o inicial va de la situació estàtica fins als primers 15 metres.",
+   "verdadera": false,
+   "explicacion": "Fals: va de la situació estàtica als primers 5 metres.",
+   "rebuscada": true,
+   "pasaje": "reacció / inicial (de situació en estàtic als primers 5 metres)"
+  }
+ ]
+}

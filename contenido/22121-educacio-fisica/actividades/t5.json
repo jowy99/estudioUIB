@@ -1,0 +1,809 @@
+{
+ "conceptos": [
+  {
+   "id": "t5-c-estils-d-ensenyanca",
+   "apartado": "t5-5-1",
+   "termino": "Estils d’ensenyança",
+   "definicion": "La forma que adopten les relacions didàctiques entre els elements personals del procés d’ensenyament-aprenentatge, tant en l’àmbit tècnic i comunicatiu com en l’organització del grup-classe i les relacions afectives, en funció de les decisions del docent.",
+   "sencilla": "Com es relacionen el professor i l'alumne a classe, com es comuniquen i com s'organitzen, depenent del que decideixi el mestre."
+  },
+  {
+   "id": "t5-c-aprenentatge-significatiu",
+   "apartado": "t5-5-1",
+   "termino": "Aprenentatge significatiu",
+   "definicion": "Principi pedagògic que cal afavorir en la intervenció docent, juntament amb l’aprenentatge funcional i individualitzat.",
+   "sencilla": "Aprendre coses que tenen sentit i s'entenen bé, no de memòria."
+  },
+  {
+   "id": "t5-c-tecniques-d-ensenyanca",
+   "apartado": "t5-5-2",
+   "termino": "Tècniques d’ensenyança",
+   "definicion": "Les tres tècniques d’ensenyança són instrucció directa, descobriment i disseny de l’alumne.",
+   "sencilla": "Les tres maneres principals d'ensenyar: donant ordres directes, deixant que descobreixin o deixant que ells dissenyin."
+  },
+  {
+   "id": "t5-c-comandament-directe",
+   "apartado": "t5-5-3",
+   "termino": "Comandament directe",
+   "definicion": "Estil dins la instrucció directa on el professor decideix ritme, continguts, tasques motrius, ordre de presentació i moments d’intervenció, anul·lant el mecanisme de decisió de l’alumnat.",
+   "sencilla": "El profe mana tot: què fem, com ho fem i quan, i l'alumne no pot decidir res."
+  },
+  {
+   "id": "t5-c-descobriment-guiat",
+   "apartado": "t5-5-4",
+   "termino": "Descobriment guiat",
+   "definicion": "Estil on el professor elabora una seqüència de preguntes amb respostes preparades sobre un contingut específic, on cada resposta duu l’alumne cap a la pregunta següent fins a arribar a una única resposta final vàlida.",
+   "sencilla": "El profe fa preguntes amb respostes preparades per guiar l'alumne pas a pas fins a trobar la solució correcta."
+  },
+  {
+   "id": "t5-c-resolucio-de-problemes",
+   "apartado": "t5-5-4",
+   "termino": "Resolució de problemes",
+   "definicion": "Estil de descobriment on hi ha múltiples solucions possibles, les respostes dels alumnes es converteixen en el contingut de la sessió i el docent no pot predir exactament quines aniran sorgint.",
+   "sencilla": "Hi ha moltes maneres de resoldre un problema i el profe no sap quines respostes donaran els alumnes."
+  },
+  {
+   "id": "t5-c-programa-individualitzat",
+   "apartado": "t5-5-5",
+   "termino": "Programa individualitzat",
+   "definicion": "Estil on el professor decideix el contingut general i cedeix la programació a l’alumnat, actuant com a orientador per resoldre dubtes i donar feedback.",
+   "sencilla": "El profe diu el tema general, però cada alumne organitza com treballar-lo i el profe només ajuda si cal."
+  },
+  {
+   "id": "t5-c-estrategia-global-polaritzant-l-atencio",
+   "apartado": "t5-5-6",
+   "termino": "Estratègia global polaritzant l’atenció",
+   "definicion": "Variant de l’estratègia global on es realitza l’execució total de l’activitat posant èmfasi en un aspecte en concret en funció de l’objectiu.",
+   "sencilla": "Fer tot l'exercici d'una vegada, però fixant-se molt en un detall concret que vulgui el profe."
+  },
+  {
+   "id": "t5-c-organitzacio-mitjancant-circuit",
+   "apartado": "t5-5-7",
+   "termino": "Organització mitjançant circuit",
+   "definicion": "Forma d’organització de les tasques que permet major temps d’execució motora, major número de repeticions, menor temps d’organització i menor temps d’espera, sent més motivant i permetent combinar distintes estratègies d’ensenyament.",
+   "sencilla": "Fer servir circuits perquè hi ha menys temps d’espera, més repeticions i és més divertit."
+  },
+  {
+   "id": "t5-c-organitzacio-analitica",
+   "apartado": "t5-5-7",
+   "termino": "Organització analítica",
+   "definicion": "Forma d’organització que inclou fileres, activitats individuals, psicomotrius o individualitzades, i aquelles que necessiten pràctica analítica pura, seqüencial o progressiva.",
+   "sencilla": "Feina individual o en fileres per practicar parts concretes o seqüències ordenades."
+  },
+  {
+   "id": "t5-c-avaluacio-diagnostica",
+   "apartado": "t5-5-8",
+   "termino": "Avaluació diagnòstica",
+   "definicion": "Tipus d’avaluació inicial o diagnòstica que proporciona informació sobre els coneixements o habilitats al començament del procés d’ensenyament-aprenentatge.",
+   "sencilla": "Comprovar què saben o poden fer abans de començar la unitat."
+  },
+  {
+   "id": "t5-c-avaluacio-formativa",
+   "apartado": "t5-5-8",
+   "termino": "Avaluació formativa",
+   "definicion": "Tipus d’avaluació contínua que mesura el nivell de progrés de l’alumne i analitza si el procés d’ensenyament s’hi adapta per millorar-lo.",
+   "sencilla": "Revisar el progrés durant el procés per ajustar la feina si cal."
+  },
+  {
+   "id": "t5-c-realisme",
+   "apartado": "t5-5-9",
+   "termino": "Realisme",
+   "definicion": "Dimensió de l’avaluació autèntica que consisteix en la inclusió de contexts del dia a dia de l’alumnat en les tasques d’avaluació.",
+   "sencilla": "Fer proves amb situacions reals o properes a la vida diària de l’alumne."
+  },
+  {
+   "id": "t5-c-avaluacio-final",
+   "apartado": "t5-5-10",
+   "termino": "Avaluació final",
+   "definicion": "Tipus d’avaluació que determina el resultat del procés d’aprenentatge un cop finalitzat.",
+   "sencilla": "Veure el resultat final després d’haver acabat l’aprenentatge."
+  },
+  {
+   "id": "t5-c-qualitats-critiques-o-reflexives",
+   "apartado": "t5-5-11",
+   "termino": "Qualitats crítiques o reflexives",
+   "definicion": "Aspecte avaluable del professorat d’Educació Física que es refereix a la seva capacitat de reflexió i crítica sobre la seva pràctica docent.",
+   "sencilla": "Que el professor sigui capaç de pensar i criticar la seva pròpia feina."
+  },
+  {
+   "id": "t5-c-sofit",
+   "apartado": "t5-5-12",
+   "termino": "SOFIT",
+   "definicion": "Mètode d’observació objectiva i directa dissenyat per avaluar la qualitat de les classes d’Educació Física, mesurant simultàniament els nivells d’activitat física dels alumnes, el context de la classe i les intervencions del docent.",
+   "sencilla": "Una eina per observar i mesurar què fan els alumnes, el context i com intervé el professor."
+  }
+ ],
+ "actividades": [
+  {
+   "tipo": "test",
+   "id": "t5-q1",
+   "apartado": "t5-5-1",
+   "conceptos": [
+    "t5-c-estils-d-ensenyanca",
+    "t5-c-aprenentatge-significatiu"
+   ],
+   "pregunta": "Segons els principis d’intervenció en l’educació física orientada a la salut, quina afirmació descriu correctament la naturalesa dels estils d’ensenyança?",
+   "correcta": "No existeix un estil únic o ideal; l’elecció depèn dels objectius que es vulguin assolir i de les característiques de cada estil.",
+   "distractores": [
+    "L’estil ideal és aquell que prioritza l’aprenentatge significatiu i funcional, independentment de les característiques del grup o dels objectius fixats.",
+    "Els estils d’ensenyança s’han d’unificar en una única tècnica per garantir la igualtat, la inclusió i el protagonisme absolut de l’alumnat.",
+    "La llibertat de càtedra impedeix que els estils d’ensenyança influeixin en les relacions didàctiques o en l’organització del grup-classe."
+   ],
+   "explicacion": "No hi ha un estil únic o ideal; la tria depèn dels objectius i les característiques de cada estil, dins la llibertat de càtedra.",
+   "pasaje": "No existeix un estil únic o ideal: l’elecció depèn dels objectius que es vulguin assolir i de les característiques de cada estil."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q2",
+   "apartado": "t5-5-2",
+   "conceptos": [
+    "t5-c-tecniques-d-ensenyanca"
+   ],
+   "pregunta": "Quines són les tres tècniques d’ensenyança identificades en el marc metodològic de l’educació física?",
+   "correcta": "Instrucció directa, descobriment i disseny de l’alumne.",
+   "distractores": [
+    "Instrucció directa, descobriment guiat i resolució de problemes.",
+    "Estratègia global, estratègia analítica i estratègia mixta.",
+    "Avaluació diagnòstica, avaluació formativa i avaluació sumativa."
+   ],
+   "explicacion": "El punt 5.2 enumera explícitament aquestes tres tècniques com a les principals.",
+   "pasaje": "Les tres **tècniques d’ensenyança** són instrucció directa, descobriment i disseny de l’alumne."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q3",
+   "apartado": "t5-5-3",
+   "conceptos": [
+    "t5-c-comandament-directe"
+   ],
+   "pregunta": "En l’estil d’instrucció directa, quina és la característica principal del comandament directe respecte a la presa de decisions de l’alumnat?",
+   "correcta": "S’anul·la el mecanisme de decisió de l’alumnat, ja que el professor decideix el ritme, els continguts i l’ordre de presentació.",
+   "distractores": [
+    "L’alumne cedeix el control del ritme d’execució al docent, però manté la llibertat per triar les tasques motrius dins del circuit.",
+    "El professor estableix les tasques, però l’alumne observa i avalua la seva pròpia execució seguint els criteris del docent.",
+    "L’alumnat formula les preguntes i problemes, dissenyant les tasques amb autonomia sota l’orientació del professor."
+   ],
+   "explicacion": "El comandament directe és aquell en què el professor decideix tots els aspectes i s’anul·la la decisió de l’alumne.",
+   "pasaje": "El professor decideix ritme, continguts, tasques motrius, ordre de presentació i moments d’intervenció. S’anul·la el mecanisme de decisió de l’alumnat."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q4",
+   "apartado": "t5-5-1",
+   "conceptos": [
+    "t5-c-estils-d-ensenyanca",
+    "t5-c-aprenentatge-significatiu"
+   ],
+   "pregunta": "Quin principi pedagògic s’ha d’afavorir dins la llibertat de càtedra per construir la intervenció docent en educació física?",
+   "correcta": "L’aprenentatge significatiu, funcional i individualitzat, juntament amb l’ensenyament actiu i participatiu.",
+   "distractores": [
+    "L’ús exclusiu de l’avaluació sumativa per garantir que l’alumnat reproduixi els continguts transmesos pel docent.",
+    "La imposició d’un estil d’ensenyança únic per evitar la discriminació i maximitzar el temps de contacte amb el material.",
+    "La prioritat de l’organització analítica pura per deconstruir les tasques en parts aïllades abans de la síntesi final."
+   ],
+   "explicacion": "Cal afavorir l’aprenentatge significatiu, funcional, individualitzat, actiu i participatiu, entre altres valors.",
+   "pasaje": "Cal afavorir l’aprenentatge significatiu, funcional i individualitzat, l’ensenyament actiu i participatiu, el protagonisme de l’alumnat..."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q5",
+   "apartado": "t5-5-3",
+   "conceptos": [
+    "t5-c-comandament-directe"
+   ],
+   "pregunta": "Quina diferència fonamental existeix entre el comandament directe i l’assignació de tasques dins la instrucció directa?",
+   "correcta": "En l’assignació de tasques, el docent indica les tasques però cedeix a l’alumne el control del ritme d’execució.",
+   "distractores": [
+    "En el comandament directe, l’alumne tria el nivell d’execució dins la mateixa tasca, mentre que en l’assignació el professor ho decideix tot.",
+    "L’assignació de tasques requereix que l’alumne observi i avalui la seva pròpia execució, mentre que el comandament ho fa el docent.",
+    "El comandament directe permet múltiples solucions possibles segons les respostes de l’alumnat, a diferència de l’assignació que és rígida."
+   ],
+   "explicacion": "El comandament anul·la la decisió de l’alumne, mentre que l’assignació cedeix el control del ritme.",
+   "pasaje": "Assignació de tasques: el docent indica les tasques i els canvis, però cedeix a l’alumne el control del ritme d’execució."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q6",
+   "apartado": "t5-5-4",
+   "conceptos": [
+    "t5-c-descobriment-guiat",
+    "t5-c-resolucio-de-problemes"
+   ],
+   "pregunta": "Quina diferència fonamental existeix entre el descobriment guiat i la resolució de problemes?",
+   "correcta": "En el descobriment guiat, el professor elabora una seqüència de preguntes amb respostes preparades que duen a una única resposta final vàlida.",
+   "distractores": [
+    "En la resolució de problemes, el docent pot predir exactament quines solucions aniran sorgint durant els reptes plantejats als alumnes.",
+    "En el descobriment guiat, les respostes dels alumnes es converteixen en el contingut de la sessió sense que el professor hagi preparat les preguntes prèvies.",
+    "La resolució de problemes es basa exclusivament en preguntes generals amb múltiples respostes, a diferència del descobriment guiat que busca una solució concreta."
+   ],
+   "explicacion": "En el descobriment guiat, el professor prepara les preguntes i es passa a una pregunta concreta amb una única resposta final, mentre que en la resolució de problemes hi ha múltiples solucions i el docent no pot predir quines aniran sorgint.",
+   "pasaje": "En el descobriment guiat (DG), el professor elabora una seqüència de preguntes amb respostes preparades sobre un contingut específic."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q7",
+   "apartado": "t5-5-5",
+   "conceptos": [
+    "t5-c-programa-individualitzat"
+   ],
+   "pregunta": "En el programa individualitzat, quin és el paper del docent i quina condició s'estableix per al seu desenvolupament?",
+   "correcta": "El docent actua com a orientador per resoldre dubtes i donar feedback, i es requereix un mínim de cinc sessions.",
+   "distractores": [
+    "El docent decideix el contingut general i l'avaluació, i l'alumnat ha de completar el programa en una única sessió intensiva.",
+    "L'alumne decideix què vol aprendre i com s'avaluarà, mentre el docent només observa sense intervenir en els dubtes.",
+    "El professor transmet informació perquè l'alumnat la reproduixi, i no es estableix cap límit temporal per a la seva execució."
+   ],
+   "explicacion": "En el programa individualitzat el professor cedeix la programació a l'alumnat actuant com a orientador, i s'especifica explícitament que no han de ser menys de cinc sessions.",
+   "pasaje": "Exemple: oferir el contingut general «força» i que cada alumne dissenyi un programa individualitzat per desenvolupar-lo i avaluar-lo. No menys de cinc sessions."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q8",
+   "apartado": "t5-5-6",
+   "conceptos": [
+    "t5-c-estrategia-global-polaritzant-l-atencio"
+   ],
+   "pregunta": "Com es caracteritza l'estratègia global polaritzant l'atenció dins de la classificació de Delgado Noguera?",
+   "correcta": "Consisteix en una execució total de l'activitat posant èmfasi en un aspecte concret en funció de l'objectiu.",
+   "distractores": [
+    "Implica deconstruir la tasca en parts aïllades que es practiquen per separat fins a arribar a una síntesi final de la suma de les parts.",
+    "Consisteix en executar la tasca completa alterant algunes condicions perquè sigui més senzilla o complexa que la situació real.",
+    "Requereix que l'execució de les parts es faci de manera ordenada temporalment, començant per la primera acció i afegint-ne d'altres."
+   ],
+   "explicacion": "La variant 'Global polaritzant l'atenció' és aquella en què s'executa el moviment de manera completa, però posant èmfasi en un aspecte concret, a diferència de la variant pura (execució total sense èmfasi) o de la que modifica la situació real.",
+   "pasaje": "Global polaritzant l’atenció → execució total posant èmfasi en un aspecte en concret."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q9",
+   "apartado": "t5-5-6",
+   "conceptos": [
+    "t5-c-estrategia-global-polaritzant-l-atencio"
+   ],
+   "pregunta": "Quina diferència hi ha entre l'estratègia global pura i l'estratègia analítica progressiva?",
+   "correcta": "La global pura presenta la tasca completa sense seqüències, mentre que l'analítica progressiva comença per la primera acció i n'afegeix d'altres repetint les anteriors.",
+   "distractores": [
+    "La global pura deconstrueix la tasca en parts aïllades, mentre que l'analítica progressiva presenta l'activitat com un tot des del principi.",
+    "L'estratègia global pura comença per la darrera acció i retrocedeix, mentre que l'analítica progressiva altera components de la situació real.",
+    "La global pura requereix que les parts es practiquin en ordre temporal estricte, mentre que l'analítica progressiva no necessita dominar la primera part per accedir a la següent."
+   ],
+   "explicacion": "La global pura és una tasca completa, sense seqüències, mentre que l'analítica progressiva comença per la primera acció i n'afegeix d'altres repetint les anteriors.",
+   "pasaje": "Global pura → Tasca completa, sense seqüències, tal com s’executa. / Analítica progressiva → Comença per la primera acció i n’afegeix d’altres repetint les anteriors: A / A+B / A+B+C / A+B+C+D."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q10",
+   "apartado": "t5-5-6",
+   "conceptos": [
+    "t5-c-estrategia-global-polaritzant-l-atencio"
+   ],
+   "pregunta": "En quina situació seria més adequat aplicar l'estratègia global modificant la situació real?",
+   "correcta": "Quan cal executar la tasca completa alterant alguns components perquè sigui més senzilla o complexa segons les necessitats.",
+   "distractores": [
+    "Quan es vol practicar tots els components de la tasca de forma aïllada per arribar a una síntesi final sense alterar el context.",
+    "Quan es requereix una execució total posant èmfasi exclusivament en un aspecte concret sense modificar les condicions de l'activitat.",
+    "Quan es desitja que l'execució de les parts es faci de manera ordenada temporalment sense introduir cap canvi en la situació original."
+   ],
+   "explicacion": "La variant 'Global modificant situació real' consisteix en una execució total però modificant algunes condicions, a diferència de la pura o la polaritzant.",
+   "pasaje": "Global modificant situació real → execució total però modificant algunes condicions."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q11",
+   "apartado": "t5-5-7",
+   "conceptos": [
+    "t5-c-organitzacio-mitjancant-circuit",
+    "t5-c-organitzacio-analitica"
+   ],
+   "pregunta": "Quina afirmació descriu correctament les característiques de l’organització mitjançant circuits en comparació amb altres formes d’organització?",
+   "correcta": "Permet major temps d’execució motora, menor temps d’espera i és més motivant.",
+   "distractores": [
+    "Garanteix un major temps d’organització per part del docent i redueix el nombre de repeticions totals.",
+    "És l’única opció viable per a activitats de naturalesa analítica pura o seqüencial sense obstacles.",
+    "Elimina la necessitat de combinar distintes estratègies d’ensenyament per simplificar la gestió del grup."
+   ],
+   "explicacion": "Els circuits es destaquen per maximitzar l'activitat física i minimitzar els temps morts, a diferència de les fileres que poden tenir més temps d'espera.",
+   "pasaje": "Major temps d’execució motora. Major número de repeticions. Menor temps d’organització. Menor temps d’espera. Més motivant."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q12",
+   "apartado": "t5-5-8",
+   "conceptos": [
+    "t5-c-avaluacio-diagnostica",
+    "t5-c-avaluacio-formativa"
+   ],
+   "pregunta": "Dins de la classificació de Contreras Jordán (2009), quina funció correspon a l’avaluació inicial o diagnòstica?",
+   "correcta": "Proporciona informació sobre els coneixements o habilitats de l’alumnat al començament del procés.",
+   "distractores": [
+    "Analitza el nivell de progrés de l’alumne per adaptar el procés d’ensenyament durant el desenvolupament.",
+    "Mesura el resultat global del procés d’aprenentatge un cop finalitzades les unitats o blocs temàtics.",
+    "Detecta aspectes positius i a millorar en la intervenció del docent per millorar la qualitat de la classe."
+   ],
+   "explicacion": "L'avaluació inicial serveix de punt de partida per conèixer el nivell de partida, mentre que la formativa segueix el progrés i la final valora el resultat.",
+   "pasaje": "Inicial o diagnòstica → informació sobre els coneixements/habilitats al començament del procés."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q13",
+   "apartado": "t5-5-9",
+   "conceptos": [
+    "t5-c-realisme"
+   ],
+   "pregunta": "Segons la proposta de Villarroel i Bruma (2019), què implica la dimensió de realisme en l’avaluació autèntica?",
+   "correcta": "La inclusió de contexts del dia a dia de l’alumnat en les situacions d’avaluació.",
+   "distractores": [
+    "La mesura d’habilitats cognitives aplicades exclusivament a situacions acadèmiques abstractes i teòriques.",
+    "La inclusió de feedback per tal d’integrar criteris de qualitat en el judici avaluador final.",
+    "L’ús exclusiu de proves específiques i qüestionaris tancats per garantir l’objectivitat dels resultats."
+   ],
+   "explicacion": "El realisme busca connectar l'avaluació amb la vida real de l'estudiant, no només amb l'entorn escolar abstracte.",
+   "pasaje": "Realisme → inclusió de contexts del dia a dia a l’alumnat."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q14",
+   "apartado": "t5-5-7",
+   "conceptos": [
+    "t5-c-organitzacio-mitjancant-circuit",
+    "t5-c-organitzacio-analitica"
+   ],
+   "pregunta": "En el context de la gestió de la classe, quina afirmació és certa respecte a la relació entre organització i tipus de tasques?",
+   "correcta": "Les organitzacions analítiques inclouen fileres i activitats individuals que necessiten pràctica analítica pura o progressiva.",
+   "distractores": [
+    "Els circuits són obligatoris per a tot tipus de continguts perquè maximitzen el temps de contacte motor sense excepció.",
+    "Les activitats de naturalesa global i col·lectiva es classifiquen exclusivament dins de l’organització analítica seqüencial.",
+    "L’organització mitjançant fileres elimina qualsevol possibilitat de treballar continguts amb sentit estructurat."
+   ],
+   "explicacion": "L'organització analítica s'associa a fileres i tasques individuals o que requereixen descomposició de la tasca.",
+   "pasaje": "Analítiques: fileres, activitats individuals, psicomotrius o individualitzades, i aquelles que necessiten pràctica analítica pura, seqüencial o progressiva."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q15",
+   "apartado": "t5-5-8",
+   "conceptos": [
+    "t5-c-avaluacio-formativa",
+    "t5-c-avaluacio-final"
+   ],
+   "pregunta": "Quina diferència fonamental existeix entre l’avaluació contínua o formativa i l’avaluació final segons els tipus definits?",
+   "correcta": "La formativa analitza el progrés i l’adaptació del procés, mentre que la final valora el resultat de l’aprenentatge.",
+   "distractores": [
+    "La formativa només s’aplica al començament del procés per detectar nivells inicials, i la final es fa puntualment.",
+    "La formativa es realitza per institucions externes, mentre que la final és una tasca exclusiva del docent intern.",
+    "La formativa mesura habilitats cognitives en contextos reals, mentre que la final utilitza l’eina SOFIT obligatòriament."
+   ],
+   "explicacion": "La distinció clau rau en el moment i l'objectiu: la formativa mira el procés i l'evolució, la final mira el producte acabat.",
+   "pasaje": "Continua o formativa → nivell de progrés de l’alumne/a i analitza si es va adaptant al procés d’ensenyament. Final → resultat del procés d’aprenentatge."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q16",
+   "apartado": "t5-5-11",
+   "conceptos": [
+    "t5-c-qualitats-critiques-o-reflexives",
+    "t5-c-qualitats-critiques-o-reflexives"
+   ],
+   "pregunta": "Quines qualitats es destaquen específicament per a l’avaluació del professorat d’Educació Física?",
+   "correcta": "Qualitats crítiques o reflexives i qualitats tècniques.",
+   "distractores": [
+    "Qualitats comunicatives i qualitats d’organització logística.",
+    "Qualitats d’observació i qualitats d’avaluació externa.",
+    "Qualitats de lideratge i qualitats de gestió emocional."
+   ],
+   "explicacion": "El temari estableix explícitament aquestes dues dimensions com a eixos de la valoració del docent d’EF.",
+   "pasaje": "Professors E.F.: Qualitats crítiques o reflexives. Qualitats tècniques."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q17",
+   "apartado": "t5-5-11",
+   "conceptos": [
+    "t5-c-qualitats-critiques-o-reflexives",
+    "t5-c-qualitats-critiques-o-reflexives"
+   ],
+   "pregunta": "Quin és l’objectiu principal de l’avaluació del professorat en el marc de la gestió de la classe?",
+   "correcta": "Detectar aspectes positius i altres aspectes que cal millorar en la pràctica docent.",
+   "distractores": [
+    "Classificar els alumnes en grups segons el seu nivell de competència motria per a la seva avaluació.",
+    "Determinar la qualificació numèrica final de la sessió basant-se en el temps de contacte motor.",
+    "Validar els recursos econòmics destinats a la compra de material esportiu per a l’institut."
+   ],
+   "explicacion": "L’avaluació del docent té una finalitat de millora contínua, identificant punts forts i febles.",
+   "pasaje": "Objectiu → detectar aspectes positius i altres a millorar."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q18",
+   "apartado": "t5-5-12",
+   "conceptos": [
+    "t5-c-sofit",
+    "t5-c-sofit"
+   ],
+   "pregunta": "Quin és el propòsit fonamental de l’eina SOFIT en l’avaluació de les classes d’Educació Física?",
+   "correcta": "Mesurar simultàniament els nivells d’activitat física dels alumnes, el context de la classe i les intervencions del docent.",
+   "distractores": [
+    "Avaluar exclusivament la qualitat tècnica dels moviments executats pels alumnes durant l’assaig.",
+    "Determinar la nota final de l’assignatura basant-se en el rendiment individual de cada estudiant.",
+    "Analitzar la satisfacció dels pares i mares respecte a la metodologia aplicada pel professorat."
+   ],
+   "explicacion": "SOFIT és un mètode d’observació que integra tres dimensions: activitat, context i intervenció docent.",
+   "pasaje": "El seu propòsit fonamental és mesurar simultàniament els nivells dactivitat física dels alumnes, el context de la classe i les intervencions del docent."
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf1",
+   "apartado": "t5-5-1",
+   "conceptos": [
+    "t5-c-estils-d-ensenyanca",
+    "t5-c-aprenentatge-significatiu"
+   ],
+   "afirmacion": "La intervenció docent s’ha de construir a partir de principis pedagògics que afavoreixin l’aprenentatge significatiu, funcional i individualitzat, dins la llibertat de càtedra.",
+   "explicacion": "L'afirmació és vertadera perquè la intervenció docent es construeix a partir de principis pedagògics i metodològics, dins la llibertat de càtedra, amb l'objectiu d'afavorir l'aprenentatge significatiu, funcional i individualitzat.",
+   "pasaje": "La intervenció docent s’ha de construir a partir de principis pedagògics i metodològics, dins la llibertat de càtedra i de decisió segons les característiques del grup. Cal afavorir l’aprenentatge significatiu, funcional i individualitzat...",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf2",
+   "apartado": "t5-5-2",
+   "conceptos": [
+    "t5-c-tecniques-d-ensenyanca"
+   ],
+   "afirmacion": "Les tres tècniques d’ensenyança són la instrucció directa, el descobriment i el disseny de l’alumne.",
+   "explicacion": "L'afirmació és vertadera ja que el temari enumera explícitament aquests tres elements com les tècniques d’ensenyança disponibles.",
+   "pasaje": "Les tres **tècniques d’ensenyança** són instrucció directa, descobriment i disseny de l’alumne.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf3",
+   "apartado": "t5-5-4",
+   "conceptos": [
+    "t5-c-descobriment-guiat",
+    "t5-c-resolucio-de-problemes"
+   ],
+   "afirmacion": "En la resolució de problemes, a diferència del descobriment guiat, hi ha múltiples solucions possibles i el docent no pot predir exactament quines aniran sorgint durant els reptes.",
+   "explicacion": "L'afirmació és vertadera perquè el temari contrasta ambdós estils, indicant que en la resolució de problemes les respostes dels alumnes es converteixen en el contingut i el docent no pot predir exactament quines aniran sorgint.",
+   "pasaje": "En la **resolució de problemes (RdP)**, a diferència del descobriment guiat, hi ha múltiples solucions possibles. ... el docent no pot predir exactament quines aniran sorgint durant els reptes i problemes.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf4",
+   "apartado": "t5-5-6",
+   "conceptos": [
+    "t5-c-estrategia-global-polaritzant-l-atencio"
+   ],
+   "afirmacion": "L'estratègia global polaritzant l’atenció consisteix en una execució total posant èmfasi en un aspecte en concret.",
+   "explicacion": "L'afirmació és vertadera perquè aquesta variant de l'estratègia global es defineix com una execució total que centra l'atenció en un aspecte específic.",
+   "pasaje": "Global polaritzant atenció → execució total posant èmfasi en un aspecte en concret.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf5",
+   "apartado": "t5-5-1",
+   "conceptos": [
+    "t5-c-estils-d-ensenyanca"
+   ],
+   "afirmacion": "No existeix un estil d’ensenyança únic o ideal, sinó que l’elecció depèn dels objectius que es vulguin assolir i de les característiques de cada estil.",
+   "explicacion": "No existeix un estil ideal; la tria està condicionada pels objectius i les característiques.",
+   "pasaje": "No existeix un estil únic o ideal: l’elecció depèn dels objectius que es vulguin assolir i de les característiques de cada estil.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf6",
+   "apartado": "t5-5-7",
+   "conceptos": [
+    "t5-c-organitzacio-mitjancant-circuit"
+   ],
+   "afirmacion": "L'organització mitjançant circuits permet major temps d'execució motora i major nombre de repeticions en comparació amb altres formes d'organització.",
+   "explicacion": "L'organització mitjançant circuits es caracteritza per oferir un major temps d'execució motora i un major número de repeticions, a més de menor temps d'espera i ser més motivant.",
+   "pasaje": "Major temps d'execució motora. Major número de repeticions. Menor temps d'espera. Més motivant.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf7",
+   "apartado": "t5-5-7",
+   "conceptos": [
+    "t5-c-organitzacio-analitica"
+   ],
+   "afirmacion": "Les organitzacions analítiques inclouen fileres, activitats individuals i aquelles que necessiten pràctica analítica pura, seqüencial o progressiva.",
+   "explicacion": "Les organitzacions analítiques es defineixen com a fileres, activitats individuals, psicomotrius o individualitzades, i aquelles que necessiten pràctica analítica pura, seqüencial o progressiva.",
+   "pasaje": "Analítiques: fileres, activitats individuals, psicomotrius o individualitzades, i aquelles que necessiten pràctica analítica pura, seqüencial o progressiva.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf8",
+   "apartado": "t5-5-8",
+   "conceptos": [
+    "t5-c-avaluacio-diagnostica",
+    "t5-c-avaluacio-formativa"
+   ],
+   "afirmacion": "L'avaluació diagnòstica proporciona informació sobre els coneixements o habilitats al començament del procés, mentre que l'avaluació formativa analitza el nivell de progrés de l'alumne.",
+   "explicacion": "L'avaluació inicial o diagnòstica ofereix informació sobre els coneixements o habilitats al començament del procés, i l'avaluació contínua o formativa analitza el nivell de progrés de l'alumne i si s'està adaptant al procés d'ensenyament.",
+   "pasaje": "Inicial o diagnòstica → informació sobre els coneixements/habilitats al començament del procés. Continua o formativa → nivell de progrés de l’alumne/a i analitza si es va adaptant al procés d’ensenyament.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf9",
+   "apartado": "t5-5-9",
+   "conceptos": [
+    "t5-c-realisme"
+   ],
+   "afirmacion": "El realisme en l'avaluació autèntica implica la inclusió de contexts del dia a dia de l'alumnat.",
+   "explicacion": "El realisme és una de les tres dimensions de l'avaluació autèntica i consisteix a incloure contexts del dia a dia a l'alumnat.",
+   "pasaje": "Realisme → inclusió de contexts del dia a dia a l’alumnat.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf10",
+   "apartado": "t5-5-11",
+   "conceptos": [
+    "t5-c-qualitats-critiques-o-reflexives"
+   ],
+   "afirmacion": "Entre les qualitats avaluables dels docents d'educació física es destaquen les qualitats crítiques o reflexives i les qualitats tècniques.",
+   "explicacion": "Els professors d'educació física han de demostrar qualitats crítiques o reflexives i qualitats tècniques com a aspectes avaluables de la seva intervenció.",
+   "pasaje": "Professors E.F.: Qualitats crítiques o reflexives. Qualitats tècniques.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf11",
+   "apartado": "t5-5-3",
+   "conceptos": [
+    "t5-c-comandament-directe"
+   ],
+   "afirmacion": "En el comandament directe, el docent indica les tasques i els canvis, però cedeix a l’alumne el control del ritme d’execució.",
+   "explicacion": "Fals: En el comandament directe, el professor decideix ritme, continguts, tasques motrius, ordre de presentació i moments d’intervenció, anul·lant el mecanisme de decisió de l’alumnat. La descripció correspon a l'estil d'assignació de tasques.",
+   "pasaje": "El docent indica les tasques i els canvis, però cedeix a l’alumne el control del ritme d’execució.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf12",
+   "apartado": "t5-5-4",
+   "conceptos": [
+    "t5-c-descobriment-guiat"
+   ],
+   "afirmacion": "En el descobriment guiat, el professor elabora una seqüència de preguntes amb respostes preparades, passant de preguntes concretes amb una única resposta final vàlida a preguntes generals amb múltiples respostes.",
+   "explicacion": "Fals: El procés invers. Es passa de preguntes generals amb múltiples respostes a una pregunta concreta amb una única resposta final vàlida.",
+   "pasaje": "Es passa de preguntes generals amb múltiples respostes a una pregunta concreta amb una única resposta final vàlida.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf13",
+   "apartado": "t5-5-5",
+   "conceptos": [
+    "t5-c-programa-individualitzat"
+   ],
+   "afirmacion": "En el programa individualitzat, l’alumne decideix què vol aprendre, com, amb quins recursos i com s’avaluarà, mentre el docent actua com a orientador.",
+   "explicacion": "Fals: Aquesta descripció correspon a l'estil d'alumnes iniciats. En el programa individualitzat, el professor decideix el contingut general i cedeix la programació a l’alumnat, actuant com a orientador.",
+   "pasaje": "En l’estil d’alumnes iniciats (AI), l’alumne decideix què vol aprendre, com, amb quins recursos i com s’avaluarà.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf14",
+   "apartado": "t5-5-6",
+   "conceptos": [
+    "t5-c-estrategia-global-polaritzant-l-atencio"
+   ],
+   "afirmacion": "L'estratègia global pura consisteix en una execució total posant èmfasi en un aspecte en concret.",
+   "explicacion": "Fals: L'execució total posant èmfasi en un aspecte en concret correspon a la global polaritzant l'atenció. La global pura es caracteritza per una tasca completa, sense seqüències, tal com s’executa.",
+   "pasaje": "Global pura → tasca completa, execució total.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf15",
+   "apartado": "t5-5-7",
+   "conceptos": [
+    "t5-c-organitzacio-mitjancant-circuit"
+   ],
+   "afirmacion": "L'organització mitjançant circuits presenta un major temps d'organització i un menor temps d'espera en comparació amb altres formes d'organització.",
+   "explicacion": "Fals: L'organització mitjançant circuits implica un menor temps d’organització, no un major.",
+   "pasaje": "Menor temps d’organització.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf16",
+   "apartado": "t5-5-1",
+   "conceptos": [
+    "t5-c-estils-d-ensenyanca",
+    "t5-c-aprenentatge-significatiu"
+   ],
+   "afirmacion": "Un estil d’ensenyança és la forma que adopten les relacions didàctiques entre els elements personals del procés E-A, sent la instrucció directa l'estil ideal per garantir l'aprenentatge significatiu i funcional.",
+   "explicacion": "Fals: No existeix un estil únic o ideal; l’elecció depèn dels objectius que es vulguin assolir i de les característiques de cada estil.",
+   "pasaje": "No existeix un estil únic o ideal: l’elecció depèn dels objectius que es vulguin assolir i de les característiques de cada estil.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf17",
+   "apartado": "t5-5-4",
+   "conceptos": [
+    "t5-c-descobriment-guiat",
+    "t5-c-resolucio-de-problemes"
+   ],
+   "afirmacion": "En el descobriment guiat, a diferència de la resolució de problemes, hi ha múltiples solucions possibles i el docent no pot predir exactament quines aniran sorgint durant els reptes.",
+   "explicacion": "Fals: En el descobriment guiat, el professor elabora una seqüència de preguntes amb respostes preparades sobre un contingut específic, passant de preguntes generals amb múltiples respostes a una pregunta concreta amb una única resposta final vàlida.",
+   "pasaje": "En el descobriment guiat (DG), el professor elabora una seqüència de preguntes amb respostes preparades sobre un contingut específic... Es passa de preguntes generals amb múltiples respostes a una pregunta concreta amb una única resposta final vàlida.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "clasificar",
+   "id": "t5-cl1",
+   "apartado": "t5-5-3",
+   "conceptos": [
+    "t5-c-comandament-directe"
+   ],
+   "enunciado": "A quin grup d'estils pertany?",
+   "categorias": [
+    {
+     "id": "c",
+     "nombre": "Instrucció directa"
+    },
+    {
+     "id": "d",
+     "nombre": "Descobriment"
+    },
+    {
+     "id": "e",
+     "nombre": "Disseny de l'alumne"
+    }
+   ],
+   "elementos": [
+    {
+     "texto": "Comandament directe",
+     "categoria": "c",
+     "explicacion": "El professor decideix el ritme, els continguts, les tasques motrius, l’ordre de presentació i els moments d’intervenció, anul·lant el mecanisme de decisió de l’alumnat."
+    },
+    {
+     "texto": "Assignació de tasques",
+     "categoria": "c",
+     "explicacion": "El docent indica les tasques i els canvis, però cedeix a l’alumne el control del ritme d’execució."
+    },
+    {
+     "texto": "Ensenyança recíproca",
+     "categoria": "c",
+     "explicacion": "El docent estableix les tasques i els mecanismes d’avaluació; un alumne observa mentre l’altre executa, li dona feedback i després intercanvien els rols."
+    },
+    {
+     "texto": "Autoavaluació",
+     "categoria": "c",
+     "explicacion": "L’alumne observa i avalua la seva pròpia execució seguint els criteris del professor, per estimular el coneixement del moviment, afavorint l’autonomia, l’autocrítica i l’honestedat."
+    },
+    {
+     "texto": "Inclusió",
+     "categoria": "c",
+     "explicacion": "Dins una mateixa tasca s’introdueixen diversos nivells d’execució que cada alumne tria, afavorint la no discriminació per nivell de competència motriu, la motivació i l’autosuperació."
+    },
+    {
+     "texto": "Descobriment guiat",
+     "categoria": "d",
+     "explicacion": "El professor elabora una seqüència de preguntes amb respostes preparades sobre un contingut específic, on cada resposta duu l’alumne cap a la pregunta següent fins a una pregunta concreta amb una única resposta final vàlida."
+    },
+    {
+     "texto": "Resolució de problemes",
+     "categoria": "d",
+     "explicacion": "Hi ha múltiples solucions possibles; les respostes dels alumnes es converteixen en el contingut de la sessió i l’alumnat construeix el contingut segons les seves respostes i la seva validació."
+    },
+    {
+     "texto": "Programa individualitzat",
+     "categoria": "e",
+     "explicacion": "El professor decideix el contingut general i cedeix la programació a l’alumnat, actuant com a orientador per resoldre dubtes i donar feedback mentre l’alumne dissenya el seu propi programa."
+    },
+    {
+     "texto": "Alumnes iniciats",
+     "categoria": "e",
+     "explicacion": "L’alumne decideix què vol aprendre, com, amb quins recursos i com s’avaluarà, mentre el docent actua de tutor i observador per recolzar-lo, fer preguntes i guiar les seves decisions."
+    },
+    {
+     "texto": "Autoensenyança",
+     "categoria": "e",
+     "explicacion": "Els rols de professor i alumne recauen en la mateixa persona, amb autonomia absoluta, sent un estil per a nivells acadèmics avançats."
+    }
+   ]
+  },
+  {
+   "tipo": "ordenar",
+   "id": "t5-or1",
+   "apartado": "t5-5-4",
+   "conceptos": [
+    "t5-c-aprenentatge-significatiu"
+   ],
+   "enunciado": "Les 3 fases de la visió constructivista",
+   "pasos": [
+    "Equilibri inicial",
+    "Desequilibri",
+    "Reequilibri"
+   ],
+   "explicacion": "La visió constructivista de l’aprenentatge es basa en un procés d’indagació i reflexió que es desenvolupa en tres fases consecutives: primer es parteix d’un equilibri inicial, després es produeix un desequilibri cognitiu que genera la necessitat de buscar una solució, i finalment s’assoleix un reequilibri."
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q20",
+   "apartado": "t5-5-10",
+   "conceptos": [
+    "t5-c-avaluacio-diagnostica",
+    "t5-c-avaluacio-formativa"
+   ],
+   "pregunta": "Dins dels tres tipus d’avaluació definits per Contreras Jordán (2009), quina correspon a mesurar el nivell de progrés de l’alumne i analitzar si s’adapta al procés d’ensenyament?",
+   "correcta": "L’avaluació contínua o formativa.",
+   "distractores": [
+    "L’avaluació inicial o diagnòstica.",
+    "L’avaluació final.",
+    "L’avaluació autèntica."
+   ],
+   "explicacion": "L’avaluació contínua o formativa permet conèixer el nivell de progrés de l’alumne/a i analitza si es va adaptant al procés d’ensenyament.",
+   "pasaje": "Continua o formativa → nivell de progrés de l’alumne/a i analitza si es va adaptant al procés d’ensenyament."
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf19",
+   "apartado": "t5-5-10",
+   "conceptos": [
+    "t5-c-avaluacio-final"
+   ],
+   "afirmacion": "L'avaluació final té com a objectiu mesurar el resultat del procés d'aprenentatge de l'alumnat.",
+   "explicacion": "Aquesta afirmació és vertadera perquè l'avaluació final s'emmarca dins dels tipus d'avaluació de l'alumnat definits per Contreras Jordán (2009), on se la classifica específicament per la seva funció de valorar el tancament o el resultat del procés d'ensenyament-aprenentatge, a diferència de la diagnòstica o la formativa.",
+   "pasaje": "Final → resultat del procés d'aprenentatge.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf20",
+   "apartado": "t5-5-1",
+   "conceptos": [
+    "t5-c-estils-d-ensenyanca",
+    "t5-c-aprenentatge-significatiu"
+   ],
+   "afirmacion": "Els estils d’ensenyança defineixen la manera d’afrontar el procés d’ensenyament-aprenentatge i els rols del docent i de l’alumne, dins d’una intervenció que ha d’afavorir l’aprenentatge mecànic, funcional i individualitzat.",
+   "explicacion": "Fals: En la intervenció docent s’ha de construir a partir de principis pedagògics i metodològics, dins la llibertat de càtedra i de decisió segons les característiques del grup. Cal afavorir l’aprenentatge significatiu, funcional i individualitzat, l’ensenyament actiu i participatiu, el protagonisme de l’alumnat, la cooperació, la igualtat i la inclusió.",
+   "pasaje": "La intervenció docent s’ha de construir a partir de principis pedagògics i metodològics, dins la llibertat de càtedra i de decisió segons les característiques del grup. Cal afavorir l’aprenentatge significatiu, funcional i individualitzat, l’ensenyament actiu i participatiu, el protagonisme de l’alumnat, la cooperació, la igualtat i la inclusió. Els estils d’ensenyança defineixen la manera d’afrontar el procés d’ensenyament-aprenentatge (E-A) i els rols del docent i de l’alumne.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t5-vf22",
+   "apartado": "t5-5-12",
+   "conceptos": [
+    "t5-c-sofit"
+   ],
+   "afirmacion": "L'eina SOFIT és un mètode d'observació subjectiva i indirecta dissenyat per avaluar la qualitat de les classes d'Educació Física, amb la finalitat de mesurar simultàniament els nivells d'activitat física dels alumnes, el context de la classe i les intervencions del docent.",
+   "explicacion": "Fals: L'eina SOFIT és un mètode d'observació objectiva i directa dissenyat per avaluar la qualitat de les classes d'Educació Física.",
+   "pasaje": "L'eina SOFIT és un mètode d'observació objectiva i directa dissenyat per avaluar la qualitat de les classes d'Educació Física.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "test",
+   "id": "t5-q21",
+   "apartado": "t5-5-13",
+   "conceptos": [
+    "t5-c-avaluacio-formativa"
+   ],
+   "pregunta": "Quin d’aquests és un instrument d’intercanvi oral amb l’alumnat?",
+   "correcta": "L’entrevista.",
+   "distractores": [
+    "La rúbrica que recull els criteris d’una producció.",
+    "L’escala d’observació.",
+    "La monografia."
+   ],
+   "explicacion": "El diàleg i l’entrevista són instruments d’intercanvi oral; la rúbrica i la monografia serveixen per analitzar produccions.",
+   "pasaje": "Instruments d’intercanvi oral amb alumnes (diàleg, entrevista, etc.)."
+  }
+ ]
+}

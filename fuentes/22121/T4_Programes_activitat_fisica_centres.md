@@ -4,6 +4,8 @@
 
 ### 4.1. Programa CSPAP
 
+El programa CSPAP és una aproximació multisectorial que busca que la comunitat educativa sigui més activa mitjançant cinc pilars per assolir 60 minuts d'activitat física moderada a vigorosa.
+
 - Programa CSPAP → una aproximació multisectorial, en la que els centres escolars cerquen emprar totes les possibilitats per a què la comunitat educativa sigui més activa. PROGRAMA CSPAP (Comprehensive School Physical Activity Program): OBJECTIU D’ASSOLIMENT DE 60’ D’ACTIVITAT FÍSICA MVPA.
 
 - Pilars del model per a la salut:
@@ -30,6 +32,8 @@ El **model de Bauman (2012)** diferencia cinc dominis:
 Els models socioecològics aporten informació per orientar el disseny de les intervencions i obtenir més èxit pedagògic. En l’estudi de Mallorca amb adolescents de 12–16 anys, es relacionen els nivells d’activitat física més elevats amb pares d’estil de vida actiu, un nivell socioeconòmic i d’estudis més alt (també amb més pràctica esportiva) i un nombre d’amistats elevat.
 
 ### 4.3. Activitat física a l’escola
+
+Mesures basades en els models de Sallis i Bauman que destaquen el paper de l’entorn escolar com a facilitador de l’activitat física mitjançant patis i pauses actives.
 
 - Mesures fonamentades en models de Sallis i Bauman.
 - Importància de l’entorn (paper dels centres educatius).
@@ -89,6 +93,8 @@ Cal avaluar a l’inici, durant i al final del projecte mitjançant un registre 
 Les **pauses actives** són interrupcions breus de 3–5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts. S’hi realitzen dinàmiques actives que permeten desconnectar, relaxar o activar l’alumnat, com petits reptes, jocs, tècniques de relaxació, ioga i balls.
 
 ### 4.6. Activitat física abans i després de l’escola: transport actiu
+
+El transport actiu escolar es defineix mitjançant factors personals, socials i ambientals, i es relaciona amb la composició corporal i el rendiment acadèmic en estudiants de 10 a 12 anys.
 
 - Transport escolar actiu:
 - Mitjans de transport no motoritzats.
@@ -178,6 +184,8 @@ Cal educar en els àmbits motriu, cognitiu i afectiu per afavorir experiències 
 
 ### 4.9. Recomanacions i requisits per a l’activitat extraescolar
 
+Les recomanacions de durada de l'activitat física moderada i vigorosa d'organitzacions dels EUA i els set requisits per a l'organització d'activitats extraescolars.
+
 | Organització (EUA) | Recomanació per als programes extraescolars |
 |---|---|
 | California After School Physical Activity Guidelines | Mínim de 30–60 minuts de MVPA. |
@@ -207,4 +215,3 @@ la duració del programa.
 la freqüència.
 les característiques principals de la proposta.
 cada proposta dins el programa haurà d’estar fonamentada, és a dir, heu d’explicar perquè heu decidit implementar aquella proposta.
-

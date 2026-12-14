@@ -1,0 +1,367 @@
+{
+ "conceptos": [
+  {
+   "id": "t6d-c-condicio-fisica",
+   "apartado": "t6-6-4-1",
+   "termino": "Condició física",
+   "definicion": "Funcions, estructures i qualitats relacionades amb la capacitat cardiorespiratòria, la força i la velocitat/agilitat.",
+   "sencilla": "Les capacitats físiques que tenim, com aguantar, fer força o anar ràpid."
+  },
+  {
+   "id": "t6d-c-unitat-motora",
+   "apartado": "t6-6-4-1",
+   "termino": "Unitat motora",
+   "definicion": "Concepte inclòs dins de la descripció de la força, la composició del sistema musculoesquelètic i els tipus de fibres.",
+   "sencilla": "El grup de fibres musculars que treballen juntes quan fem un moviment."
+  },
+  {
+   "id": "t6d-c-egocentrisme",
+   "apartado": "t6-6-4-2",
+   "termino": "Egocentrisme",
+   "definicion": "Característica cognitiva de la primera infància (2-6 anys) on l'infant pensa centrat en el present i en un únic aspecte, posant per damunt de tot els seus desitjos i necessitats.",
+   "sencilla": "Quan els nens petits només veuen les coses des del seu punt de vista i els seus propis desitjos."
+  },
+  {
+   "id": "t6d-c-kiss",
+   "apartado": "t6-6-4-2",
+   "termino": "KISS",
+   "definicion": "Principi pedagògic que significa 'Keep it simple, stupid!' i indica que els missatges curts arriben millor, prioritzant l'especificitat i la simplicitat.",
+   "sencilla": "Explicar les coses de manera curta i senzilla perquè s'entenguin millor."
+  },
+  {
+   "id": "t6d-c-principi-kiss",
+   "apartado": "t6-6-4-3",
+   "termino": "Principi KISS",
+   "definicion": "Principi pedagògic que estableix que els missatges curts arriben millor, prioritzant l'especificitat i la simplicitat.",
+   "sencilla": "Parla curt i clar perquè es compris millor."
+  },
+  {
+   "id": "t6d-c-veu-activa",
+   "apartado": "t6-6-4-3",
+   "termino": "Veu activa",
+   "definicion": "Ús d'un to de veu adaptatiu, no lineal, que es troba en un estat òptimament present durant la intervenció docent.",
+   "sencilla": "Parla amb un to que canvia segons calgui i està molt present."
+  },
+  {
+   "id": "t6d-c-phv",
+   "apartado": "t6-6-4-4",
+   "termino": "PHV",
+   "definicion": "Sigles que corresponen al pic màxim de creixement.",
+   "sencilla": "El moment de creixement més intens."
+  },
+  {
+   "id": "t6d-c-fms",
+   "apartado": "t6-6-4-4",
+   "termino": "FMS",
+   "definicion": "Sigles que corresponen a les habilitats fonamentals del moviment.",
+   "sencilla": "Els moviments bàsics que fem."
+  }
+ ],
+ "actividades": [
+  {
+   "tipo": "test",
+   "id": "t6d-q1",
+   "apartado": "t6-6-4-1",
+   "conceptos": [
+    "t6d-c-condicio-fisica",
+    "t6d-c-unitat-motora"
+   ],
+   "pregunta": "Quins són els elements bàsics que cal tenir en compte en l'ensenyança de la condició física en l'àmbit escolar?",
+   "correcta": "Funcions, estructures, qualitats i la composició del sistema musculoesquelètic.",
+   "distractores": [
+    "L'ús exclusiu de càrregues màximes, la comparació entre iguals i els rècords personals.",
+    "L'aplicació de tècniques hipotètiques, el pensament abstracte i la creativitat.",
+    "La motivació per la diversió, el feedback comparatiu i la crítica constructiva."
+   ],
+   "explicacion": "L'apartat de recordatori enumera explícitament aquests elements com a continguts fonamentals.",
+   "pasaje": "Condició física, funcions, estructures i qualitats. ... La força, composició sistema musculoesquelètic, tipus de fibres, UM, recomanacions i disseny d’activitats."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q2",
+   "apartado": "t6-6-4-2",
+   "conceptos": [
+    "t6d-c-egocentrisme",
+    "t6d-c-kiss"
+   ],
+   "pregunta": "Com es descriu el comportament dels infants durant la primera etapa segons Piaget i quina estratègia s'ha de tenir en compte?",
+   "correcta": "Són egocèntrics, posen per davant els seus desitjos i mostren poca consideració pels altres.",
+   "distractores": [
+    "Tenen un pensament hipotètic avançat, raonament inferencial i enfocament sistemàtic.",
+    "Són capaços de pensar abstractament, manipular idees i tenir lògica avançada.",
+    "Gauden de la comparació entre iguals, els rècords personals i la millora del rendiment."
+   ],
+   "explicacion": "Els infants de la primera etapa són egocèntrics, amb una realitat centrada en si mateixos.",
+   "pasaje": "es nins i ses nines durant sa seva primera etapa = EGOCÈNTRICS. Per tant, posen per damunt de tot els seus desitjos i necessitats, son la seva realitat."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q3",
+   "apartado": "t6-6-4-2",
+   "conceptos": [
+    "t6d-c-principi-kiss",
+    "t6d-c-veu-activa"
+   ],
+   "pregunta": "Quina és la recomanació principal respecte a la complexitat dels missatges i el to de veu del docent?",
+   "correcta": "Els missatges han de ser curts i simples, i la veu ha de ser adaptativa i òptimament present.",
+   "distractores": [
+    "Els missatges han de ser llargs i detallats, i la veu ha de ser lineal i constant.",
+    "Els missatges han de ser hipotètics i abstractes, i la veu ha de ser crítica i constructiva.",
+    "Els missatges han de ser comparatius i competitius, i la veu ha de ser autoritària i directiva."
+   ],
+   "explicacion": "El decàleg pedagògic estableix el principi KISS (simplicitat) i la necessitat d'una veu activa no lineal.",
+   "pasaje": "Principi KISS (Keep it simple, stupid!): els missatges curts arriben millor; ... Veu activa: to de veu adaptatiu, no lineal, òptimament present."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q4",
+   "apartado": "t6-6-4-2",
+   "conceptos": [
+    "t6d-c-kiss",
+    "t6d-c-principi-kiss"
+   ],
+   "pregunta": "Quina és la funció principal del principi KISS en l'ensenyança de la condició física?",
+   "correcta": "Garantir que els missatges siguin curts, específics i arribin millor als alumnes.",
+   "distractores": [
+    "Assegurar que les activitats siguin complexes i requereixin un esforç físic intens.",
+    "Promoure la comparació entre iguals per motivar els alumnes més avançats.",
+    "Utilitzar un llenguatge abstracte i hipotètic per fomenta el pensament crític."
+   ],
+   "explicacion": "El principi KISS es defineix literalment com la necessitat de missatges curts per a una millor comprensió.",
+   "pasaje": "Principi KISS (Keep it simple, stupid!): els missatges curts arriben millor; especificitat i simplicitat."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q5",
+   "apartado": "t6-6-4-2",
+   "conceptos": [
+    "t6d-c-egocentrisme",
+    "t6d-c-principi-kiss"
+   ],
+   "pregunta": "Quin tipus de feedback s'ha d'evitar especialment en les primeres fases maduratives?",
+   "correcta": "El feedback comparatiu entre participants i el feedback correctiu excessiu.",
+   "distractores": [
+    "El feedback positiu immediat i els elogis amb paraules simples.",
+    "La crítica constructiva i l'autocorrecció guiada en l'adolescència.",
+    "El reforç positiu i la combinació visual i verbal en la preadolescència."
+   ],
+   "explicacion": "El temari adverteix explícitament sobre la necessitat d'evitar el feedback comparatiu i correctiu en fases inicials.",
+   "pasaje": "hem d’evitar que siguin correctius a les primeres fases i sobre tot evitar que siguin comparatius amb altres participants."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q6",
+   "apartado": "t6-6-4-3",
+   "conceptos": [
+    "t6d-c-principi-kiss",
+    "t6d-c-veu-activa"
+   ],
+   "pregunta": "Segons el decàleg pedagògic per a l'ensenyament de la condició física, com s'han d'estructurar els missatges per garantir la seva eficàcia?",
+   "correcta": "Han de ser curts, específics i simples per arribar millor a l'alumnat.",
+   "distractores": [
+    "Han de ser extensos i detallats per assegurar que no es passi per alt cap matís tècnic de l'activitat.",
+    "Han de combinar frases llargues amb terminologia tècnica complexa per reforçar l'autoritat del docent.",
+    "Han de ser verbals i repetitius constantment per compensar la falta d'atenció selectiva dels infants."
+   ],
+   "explicacion": "El principi KISS estableix que els missatges curts arriben millor, prioritzant l'especificitat i la simplicitat.",
+   "pasaje": "els missatges curts arriben millor; especificitat i simplicitat."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q7",
+   "apartado": "t6-6-4-3",
+   "conceptos": [
+    "t6d-c-veu-activa",
+    "t6d-c-condicio-fisica"
+   ],
+   "pregunta": "Quina característica defineix el to de veu recomanat per al docent dins del decàleg pedagògic?",
+   "correcta": "Ha de ser adaptatiu, no lineal i estar òptimament present durant la sessió.",
+   "distractores": [
+    "Ha de ser uniforme i constant en tot moment per evitar confusions i mantenir la calma del grup.",
+    "Ha de ser sempre greu i autoritari per imposar el respecte i garantir l'ordre durant l'execució.",
+    "Ha de ser silenciosa la major part del temps per fomentar que els alumnes siguin autònoms en les tasques."
+   ],
+   "explicacion": "El decàleg indica que el to de veu ha de ser adaptatiu i no lineal, mantenint una presència òptima.",
+   "pasaje": "to de veu adaptatiu, no lineal, òptimament present."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q8",
+   "apartado": "t6-6-4-4",
+   "conceptos": [
+    "t6d-c-phv",
+    "t6d-c-fms"
+   ],
+   "pregunta": "Com s'organitzen les franges de desenvolupament físic en el model de Lloyd et al. (2015) respecte al PHV?",
+   "correcta": "Durant i després del pic màxim de creixement es destaquen l'agilitat, la velocitat, la potència i la força.",
+   "distractores": [
+    "Abans del pic màxim de creixement es prioritza exclusivament el condicionament metabòlic i la resistència.",
+    "El pic màxim de creixement marca el final de l'aprenentatge de les habilitats fonamentals del moviment.",
+    "Un cop superat el pic màxim de creixement, l'hipertrofia deixa de ser rellevant en el desenvolupament juvenil."
+   ],
+   "explicacion": "El model assenyala que durant i després del PHV (pic màxim de creixement) es destaquen qualitats com l'agilitat, velocitat, potència i força.",
+   "pasaje": "Durant i després del PHV es destaquen agilitat, velocitat, potència, força i hipertròfia."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q9",
+   "apartado": "t6-6-4-4",
+   "conceptos": [
+    "t6d-c-fms",
+    "t6d-c-phv"
+   ],
+   "pregunta": "Quin èmfasi posa el model de desenvolupament juvenil (CYD) en les diferents etats maduratives?",
+   "correcta": "Posa especial èmfasi en les habilitats fonamentals del moviment i la força durant la primera infància.",
+   "distractores": [
+    "Prioritza el condicionament metabòlic i la hipertròfia des dels dos anys fins als deu anys d'edat.",
+    "Ignora les habilitats específiques de l'esport fins que l'infant arriba a l'etapa d'edat adulta.",
+    "Se centra únicament en la velocitat i l'agilitat durant la primera infància deixant la força per a l'adolescència."
+   ],
+   "explicacion": "El model destaca les FMS i la força en la primera infància, augmentant l'èmfasi en altres qualitats en etapes posteriors.",
+   "pasaje": "El gràfic posa especial èmfasi en les FMS i la força en la primera infància."
+  },
+  {
+   "tipo": "test",
+   "id": "t6d-q10",
+   "apartado": "t6-6-4-4",
+   "conceptos": [
+    "t6d-c-phv",
+    "t6d-c-fms"
+   ],
+   "pregunta": "Quina diferència estructural presenta el model del desenvolupament juvenil entre els gràfics masculí i femení?",
+   "correcta": "Les franges de la figura femenina apareixen avançades respecte de la masculina.",
+   "distractores": [
+    "El gràfic masculí mostra un pic màxim de creixement (PHV) anterior al femení, amb diferències significatives.",
+    "No hi ha cap diferència en l'edat d'entrada a l'adolescència entre els dos gràfics presentats al model.",
+    "La figura femenina presenta un període d'infància mitjana més llarg que el masculí fins als onze anys."
+   ],
+   "explicacion": "Fals: Les franges de la figura femenina apareixen avançades respecte de la masculina.",
+   "pasaje": "Les franges de la figura femenina apareixen avançades respecte de la masculina."
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf1",
+   "apartado": "t6-6-4-1",
+   "conceptos": [
+    "t6d-c-condicio-fisica",
+    "t6d-c-unitat-motora"
+   ],
+   "afirmacion": "El recordatori de continguts d'ensenyament de la condició física inclou el sistema musculoesquelètic, les unitats motores i les recomanacions per al disseny d'activitats.",
+   "explicacion": "Correcte. El recordatori abasta la força, la composició del sistema musculoesquelètic, els tipus de fibres, les unitats motores (UM), les recomanacions i el disseny d’activitats.",
+   "pasaje": "La força, composició sistema musculoesquelètic, tipus de fibres, UM, recomanacions i disseny d’activitats.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf2",
+   "apartado": "t6-6-4-2",
+   "conceptos": [
+    "t6d-c-egocentrisme"
+   ],
+   "afirmacion": "Durant la primera etapa madurativa, els infants presenten un caràcter egocèntric que els porta a posar per damunt de tot els seus desitjos i necessitats.",
+   "explicacion": "Correcte., els nins i ses nines durant la primera etapa són egocèntrics, la qual cosa significa que la seva realitat es basa en els seus propis desitjos i necessitats, mostrant poca consideració pels altres.",
+   "pasaje": "es nins i ses nines durant sa seva primera etapa = EGOCÈNTRICS. Per tant, posen per damunt de tot els seus desitjos i necessitats, son la seva realitat.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf3",
+   "apartado": "t6-6-4-2",
+   "conceptos": [
+    "t6d-c-kiss",
+    "t6d-c-principi-kiss"
+   ],
+   "afirmacion": "El principi KISS (Keep it simple, stupid!) estableix que els missatges curts arriben millor i requereixen especificitat i simplicitat.",
+   "explicacion": "Correcte. Aquest principi és el quart punt del decàleg pedagògic, que indica que la simplicitat i l'especificitat dels missatges curts faciliten la seva comprensió.",
+   "pasaje": "Principi KISS (Keep it simple, stupid!): els missatges curts arriben millor; especificitat i simplicitat.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf4",
+   "apartado": "t6-6-4-3",
+   "conceptos": [
+    "t6d-c-veu-activa"
+   ],
+   "afirmacion": "La veu activa es defineix com un to de veu adaptatiu, no lineal i òptimament present per part del docent.",
+   "explicacion": "Correcte. El vuitè punt del decàleg pedagògic descriu la veu activa precisament amb aquestes característiques per garantir una comunicació efectiva.",
+   "pasaje": "Veu activa: to de veu adaptatiu, no lineal, òptimament present.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf5",
+   "apartado": "t6-6-4-4",
+   "conceptos": [
+    "t6d-c-phv",
+    "t6d-c-fms"
+   ],
+   "afirmacion": "El model de desenvolupament juvenil posa especial èmfasi en les habilitats fonamentals del moviment (FMS) i la força durant la primera infància.",
+   "explicacion": "Correcte. El temari indica que, segons el gràfic del model, les FMS i la força són els focus principals en l'etapa de primera infància.",
+   "pasaje": "El gràfic posa especial èmfasi en les FMS i la força en la primera infància",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf6",
+   "apartado": "t6-6-4-2",
+   "conceptos": [
+    "t6d-c-egocentrisme"
+   ],
+   "afirmacion": "En l'etapa preoperacional, els infants mostren una gran consideració pels interessos dels companys, la qual cosa facilita l'atenció selectiva i redueix la frustració davant resultats immediats.",
+   "explicacion": "Fals: Durant la primera etapa, els infants són egocèntrics, mostren poca consideració pels altres i els seus interessos, cosa que provoca menys atenció selectiva i més frustració si no tenen resultats immediats.",
+   "pasaje": "MOSTREN POCA consideració pels demés i els seus interessos = MENYS ANTENCIÓ SELECTIVA I MÉS FRUSTRACIÓ si no tenen resultats immediats.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf7",
+   "apartado": "t6-6-4-4",
+   "conceptos": [
+    "t6d-c-phv",
+    "t6d-c-fms"
+   ],
+   "afirmacion": "El model de desenvolupament juvenil de Lloyd et al. (2015) estableix que durant i després del pic màxim de creixement (PHV) l'èmfasi principal recau exclusivament en les habilitats fonamentals del moviment (FMS) i la mobilitat.",
+   "explicacion": "Fals: Durant i després del PHV es destaquen l'agilitat, la velocitat, la potència, la força i la hipertròfia, mentre que l'èmfasi en les FMS es dona especialment en la primera infància.",
+   "pasaje": "El gràfic posa especial èmfasi en les FMS i la força en la primera infància... Durant i després del PHV es destaquen agilitat, velocitat, potència, força i hipertròfia.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf9",
+   "apartado": "t6-6-4-3",
+   "conceptos": [
+    "t6d-c-kiss",
+    "t6d-c-principi-kiss"
+   ],
+   "afirmacion": "El principi KISS (Keep it simple, stupid!) estableix que els missatges curts arriben millor i requereixen complexitat i detall per garantir la comprensió.",
+   "explicacion": "Fals: el principi KISS requereix especificitat i SIMPLICITAT, no complexitat.",
+   "pasaje": "Principi KISS (Keep it simple, stupid!): els missatges curts arriben millor; especificitat i simplicitat.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf11",
+   "apartado": "t6-6-4-2",
+   "conceptos": [
+    "t6d-c-egocentrisme"
+   ],
+   "afirmacion": "En la primera etapa madurativa convé comparar els resultats entre participants per augmentar la motivació.",
+   "verdadera": false,
+   "explicacion": "Fals: en les primeres fases maduratives s’ha d’evitar el feedback comparatiu.",
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6d-vf12",
+   "apartado": "t6-6-4-3",
+   "conceptos": [
+    "t6d-c-veu-activa"
+   ],
+   "afirmacion": "El to de veu recomanat per al docent és lineal i sempre igual.",
+   "verdadera": false,
+   "explicacion": "Fals: ha de ser adaptatiu, no lineal i òptimament present."
+  }
+ ]
+}
