@@ -3,10 +3,10 @@ import { expect, test } from '@playwright/test';
 test('el selector de Juegos cambia, se guarda y sobrevive a recargar', async ({ page }) => {
   await page.goto('/juegos');
 
-  const coloquial = page.locator('.jg-reg').getByRole('button', { name: 'Coloquial' });
-  const tecnico = page.locator('.jg-reg').getByRole('button', { name: 'Técnico' });
+  const coloquial = page.locator('.jg-reg:not(.jg-asig)').getByRole('button', { name: 'Coloquial' });
+  const tecnico = page.locator('.jg-reg:not(.jg-asig)').getByRole('button', { name: 'Técnico' });
 
-  await expect(page.locator('.jg-reg')).toHaveCSS('display', 'inline-grid');
+  await expect(page.locator('.jg-reg:not(.jg-asig)')).toHaveCSS('display', 'inline-grid');
   expect((await coloquial.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await expect(coloquial).toHaveAttribute('aria-pressed', 'true');
   await expect(tecnico).toHaveAttribute('aria-pressed', 'false');
