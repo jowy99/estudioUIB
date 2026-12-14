@@ -116,3 +116,4 @@ _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede e
 
 ## 14-12 tarde · EF
 - Dibujos en todas las tarjetas, 62 conceptos corregidos y página de dudas (commits, sin push). Siguiente: rediseñar el selector de asignatura de Juegos (ver .equipo/estado.md).
+- Hecho (14-12 noche): juegos separados por asignatura y portada de elección al entrar en Juegos (c24d6f4, cb43472); typecheck 0, vitest 477, e2e afectados 172 ✓. Pendiente del usuario: ver dibujos, dudas-ef.html y T6.1; push/PR (antes traer #78 de desarrollo); cabecera EF aplazada.
