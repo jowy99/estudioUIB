@@ -73,10 +73,39 @@
 .jg-reg svg.i{width:18px;height:18px;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.jg-reg::before{transition:none}}
 
-/* Selector de asignatura: el mismo segmentado que Coloquial | Técnico, en su propia línea y para n opciones */
-.jg-asig{display:grid;width:max-content;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.jg-reg.jg-asig button{text-align:center;line-height:1.2;overflow-wrap:anywhere}
-.jg-reg.jg-asig::before{width:calc((100% - 8px)/var(--n));transform:translateX(calc(var(--i)*100%))}
+/* Selector de asignatura actual */
+.jg-asig{display:flex;width:fit-content;align-items:center;gap:var(--s2);min-height:44px;margin-top:var(--s3);padding:0 var(--s4);border:0;border-radius:999px;background:var(--surface-2);color:var(--fg);font:600 14px var(--font);cursor:pointer}
+.jg-asig i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.jg-asig span{color:var(--muted)}
+
+/* Selector de asignatura: tarjetas */
+.jg-sel-rej{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.jg-sel-h{margin:var(--s5) 0 var(--s2);font:700 13px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jg-sel-m{font-size:13px;color:var(--muted)}
+@media (min-width:700px){.jg-sel-rej{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.jg-sel-seguir{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--s3);width:100%;margin-top:var(--s4);padding:var(--s4) var(--s5);border-radius:24px;cursor:pointer;background:var(--c);color:#fff}
+.jg-sel-seguir:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.jg-sel-seguir svg.i{width:40px;height:40px;flex:none}
+.jg-sel-seguir .jg-sel-t{flex:1;min-width:0;display:grid;gap:var(--s1)}
+.jg-sel-seguir .jg-sel-e{font:700 12.5px var(--font);letter-spacing:.06em}
+.jg-sel-seguir b{font:800 22px/1.2 var(--display)}
+.jg-sel-seguir small{font-size:14px}
+.jg-sel-ir{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--c);flex:none}
+.jg-sel-ir svg.i{width:20px;height:20px}
+.jg-sel-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);min-height:176px;padding:var(--s4);border-radius:var(--r-lg);color:var(--fg);background:color-mix(in srgb,var(--c) 12%,var(--surface));font:inherit;text-align:left;cursor:pointer;border:none}
+.jg-sel-card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.jg-sel-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--c);color:#fff}
+.jg-sel-ic svg.i{width:28px;height:28px}
+.jg-sel-card b{font:800 17px/1.2 var(--display);overflow-wrap:anywhere}
+.jg-sel-card small{display:none;font-size:14px;line-height:1.4;color:var(--muted)}
+.jg-sel-pie{display:flex;flex-direction:column;align-self:stretch;align-items:stretch;gap:var(--s2);margin-top:auto}
+.jg-sel-pill{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:0 var(--s3);border-radius:999px;background:var(--c);color:#fff;font-weight:700;font-size:14px;justify-content:center}
+.jg-sel-pill svg.i{width:16px;height:16px}
+.jg-sel-fondo{position:absolute;right:-24px;top:-24px;width:128px;height:128px;color:var(--c);opacity:.1;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.jg-sel-card.off{background:var(--surface-2);cursor:default}
+.jg-sel-card.off .jg-sel-ic{background:var(--surface);color:var(--muted)}
+.jg-sel-card.off .jg-sel-fondo{color:var(--muted)}
+@media (min-width:700px){.jg-sel-card{min-height:220px;padding:var(--s5)}.jg-sel-card b{font-size:20px}.jg-sel-card small{display:block}.jg-sel-pie{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.jg-sel-pill{margin-left:auto}}
 }
 
 /* Tema oscuro */
@@ -89,3 +118,5 @@
 [data-theme="dark"] .p-juegos .jg-rapida{color:#111;background:linear-gradient(135deg,var(--cd),color-mix(in srgb,var(--cd) 80%,#fff));box-shadow:0 12px 28px color-mix(in srgb,var(--cd) 25%,transparent)}
 [data-theme="dark"] .p-juegos .jg-banner{background:linear-gradient(120deg,#5a47cc,#6a58dc);box-shadow:none}
 [data-theme="dark"] .p-juegos .jg-reg::before{background:var(--surface-3);box-shadow:0 0 0 1px var(--line-strong)}
+[data-theme="dark"] .p-juegos .jg-sel-seguir,[data-theme="dark"] .p-juegos .jg-sel-card:not(.off) .jg-sel-ic,[data-theme="dark"] .p-juegos .jg-sel-card:not(.off) .jg-sel-pill{background:var(--cd);color:#111}
+[data-theme="dark"] .p-juegos .jg-sel-ir{background:#111;color:var(--cd)}

@@ -4,7 +4,7 @@ import { lazy, Suspense } from 'preact/compat';
 import { Sprite } from './ui/Iconos.tsx';
 import { Estado } from './ui/Estado.tsx';
 import { BarraSuperior, BarraInferior, CabeceraMovil, type Seccion } from './ui/Navegacion.tsx';
-import { useRuta, type Ruta } from './router.ts';
+import { useRuta, type Ruta, navegar } from './router.ts';
 import { useDatos } from './datos/useDatos.ts';
 import { Inicio } from './pantallas/Inicio.tsx';
 import { Estudiar, Errores } from './pantallas/Secciones.tsx';
@@ -42,22 +42,26 @@ function Jugar({ datos }: { datos: Datos }) {
 
 // Juegos nunca mezcla asignaturas: las tres rutas de juego reciben solo el paquete de la actual.
 const CLAVE_ASIG = 'brot-juegos-asignatura';
-function PorAsignatura({ datos, ruta }: { datos: Datos; ruta: Extract<Ruta, { nombre: 'juegos' | 'juego' | 'jugar' }> }) {
+function PorAsignatura({ datos, ruta, visita, setVisita }: { datos: Datos; ruta: Extract<Ruta, { nombre: 'juegos' | 'juego' | 'jugar' }>; visita: string | null; setVisita: (v: string | null) => void }) {
   const [eleccion, setEleccion] = useState<Eleccion | null>(() => {
     try { return JSON.parse(localStorage.getItem(CLAVE_ASIG) ?? 'null'); } catch { return null; }
   });
   const elegir = (id: string) => {
     const nueva = { id, fecha: new Date().toISOString() };
     setEleccion(nueva);
+    setVisita(id);
     try { localStorage.setItem(CLAVE_ASIG, JSON.stringify(nueva)); } catch { /* sin almacenamiento: dura la sesión */ }
   };
-  const deUrl = ruta.nombre === 'jugar' ? asignaturaDeUrl(datos.paquetes, new URLSearchParams(location.search)) : null;
-  const id = deUrl ?? asignaturaActual(datos.paquetes, datos.eventos, eleccion);
+  const deUrl = asignaturaDeUrl(datos.paquetes, new URLSearchParams(location.search));
+  const id = ruta.nombre === 'juegos'
+    ? (deUrl ?? visita ?? (datos.paquetes.length === 1 ? datos.paquetes[0]!.asignatura.id : null))
+    : (deUrl ?? visita ?? asignaturaActual(datos.paquetes, datos.eventos, eleccion));
+  useEffect(() => { if (id && id !== visita) setVisita(id); }, [id]);
   const filtrado = useMemo(() => ({ ...datos, paquetes: datos.paquetes.filter(p => p.asignatura.id === id) }), [datos, id]);
-  if (id === null) return <ElegirAsignatura paquetes={datos.paquetes} elegir={elegir} />;
+  if (id === null) return <ElegirAsignatura datos={datos} elegir={elegir} />;
   return ruta.nombre === 'juego' ? <JuegoInicio datos={filtrado} tipo={ruta.tipo} />
     : ruta.nombre === 'jugar' ? <Jugar datos={filtrado} />
-    : <Juegos datos={filtrado} selector={{ actual: id, todas: datos.paquetes, elegir }} />;
+    : <Juegos datos={filtrado} selector={{ actual: id, cambiar: () => { navegar('/juegos'); setVisita(null); } }} />;
 }
 
 import { Buscador } from './ui/Buscador.tsx';
@@ -94,6 +98,9 @@ function seccion(r: Ruta): Seccion | null {
 export function App() {
   const ruta = useRuta();
   const datos = useDatos();
+  const [visita, setVisita] = useState<string | null>(null);
+  const enJuegos = seccion(ruta) === 'juegos';
+  useEffect(() => { if (!enJuegos) setVisita(null); }, [enJuegos]);
   const nErrores = datos ? erroresPendientes(datos.eventos).length : 0;   // una vez por pintado, para las dos barras
   return (
     <>
@@ -109,7 +116,7 @@ export function App() {
             : ruta.nombre === 'teoria' ? <Teoria datos={datos} apartado={ruta.apartado} />
             : ruta.nombre === 'estudiar' ? <Estudiar datos={datos} />
             : ruta.nombre === 'errores' ? <Errores datos={datos} />
-            : ruta.nombre === 'juegos' || ruta.nombre === 'juego' || ruta.nombre === 'jugar' ? <PorAsignatura datos={datos} ruta={ruta} />
+            : ruta.nombre === 'juegos' || ruta.nombre === 'juego' || ruta.nombre === 'jugar' ? <PorAsignatura datos={datos} ruta={ruta} visita={visita} setVisita={setVisita} />
             : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
             : ruta.nombre === 'examen' ? <Examen key={location.search} datos={datos} />
             : ruta.nombre === 'semana' ? <Semana datos={datos} />

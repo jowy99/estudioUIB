@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('el selector de Juegos cambia, se guarda y sobrevive a recargar', async ({ page }) => {
-  await page.goto('/juegos');
+  await page.goto('/juegos?asig=ce1');
 
   const coloquial = page.locator('.jg-reg:not(.jg-asig)').getByRole('button', { name: 'Coloquial' });
   const tecnico = page.locator('.jg-reg:not(.jg-asig)').getByRole('button', { name: 'Técnico' });
@@ -25,7 +25,7 @@ test('el selector de Juegos cambia, se guarda y sobrevive a recargar', async ({ 
 
 test('Relaciona enseña definiciones distintas en coloquial y en técnico', async ({ page }) => {
   async function definiciones(registro: 'coloquial' | 'tecnico') {
-    await page.goto('/juegos');
+    await page.goto('/juegos?asig=ce1');
     await page.evaluate((r) => localStorage.setItem('brot-registro', r), registro);
     await page.goto('/jugar?tipo=relaciona&n=10&semilla=7');
     await page.waitForSelector('[aria-label="Definiciones"] button');

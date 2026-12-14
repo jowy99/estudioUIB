@@ -12,6 +12,8 @@ import { alPulsarEnlace, navegar } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 import { NavContexto } from '../ui/NavContexto.tsx';
+import { ultimaJugada } from '../estudio/asignatura.ts';
+import { PLAN_3 } from '../contenido/plan.ts';
 
 /* ── Catálogo de juegos ───────────────────────────────────── */
 
@@ -38,20 +40,52 @@ function erroresDe(paquetes: Paquete[], eventos: Datos['eventos']): number {
 
 /* ── Elegir asignatura ────────────────────────────────────── */
 
-export function ElegirAsignatura({ paquetes, elegir }: { paquetes: Paquete[]; elegir: (id: string) => void }): preact.JSX.Element {
+export function ElegirAsignatura({ datos, elegir }: { datos: Datos; elegir: (id: string) => void }): preact.JSX.Element {
+  const id = ultimaJugada(datos.paquetes, datos.eventos);
+  const asig = id ? PLAN_3.find(p => p.id === id) : null;
+  const pkgMap = new Map(datos.paquetes.map(p => [p.asignatura.id, p]));
+
   return (
     <div class="p-juegos">
       <header class="jg-top">
         <h1 class="jg-h1">Juegos</h1>
         <p class="jg-sub">¿De qué asignatura quieres jugar?</p>
       </header>
-      <div class="jg-rejilla">
-        {paquetes.map(p => (
-          <button type="button" class="jg-tarjeta" style={{ '--c': p.asignatura.color.claro, '--cd': p.asignatura.color.oscuro, '--t': 'color-mix(in srgb, var(--c) 12%, var(--surface))' }} onClick={() => elegir(p.asignatura.id)}>
-            <span class="jg-tt"><b>{p.asignatura.nombreCorto}</b><small>{p.asignatura.nombre}</small></span>
-            <span class="jg-pie"><span class="jg-jugar">Elegir <Icono id="i-arrow" /></span></span>
-          </button>
-        ))}
+      {asig && (
+        <button type="button" class="jg-sel-seguir" style={{ '--c': asig.color.claro, '--cd': asig.color.oscuro }} onClick={() => elegir(asig.id)}>
+          <Icono id={asig.icono} clase="i" />
+          <span class="jg-sel-t">
+            <span class="jg-sel-e">SEGUIR CON</span>
+            <b>{asig.nombreCorto}</b>
+            <small>Tu última partida</small>
+          </span>
+          <span class="jg-sel-ir"><Icono id="i-arrow" /></span>
+        </button>
+      )}
+      <h2 class="jg-sel-h">Todas las asignaturas</h2>
+      <div class="jg-sel-rej">
+        {PLAN_3.map(p => {
+          const pkg = pkgMap.get(p.id);
+          const tiene = pkg != null && pkg.temas.length > 0 && pkg.actividades.length > 0;
+          return (
+            <button type="button" class={`jg-sel-card${tiene ? '' : ' off'}`} style={{ '--c': p.color.claro, '--cd': p.color.oscuro }} disabled={!tiene} onClick={() => tiene && elegir(p.id)}>
+              <span class="jg-sel-ic"><Icono id={p.icono} /></span>
+              <b>{p.nombreCorto}</b>
+              <small>{p.nombre}</small>
+              <span class="jg-sel-pie">
+                {pkg && tiene ? (
+                  <>
+                    <span class="jg-sel-m">{pkg.temas.length === 1 ? '1 tema' : `${pkg.temas.length} temas`} · {pkg.actividades.length} preguntas</span>
+                    <span class="jg-sel-pill">Jugar <Icono id="i-arrow" /></span>
+                  </>
+                ) : (
+                  <span class="jg-sel-m">Sin preguntas todavía</span>
+                )}
+              </span>
+              <Icono id={p.icono} clase="jg-sel-fondo" />
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -70,7 +104,7 @@ function primerApartadoConDiagrama(paquetes: Paquete[], d: Diagrama): string | n
 
 /* ── Catálogo de juegos ───────────────────────────────────── */
 
-export function Juegos({ datos, selector }: { datos: Datos; selector?: { actual: string; todas: Paquete[]; elegir: (id: string) => void } }): preact.JSX.Element {
+export function Juegos({ datos, selector }: { datos: Datos; selector?: { actual: string; cambiar: () => void } }): preact.JSX.Element {
   const { paquetes } = datos;
   const disp = disponibles(paquetes);
 
@@ -98,13 +132,12 @@ export function Juegos({ datos, selector }: { datos: Datos; selector?: { actual:
       <header class="jg-top">
         <h1 class="jg-h1">Juegos</h1>
         <p class="jg-sub">Aprende jugando con lo que estudias</p>
-        {selector && selector.todas.length > 1 && (
-          <div class="jg-reg jg-asig" role="group" aria-label="Asignatura" style={{ '--n': selector.todas.length, '--i': selector.todas.findIndex(p => p.asignatura.id === selector.actual) }}>
-            {selector.todas.map(p => (
-              <button type="button" aria-pressed={p.asignatura.id === selector.actual} onClick={() => selector.elegir(p.asignatura.id)}>{p.asignatura.nombreCorto}</button>
-            ))}
-          </div>
-        )}
+        {selector && (() => {
+          const a = PLAN_3.find(p => p.id === selector.actual);
+          return a && (
+            <button type="button" class="jg-asig" style={{ '--c': a.color.claro, '--cd': a.color.oscuro }} onClick={selector.cambiar}><i /> {a.nombreCorto} <span>· Cambiar</span></button>
+          );
+        })()}
         <div class="jg-reg" role="group" aria-label="Estilo de las definiciones">
           <button type="button" aria-pressed={registro === 'coloquial'} onClick={() => cambiar('coloquial')}><Icono id="i-coloquial" />Coloquial</button>
           <button type="button" aria-pressed={registro === 'tecnico'} onClick={() => cambiar('tecnico')}><Icono id="i-tecnico" />Técnico</button>

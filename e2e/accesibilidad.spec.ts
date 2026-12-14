@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const RUTAS = ['/', '/estudiar', '/asignatura/ce1', '/teoria/t4-1-1', '/esquema/t4', '/esquema/t4?vista=mapa',
-  '/juegos', '/juegos/test', '/juegos/mudo', '/jugar?tipo=test', '/jugar?tipo=vf', '/jugar?tipo=relaciona', '/jugar?tipo=huecos', '/jugar?tipo=clasificar',
+  '/juegos', '/juegos?asig=ce1', '/juegos/test', '/juegos/mudo', '/jugar?tipo=test', '/jugar?tipo=vf', '/jugar?tipo=relaciona', '/jugar?tipo=huecos', '/jugar?tipo=clasificar',
   '/jugar?tipo=mudo&diagrama=flor', '/jugar?tipo=explica', '/examenes', '/examen?n=10', '/apuntes', '/apuntes#notas', '/errores', '/semana', '/repaso/5', '/no-existe'];
 
 for (const tema of ['light', 'dark'] as const) {

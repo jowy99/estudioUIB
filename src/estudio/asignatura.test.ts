@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { asignaturaDeUrl, asignaturaActual } from './asignatura.ts';
+import { asignaturaDeUrl, asignaturaActual, ultimaJugada } from './asignatura.ts';
 import type { Paquete } from '../contenido/esquema.ts';
 import type { Evento } from '../datos/eventos.ts';
 import type { Eleccion } from './asignatura.ts';
@@ -125,5 +125,21 @@ describe('asignaturaDeUrl', () => {
     expect(asignaturaDeUrl([p1, p2], new URLSearchParams('conceptos=c-concepto1,ef-concepto1'))).toBe('ciencies');
     expect(asignaturaDeUrl([p1, p2], new URLSearchParams('conceptos=ef-concepto1,c-concepto1'))).toBe('ciencies');
     expect(asignaturaDeUrl([p1, p2], new URLSearchParams('conceptos=noexiste'))).toBeNull();
+  });
+});
+
+describe('ultimaJugada', () => {
+  const paquete = (id: string) => ({ asignatura: { id }, temas: [{ id: `${id}-t1`, subtemas: [] }], conceptos: [{ id: `${id}-c1` }], actividades: [{ id: `${id}-q1` }] }) as unknown as Paquete;
+  const ps = [paquete('ce1'), paquete('ef')];
+  const ev = (tipo: string, fecha: string, datos: Record<string, unknown>) => ({ tipo, fecha, datos }) as unknown as Evento;
+
+  it('es la de la respuesta o partida más reciente', () => {
+    expect(ultimaJugada(ps, [ev('respuesta', '2026-12-02', { actividad: 'ef-q1' }), ev('respuesta', '2026-12-01', { actividad: 'ce1-q1' })])).toBe('ef');
+    expect(ultimaJugada(ps, [ev('respuesta', '2026-12-02', { actividad: 'ef-q1' }), ev('sesion', '2026-12-03', { juego: 'test', temas: ['ce1-t1'] })])).toBe('ce1');
+    expect(ultimaJugada(ps, [ev('respuesta', '2026-12-04', { concepto: 'ef-c1' })])).toBe('ef');
+  });
+
+  it('es null si no se ha jugado, aunque se haya leído teoría', () => {
+    expect(ultimaJugada(ps, [ev('apartado-leido', '2026-12-05', { apartado: 'ef-1' })])).toBeNull();
   });
 });

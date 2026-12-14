@@ -10,7 +10,7 @@ test('Examen: el pie de la web no se muestra en escritorio', async ({ page }, in
 
 test('Resto de pantallas: el pie sigue visible en escritorio', async ({ page }, info) => {
   test.skip(Number(info.project.name) < 1000 || !/^\d+$/.test(info.project.name));
-  await page.goto('/juegos');
+  await page.goto('/juegos?asig=ce1');
   await page.waitForSelector('main');
   await expect(page.locator('.pie')).toBeVisible();
 });
