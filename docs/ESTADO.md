@@ -67,6 +67,8 @@ Actualizado: 2026-12-09. El histórico detallado de relevos está en git (`git l
 - Siguiente: (1) juegos por asignatura (`.equipo/juegos-asignatura.md`) YA encolado en `.equipo/sondas/tras-ef.sh` (suelto, arranca tras la cola; log `.equipo/registros/juegos-asig.log`): revisar diff, pantallas.mjs y enseñarlo; (2) al «COLA TERMINADA» (con JUEGOS TERMINADO antes de commitear): revisar muestra contra apuntes, construir, validar, typecheck, vitest, /jugar en cada juego, commit sin push. Cola en `.equipo/cola.md`.
 - 14-12 14:00: propuesta de dibujos EF rechazada en calidad (cabecera manzana+balón aceptada como motivo; rehacer los 7 nuevos). Juegos sin cambios. Detalle en `.equipo/estado.md`.
 
+- 14-12 (cierre): el usuario revisó dibujos, tema 6, Juegos y dudas (niveles del I al V sin nivel 0; dos dibujos cambiados). typecheck 0, vitest 477, e2e completo 1470 ✓ (564 omitidos). PR a desarrollo abierto. Siguiente: fusionar y publicar a main solo con permiso expreso.
+
 <!-- AUTO:INICIO (generado por estado-sync.sh; no editar a mano) -->
 _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede estar desactualizada._
 
