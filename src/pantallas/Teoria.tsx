@@ -306,12 +306,26 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const cambiarRegistro = (r: 'coloquial' | 'tecnico') => { setRegistro(r); try { localStorage.setItem('brot-registro', r); } catch { /* noop */ } };
   const etiqueta = (x: Apartado) => `${x.numero}. ${x.titulo}`;
 
+  const lista = (ap: typeof s.apartados) => (
+    <ol>{ap.map(x => (
+      <li><a href={`/teoria/${x.id}`} onClick={alPulsarEnlace} aria-current={x.id === a.id ? 'true' : undefined}>
+        <span class={`st${leidos.has(x.id) ? ' ok' : x.id === a.id ? ' now' : ''}`}>{leidos.has(x.id) && <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}</span>{etiqueta(x)}</a></li>))}</ol>
+  );
+  // Educació Física: un tema con varios bloques (T6) se pliega y solo se abre el que se está leyendo.
+  const porBloques = p.asignatura.id === 'ef' && t.subtemas.length > 1;
   const toc = (
-    <nav class="toc" aria-label={`Apartados de ${s.numero}. ${s.titulo}`}>
-      <h2>{s.numero}. {s.titulo}</h2>
-      <ol>{s.apartados.map(x => (
-        <li><a href={`/teoria/${x.id}`} onClick={alPulsarEnlace} aria-current={x.id === a.id ? 'true' : undefined}>
-          <span class={`st${leidos.has(x.id) ? ' ok' : x.id === a.id ? ' now' : ''}`}>{leidos.has(x.id) && <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}</span>{etiqueta(x)}</a></li>))}</ol>
+    <nav class="toc" aria-label={porBloques ? `Apartados de ${t.titulo}` : `Apartados de ${s.numero}. ${s.titulo}`}>
+      {porBloques ? (<>
+        <h2>{t.titulo}</h2>
+        {t.subtemas.map(b => (
+          <details key={`${b.id}-${s.id}`} class="toc-bloque" open={b.id === s.id}>
+            <summary><span>{b.numero}. {b.titulo}</span><small>{b.apartados.filter(x => leidos.has(x.id)).length}/{b.apartados.length}</small></summary>
+            {lista(b.apartados)}
+          </details>))}
+      </>) : (<>
+        <h2>{s.numero}. {s.titulo}</h2>
+        {lista(s.apartados)}
+      </>)}
       <p class="toc-vistas"><a class="vista-btn" href={`/esquema/${t.id}?desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-esquema" />Esquema del tema</a><a class="vista-btn" href={`/esquema/${t.id}?vista=mapa&desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-mapa" />Mapa conceptual</a></p>
     </nav>
   );
