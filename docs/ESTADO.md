@@ -53,6 +53,20 @@ Actualizado: 2026-12-09. El histórico detallado de relevos está en git (`git l
 - SIGUIENTE: que el usuario mire la hoja (`.equipo/sondas/ver.mjs` abre la ventana con simulación; hay que pulsar «Cambiar horario»); luego PR de #70 (sin permiso aún).
 - FALTA además: claves VAPID en el entorno del servidor (`BROT_VAPID_*`, no en el repo; el usuario las genera/pone) y prueba manual en Android y iOS (solo PWA instalada).
 
+## 14-12 · Educació Física (22121), rama `feature/apuntes-ef-22121` (sin push)
+- Hecho: T1–T6 en teoría (5f04845, 55d1e23), tablas como tarjetas ≤480 px, sin desborde a 320; vitest 450.
+- Hecho (14-12, 2ª sesión): enlaces pulsables (dominio, pestaña nueva) y constructor que fusiona `contenido/22121-educacio-fisica/actividades/*.json` (commits).
+- Hecho (14-12): `gen-ef.py` generó t4–t6d. Revisión manual: los 9 archivos cumplen mínimos (conceptos, test, vf, clasificar, ordenar). t4/t5/t6c tenían fallos intermedios corregidos en revisión.
+- Pendiente: `gen-ef.py --revisar t1 t2 t3` (bloqueada: requiere ejecutar scripts Python).
+- Pendiente: revisar muestra contra apuntes, construir + validar + typecheck + vitest + /jugar, commit sin push (bloqueado: requiere ejecución).
+- Hecho: T6, índice por bloques plegables (elegido por el usuario; sonda `.equipo/sondas/toc.cjs` 8/8). Sin ver por el usuario.
+
+## RELEVO 14-12 09:00 · Educació Física (rama `feature/apuntes-ef-22121`, sin push)
+- Hecho y verificado: e9b99c9 (ids de EF con prefijo `ef-`; los JSON de actividades siguen sin prefijo, lo añade `construir-22121.ts`); vitest 453 ✓, typecheck 0, validar ✓, url.cjs sw=320, toc.cjs 8/8.
+- En curso: `.equipo/sondas/ef-cola.sh` (suelta, sigue sola; log `.equipo/registros/ef-cola.log`) genera t1…t6d con claude-local; espera a que el modelo quede libre (lo usa otra sesión). No commit mientras corra un `delegar.py` con encargo `EF-*`.
+- Siguiente: (1) juegos por asignatura (`.equipo/juegos-asignatura.md`) YA encolado en `.equipo/sondas/tras-ef.sh` (suelto, arranca tras la cola; log `.equipo/registros/juegos-asig.log`): revisar diff, pantallas.mjs y enseñarlo; (2) al «COLA TERMINADA» (con JUEGOS TERMINADO antes de commitear): revisar muestra contra apuntes, construir, validar, typecheck, vitest, /jugar en cada juego, commit sin push. Cola en `.equipo/cola.md`.
+- 14-12 14:00: propuesta de dibujos EF rechazada en calidad (cabecera manzana+balón aceptada como motivo; rehacer los 7 nuevos). Juegos sin cambios. Detalle en `.equipo/estado.md`.
+
 <!-- AUTO:INICIO (generado por estado-sync.sh; no editar a mano) -->
 _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede estar desactualizada._
 
@@ -91,3 +105,11 @@ _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede e
 - SIN VER por el usuario. Pantallas medidas (`pantallas.mjs` sobre `/asignatura/ef`, `/teoria/t1-1-6`, `/teoria/t1-1-8`, zona `main`): fallos por mirar: I-01 en `a «1.6. Responsabilitat personal i social»` (padding 14<16 a 1280/1512; es un botón/enlace con título largo, no identificado aún), `cortado` en `a.nvc.nvc-a span.nvc-t` (elipsis del «Volver a…», probablemente intencionado), `palabraPartida` en td «TRANSFERENCIA» y th «Comportamentales» (tablas de 1.6 y 1.8 a 320 px). Capturas en disco en el scratchpad anterior (`pant/`).
 - SIGUIENTE: (1) localizar el elemento del I-01 y arreglarlo (CSS) o aceptarlo con causa; decidir lo de las palabras partidas de las tablas; (2) enseñar el T1 al usuario; (3) tras su visto bueno, T2–T5 y T6.1–6.4 (convertir cada PDF a Markdown fiel con OCR de figuras, añadir al constructor; T6 reúne 4 subtemas); (4) commit pequeño en rama `feature/…` desde `desarrollo`, issue con plantilla (repo privado: permitido), sin push. Vite en 5199 lanzado por mí (se puede parar con `lsof -i :5199`). Cola en `.equipo/cola.md`.
 - 12-12: T1 ajustado (intros ampliadas, tablas planas sin «Ocultar respuestas», columna estrecha). validar ✓, typecheck 0, vitest 450, pantallas 13 apartados sin fallos. Falta el visto bueno del usuario sobre 1.2; T2–T6 bloqueados (PDFs y scripts OCR en `~/Desktop/Apuntes EF/`, fuera del repo).
+- 14-12 11:12: t1 en b08c9dd (validar ✓, typecheck 0, vitest 453). t2–t6d en cola, esperando a `claude-local`; detalle en `.equipo/estado.md`.
+- HECHO (esta sesión): `contenido/22121-educacio-fisica/actividades/t2.json` creado (15 conceptos, 20 test, 20 vf, 1 clasificar; JSON válido; VF: 10V/10F; todo basado en `fuentes/22121/T2_El_model_ensenyanca_EF_salut.md`). Pendiente: revisar muestra, construir, validar, typecheck, vitest, /jugar, commit sin push.
+- 14-12 13:40: cola EF en t2 (intento 4). Nuevo pedido de UI (dibujos por tarjeta, referencia tema 4 de biología): respuestas y siguiente paso en `.equipo/estado.md`.
+- 14-12 14:20: T1 en 7 tarjetas y dibujos EF hechos sin commit en ../estudio-uib-dibujos (vitest 456, sonda 32/32); falta pantallas.mjs y enseñarlo. Cola de preguntas en t3. Detalle: .equipo/estado.md.
+- RELEVO 14-12 15:20: detalle en `.equipo/estado.md` (generación T4–T6 con `.equipo/sondas/gen-ef.py` en marcha; pendiente nombres completos en Inicio y juegos por asignatura).
+
+- 14-12 ~16:40: cierre de EF en curso (contenido, intros, juegos por asignatura en cadenas sueltas). Relevo en `.equipo/estado.md` (manda sobre lo anterior de esta sección).
+- 14-12 noche (cierre, manda sobre las notas anteriores de EF): 22121 completo y commiteado sin push (actividades revisadas, juegos por asignatura, huecos); vitest 474, e2e 320+1280 366 ✓. Pendiente del usuario en `.equipo/estado.md`.
