@@ -19,14 +19,14 @@
    "apartado": "t2-2-1",
    "termino": "Condició física",
    "definicion": "Capacitat d'una persona de dur a terme activitats físiques que requereixin resistència, força i flexibilitat. En relació amb la composició corporal s'esmenta l'IMC.",
-   "sencilla": "La forma del cos per fer esport, que depèn de la resistència, la força i la flexibilitat."
+   "sencilla": "La forma física per fer activitats, que depèn de la resistència, la força i la flexibilitat."
   },
   {
    "id": "t2-c-salut",
    "apartado": "t2-2-1",
    "termino": "Salut",
    "definicion": "Un estat de benestar o equilibri físic, psicològic, socioafectiu, laboral, etc. La determinen el component genètic, l'entorn físic, el component familiar, les característiques individuals i el component econòmic i social.",
-   "sencilla": "Estar bé per dins i per fora, no només no estar malalt."
+   "sencilla": "Estar bé i en equilibri: físicament, psicològicament, amb els altres i a la feina."
   },
   {
    "id": "t2-c-inactivitat-fisica",
@@ -39,21 +39,21 @@
    "id": "t2-c-sedentarisme",
    "apartado": "t2-2-3",
    "termino": "Sedentarisme",
-   "definicion": "Conductes de baix consum energètic realitzats en posició asseguda o estirada.",
+   "definicion": "Comportament durant la vigília amb una despesa energètica igual o inferior a 1,5 MET mentre s'està assegut, reclinat o estirat.",
    "sencilla": "Estar assegut o estirat sense fer gairebé res."
   },
   {
    "id": "t2-c-capacitat-cardiorespiratoria",
    "apartado": "t2-2-3",
    "termino": "Capacitat cardiorespiratòria",
-   "definicion": "La capacitat del sistema cardiovascular i respiratori de subministrar oxigen durant un exercici sostingut moderat a vigoros.",
+   "definicion": "Capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
    "sencilla": "Poder fer esport molt de temps sense quedar sense alè."
   },
   {
    "id": "t2-c-forca-muscular",
    "apartado": "t2-2-3",
    "termino": "Força muscular",
-   "definicion": "La força mitjançant la prensió manual i el salt de longitud, relacionada amb un risc metabòlic inferior.",
+   "definicion": "Qualitat que l'estudi HELENA (joves de 12–17 anys) valora amb la prensió manual i el salt de longitud; a més fitness muscular, menys risc metabòlic.",
    "sencilla": "Tener força amb els músculs, com prémer bé amb la mà o saltar lluny."
   },
   {
@@ -61,7 +61,7 @@
    "apartado": "t2-2-4",
    "termino": "Educació per a la salut",
    "definicion": "Model que planteja la salut com a objectiu principal de l'EF, davant la preocupació creixent per l'aparició en infants i joves de malalties tradicionalment pròpies d'edats avançades. Es pretén fomentar la motivació intrínseca i construir un estil de vida actiu i saludable que minimitzi l'aparició d'aquestes malalties: conducta → hàbit → estil de vida.",
-   "sencilla": "Aprendre a cuidar la salut des de petits per no tenir malalties després."
+   "sencilla": "Aprendre a cuidar la salut des de petits per reduir l'aparició de malalties."
   },
   {
    "id": "t2-c-ceps",
@@ -89,14 +89,14 @@
    "apartado": "t2-2-6",
    "termino": "CSPAP",
    "definicion": "Comprehensive School Physical Activity Program. Model global en què els centres escolars aprofiten totes les possibilitats disponibles perquè la comunitat educativa sigui més activa.",
-   "sencilla": "Un programa perquè l'escola aprovegi tots els moments del dia per moure's més."
+   "sencilla": "Un programa perquè l'escola aprofiti tots els moments del dia per moure's més."
   },
   {
    "id": "t2-c-met",
    "apartado": "t2-2-6",
    "termino": "MET",
    "definicion": "Unitat metabòlica de repòs, indicador de la intensitat de la tasca o de la despesa energètica; equival a 1 kcal/kg/h, com quan una persona està asseguda tranquil·lament.",
-   "sencilla": "Una unitat per saber quantes calories es gasten en cada activitat."
+   "sencilla": "Una unitat per saber la intensitat o la despesa d'energia d'una activitat."
   },
   {
    "id": "t2-c-ef-optimitzada",

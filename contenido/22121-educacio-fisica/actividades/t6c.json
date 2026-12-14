@@ -2,24 +2,24 @@
  "conceptos": [
   {
    "id": "t6c-c-condicio-fisica",
-   "apartado": "t6-6-3-1",
+   "apartado": "t6-6-2-1",
    "termino": "Condició física",
-   "definicion": "Capacitat o aptitud per a la realització d'una activitat física.",
-   "sencilla": "La capacitat que tens per fer activitat física."
+   "definicion": "Capacitat d'una persona de realitzar activitat física i/o de suportar una sobrecàrrega física.",
+   "sencilla": "La capacitat que tens per fer activitat física o aguantar una sobrecàrrega."
   },
   {
    "id": "t6c-c-capacitat-cardiorespiratoria",
-   "apartado": "t6-6-3-1",
+   "apartado": "t6-6-1-4",
    "termino": "Capacitat cardiorespiratòria",
-   "definicion": "Capacitat del sistema circulatori i respiratori per subministrar oxigen als músculs durant l'exercici.",
-   "sencilla": "La capacitat del cor i els pulmons per donar oxigen als músculs quan faig exercici."
+   "definicion": "Capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+   "sencilla": "La capacitat del cor i els pulmons per fer exercici fort durant molt de temps."
   },
   {
    "id": "t6c-c-sistemes-energetics",
-   "apartado": "t6-6-3-1",
+   "apartado": "t6-6-1-5",
    "termino": "Sistemes energètics",
-   "definicion": "Conjunt de processos metabòlics que permeten la producció d'energia (ATP) per al moviment muscular.",
-   "sencilla": "Els processos del cos que generen energia per poder moure'm."
+   "definicion": "Sistemes d'obtenció d'energia que reposen els magatzems d'ATP a diferents velocitats en funció de les demandes energètiques.",
+   "sencilla": "Les maneres que té el cos de recuperar energia segons el que necessita."
   },
   {
    "id": "t6c-c-velocitat",
@@ -46,22 +46,22 @@
    "id": "t6c-c-habilitats-motrius-fonamentals",
    "apartado": "t6-6-3-5",
    "termino": "Habilitats motrius fonamentals",
-   "definicion": "Conjunt de moviments bàsics que es treballen durant la primera infància (0–7 anys) com a prioritat per a l'alfabetització física, la força i el joc actiu que fomenti una bona tècnica de carrera.",
+   "definicion": "Prioritat de velocitat a la primera infància (0–7 anys), complementada amb alfabetització física, força i joc actiu que fomenti una bona tècnica de carrera.",
    "sencilla": "Moviments bàsics que s'aprenen de petits per aprendre a moure's bé."
   },
   {
    "id": "t6c-c-activitats-assistides",
    "apartado": "t6-6-3-6",
    "termino": "Activitats assistides",
-   "definicion": "Mètode bàsic de millora de la velocitat que consisteix en l'execució d'esprints amb assistència, juntament amb activitats de tècnica, treball de força/potència i mobilitat.",
-   "sencilla": "Correr ajudat per anar més ràpid."
+   "definicion": "Esprints assistits: una de les formes de les habilitats d'esprints, un dels tres mètodes bàsics per millorar la velocitat.",
+   "sencilla": "Córrer amb ajuda per anar més ràpid."
   },
   {
    "id": "t6c-c-agilitat-reactiva",
-   "apartado": "t6-6-3-7",
+   "apartado": "t6-6-3-9",
    "termino": "Agilitat reactiva",
-   "definicion": "Capacitat de realitzar moviments ràpids del cos que requereixen canvis de direcció, de velocitat o ambdues, com a resposta a un estímul amb incertesa espacial i temporal.",
-   "sencilla": "Canviar de direcció ràpidament quan ho exigeix la situació."
+   "definicion": "Component de l'entrenament de l'agilitat (RAT), juntament amb les habilitats motrius fonamentals i la velocitat de canvi de direcció, amb més pes a mesura que avança la maduració.",
+   "sencilla": "La part de l'agilitat en què has de reaccionar."
   },
   {
    "id": "t6c-c-presio-d-androgens",
@@ -74,14 +74,14 @@
    "id": "t6c-c-cods",
    "apartado": "t6-6-3-9",
    "termino": "CODS",
-   "definicion": "Velocitat de canvi de direcció (Change of Direction Speed), habilitat que es treballa amb un 40% del temps d'entrenament en l'etapa circumpuberal i amb incidència durant la pubertat per millorar qualitats com accelerar, desaccelerar i equilibrar-se.",
+   "definicion": "Velocitat de canvi de direcció, habilitat que es treballa amb un 40% del temps d'entrenament en l'etapa circumpuberal i amb incidència durant la pubertat per millorar qualitats com accelerar, desaccelerar i equilibrar-se.",
    "sencilla": "Anar ràpid canviant de direcció."
   },
   {
    "id": "t6c-c-rat",
    "apartado": "t6-6-3-9",
    "termino": "RAT",
-   "definicion": "Entrenament de l'agilitat reactiva (Reactive Agility Training), que representa el 60% del temps d'entrenament en l'etapa postpuberal, amb un nivell d'estructuració alt.",
+   "definicion": "Entrenament de l'agilitat reactiva, que representa el 60% del temps d'entrenament en l'etapa postpuberal, amb un nivell d'estructuració alt.",
    "sencilla": "Entrenar per reaccionar ràpid davant imprevistos."
   }
  ],

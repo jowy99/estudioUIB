@@ -11,7 +11,7 @@
    "id": "t6b-c-fosfagen-atp-pcr",
    "apartado": "t6-6-2-1",
    "termino": "Fosfagen (ATP-PCr)",
-   "definicion": "Molècula ATP es romp i allibera energia, mentre la PCr renova els magatzems d'ATP ràpidament mitjançant la reacció ADP per alliberar PCr i formar ATP.",
+   "definicion": "La molècula d'ATP es romp i allibera energia, mentre la PCr renova ràpidament els magatzems d'ATP mitjançant la reacció amb ADP, que torna a formar ATP.",
    "sencilla": "Un sistema que trenca l'ATP per treure energia i la PCr la reposa ràpidament perquè tornem a començar."
   },
   {
@@ -33,11 +33,11 @@
    "apartado": "t6-6-2-3",
    "termino": "Risc real o mite",
    "definicion": "Afirmacions tractades com a mites sobre el treball de força en edat escolar, com ara que impedeix el creixement ossi, que no es pot iniciar abans dels 12 anys o que no s'hauria de fer a l'escola, les quals són refutades per evidències científiques quan hi ha supervisió adequada.",
-   "sencilla": "Idees falses que diuen que la força fa mal als ossos o que no es pot fer a l'escola, però que són veritat si està ben supervisat."
+   "sencilla": "Idees falses, com que la força fa mal als ossos o que no es pot fer a l'escola: amb bona supervisió, es pot fer."
   },
   {
    "id": "t6b-c-stiffness-muscular",
-   "apartado": "t6-6-2-4",
+   "apartado": "t6-6-2-5",
    "termino": "Stiffness muscular",
    "definicion": "Capacitat biomecànica del conjunt musculotendó per resistir la deformació quan rep una força externa, funcionant de forma similar a un ressort o moll que absorbeix energia durant l'impacte i la torna ràpidament per impulsar el moviment.",
    "sencilla": "La capacitat dels músculs i tendons de no deformar-se massa i actuar com un moll que absorbeix i torna energia."
@@ -51,10 +51,10 @@
   },
   {
    "id": "t6b-c-reclutament-d-unitats-motores",
-   "apartado": "t6-6-2-5",
+   "apartado": "t6-6-2-4",
    "termino": "reclutament d’unitats motores",
-   "definicion": "Mecanisme neuromuscular que permet activar les fibres musculars necessàries en funció de la força requerida.",
-   "sencilla": "Activar les fibres musculars que cal per fer un esforç."
+   "definicion": "Mecanisme neuromuscular pel qual es recluten unitats motores en funció de la força requerida.",
+   "sencilla": "Activar les unitats motores que cal segons la força."
   },
   {
    "id": "t6b-c-intensitat",

@@ -4,21 +4,21 @@
    "id": "t4-c-programa-cspap",
    "apartado": "t4-4-1",
    "termino": "Programa CSPAP",
-   "definicion": "Aproximació multisectorial en la que els centres escolars cerquen emprar totes les possibilitats per a què la comunitat educativa sigui més activa, amb l'objectiu d'assolir 60 minuts d'activitat física de moderada a vigorosa (MVPA).",
-   "sencilla": "Un pla per fer que tota la gent de l'escola es mogui més, buscant que els nins facin una hora d'exercici intens."
+   "definicion": "Aproximació multisectorial en què els centres escolars cerquen emprar totes les possibilitats perquè la comunitat educativa sigui més activa, amb l'objectiu d'assolir 60 minuts d'activitat física de moderada a vigorosa (MVPA).",
+   "sencilla": "Un pla per fer que tota la gent de l'escola es mogui més, buscant que els nins facin una hora d'activitat física moderada o vigorosa."
   },
   {
    "id": "t4-c-pilars-del-model-per-a-la-salut",
    "apartado": "t4-4-1",
    "termino": "Pilars del model per a la salut",
    "definicion": "Elements clau del model que inclouen l'educació física de qualitat, l'activitat física abans i després de l'escola, l'activitat física durant el temps de l'escola, la promoció de l'activitat física dins la comunitat educativa i la participació del personal del centre escolar.",
-   "sencilla": "Les bases per estar sa a l'escola: bona classe d'educació física, moure's abans i després de classes, moure's durant l'escola, animar la família i que els professors participin."
+   "sencilla": "Les bases per estar sa a l'escola: bona classe d'educació física, moure's abans i després de classes, moure's durant l'escola, promoure l'activitat física dins la comunitat educativa i que els professors participin."
   },
   {
    "id": "t4-c-models-socioecologics",
    "apartado": "t4-4-2",
    "termino": "Models socioecològics",
-   "definicion": "Marcos que agrupen els factors predictius de l'activitat física en dominis (com intrapersonals, interpersonals, medi ambient, context cultural, social i polític) per orientar el disseny de les intervencions i obtenir més èxit pedagògic.",
+   "definicion": "Marcs que agrupen els factors predictius de l'activitat física en dominis (com intrapersonals, interpersonals, medi ambient, context cultural, social i polític) per orientar el disseny de les intervencions i obtenir més èxit pedagògic.",
    "sencilla": "Estructures que classifiquen les causes de l'exercici en diferents nivells (personal, social, entorn...) per saber millor com actuar."
   },
   {
@@ -32,7 +32,7 @@
    "id": "t4-c-patis-actius",
    "apartado": "t4-4-4",
    "termino": "Patis actius",
-   "definicion": "Eina per augmentar el temps de conducta motora global, reduir el sedentarisme i la inactivitat física, i treballar temes clau, que han d'integrar-se en el Projecte Educatiu de Centre (PEC) i requereixen una transformació en l'organització i estructura dels patis.",
+   "definicion": "Eina per augmentar el temps de compromís motor (TCM) global, reduir el sedentarisme i la inactivitat física, i treballar temes clau, que han d'integrar-se en el Projecte Educatiu de Centre (PEC) i requereixen una transformació en l'organització i estructura dels patis.",
    "sencilla": "Reformar els patis perquè els nins es moguin més, estiguin més estona actius i juguin millor, posant-ho al pla de l'escola."
   },
   {
@@ -46,14 +46,14 @@
    "id": "t4-c-variables-de-transformacio-del-pati",
    "apartado": "t4-4-4",
    "termino": "Variables de transformació del pati",
-   "definicion": "Huit passos per millorar el pati: diagnòstic, relevància, participació, planificació, treball en equip, avaluació, sostenibilitat i transferència, que permeten detectar necessitats i consolidar millores.",
+   "definicion": "Huit passos per millorar el pati: diagnòstic, rellevància, participació, planificació, treball en equip, avaluació, sostenibilitat i transferència, que permeten detectar necessitats i consolidar millores.",
    "sencilla": "Els vuit passos per arreglar el pati: mirar què cal, decidir què importa, implicar tothom, planificar, treballar junts, avaluar, mantenir-ho i compartir-ho."
   },
   {
    "id": "t4-c-pauses-actives",
    "apartado": "t4-4-5",
    "termino": "Pauses actives",
-   "definicion": "Interrupcions breus de 3–5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts, on s'hi realitzen dinàmiques actives que permeten desconnectar, relaxar o activar l'alumnat.",
+   "definicion": "Interrupcions breus de 3–5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts, on es realitzen dinàmiques actives que permeten desconnectar, relaxar o activar l'alumnat.",
    "sencilla": "Petits descansos de 3 a 5 minuts entre classes per fer alguna cosa activa i desconnectar."
   },
   {
@@ -75,7 +75,7 @@
    "apartado": "t4-4-7",
    "termino": "Deures actius",
    "definicion": "Tasques d'execució pràctica fora de l'horari lectiu que fomenten la salut i la pràctica regular d'exercici físic per reduir el sedentarisme.",
-   "sencilla": "Feines pràctiques de moviment que es fan a casa fora de les hores de classe."
+   "sencilla": "Feines pràctiques de moviment que es fan fora de l'horari lectiu fora de les hores de classe."
   },
   {
    "id": "t4-c-oci-actiu",
@@ -96,14 +96,14 @@
    "apartado": "t4-4-9",
    "termino": "MVPA",
    "definicion": "Activitat física de moderada a vigorosa, recomanada en programes extraescolars segons diferents organitzacions.",
-   "sencilla": "Fer exercici que et deixi una mica ofegat o amb suor."
+   "sencilla": "Fer activitat física d'intensitat moderada o vigorosa."
   },
   {
    "id": "t4-c-joc-a-l-aire-lliure",
    "apartado": "t4-4-9",
    "termino": "Joc a l'aire lliure",
-   "definicion": "Activitat social integrada dins el grup d'amics i de família, dinamitzant espais que afavoreixin el joc.",
-   "sencilla": "Jugar fora a fora amb els amics i la família."
+   "definicion": "Activitat social integrada dins el grup d'amics i de família.",
+   "sencilla": "Jugar a fora amb els amics i la família."
   },
   {
    "id": "t4-c-educacio-fisica-de-qualitat",

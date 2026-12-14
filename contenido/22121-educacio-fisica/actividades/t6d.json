@@ -4,26 +4,26 @@
    "id": "t6d-c-condicio-fisica",
    "apartado": "t6-6-4-1",
    "termino": "Condició física",
-   "definicion": "Funcions, estructures i qualitats relacionades amb la capacitat cardiorespiratòria, la força i la velocitat/agilitat.",
+   "definicion": "Inclou funcions, estructures i qualitats: capacitat cardiorespiratòria, força, velocitat-agilitat i flexibilitat.",
    "sencilla": "Les capacitats físiques que tenim, com aguantar, fer força o anar ràpid."
   },
   {
    "id": "t6d-c-unitat-motora",
-   "apartado": "t6-6-4-1",
+   "apartado": "t6-6-2-4",
    "termino": "Unitat motora",
-   "definicion": "Concepte inclòs dins de la descripció de la força, la composició del sistema musculoesquelètic i els tipus de fibres.",
-   "sencilla": "El grup de fibres musculars que treballen juntes quan fem un moviment."
+   "definicion": "Unitat que es recluta en funció de la força requerida; la figura en mostra les dendrites, el nucli, l'axó terminal, la beina de mielina, la unió fibromuscular i la fibra muscular.",
+   "sencilla": "La part que s'activa segons la força que cal fer."
   },
   {
    "id": "t6d-c-egocentrisme",
    "apartado": "t6-6-4-2",
    "termino": "Egocentrisme",
-   "definicion": "Característica cognitiva de la primera infància (2-6 anys) on l'infant pensa centrat en el present i en un únic aspecte, posant per damunt de tot els seus desitjos i necessitats.",
+   "definicion": "Característica de la primera infància (2–6 anys): l'infant posa per damunt de tot els seus desitjos i necessitats, que són la seva realitat.",
    "sencilla": "Quan els nens petits només veuen les coses des del seu punt de vista i els seus propis desitjos."
   },
   {
    "id": "t6d-c-kiss",
-   "apartado": "t6-6-4-2",
+   "apartado": "t6-6-4-3",
    "termino": "KISS",
    "definicion": "Principi pedagògic que significa 'Keep it simple, stupid!' i indica que els missatges curts arriben millor, prioritzant l'especificitat i la simplicitat.",
    "sencilla": "Explicar les coses de manera curta i senzilla perquè s'entenguin millor."
@@ -39,8 +39,8 @@
    "id": "t6d-c-veu-activa",
    "apartado": "t6-6-4-3",
    "termino": "Veu activa",
-   "definicion": "Ús d'un to de veu adaptatiu, no lineal, que es troba en un estat òptimament present durant la intervenció docent.",
-   "sencilla": "Parla amb un to que canvia segons calgui i està molt present."
+   "definicion": "Ús d'un to de veu adaptatiu, no lineal i òptimament present.",
+   "sencilla": "Parlar amb un to que s'adapta, no monòton, i present en la justa mesura."
   },
   {
    "id": "t6d-c-phv",

@@ -5,7 +5,7 @@
    "apartado": "t6-6-1-1",
    "termino": "Model per a la Salut",
    "definicion": "Model crucial per minimitzar problemes de salut, amb l'objectiu de fomentar un efecte durador i permanent en la pràctica d'exercici físic a la població infantil i jove.",
-   "sencilla": "Un pla per ajudar els nens i joves a fer exercici de manera habitual i duradora, evitant problemes de salut."
+   "sencilla": "Un pla per ajudar els nens i joves a fer exercici de manera habitual i duradora, reduint al mínim els problemes de salut."
   },
   {
    "id": "t6a-c-salut-oms-1948",
@@ -37,16 +37,16 @@
   },
   {
    "id": "t6a-c-fosfocreatina-pcr",
-   "apartado": "t6-6-1-6",
+   "apartado": "t6-6-1-5",
    "termino": "Fosfocreatina (PCr)",
-   "definicion": "Una font d'energia no immediata, emmagatzemada als teixits corporals, capaç de reposar ràpidament les reserves d'ATP mitjançant la reacció amb ADP.",
+   "definicion": "Una font d'energia no immediata, emmagatzemada als teixits corporals, capaç de reposar ràpidament les reserves d'ATP.",
    "sencilla": "Una reserva d'energia que serveix per recarregar ràpidament l'energia immediata quan s'esgota."
   },
   {
    "id": "t6a-c-etapa-esponja",
    "apartado": "t6-6-1-1",
    "termino": "Etapa esponja",
-   "definicion": "Concepte que descriu les etapes de la infància i l'adolescència com a moments vitals amb canvis significatius on les idees i maneres de fer calen fort, tant per lo positiu com per lo negatiu.",
+   "definicion": "Concepte que descriu les etapes de la infància i l'adolescència com a moments vitals amb canvis significatius on les idees i maneres de fer calen fort, tant per a bé com per a mal.",
    "sencilla": "El moment de la vida en què els nens i adolescents aprenen i absorbeixen tot el que els envolta com una esponja."
   },
   {
@@ -60,8 +60,8 @@
    "id": "t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv",
    "apartado": "t6-6-1-5",
    "termino": "Sistema energètic de molta producció, molt explosiva però de recorregut relativament curt",
-   "definicion": "Sistema que utilitza l'ATP i la PCr, caracteritzat per ser una font d'energia molt ràpida i intensa però amb una capacitat de producció total mínima i una duració limitada.",
-   "sencilla": "L'energia que fas servir quan fas un esforç molt fort però molt ràpid, que s'acaba en pocs segons."
+   "definicion": "Sistema de l'ATP i la PCr, de molta producció i molt explosiu però de recorregut relativament curt.",
+   "sencilla": "L'energia que fas servir quan fas un esforç molt fort però molt ràpid, que s'acaba durant molt poc temps."
   },
   {
    "id": "t6a-c-glucolisi",
@@ -88,7 +88,7 @@
    "id": "t6a-c-cicle-de-krebs",
    "apartado": "t6-6-1-8",
    "termino": "Cicle de Krebs",
-   "definicion": "Procés conegut pel qual s'obté energia del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes amb presència constant d'oxigen.",
+   "definicion": "Procés pel qual s'obté energia del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes amb presència constant d'oxigen.",
    "sencilla": "Cicle que fa servir oxigen per treure energia dels aliments."
   },
   {
@@ -103,14 +103,14 @@
    "apartado": "t6-6-1-9",
    "termino": "Pic màxim d'O2",
    "definicion": "Factor fisiològic del desenvolupament evolutiu que correspon a la despesa cardíaca i a la capacitat dels músculs d'extraure i utilitzar energia.",
-   "sencilla": "El punt més alt de com el cos usa l'oxigen i l'energia."
+   "sencilla": "El que depèn del que bomba el cor i de com els músculs extreuen i fan servir l'energia."
   },
   {
    "id": "t6a-c-llindar-del-lactat",
    "apartado": "t6-6-1-9",
    "termino": "Llindar del lactat",
    "definicion": "Factor que indica que els infants tenen una activitat glucolítica baixa, són més dependents del sistema aeròbic, produeixen menys lactat i patixen menor fatiga.",
-   "sencilla": "El límit on comença a acumular-se el lactat."
+   "sencilla": "En els infants: produeixen menys lactat, depenen més del sistema aeròbic i es cansen menys."
   },
   {
    "id": "t6a-c-capacitat-anaerobica",
@@ -124,7 +124,7 @@
    "apartado": "t6-6-1-11",
    "termino": "VO2pico",
    "definicion": "Variable que es pot maximitzar en el disseny de sessions mitjançant factors com la genètica, la condició física inicial, el tipus d'exercici, la freqüència, la durada i la intensitat.",
-   "sencilla": "La màxima quantitat d'oxigen que pots aprofitar."
+   "sencilla": "El valor que es vol millorar amb l'entrenament aeròbic."
   }
  ],
  "actividades": [

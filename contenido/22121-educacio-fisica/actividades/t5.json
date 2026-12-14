@@ -12,14 +12,14 @@
    "apartado": "t5-5-1",
    "termino": "Aprenentatge significatiu",
    "definicion": "Principi pedagògic que cal afavorir en la intervenció docent, juntament amb l’aprenentatge funcional i individualitzat.",
-   "sencilla": "Aprendre coses que tenen sentit i s'entenen bé, no de memòria."
+   "sencilla": "Aprendre coses que tenen sentit i s'entenen bé."
   },
   {
    "id": "t5-c-tecniques-d-ensenyanca",
    "apartado": "t5-5-2",
    "termino": "Tècniques d’ensenyança",
    "definicion": "Les tres tècniques d’ensenyança són instrucció directa, descobriment i disseny de l’alumne.",
-   "sencilla": "Les tres maneres principals d'ensenyar: donant ordres directes, deixant que descobreixin o deixant que ells dissenyin."
+   "sencilla": "Les tres maneres principals d'ensenyar: el professor explica i l'alumne reprodueix, deixant que descobreixin o deixant que ells dissenyin."
   },
   {
    "id": "t5-c-comandament-directe",
@@ -60,8 +60,8 @@
    "id": "t5-c-organitzacio-mitjancant-circuit",
    "apartado": "t5-5-7",
    "termino": "Organització mitjançant circuit",
-   "definicion": "Forma d’organització de les tasques que permet major temps d’execució motora, major número de repeticions, menor temps d’organització i menor temps d’espera, sent més motivant i permetent combinar distintes estratègies d’ensenyament.",
-   "sencilla": "Fer servir circuits perquè hi ha menys temps d’espera, més repeticions i és més divertit."
+   "definicion": "Forma d’organització de les tasques que permet major temps d’execució motora, major nombre de repeticions, menor temps d’organització i menor temps d’espera, sent més motivant i permetent combinar distintes estratègies d’ensenyament.",
+   "sencilla": "Fer servir circuits perquè hi ha menys temps d’espera, més repeticions i és més motivant."
   },
   {
    "id": "t5-c-organitzacio-analitica",
@@ -72,16 +72,16 @@
   },
   {
    "id": "t5-c-avaluacio-diagnostica",
-   "apartado": "t5-5-8",
+   "apartado": "t5-5-10",
    "termino": "Avaluació diagnòstica",
    "definicion": "Tipus d’avaluació inicial o diagnòstica que proporciona informació sobre els coneixements o habilitats al començament del procés d’ensenyament-aprenentatge.",
    "sencilla": "Comprovar què saben o poden fer abans de començar la unitat."
   },
   {
    "id": "t5-c-avaluacio-formativa",
-   "apartado": "t5-5-8",
+   "apartado": "t5-5-10",
    "termino": "Avaluació formativa",
-   "definicion": "Tipus d’avaluació contínua que mesura el nivell de progrés de l’alumne i analitza si el procés d’ensenyament s’hi adapta per millorar-lo.",
+   "definicion": "Tipus d'avaluació contínua que mesura el nivell de progrés de l'alumne i analitza si es va adaptant al procés d'ensenyament.",
    "sencilla": "Revisar el progrés durant el procés per ajustar la feina si cal."
   },
   {
@@ -102,8 +102,8 @@
    "id": "t5-c-qualitats-critiques-o-reflexives",
    "apartado": "t5-5-11",
    "termino": "Qualitats crítiques o reflexives",
-   "definicion": "Aspecte avaluable del professorat d’Educació Física que es refereix a la seva capacitat de reflexió i crítica sobre la seva pràctica docent.",
-   "sencilla": "Que el professor sigui capaç de pensar i criticar la seva pròpia feina."
+   "definicion": "Qualitats crítiques o reflexives del professorat.",
+   "sencilla": "Saber pensar de manera crítica sobre el que es fa."
   },
   {
    "id": "t5-c-sofit",

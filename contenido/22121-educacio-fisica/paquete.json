@@ -229,7 +229,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El model de [[ef-t1-c-responsabilitat-personal-social|responsabilitat personal i social]] fa servir l'E.F. i l'A.F. com a eines per al desenvolupament integral de l'alumnat i el treball de valors com el respecte, l'esforç i l'autonomia. S'estructura en 5 [[ef-t1-c-nivells-responsabilitat|nivells de responsabilitat]], del 0 al V."
+                  "md": "El model de [[ef-t1-c-responsabilitat-personal-social|responsabilitat personal i social]] fa servir l'E.F. i l'A.F. com a eines per al desenvolupament integral de l'alumnat i el treball de valors com el respecte, l'esforç i l'autonomia. S'estructura en 5 [[ef-t1-c-nivells-responsabilitat|nivells de responsabilitat]], de l'I al V, a partir d'un nivell 0 de conductes irresponsables."
                 },
                 {
                   "tipo": "lista",
@@ -5145,7 +5145,7 @@
       "apartado": "ef-t1-1-3",
       "termino": "Aprenentatge cooperatiu",
       "definicion": "Model basat en el treball de grups petits i heterogenis, amb co-responsabilitat en l'aprenentatge, on els estudiants aprenen amb, de i per altres estudiants.",
-      "sencilla": "Aprènies treballant en petits grups amb companys diferents, on tothom és responsable del que aprenen junts.",
+      "sencilla": "Aprendries treballant en petits grups amb companys diferents, on tothom és responsable del que aprenen junts.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5153,8 +5153,8 @@
       "id": "ef-t1-c-educacio-esportiva",
       "apartado": "ef-t1-1-4",
       "termino": "Educació Esportiva",
-      "definicion": "Model basat en el treball en equip i la cessió de responsabilitat a l'alumnat per fomentar-ne l'autonomia en l'àmbit escolar, vivent l'esport tal com es viu en la pràctica real.",
-      "sencilla": "Portaries l'esport real a l'escola, jugant en equip i assumint responsabilitats com feries fora del camp.",
+      "definicion": "Model basat en el treball en equip i la cessió de responsabilitat a l'alumnat per fomentar-ne l'autonomia en l'àmbit escolar, vivint l'esport tal com es viu en la pràctica real.",
+      "sencilla": "Portaries l'esport real a l'escola, jugant en equip i assumint responsabilitats com es fa en la pràctica esportiva real.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5163,7 +5163,7 @@
       "apartado": "ef-t1-1-5",
       "termino": "Comprensiu d'iniciació esportiva",
       "definicion": "Model que busca potenciar els resultats d'aprenentatge que ofereixen els jocs esportius i ensenyar els principis bàsics dels esports per afavorir-ne la millor transferència.",
-      "sencilla": "Aprènies esports jugant de forma modificada, entenant la tàctica abans que la tècnica pura.",
+      "sencilla": "Aprendries esports jugant de forma modificada, entenent la tàctica abans que la tècnica pura.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5190,7 +5190,7 @@
       "apartado": "ef-t1-1-8",
       "termino": "Alfabetització motora",
       "definicion": "Model que pretén desenvolupar la motivació, la confiança, la competència física, el coneixement i la comprensió que un alumne hauria de tenir per arribar a uns nivells de pràctica d'activitat física per a tota la vida.",
-      "sencilla": "Aprendries a moure't bé i a gaudir de l'esport per poder fer activitat física tota la vida.",
+      "sencilla": "Aprendries a moure't bé i a tenir motivació i confiança per fer activitat física per poder fer activitat física tota la vida.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5199,7 +5199,7 @@
       "apartado": "ef-t1-1-9",
       "termino": "Estil actitudinal",
       "definicion": "Estil que fa de les actituds l'eix vertebrador per aconseguir un millor aprenentatge i una major motivació, buscant experiències positives de tot l'alumnat i evitant l'abandonament de l'E.F. i l'A.F.",
-      "sencilla": "El que més importa és com et sents a classe: si gaudeixes, aprens més i no abandones.",
+      "sencilla": "El centre són les actituds: així aprens més, estàs més motivat i no abandones.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5208,7 +5208,7 @@
       "apartado": "ef-t1-1-10",
       "termino": "Model ludotècnic",
       "definicion": "Model que respon a les metodologies mecanicistes i analítiques dels esports individuals, ensenyant la tècnica a partir del joc, basat en la teoria del condicionament operant de Skinner.",
-      "sencilla": "Aprènies gestos tècnics mitjançant jocs modificats, guanyant punts com deia Skinner.",
+      "sencilla": "Aprendries gestos tècnics mitjançant jocs modificats, avançant amb petites passes.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5217,7 +5217,7 @@
       "apartado": "ef-t1-1-11",
       "termino": "Autoconstrucció de material",
       "definicion": "Procés de dissenyar i construir materials per a la classe que potencia la creativitat dels estudiants i reforça tres elements del constructivisme: aprenentatge actiu, social i creatiu.",
-      "sencilla": "Feries el material d'esport vosaltres mateixos, inventant tasques i sentint-vos creatius.",
+      "sencilla": "Faríeu el material de classe vosaltres mateixos, inventant tasques i sentint-vos creatius.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5226,7 +5226,7 @@
       "apartado": "ef-t1-1-12",
       "termino": "Educació per a la salut",
       "definicion": "Model que posa la salut com a element central de l'E.F., treballant l'organització d'un estil de vida i l'autogestió perquè l'alumnat valori tenir una vida activa.",
-      "sencilla": "Aprènies a cuidar la teva salut i a valorar tenir una vida activa a través de l'esport.",
+      "sencilla": "Aprendries a cuidar la teva salut i a valorar tenir una vida activa a través de l'Educació Física.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5234,8 +5234,8 @@
       "id": "ef-t1-c-hibridacio",
       "apartado": "ef-t1-1-13",
       "termino": "Hibridació de models",
-      "definicion": "Procés que combina elements de diversos models pedagògics en un aprenentatge situat que connecta tots els elements, centrat en l'estudiant, que cedeix el protagonisme i la responsabilitat al docent.",
-      "sencilla": "Barregies diferents mètodes d'ensenyament en una sola classe, posant l'alumne al centre.",
+      "definicion": "Procés que combina elements de diversos models pedagògics en un aprenentatge situat que connecta tots els elements, centrat en l'estudiant: el docent cedeix el protagonisme i la responsabilitat.",
+      "sencilla": "Barrejaries elements de diversos models d'ensenyament, posant l'alumne al centre.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5243,8 +5243,8 @@
       "id": "ef-t1-c-interdependencia-positiva",
       "apartado": "ef-t1-1-3",
       "termino": "Interdependència positiva",
-      "definicion": "Característica de l'aprenentatge cooperatiu (Johnson & Johnson) on els membres del grup depenen els uns dels altres per assolir l'objectiu comú.",
-      "sencilla": "Si un del grup no ho fa bé, ningú arriba a la meta; tothom necessita a tothom.",
+      "definicion": "Una de les característiques de l'aprenentatge cooperatiu (Johnson & Johnson) i part de la seva estructura.",
+      "sencilla": "És un dels trets de treballar de manera cooperativa en grup.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5252,8 +5252,8 @@
       "id": "ef-t1-c-formes-jugades",
       "apartado": "ef-t1-1-5",
       "termino": "Formes jugades",
-      "definicion": "Eina del model comprensiu d'iniciació esportiva que utilitza jocs modificats per entendre i millorar la tàctica, executant les habilitats específiques com a eina de treball de les HMB.",
-      "sencilla": "Jocs adaptats on aprens la tàctica del esport jugant, no només repetint gestos.",
+      "definicion": "Eina del model comprensiu d'iniciació esportiva: formes jugades per entendre el joc i millorar la tàctica.",
+      "sencilla": "Jocs adaptats on aprens la tàctica de l'esport jugant, no només repetint gestos.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5261,7 +5261,7 @@
       "id": "ef-t1-c-nivells-responsabilitat",
       "apartado": "ef-t1-1-6",
       "termino": "Nivells de responsabilitat",
-      "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (del 0 al V) que van des de conductes irresponsables fins a la transferència de valors fora de l'aula.",
+      "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (de l'I al V), que van del respecte fins a la transferència de valors fora de l'aula, a partir d'un nivell 0 de conductes irresponsables.",
       "sencilla": "Hi ha 5 passos de responsabilitat: comences respectant, després esforçant-te, sent autònom, ajudant els altres i finalment portant aquests valors fora de classe.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5289,7 +5289,7 @@
       "apartado": "ef-t2-2-1",
       "termino": "Condició física",
       "definicion": "Capacitat d'una persona de dur a terme activitats físiques que requereixin resistència, força i flexibilitat. En relació amb la composició corporal s'esmenta l'IMC.",
-      "sencilla": "La forma del cos per fer esport, que depèn de la resistència, la força i la flexibilitat.",
+      "sencilla": "La forma física per fer activitats, que depèn de la resistència, la força i la flexibilitat.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5298,7 +5298,7 @@
       "apartado": "ef-t2-2-1",
       "termino": "Salut",
       "definicion": "Un estat de benestar o equilibri físic, psicològic, socioafectiu, laboral, etc. La determinen el component genètic, l'entorn físic, el component familiar, les característiques individuals i el component econòmic i social.",
-      "sencilla": "Estar bé per dins i per fora, no només no estar malalt.",
+      "sencilla": "Estar bé i en equilibri: físicament, psicològicament, amb els altres i a la feina.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5315,7 +5315,7 @@
       "id": "ef-t2-c-sedentarisme",
       "apartado": "ef-t2-2-3",
       "termino": "Sedentarisme",
-      "definicion": "Conductes de baix consum energètic realitzats en posició asseguda o estirada.",
+      "definicion": "Comportament durant la vigília amb una despesa energètica igual o inferior a 1,5 MET mentre s'està assegut, reclinat o estirat.",
       "sencilla": "Estar assegut o estirat sense fer gairebé res.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5324,7 +5324,7 @@
       "id": "ef-t2-c-capacitat-cardiorespiratoria",
       "apartado": "ef-t2-2-3",
       "termino": "Capacitat cardiorespiratòria",
-      "definicion": "La capacitat del sistema cardiovascular i respiratori de subministrar oxigen durant un exercici sostingut moderat a vigoros.",
+      "definicion": "Capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
       "sencilla": "Poder fer esport molt de temps sense quedar sense alè.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5333,7 +5333,7 @@
       "id": "ef-t2-c-forca-muscular",
       "apartado": "ef-t2-2-3",
       "termino": "Força muscular",
-      "definicion": "La força mitjançant la prensió manual i el salt de longitud, relacionada amb un risc metabòlic inferior.",
+      "definicion": "Qualitat que l'estudi HELENA (joves de 12–17 anys) valora amb la prensió manual i el salt de longitud; a més fitness muscular, menys risc metabòlic.",
       "sencilla": "Tener força amb els músculs, com prémer bé amb la mà o saltar lluny.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5343,7 +5343,7 @@
       "apartado": "ef-t2-2-4",
       "termino": "Educació per a la salut",
       "definicion": "Model que planteja la salut com a objectiu principal de l'EF, davant la preocupació creixent per l'aparició en infants i joves de malalties tradicionalment pròpies d'edats avançades. Es pretén fomentar la motivació intrínseca i construir un estil de vida actiu i saludable que minimitzi l'aparició d'aquestes malalties: conducta → hàbit → estil de vida.",
-      "sencilla": "Aprendre a cuidar la salut des de petits per no tenir malalties després.",
+      "sencilla": "Aprendre a cuidar la salut des de petits per reduir l'aparició de malalties.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5379,7 +5379,7 @@
       "apartado": "ef-t2-2-6",
       "termino": "CSPAP",
       "definicion": "Comprehensive School Physical Activity Program. Model global en què els centres escolars aprofiten totes les possibilitats disponibles perquè la comunitat educativa sigui més activa.",
-      "sencilla": "Un programa perquè l'escola aprovegi tots els moments del dia per moure's més.",
+      "sencilla": "Un programa perquè l'escola aprofiti tots els moments del dia per moure's més.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5388,7 +5388,7 @@
       "apartado": "ef-t2-2-6",
       "termino": "MET",
       "definicion": "Unitat metabòlica de repòs, indicador de la intensitat de la tasca o de la despesa energètica; equival a 1 kcal/kg/h, com quan una persona està asseguda tranquil·lament.",
-      "sencilla": "Una unitat per saber quantes calories es gasten en cada activitat.",
+      "sencilla": "Una unitat per saber la intensitat o la despesa d'energia d'una activitat.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5405,8 +5405,8 @@
       "id": "ef-t3-c-salut",
       "apartado": "ef-t3-3-1",
       "termino": "Salut",
-      "definicion": "Objectiu i resultat de la formació, amb incidència en els dominis socioafectiu i motor.",
-      "sencilla": "Un estat de benestar físic, mental i social.",
+      "definicion": "En el model, la salut es planteja com a objectiu i resultat; la formació ha d'incidir en diversos dominis, especialment el socioafectiu i el motor.",
+      "sencilla": "La salut és allò que es vol aconseguir amb la formació.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5460,7 +5460,7 @@
       "apartado": "ef-t3-3-2",
       "termino": "Durada",
       "definicion": "Temps real d'activitat dins un marc específic.",
-      "sencilla": "Quants minuts o hores dures l'activitat.",
+      "sencilla": "Quants minuts o hores dura l'activitat.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5477,8 +5477,8 @@
       "id": "ef-t3-c-obesitat",
       "apartado": "ef-t3-3-6",
       "termino": "Obesitat",
-      "definicion": "Estat relacionat amb el pes i l'estil de vida; l'IMC normal és 18,5-24,9 kg/m². El 70-80% de la població adolescent és inactiva físicament.",
-      "sencilla": "Tenir massa pes en relació amb l'estatura, cosa que pot afectar la salut.",
+      "definicion": "Tema que s'aborda amb l'evolució mundial (1975-2014), la inactivitat física del 70-80% de la població adolescent i els determinants de la salut, com l'IMC (interval normal: 18,5-24,9 kg/m²).",
+      "sencilla": "Es relaciona amb el pes i l'estatura (IMC) i amb ser poc actiu.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5513,8 +5513,8 @@
       "id": "ef-t4-c-programa-cspap",
       "apartado": "ef-t4-4-1",
       "termino": "Programa CSPAP",
-      "definicion": "Aproximació multisectorial en la que els centres escolars cerquen emprar totes les possibilitats per a què la comunitat educativa sigui més activa, amb l'objectiu d'assolir 60 minuts d'activitat física de moderada a vigorosa (MVPA).",
-      "sencilla": "Un pla per fer que tota la gent de l'escola es mogui més, buscant que els nins facin una hora d'exercici intens.",
+      "definicion": "Aproximació multisectorial en què els centres escolars cerquen emprar totes les possibilitats perquè la comunitat educativa sigui més activa, amb l'objectiu d'assolir 60 minuts d'activitat física de moderada a vigorosa (MVPA).",
+      "sencilla": "Un pla per fer que tota la gent de l'escola es mogui més, buscant que els nins facin una hora d'activitat física moderada o vigorosa.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5523,7 +5523,7 @@
       "apartado": "ef-t4-4-1",
       "termino": "Pilars del model per a la salut",
       "definicion": "Elements clau del model que inclouen l'educació física de qualitat, l'activitat física abans i després de l'escola, l'activitat física durant el temps de l'escola, la promoció de l'activitat física dins la comunitat educativa i la participació del personal del centre escolar.",
-      "sencilla": "Les bases per estar sa a l'escola: bona classe d'educació física, moure's abans i després de classes, moure's durant l'escola, animar la família i que els professors participin.",
+      "sencilla": "Les bases per estar sa a l'escola: bona classe d'educació física, moure's abans i després de classes, moure's durant l'escola, promoure l'activitat física dins la comunitat educativa i que els professors participin.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5531,7 +5531,7 @@
       "id": "ef-t4-c-models-socioecologics",
       "apartado": "ef-t4-4-2",
       "termino": "Models socioecològics",
-      "definicion": "Marcos que agrupen els factors predictius de l'activitat física en dominis (com intrapersonals, interpersonals, medi ambient, context cultural, social i polític) per orientar el disseny de les intervencions i obtenir més èxit pedagògic.",
+      "definicion": "Marcs que agrupen els factors predictius de l'activitat física en dominis (com intrapersonals, interpersonals, medi ambient, context cultural, social i polític) per orientar el disseny de les intervencions i obtenir més èxit pedagògic.",
       "sencilla": "Estructures que classifiquen les causes de l'exercici en diferents nivells (personal, social, entorn...) per saber millor com actuar.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5549,7 +5549,7 @@
       "id": "ef-t4-c-patis-actius",
       "apartado": "ef-t4-4-4",
       "termino": "Patis actius",
-      "definicion": "Eina per augmentar el temps de conducta motora global, reduir el sedentarisme i la inactivitat física, i treballar temes clau, que han d'integrar-se en el Projecte Educatiu de Centre (PEC) i requereixen una transformació en l'organització i estructura dels patis.",
+      "definicion": "Eina per augmentar el temps de compromís motor (TCM) global, reduir el sedentarisme i la inactivitat física, i treballar temes clau, que han d'integrar-se en el Projecte Educatiu de Centre (PEC) i requereixen una transformació en l'organització i estructura dels patis.",
       "sencilla": "Reformar els patis perquè els nins es moguin més, estiguin més estona actius i juguin millor, posant-ho al pla de l'escola.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5567,7 +5567,7 @@
       "id": "ef-t4-c-variables-de-transformacio-del-pati",
       "apartado": "ef-t4-4-4",
       "termino": "Variables de transformació del pati",
-      "definicion": "Huit passos per millorar el pati: diagnòstic, relevància, participació, planificació, treball en equip, avaluació, sostenibilitat i transferència, que permeten detectar necessitats i consolidar millores.",
+      "definicion": "Huit passos per millorar el pati: diagnòstic, rellevància, participació, planificació, treball en equip, avaluació, sostenibilitat i transferència, que permeten detectar necessitats i consolidar millores.",
       "sencilla": "Els vuit passos per arreglar el pati: mirar què cal, decidir què importa, implicar tothom, planificar, treballar junts, avaluar, mantenir-ho i compartir-ho.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5576,7 +5576,7 @@
       "id": "ef-t4-c-pauses-actives",
       "apartado": "ef-t4-4-5",
       "termino": "Pauses actives",
-      "definicion": "Interrupcions breus de 3–5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts, on s'hi realitzen dinàmiques actives que permeten desconnectar, relaxar o activar l'alumnat.",
+      "definicion": "Interrupcions breus de 3–5 minuts, entre classes o durant els desplaçaments, aproximadament cada 50 minuts, on es realitzen dinàmiques actives que permeten desconnectar, relaxar o activar l'alumnat.",
       "sencilla": "Petits descansos de 3 a 5 minuts entre classes per fer alguna cosa activa i desconnectar.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5604,7 +5604,7 @@
       "apartado": "ef-t4-4-7",
       "termino": "Deures actius",
       "definicion": "Tasques d'execució pràctica fora de l'horari lectiu que fomenten la salut i la pràctica regular d'exercici físic per reduir el sedentarisme.",
-      "sencilla": "Feines pràctiques de moviment que es fan a casa fora de les hores de classe.",
+      "sencilla": "Feines pràctiques de moviment que es fan fora de l'horari lectiu fora de les hores de classe.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5631,7 +5631,7 @@
       "apartado": "ef-t4-4-9",
       "termino": "MVPA",
       "definicion": "Activitat física de moderada a vigorosa, recomanada en programes extraescolars segons diferents organitzacions.",
-      "sencilla": "Fer exercici que et deixi una mica ofegat o amb suor.",
+      "sencilla": "Fer activitat física d'intensitat moderada o vigorosa.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5639,8 +5639,8 @@
       "id": "ef-t4-c-joc-a-l-aire-lliure",
       "apartado": "ef-t4-4-9",
       "termino": "Joc a l'aire lliure",
-      "definicion": "Activitat social integrada dins el grup d'amics i de família, dinamitzant espais que afavoreixin el joc.",
-      "sencilla": "Jugar fora a fora amb els amics i la família.",
+      "definicion": "Activitat social integrada dins el grup d'amics i de família.",
+      "sencilla": "Jugar a fora amb els amics i la família.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5667,7 +5667,7 @@
       "apartado": "ef-t5-5-1",
       "termino": "Aprenentatge significatiu",
       "definicion": "Principi pedagògic que cal afavorir en la intervenció docent, juntament amb l’aprenentatge funcional i individualitzat.",
-      "sencilla": "Aprendre coses que tenen sentit i s'entenen bé, no de memòria.",
+      "sencilla": "Aprendre coses que tenen sentit i s'entenen bé.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5676,7 +5676,7 @@
       "apartado": "ef-t5-5-2",
       "termino": "Tècniques d’ensenyança",
       "definicion": "Les tres tècniques d’ensenyança són instrucció directa, descobriment i disseny de l’alumne.",
-      "sencilla": "Les tres maneres principals d'ensenyar: donant ordres directes, deixant que descobreixin o deixant que ells dissenyin.",
+      "sencilla": "Les tres maneres principals d'ensenyar: el professor explica i l'alumne reprodueix, deixant que descobreixin o deixant que ells dissenyin.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5729,8 +5729,8 @@
       "id": "ef-t5-c-organitzacio-mitjancant-circuit",
       "apartado": "ef-t5-5-7",
       "termino": "Organització mitjançant circuit",
-      "definicion": "Forma d’organització de les tasques que permet major temps d’execució motora, major número de repeticions, menor temps d’organització i menor temps d’espera, sent més motivant i permetent combinar distintes estratègies d’ensenyament.",
-      "sencilla": "Fer servir circuits perquè hi ha menys temps d’espera, més repeticions i és més divertit.",
+      "definicion": "Forma d’organització de les tasques que permet major temps d’execució motora, major nombre de repeticions, menor temps d’organització i menor temps d’espera, sent més motivant i permetent combinar distintes estratègies d’ensenyament.",
+      "sencilla": "Fer servir circuits perquè hi ha menys temps d’espera, més repeticions i és més motivant.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5745,7 +5745,7 @@
     },
     {
       "id": "ef-t5-c-avaluacio-diagnostica",
-      "apartado": "ef-t5-5-8",
+      "apartado": "ef-t5-5-10",
       "termino": "Avaluació diagnòstica",
       "definicion": "Tipus d’avaluació inicial o diagnòstica que proporciona informació sobre els coneixements o habilitats al començament del procés d’ensenyament-aprenentatge.",
       "sencilla": "Comprovar què saben o poden fer abans de començar la unitat.",
@@ -5754,9 +5754,9 @@
     },
     {
       "id": "ef-t5-c-avaluacio-formativa",
-      "apartado": "ef-t5-5-8",
+      "apartado": "ef-t5-5-10",
       "termino": "Avaluació formativa",
-      "definicion": "Tipus d’avaluació contínua que mesura el nivell de progrés de l’alumne i analitza si el procés d’ensenyament s’hi adapta per millorar-lo.",
+      "definicion": "Tipus d'avaluació contínua que mesura el nivell de progrés de l'alumne i analitza si es va adaptant al procés d'ensenyament.",
       "sencilla": "Revisar el progrés durant el procés per ajustar la feina si cal.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5783,8 +5783,8 @@
       "id": "ef-t5-c-qualitats-critiques-o-reflexives",
       "apartado": "ef-t5-5-11",
       "termino": "Qualitats crítiques o reflexives",
-      "definicion": "Aspecte avaluable del professorat d’Educació Física que es refereix a la seva capacitat de reflexió i crítica sobre la seva pràctica docent.",
-      "sencilla": "Que el professor sigui capaç de pensar i criticar la seva pròpia feina.",
+      "definicion": "Qualitats crítiques o reflexives del professorat.",
+      "sencilla": "Saber pensar de manera crítica sobre el que es fa.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5802,7 +5802,7 @@
       "apartado": "ef-t6-6-1-1",
       "termino": "Model per a la Salut",
       "definicion": "Model crucial per minimitzar problemes de salut, amb l'objectiu de fomentar un efecte durador i permanent en la pràctica d'exercici físic a la població infantil i jove.",
-      "sencilla": "Un pla per ajudar els nens i joves a fer exercici de manera habitual i duradora, evitant problemes de salut.",
+      "sencilla": "Un pla per ajudar els nens i joves a fer exercici de manera habitual i duradora, reduint al mínim els problemes de salut.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5844,9 +5844,9 @@
     },
     {
       "id": "ef-t6a-c-fosfocreatina-pcr",
-      "apartado": "ef-t6-6-1-6",
+      "apartado": "ef-t6-6-1-5",
       "termino": "Fosfocreatina (PCr)",
-      "definicion": "Una font d'energia no immediata, emmagatzemada als teixits corporals, capaç de reposar ràpidament les reserves d'ATP mitjançant la reacció amb ADP.",
+      "definicion": "Una font d'energia no immediata, emmagatzemada als teixits corporals, capaç de reposar ràpidament les reserves d'ATP.",
       "sencilla": "Una reserva d'energia que serveix per recarregar ràpidament l'energia immediata quan s'esgota.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5855,7 +5855,7 @@
       "id": "ef-t6a-c-etapa-esponja",
       "apartado": "ef-t6-6-1-1",
       "termino": "Etapa esponja",
-      "definicion": "Concepte que descriu les etapes de la infància i l'adolescència com a moments vitals amb canvis significatius on les idees i maneres de fer calen fort, tant per lo positiu com per lo negatiu.",
+      "definicion": "Concepte que descriu les etapes de la infància i l'adolescència com a moments vitals amb canvis significatius on les idees i maneres de fer calen fort, tant per a bé com per a mal.",
       "sencilla": "El moment de la vida en què els nens i adolescents aprenen i absorbeixen tot el que els envolta com una esponja.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5873,8 +5873,8 @@
       "id": "ef-t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv",
       "apartado": "ef-t6-6-1-5",
       "termino": "Sistema energètic de molta producció, molt explosiva però de recorregut relativament curt",
-      "definicion": "Sistema que utilitza l'ATP i la PCr, caracteritzat per ser una font d'energia molt ràpida i intensa però amb una capacitat de producció total mínima i una duració limitada.",
-      "sencilla": "L'energia que fas servir quan fas un esforç molt fort però molt ràpid, que s'acaba en pocs segons.",
+      "definicion": "Sistema de l'ATP i la PCr, de molta producció i molt explosiu però de recorregut relativament curt.",
+      "sencilla": "L'energia que fas servir quan fas un esforç molt fort però molt ràpid, que s'acaba durant molt poc temps.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5909,7 +5909,7 @@
       "id": "ef-t6a-c-cicle-de-krebs",
       "apartado": "ef-t6-6-1-8",
       "termino": "Cicle de Krebs",
-      "definicion": "Procés conegut pel qual s'obté energia del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes amb presència constant d'oxigen.",
+      "definicion": "Procés pel qual s'obté energia del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes amb presència constant d'oxigen.",
       "sencilla": "Cicle que fa servir oxigen per treure energia dels aliments.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -5928,7 +5928,7 @@
       "apartado": "ef-t6-6-1-9",
       "termino": "Pic màxim d'O2",
       "definicion": "Factor fisiològic del desenvolupament evolutiu que correspon a la despesa cardíaca i a la capacitat dels músculs d'extraure i utilitzar energia.",
-      "sencilla": "El punt més alt de com el cos usa l'oxigen i l'energia.",
+      "sencilla": "El que depèn del que bomba el cor i de com els músculs extreuen i fan servir l'energia.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5937,7 +5937,7 @@
       "apartado": "ef-t6-6-1-9",
       "termino": "Llindar del lactat",
       "definicion": "Factor que indica que els infants tenen una activitat glucolítica baixa, són més dependents del sistema aeròbic, produeixen menys lactat i patixen menor fatiga.",
-      "sencilla": "El límit on comença a acumular-se el lactat.",
+      "sencilla": "En els infants: produeixen menys lactat, depenen més del sistema aeròbic i es cansen menys.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5955,7 +5955,7 @@
       "apartado": "ef-t6-6-1-11",
       "termino": "VO2pico",
       "definicion": "Variable que es pot maximitzar en el disseny de sessions mitjançant factors com la genètica, la condició física inicial, el tipus d'exercici, la freqüència, la durada i la intensitat.",
-      "sencilla": "La màxima quantitat d'oxigen que pots aprofitar.",
+      "sencilla": "El valor que es vol millorar amb l'entrenament aeròbic.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -5972,7 +5972,7 @@
       "id": "ef-t6b-c-fosfagen-atp-pcr",
       "apartado": "ef-t6-6-2-1",
       "termino": "Fosfagen (ATP-PCr)",
-      "definicion": "Molècula ATP es romp i allibera energia, mentre la PCr renova els magatzems d'ATP ràpidament mitjançant la reacció ADP per alliberar PCr i formar ATP.",
+      "definicion": "La molècula d'ATP es romp i allibera energia, mentre la PCr renova ràpidament els magatzems d'ATP mitjançant la reacció amb ADP, que torna a formar ATP.",
       "sencilla": "Un sistema que trenca l'ATP per treure energia i la PCr la reposa ràpidament perquè tornem a començar.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -6000,13 +6000,13 @@
       "apartado": "ef-t6-6-2-3",
       "termino": "Risc real o mite",
       "definicion": "Afirmacions tractades com a mites sobre el treball de força en edat escolar, com ara que impedeix el creixement ossi, que no es pot iniciar abans dels 12 anys o que no s'hauria de fer a l'escola, les quals són refutades per evidències científiques quan hi ha supervisió adequada.",
-      "sencilla": "Idees falses que diuen que la força fa mal als ossos o que no es pot fer a l'escola, però que són veritat si està ben supervisat.",
+      "sencilla": "Idees falses, com que la força fa mal als ossos o que no es pot fer a l'escola: amb bona supervisió, es pot fer.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
     {
       "id": "ef-t6b-c-stiffness-muscular",
-      "apartado": "ef-t6-6-2-4",
+      "apartado": "ef-t6-6-2-5",
       "termino": "Stiffness muscular",
       "definicion": "Capacitat biomecànica del conjunt musculotendó per resistir la deformació quan rep una força externa, funcionant de forma similar a un ressort o moll que absorbeix energia durant l'impacte i la torna ràpidament per impulsar el moviment.",
       "sencilla": "La capacitat dels músculs i tendons de no deformar-se massa i actuar com un moll que absorbeix i torna energia.",
@@ -6024,10 +6024,10 @@
     },
     {
       "id": "ef-t6b-c-reclutament-d-unitats-motores",
-      "apartado": "ef-t6-6-2-5",
+      "apartado": "ef-t6-6-2-4",
       "termino": "reclutament d’unitats motores",
-      "definicion": "Mecanisme neuromuscular que permet activar les fibres musculars necessàries en funció de la força requerida.",
-      "sencilla": "Activar les fibres musculars que cal per fer un esforç.",
+      "definicion": "Mecanisme neuromuscular pel qual es recluten unitats motores en funció de la força requerida.",
+      "sencilla": "Activar les unitats motores que cal segons la força.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -6069,28 +6069,28 @@
     },
     {
       "id": "ef-t6c-c-condicio-fisica",
-      "apartado": "ef-t6-6-3-1",
+      "apartado": "ef-t6-6-2-1",
       "termino": "Condició física",
-      "definicion": "Capacitat o aptitud per a la realització d'una activitat física.",
-      "sencilla": "La capacitat que tens per fer activitat física.",
+      "definicion": "Capacitat d'una persona de realitzar activitat física i/o de suportar una sobrecàrrega física.",
+      "sencilla": "La capacitat que tens per fer activitat física o aguantar una sobrecàrrega.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
     {
       "id": "ef-t6c-c-capacitat-cardiorespiratoria",
-      "apartado": "ef-t6-6-3-1",
+      "apartado": "ef-t6-6-1-4",
       "termino": "Capacitat cardiorespiratòria",
-      "definicion": "Capacitat del sistema circulatori i respiratori per subministrar oxigen als músculs durant l'exercici.",
-      "sencilla": "La capacitat del cor i els pulmons per donar oxigen als músculs quan faig exercici.",
+      "definicion": "Capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+      "sencilla": "La capacitat del cor i els pulmons per fer exercici fort durant molt de temps.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
     {
       "id": "ef-t6c-c-sistemes-energetics",
-      "apartado": "ef-t6-6-3-1",
+      "apartado": "ef-t6-6-1-5",
       "termino": "Sistemes energètics",
-      "definicion": "Conjunt de processos metabòlics que permeten la producció d'energia (ATP) per al moviment muscular.",
-      "sencilla": "Els processos del cos que generen energia per poder moure'm.",
+      "definicion": "Sistemes d'obtenció d'energia que reposen els magatzems d'ATP a diferents velocitats en funció de les demandes energètiques.",
+      "sencilla": "Les maneres que té el cos de recuperar energia segons el que necessita.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -6125,7 +6125,7 @@
       "id": "ef-t6c-c-habilitats-motrius-fonamentals",
       "apartado": "ef-t6-6-3-5",
       "termino": "Habilitats motrius fonamentals",
-      "definicion": "Conjunt de moviments bàsics que es treballen durant la primera infància (0–7 anys) com a prioritat per a l'alfabetització física, la força i el joc actiu que fomenti una bona tècnica de carrera.",
+      "definicion": "Prioritat de velocitat a la primera infància (0–7 anys), complementada amb alfabetització física, força i joc actiu que fomenti una bona tècnica de carrera.",
       "sencilla": "Moviments bàsics que s'aprenen de petits per aprendre a moure's bé.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -6134,17 +6134,17 @@
       "id": "ef-t6c-c-activitats-assistides",
       "apartado": "ef-t6-6-3-6",
       "termino": "Activitats assistides",
-      "definicion": "Mètode bàsic de millora de la velocitat que consisteix en l'execució d'esprints amb assistència, juntament amb activitats de tècnica, treball de força/potència i mobilitat.",
-      "sencilla": "Correr ajudat per anar més ràpid.",
+      "definicion": "Esprints assistits: una de les formes de les habilitats d'esprints, un dels tres mètodes bàsics per millorar la velocitat.",
+      "sencilla": "Córrer amb ajuda per anar més ràpid.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
     {
       "id": "ef-t6c-c-agilitat-reactiva",
-      "apartado": "ef-t6-6-3-7",
+      "apartado": "ef-t6-6-3-9",
       "termino": "Agilitat reactiva",
-      "definicion": "Capacitat de realitzar moviments ràpids del cos que requereixen canvis de direcció, de velocitat o ambdues, com a resposta a un estímul amb incertesa espacial i temporal.",
-      "sencilla": "Canviar de direcció ràpidament quan ho exigeix la situació.",
+      "definicion": "Component de l'entrenament de l'agilitat (RAT), juntament amb les habilitats motrius fonamentals i la velocitat de canvi de direcció, amb més pes a mesura que avança la maduració.",
+      "sencilla": "La part de l'agilitat en què has de reaccionar.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -6161,7 +6161,7 @@
       "id": "ef-t6c-c-cods",
       "apartado": "ef-t6-6-3-9",
       "termino": "CODS",
-      "definicion": "Velocitat de canvi de direcció (Change of Direction Speed), habilitat que es treballa amb un 40% del temps d'entrenament en l'etapa circumpuberal i amb incidència durant la pubertat per millorar qualitats com accelerar, desaccelerar i equilibrar-se.",
+      "definicion": "Velocitat de canvi de direcció, habilitat que es treballa amb un 40% del temps d'entrenament en l'etapa circumpuberal i amb incidència durant la pubertat per millorar qualitats com accelerar, desaccelerar i equilibrar-se.",
       "sencilla": "Anar ràpid canviant de direcció.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -6170,7 +6170,7 @@
       "id": "ef-t6c-c-rat",
       "apartado": "ef-t6-6-3-9",
       "termino": "RAT",
-      "definicion": "Entrenament de l'agilitat reactiva (Reactive Agility Training), que representa el 60% del temps d'entrenament en l'etapa postpuberal, amb un nivell d'estructuració alt.",
+      "definicion": "Entrenament de l'agilitat reactiva, que representa el 60% del temps d'entrenament en l'etapa postpuberal, amb un nivell d'estructuració alt.",
       "sencilla": "Entrenar per reaccionar ràpid davant imprevistos.",
       "origen": "ampliacion",
       "estado": "aprobado"
@@ -6179,17 +6179,17 @@
       "id": "ef-t6d-c-condicio-fisica",
       "apartado": "ef-t6-6-4-1",
       "termino": "Condició física",
-      "definicion": "Funcions, estructures i qualitats relacionades amb la capacitat cardiorespiratòria, la força i la velocitat/agilitat.",
+      "definicion": "Inclou funcions, estructures i qualitats: capacitat cardiorespiratòria, força, velocitat-agilitat i flexibilitat.",
       "sencilla": "Les capacitats físiques que tenim, com aguantar, fer força o anar ràpid.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
     {
       "id": "ef-t6d-c-unitat-motora",
-      "apartado": "ef-t6-6-4-1",
+      "apartado": "ef-t6-6-2-4",
       "termino": "Unitat motora",
-      "definicion": "Concepte inclòs dins de la descripció de la força, la composició del sistema musculoesquelètic i els tipus de fibres.",
-      "sencilla": "El grup de fibres musculars que treballen juntes quan fem un moviment.",
+      "definicion": "Unitat que es recluta en funció de la força requerida; la figura en mostra les dendrites, el nucli, l'axó terminal, la beina de mielina, la unió fibromuscular i la fibra muscular.",
+      "sencilla": "La part que s'activa segons la força que cal fer.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -6197,14 +6197,14 @@
       "id": "ef-t6d-c-egocentrisme",
       "apartado": "ef-t6-6-4-2",
       "termino": "Egocentrisme",
-      "definicion": "Característica cognitiva de la primera infància (2-6 anys) on l'infant pensa centrat en el present i en un únic aspecte, posant per damunt de tot els seus desitjos i necessitats.",
+      "definicion": "Característica de la primera infància (2–6 anys): l'infant posa per damunt de tot els seus desitjos i necessitats, que són la seva realitat.",
       "sencilla": "Quan els nens petits només veuen les coses des del seu punt de vista i els seus propis desitjos.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
     {
       "id": "ef-t6d-c-kiss",
-      "apartado": "ef-t6-6-4-2",
+      "apartado": "ef-t6-6-4-3",
       "termino": "KISS",
       "definicion": "Principi pedagògic que significa 'Keep it simple, stupid!' i indica que els missatges curts arriben millor, prioritzant l'especificitat i la simplicitat.",
       "sencilla": "Explicar les coses de manera curta i senzilla perquè s'entenguin millor.",
@@ -6224,8 +6224,8 @@
       "id": "ef-t6d-c-veu-activa",
       "apartado": "ef-t6-6-4-3",
       "termino": "Veu activa",
-      "definicion": "Ús d'un to de veu adaptatiu, no lineal, que es troba en un estat òptimament present durant la intervenció docent.",
-      "sencilla": "Parla amb un to que canvia segons calgui i està molt present.",
+      "definicion": "Ús d'un to de veu adaptatiu, no lineal i òptimament present.",
+      "sencilla": "Parlar amb un to que s'adapta, no monòton, i present en la justa mesura.",
       "origen": "ampliacion",
       "estado": "aprobado"
     },
@@ -6411,16 +6411,16 @@
         "ef-t1-c-nivells-responsabilitat"
       ],
       "pregunta": "Quants nivells de responsabilitat té el model de responsabilitat personal i social?",
-      "correcta": "5 nivells, del 0 al V",
+      "correcta": "5 nivells, de l'I al V",
       "distractores": [
         "4 nivells, del I al IV",
         "6 nivells, del 0 al VI",
         "3 nivells, bàsic, mitjà i avançat"
       ],
-      "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, del 0 al V.",
+      "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, de l'I al V; el nivell 0 (conductes irresponsables) és el punt de partida.",
       "origen": "ampliacion",
       "estado": "aprobado",
-      "pasaje": "S'estructura en 5 nivells de responsabilitat, del 0 al V."
+      "pasaje": "S'estructura en 5 nivells de responsabilitat, de l'I al V, a partir d'un nivell 0 de conductes irresponsables."
     },
     {
       "tipo": "test",

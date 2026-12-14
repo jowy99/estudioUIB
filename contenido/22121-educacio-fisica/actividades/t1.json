@@ -12,21 +12,21 @@
    "apartado": "t1-1-3",
    "termino": "Aprenentatge cooperatiu",
    "definicion": "Model basat en el treball de grups petits i heterogenis, amb co-responsabilitat en l'aprenentatge, on els estudiants aprenen amb, de i per altres estudiants.",
-   "sencilla": "Aprènies treballant en petits grups amb companys diferents, on tothom és responsable del que aprenen junts."
+   "sencilla": "Aprendries treballant en petits grups amb companys diferents, on tothom és responsable del que aprenen junts."
   },
   {
    "id": "t1-c-educacio-esportiva",
    "apartado": "t1-1-4",
    "termino": "Educació Esportiva",
-   "definicion": "Model basat en el treball en equip i la cessió de responsabilitat a l'alumnat per fomentar-ne l'autonomia en l'àmbit escolar, vivent l'esport tal com es viu en la pràctica real.",
-   "sencilla": "Portaries l'esport real a l'escola, jugant en equip i assumint responsabilitats com feries fora del camp."
+   "definicion": "Model basat en el treball en equip i la cessió de responsabilitat a l'alumnat per fomentar-ne l'autonomia en l'àmbit escolar, vivint l'esport tal com es viu en la pràctica real.",
+   "sencilla": "Portaries l'esport real a l'escola, jugant en equip i assumint responsabilitats com es fa en la pràctica esportiva real."
   },
   {
    "id": "t1-c-comprensiu-iniciacio",
    "apartado": "t1-1-5",
    "termino": "Comprensiu d'iniciació esportiva",
    "definicion": "Model que busca potenciar els resultats d'aprenentatge que ofereixen els jocs esportius i ensenyar els principis bàsics dels esports per afavorir-ne la millor transferència.",
-   "sencilla": "Aprènies esports jugant de forma modificada, entenant la tàctica abans que la tècnica pura."
+   "sencilla": "Aprendries esports jugant de forma modificada, entenent la tàctica abans que la tècnica pura."
   },
   {
    "id": "t1-c-responsabilitat-personal-social",
@@ -47,62 +47,62 @@
    "apartado": "t1-1-8",
    "termino": "Alfabetització motora",
    "definicion": "Model que pretén desenvolupar la motivació, la confiança, la competència física, el coneixement i la comprensió que un alumne hauria de tenir per arribar a uns nivells de pràctica d'activitat física per a tota la vida.",
-   "sencilla": "Aprendries a moure't bé i a gaudir de l'esport per poder fer activitat física tota la vida."
+   "sencilla": "Aprendries a moure't bé i a tenir motivació i confiança per fer activitat física per poder fer activitat física tota la vida."
   },
   {
    "id": "t1-c-estil-actitudinal",
    "apartado": "t1-1-9",
    "termino": "Estil actitudinal",
    "definicion": "Estil que fa de les actituds l'eix vertebrador per aconseguir un millor aprenentatge i una major motivació, buscant experiències positives de tot l'alumnat i evitant l'abandonament de l'E.F. i l'A.F.",
-   "sencilla": "El que més importa és com et sents a classe: si gaudeixes, aprens més i no abandones."
+   "sencilla": "El centre són les actituds: així aprens més, estàs més motivat i no abandones."
   },
   {
    "id": "t1-c-ludotecnic",
    "apartado": "t1-1-10",
    "termino": "Model ludotècnic",
    "definicion": "Model que respon a les metodologies mecanicistes i analítiques dels esports individuals, ensenyant la tècnica a partir del joc, basat en la teoria del condicionament operant de Skinner.",
-   "sencilla": "Aprènies gestos tècnics mitjançant jocs modificats, guanyant punts com deia Skinner."
+   "sencilla": "Aprendries gestos tècnics mitjançant jocs modificats, avançant amb petites passes."
   },
   {
    "id": "t1-c-autoconstruccio",
    "apartado": "t1-1-11",
    "termino": "Autoconstrucció de material",
    "definicion": "Procés de dissenyar i construir materials per a la classe que potencia la creativitat dels estudiants i reforça tres elements del constructivisme: aprenentatge actiu, social i creatiu.",
-   "sencilla": "Feries el material d'esport vosaltres mateixos, inventant tasques i sentint-vos creatius."
+   "sencilla": "Faríeu el material de classe vosaltres mateixos, inventant tasques i sentint-vos creatius."
   },
   {
    "id": "t1-c-educacio-salut",
    "apartado": "t1-1-12",
    "termino": "Educació per a la salut",
    "definicion": "Model que posa la salut com a element central de l'E.F., treballant l'organització d'un estil de vida i l'autogestió perquè l'alumnat valori tenir una vida activa.",
-   "sencilla": "Aprènies a cuidar la teva salut i a valorar tenir una vida activa a través de l'esport."
+   "sencilla": "Aprendries a cuidar la teva salut i a valorar tenir una vida activa a través de l'Educació Física."
   },
   {
    "id": "t1-c-hibridacio",
    "apartado": "t1-1-13",
    "termino": "Hibridació de models",
-   "definicion": "Procés que combina elements de diversos models pedagògics en un aprenentatge situat que connecta tots els elements, centrat en l'estudiant, que cedeix el protagonisme i la responsabilitat al docent.",
-   "sencilla": "Barregies diferents mètodes d'ensenyament en una sola classe, posant l'alumne al centre."
+   "definicion": "Procés que combina elements de diversos models pedagògics en un aprenentatge situat que connecta tots els elements, centrat en l'estudiant: el docent cedeix el protagonisme i la responsabilitat.",
+   "sencilla": "Barrejaries elements de diversos models d'ensenyament, posant l'alumne al centre."
   },
   {
    "id": "t1-c-interdependencia-positiva",
    "apartado": "t1-1-3",
    "termino": "Interdependència positiva",
-   "definicion": "Característica de l'aprenentatge cooperatiu (Johnson & Johnson) on els membres del grup depenen els uns dels altres per assolir l'objectiu comú.",
-   "sencilla": "Si un del grup no ho fa bé, ningú arriba a la meta; tothom necessita a tothom."
+   "definicion": "Una de les característiques de l'aprenentatge cooperatiu (Johnson & Johnson) i part de la seva estructura.",
+   "sencilla": "És un dels trets de treballar de manera cooperativa en grup."
   },
   {
    "id": "t1-c-formes-jugades",
    "apartado": "t1-1-5",
    "termino": "Formes jugades",
-   "definicion": "Eina del model comprensiu d'iniciació esportiva que utilitza jocs modificats per entendre i millorar la tàctica, executant les habilitats específiques com a eina de treball de les HMB.",
-   "sencilla": "Jocs adaptats on aprens la tàctica del esport jugant, no només repetint gestos."
+   "definicion": "Eina del model comprensiu d'iniciació esportiva: formes jugades per entendre el joc i millorar la tàctica.",
+   "sencilla": "Jocs adaptats on aprens la tàctica de l'esport jugant, no només repetint gestos."
   },
   {
    "id": "t1-c-nivells-responsabilitat",
    "apartado": "t1-1-6",
    "termino": "Nivells de responsabilitat",
-   "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (del 0 al V) que van des de conductes irresponsables fins a la transferència de valors fora de l'aula.",
+   "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (de l'I al V), que van del respecte fins a la transferència de valors fora de l'aula, a partir d'un nivell 0 de conductes irresponsables.",
    "sencilla": "Hi ha 5 passos de responsabilitat: comences respectant, després esforçant-te, sent autònom, ajudant els altres i finalment portant aquests valors fora de classe."
   }
  ],
@@ -254,14 +254,14 @@
     "t1-c-nivells-responsabilitat"
    ],
    "pregunta": "Quants nivells de responsabilitat té el model de responsabilitat personal i social?",
-   "correcta": "5 nivells, del 0 al V",
+   "correcta": "5 nivells, de l'I al V",
    "distractores": [
     "4 nivells, del I al IV",
     "6 nivells, del 0 al VI",
     "3 nivells, bàsic, mitjà i avançat"
    ],
-   "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, del 0 al V.",
-   "pasaje": "S'estructura en 5 nivells de responsabilitat, del 0 al V."
+   "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, de l'I al V; el nivell 0 (conductes irresponsables) és el punt de partida.",
+   "pasaje": "S'estructura en 5 nivells de responsabilitat, de l'I al V, a partir d'un nivell 0 de conductes irresponsables."
   },
   {
    "tipo": "test",

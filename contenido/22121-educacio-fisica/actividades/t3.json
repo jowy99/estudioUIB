@@ -4,8 +4,8 @@
    "id": "t3-c-salut",
    "apartado": "t3-3-1",
    "termino": "Salut",
-   "definicion": "Objectiu i resultat de la formació, amb incidència en els dominis socioafectiu i motor.",
-   "sencilla": "Un estat de benestar físic, mental i social."
+   "definicion": "En el model, la salut es planteja com a objectiu i resultat; la formació ha d'incidir en diversos dominis, especialment el socioafectiu i el motor.",
+   "sencilla": "La salut és allò que es vol aconseguir amb la formació."
   },
   {
    "id": "t3-c-motivacio-intrinseca",
@@ -47,7 +47,7 @@
    "apartado": "t3-3-2",
    "termino": "Durada",
    "definicion": "Temps real d'activitat dins un marc específic.",
-   "sencilla": "Quants minuts o hores dures l'activitat."
+   "sencilla": "Quants minuts o hores dura l'activitat."
   },
   {
    "id": "t3-c-met",
@@ -60,8 +60,8 @@
    "id": "t3-c-obesitat",
    "apartado": "t3-3-6",
    "termino": "Obesitat",
-   "definicion": "Estat relacionat amb el pes i l'estil de vida; l'IMC normal és 18,5-24,9 kg/m². El 70-80% de la població adolescent és inactiva físicament.",
-   "sencilla": "Tenir massa pes en relació amb l'estatura, cosa que pot afectar la salut."
+   "definicion": "Tema que s'aborda amb l'evolució mundial (1975-2014), la inactivitat física del 70-80% de la població adolescent i els determinants de la salut, com l'IMC (interval normal: 18,5-24,9 kg/m²).",
+   "sencilla": "Es relaciona amb el pes i l'estatura (IMC) i amb ser poc actiu."
   },
   {
    "id": "t3-c-tcm",

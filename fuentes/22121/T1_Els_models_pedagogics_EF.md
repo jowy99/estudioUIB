@@ -70,7 +70,7 @@ El model comprensiu d'iniciació esportiva aprofita els jocs esportius per ensen
 
 ### 1.6. Responsabilitat personal i social
 
-El model de responsabilitat personal i social fa servir l'E.F. i l'A.F. com a eines per al desenvolupament integral de l'alumnat i el treball de valors com el respecte, l'esforç i l'autonomia. S'estructura en 5 nivells de responsabilitat, del 0 al V.
+El model de responsabilitat personal i social fa servir l'E.F. i l'A.F. com a eines per al desenvolupament integral de l'alumnat i el treball de valors com el respecte, l'esforç i l'autonomia. S'estructura en 5 nivells de responsabilitat, de l'I al V, a partir d'un nivell 0 de conductes irresponsables.
 
 - Manca de valors a la societat, treball de valors en contextos desfavorits, potenciar al màxim les capacitats de l'individu.
 - E.F. i A.F.: eines pedagògiques per al desenvolupament integral dels alumnes.
