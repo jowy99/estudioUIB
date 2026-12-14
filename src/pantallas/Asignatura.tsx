@@ -97,7 +97,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
       <li key={s.id}>
         <a class={`tile${leido ? ' read' : ahora ? ' now' : ''}`} href={`/teoria/${siguiente?.id ?? ''}`} onClick={e => { if (eligiendo) { e.preventDefault(); alternar(s.id); } else alPulsarEnlace(e); }}>
           <span class="no">{s.numero}</span>
-          <svg class="deco" aria-hidden="true"><use href={`#d-${i % 7}`} /></svg>
+          {p!.asignatura.id === 'ce1' && <svg class="deco" aria-hidden="true"><use href={`#d-${i % 7}`} /></svg>}
           <span class="name">{s.titulo}</span>
           {ahora && <span class="bar" role="progressbar" aria-label="Leído" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></span>}
           <span class="foot">
