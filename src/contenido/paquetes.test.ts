@@ -14,3 +14,13 @@ describe('paquetes de contenido', () => {
     expect(ids(ef as unknown as P).filter(i => deCe1.has(i))).toEqual([]);
   });
 });
+
+// «intensitat» y «freqüència» de fuerza (6.2) tienen una definición propia de ese subtema: no se enlazan fuera de él.
+describe('enlaces de vocabulario de Educació Física', () => {
+  it('los términos propios de la fuerza solo se enlazan en su subtema', () => {
+    const fuera = ef.temas.flatMap(t => t.subtemas).filter(s => s.id !== 'ef-t6-2')
+      .filter(s => /\[\[ef-t6b-c-(intensitat|frequencia)\|/.test(JSON.stringify(s.apartados)))
+      .map(s => s.id);
+    expect(fuera).toEqual([]);
+  });
+});

@@ -2981,7 +2981,7 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "Segons l’esquema d’Ortega, Ruiz, Castillo i Sjöström (2008), la condició física es relaciona amb l’activitat física d’alta [[ef-t6b-c-intensitat|intensitat]] i altres factors (dieta, tabac, alcohol i estrès), i rep la influència dels factors ambientals, socials i genètics. Els components de la CF es relacionen amb els indicadors següents:"
+                  "md": "Segons l’esquema d’Ortega, Ruiz, Castillo i Sjöström (2008), la condició física es relaciona amb l’activitat física d’alta intensitat i altres factors (dieta, tabac, alcohol i estrès), i rep la influència dels factors ambientals, socials i genètics. Els components de la CF es relacionen amb els indicadors següents:"
                 },
                 {
                   "tipo": "tabla",
@@ -3337,7 +3337,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El sistema glucolític utilitza el glucogen muscular per generar ATP mitjançant la [[ef-t6a-c-glucolisi|glucòlisi]] durant activitats d'alta [[ef-t6b-c-intensitat|intensitat]] de 30 a 120 segons."
+                  "md": "El sistema glucolític utilitza el glucogen muscular per generar ATP mitjançant la [[ef-t6a-c-glucolisi|glucòlisi]] durant activitats d'alta intensitat de 30 a 120 segons."
                 },
                 {
                   "tipo": "lista",
@@ -3484,7 +3484,7 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "Durant la major part dels exercicis funcionen tots els sistemes en algun grau; en predomina un, principalment segons la [[ef-t6b-c-intensitat|intensitat]]."
+                  "md": "Durant la major part dels exercicis funcionen tots els sistemes en algun grau; en predomina un, principalment segons la intensitat."
                 }
               ],
               "esencial": [],
@@ -3516,7 +3516,7 @@
                   "items": [
                     "**En referència al pic màxim d’oxigen**: (evolució de 8 a 16 anys de",
                     "80%⚢i +150 %⚣). Aquestes millores venen donades per l’augment de la mida corporal, l’augment de la mida del cor i del volum del corrent sanguini.",
-                    "A menys edat, l’infant és més dependent del sistema de captació d’oxigen i, per tant, genera menys [[ef-t6a-c-acid-lactic|àcid làctic]] però té menys capacitat de generar esforços de molta [[ef-t6b-c-intensitat|intensitat]] durant temps llargs, sofreixen menor fatiga i recuperen més ràpid.",
+                    "A menys edat, l’infant és més dependent del sistema de captació d’oxigen i, per tant, genera menys [[ef-t6a-c-acid-lactic|àcid làctic]] però té menys capacitat de generar esforços de molta intensitat durant temps llargs, sofreixen menor fatiga i recuperen més ràpid.",
                     "Hi ha una millora de fins a un 20% des dels 5 anys fins als 18 aproximadament, tant en fiets com en fietes. Millores provocades pels increments en la força global i la tècnica de la carrera."
                   ]
                 },
@@ -3563,7 +3563,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La capacitat aeròbica millora mitjançant tres sessions setmanals de 30 a 60 minuts a una [[ef-t6b-c-intensitat|intensitat]] del 85% de la [[ef-t6b-c-frequencia|freqüència]] cardíaca màxima."
+                  "md": "La capacitat aeròbica millora mitjançant tres sessions setmanals de 30 a 60 minuts a una intensitat del 85% de la freqüència cardíaca màxima."
                 },
                 {
                   "tipo": "lista",
@@ -3610,7 +3610,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es presenten recomanacions de [[ef-t6b-c-frequencia|freqüència]], durada, [[ef-t6b-c-intensitat|intensitat]] i format per dissenyar activitats que millorin les capacitats aeròbica i anaeròbica mitjançant enfocaments mixtos com sprints, HIIT, jocs reduïts, esports i circuits."
+                  "md": "Es presenten recomanacions de freqüència, durada, intensitat i format per dissenyar activitats que millorin les capacitats aeròbica i anaeròbica mitjançant enfocaments mixtos com sprints, HIIT, jocs reduïts, esports i circuits."
                 },
                 {
                   "tipo": "tabla",
@@ -3691,7 +3691,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Activitat de classe en grups de tres per dissenyar un circuit amb enfocament mixt que millori la [[ef-t6c-c-condicio-fisica|condició física]] mitjançant la definició de temps, [[ef-t6b-c-intensitat|intensitat]], repeticions, sèries i descansos."
+                  "md": "Activitat de classe en grups de tres per dissenyar un circuit amb enfocament mixt que millori la [[ef-t6c-c-condicio-fisica|condició física]] mitjançant la definició de temps, intensitat, repeticions, sèries i descansos."
                 },
                 {
                   "tipo": "lista",
@@ -4332,7 +4332,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El desenvolupament evolutiu de la [[ef-t6c-c-velocitat|velocitat]] presenta dos pics, el primer dels 5 als 9 anys i el segon a l'adolescència, amb canvis en la longitud i [[ef-t6b-c-frequencia|freqüència]] de la gambada segons el pic de velocitat de creixement."
+                  "md": "El desenvolupament evolutiu de la [[ef-t6c-c-velocitat|velocitat]] presenta dos pics, el primer dels 5 als 9 anys i el segon a l'adolescència, amb canvis en la longitud i freqüència de la gambada segons el pic de velocitat de creixement."
                 },
                 {
                   "tipo": "lista",
@@ -4674,7 +4674,7 @@
                   "ordenada": false,
                   "items": [
                     "**Percepció i presa de decisions:** temps de reacció, escaneig visual, anticipació, percepció ocular, patró de reconeixement i coneixement de la situació.",
-                    "**Canvi de direcció:** tècnica (posició del peu, ajust de la gambada, massa magra i balanceig postural), velocitat de carrera en línia ([[ef-t6b-c-frequencia|freqüència]] i amplitud de la gambada, rigidesa i asimetria de les extremitats), qualitats del múscul (asimetria entre cames, força reactiva, potència i força concèntrica, isomètrica i excèntrica) i antropometria (longitud de les extremitats, altura, relació entre greix i massa corporal, pes)."
+                    "**Canvi de direcció:** tècnica (posició del peu, ajust de la gambada, massa magra i balanceig postural), velocitat de carrera en línia (freqüència i amplitud de la gambada, rigidesa i asimetria de les extremitats), qualitats del múscul (asimetria entre cames, força reactiva, potència i força concèntrica, isomètrica i excèntrica) i antropometria (longitud de les extremitats, altura, relació entre greix i massa corporal, pes)."
                   ]
                 }
               ],

@@ -89,6 +89,8 @@ const actividades = extras.flatMap(e => e.actividades.map(marcar)).map(({ pasaje
 
 // Términos enlazados, como en Ciències: la primera vez que sale en cada apartado un término del vocabulario de su tema.
 // No entra en enlaces ya puestos ni en direcciones web; los términos largos van antes para no partirlos.
+// Los de SOLO_EN_SU_SUBTEMA se definen para ese subtema (en la fuerza, «intensitat» no es la de la resistencia).
+const SOLO_EN_SU_SUBTEMA = new Set(['t6b-c-intensitat', 't6b-c-frequencia'].map(id => PREFIJO + id));
 const escapar = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 for (const t of temas) {
   const vistos = new Set<string>();
@@ -96,13 +98,14 @@ for (const t of temas) {
     .filter(c => t.subtemas.some(s => s.apartados.some(a => a.id === c.apartado)))
     .filter(c => !vistos.has(c.termino.toLowerCase()) && vistos.add(c.termino.toLowerCase()))
     .sort((a, b) => b.termino.length - a.termino.length)
-    .map(c => ({ id: c.id, re: new RegExp(`(?<![\\p{L}·/._=-])(${escapar(c.termino)})(?![\\p{L}·/_=-])`, 'iu') }));
+    .map(c => ({ id: c.id, apartado: c.apartado, re: new RegExp(`(?<![\\p{L}·/._=-])(${escapar(c.termino)})(?![\\p{L}·/_=-])`, 'iu') }));
   for (const s of t.subtemas) for (const a of s.apartados) {
     const usados = new Set<string>();
     const enlazar = (md: string) => {
       const trozos = md.split(/(\[\[[^\]]*\]\]|https?:\/\/\S+)/);
       for (const x of terminos) {
         if (usados.has(x.id)) continue;
+        if (SOLO_EN_SU_SUBTEMA.has(x.id) && !s.apartados.some(y => y.id === x.apartado)) continue;
         for (let i = 0; i < trozos.length; i += 2) {
           if (!x.re.test(trozos[i]!)) continue;
           const partes = trozos[i]!.replace(x.re, `\u0000[[${x.id}|$1]]\u0000`).split('\u0000');
