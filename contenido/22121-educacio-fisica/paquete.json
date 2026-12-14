@@ -37,7 +37,7 @@
         {
           "id": "ef-t1-1",
           "numero": "1",
-          "titulo": "Els models pedagògics (MP)",
+          "titulo": "Què són i quins hi ha",
           "ideas": [
             "**Idea central:** els models pedagògics són marcs teòrics que diuen què s'ensenya, com, per què, per a qui i com s'avalua, per aconseguir uns objectius formatius concrets. En Educació Física n'hi ha de bàsics i d'emergents, i es poden combinar (hibridació)."
           ],
@@ -103,7 +103,15 @@
               "esencial": [],
               "origen": "original",
               "estado": "aprobado"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ef-t1-2",
+          "numero": "2",
+          "titulo": "Cooperatiu i Educació Esportiva",
+          "ideas": [],
+          "apartados": [
             {
               "id": "ef-t1-1-3",
               "numero": "1.3",
@@ -165,7 +173,15 @@
               "esencial": [],
               "origen": "original",
               "estado": "aprobado"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ef-t1-3",
+          "numero": "3",
+          "titulo": "Comprensiu i Responsabilitat",
+          "ideas": [],
+          "apartados": [
             {
               "id": "ef-t1-1-5",
               "numero": "1.5",
@@ -283,7 +299,15 @@
               "esencial": [],
               "origen": "original",
               "estado": "aprobado"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ef-t1-4",
+          "numero": "4",
+          "titulo": "Aventura i alfabetització motora",
+          "ideas": [],
+          "apartados": [
             {
               "id": "ef-t1-1-7",
               "numero": "1.7",
@@ -462,7 +486,15 @@
               "esencial": [],
               "origen": "original",
               "estado": "aprobado"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ef-t1-5",
+          "numero": "5",
+          "titulo": "Actituds i salut",
+          "ideas": [],
+          "apartados": [
             {
               "id": "ef-t1-1-9",
               "numero": "1.9",
@@ -488,6 +520,38 @@
               "origen": "original",
               "estado": "aprobado"
             },
+            {
+              "id": "ef-t1-1-12",
+              "numero": "1.12",
+              "titulo": "Educació per a la salut",
+              "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "L'educació per a la salut posa la salut al centre de l'E.F. perquè l'alumnat valori tenir una vida activa. Treballa l'organització d'un estil de vida i l'autogestió, i reforça l'autonomia, la competència i les relacions."
+                },
+                {
+                  "tipo": "lista",
+                  "ordenada": false,
+                  "items": [
+                    "La salut com a element central de l'E.F.",
+                    "L'alumnat ha de valorar tenir una vida activa.",
+                    "Organització d'un estil de vida i de l'autogestió.",
+                    "Reforçar l'autonomia, la competència i les relacions de l'alumnat."
+                  ]
+                }
+              ],
+              "esencial": [],
+              "origen": "original",
+              "estado": "aprobado"
+            }
+          ]
+        },
+        {
+          "id": "ef-t1-6",
+          "numero": "6",
+          "titulo": "Tècnica amb joc i material propi",
+          "ideas": [],
+          "apartados": [
             {
               "id": "ef-t1-1-10",
               "numero": "1.10",
@@ -544,31 +608,15 @@
               "esencial": [],
               "origen": "original",
               "estado": "aprobado"
-            },
-            {
-              "id": "ef-t1-1-12",
-              "numero": "1.12",
-              "titulo": "Educació per a la salut",
-              "bloques": [
-                {
-                  "tipo": "texto",
-                  "md": "L'educació per a la salut posa la salut al centre de l'E.F. perquè l'alumnat valori tenir una vida activa. Treballa l'organització d'un estil de vida i l'autogestió, i reforça l'autonomia, la competència i les relacions."
-                },
-                {
-                  "tipo": "lista",
-                  "ordenada": false,
-                  "items": [
-                    "La salut com a element central de l'E.F.",
-                    "L'alumnat ha de valorar tenir una vida activa.",
-                    "Organització d'un estil de vida i de l'autogestió.",
-                    "Reforçar l'autonomia, la competència i les relacions de l'alumnat."
-                  ]
-                }
-              ],
-              "esencial": [],
-              "origen": "original",
-              "estado": "aprobado"
-            },
+            }
+          ]
+        },
+        {
+          "id": "ef-t1-7",
+          "numero": "7",
+          "titulo": "Hibridació de models",
+          "ideas": [],
+          "apartados": [
             {
               "id": "ef-t1-1-13",
               "numero": "1.13",

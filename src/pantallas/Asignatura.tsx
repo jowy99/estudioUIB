@@ -11,6 +11,7 @@ import { dominioConceptos, dominioDe } from '../estudio/dominio.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 import { NavContexto } from '../ui/NavContexto.tsx';
+import { dibujoDe } from './dibujos.ts';
 
 const pct = (n: number) => Math.round(n);
 const conceptosDe = (p: Paquete, apartados: Set<string>) =>
@@ -93,11 +94,12 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
     const ahora = !leido && (s.apartados.some(a => a.id === ultimo) || hechos > 0);
     const siguiente = s.apartados.find(a => !leidos.has(a.id)) ?? s.apartados[0];
     const v = pct(hechos / s.apartados.length * 100);
+    const dibujo = dibujoDe(p!.asignatura.id, s.id, i);
     return (
       <li key={s.id}>
         <a class={`tile${leido ? ' read' : ahora ? ' now' : ''}`} href={`/teoria/${siguiente?.id ?? ''}`} onClick={e => { if (eligiendo) { e.preventDefault(); alternar(s.id); } else alPulsarEnlace(e); }}>
           <span class="no">{s.numero}</span>
-          {p!.asignatura.id === 'ce1' && <svg class="deco" aria-hidden="true"><use href={`#d-${i % 7}`} /></svg>}
+          {dibujo && <svg class="deco" aria-hidden="true"><use href={`#${dibujo}`} /></svg>}
           <span class="name">{s.titulo}</span>
           {ahora && <span class="bar" role="progressbar" aria-label="Leído" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></span>}
           <span class="foot">
