@@ -40,16 +40,18 @@ function erroresDe(paquetes: Paquete[], eventos: Datos['eventos']): number {
 
 /* ── Elegir asignatura ────────────────────────────────────── */
 
-export function ElegirAsignatura({ datos, elegir }: { datos: Datos; elegir: (id: string) => void }): preact.JSX.Element {
-  const id = ultimaJugada(datos.paquetes, datos.eventos);
+export interface OpcionesElegir { titulo?: string; sub?: string; accion?: string; seguir?: boolean; tiene?: (p: Paquete) => boolean; meta?: (p: Paquete) => string; vacio?: string }
+
+export function ElegirAsignatura({ datos, elegir, titulo = 'Juegos', sub = '¿De qué asignatura quieres jugar?', accion = 'Jugar', seguir = true, tiene: hay, meta, vacio = 'Sin preguntas todavía' }: { datos: Datos; elegir: (id: string) => void } & OpcionesElegir): preact.JSX.Element {
+  const id = seguir ? ultimaJugada(datos.paquetes, datos.eventos) : null;
   const asig = id ? PLAN_3.find(p => p.id === id) : null;
   const pkgMap = new Map(datos.paquetes.map(p => [p.asignatura.id, p]));
 
   return (
     <div class="p-juegos">
       <header class="jg-top">
-        <h1 class="jg-h1">Juegos</h1>
-        <p class="jg-sub">¿De qué asignatura quieres jugar?</p>
+        {titulo && <h1 class="jg-h1">{titulo}</h1>}
+        <p class="jg-sub">{sub}</p>
       </header>
       {asig && (
         <button type="button" class="jg-sel-seguir" style={{ '--c': asig.color.claro, '--cd': asig.color.oscuro }} onClick={() => elegir(asig.id)}>
@@ -66,7 +68,7 @@ export function ElegirAsignatura({ datos, elegir }: { datos: Datos; elegir: (id:
       <div class="jg-sel-rej">
         {PLAN_3.map(p => {
           const pkg = pkgMap.get(p.id);
-          const tiene = pkg != null && pkg.temas.length > 0 && pkg.actividades.length > 0;
+          const tiene = pkg != null && (hay ? hay(pkg) : pkg.temas.length > 0 && pkg.actividades.length > 0);
           return (
             <button type="button" class={`jg-sel-card${tiene ? '' : ' off'}`} style={{ '--c': p.color.claro, '--cd': p.color.oscuro }} disabled={!tiene} onClick={() => tiene && elegir(p.id)}>
               <span class="jg-sel-ic"><Icono id={p.icono} /></span>
@@ -75,11 +77,11 @@ export function ElegirAsignatura({ datos, elegir }: { datos: Datos; elegir: (id:
               <span class="jg-sel-pie">
                 {pkg && tiene ? (
                   <>
-                    <span class="jg-sel-m">{pkg.temas.length === 1 ? '1 tema' : `${pkg.temas.length} temas`} · {pkg.actividades.length} preguntas</span>
-                    <span class="jg-sel-pill">Jugar <Icono id="i-arrow" /></span>
+                    <span class="jg-sel-m">{meta ? meta(pkg) : `${pkg.temas.length === 1 ? '1 tema' : `${pkg.temas.length} temas`} · ${pkg.actividades.length} preguntas`}</span>
+                    <span class="jg-sel-pill">{accion} <Icono id="i-arrow" /></span>
                   </>
                 ) : (
-                  <span class="jg-sel-m">Sin preguntas todavía</span>
+                  <span class="jg-sel-m">{vacio}</span>
                 )}
               </span>
               <Icono id={p.icono} clase="jg-sel-fondo" />

@@ -121,3 +121,7 @@ _Sincronizado desde GitHub el 2026-12-09. Si no hay conexión, esta zona puede e
 ## 14-12 tarde · EF
 - Dibujos en todas las tarjetas, 62 conceptos corregidos y página de dudas (commits, sin push). Siguiente: rediseñar el selector de asignatura de Juegos (ver .equipo/estado.md).
 - Hecho (14-12 noche): juegos separados por asignatura y portada de elección al entrar en Juegos (c24d6f4, cb43472); typecheck 0, vitest 477, e2e afectados 172 ✓. Pendiente del usuario: ver dibujos, dudas-ef.html y T6.1; push/PR (antes traer #78 de desarrollo); cabecera EF aplazada.
+
+## 15-12 · pedido UX (orquestador; detalle en .equipo/cola.md)
+- Hecho (sin commit): Glosario /apuntes con selector de asignatura (`ElegirAsignatura` parametrizada). Propuestas en `propuestas/ux15/` (cambiar asignatura, temas de juego, tabla 6.3.5) pendientes de arreglar fallos de maqueta y de que el usuario elija. Pendiente: Exámenes (3 pasos, test vs desarrollo, historial por asignatura).
+- 15-12 noche: ronda 2 de propuestas UX (desplegables + cabeceras con barra de color) en `propuestas/ux15/pantallas/*-d.html`; esperando visto bueno del usuario. Sin cambios en src aparte del Glosario (sin commit). Detalle en `.equipo/cola.md`.
