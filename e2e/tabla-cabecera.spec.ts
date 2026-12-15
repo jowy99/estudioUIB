@@ -10,12 +10,13 @@ test('Tabla de teoría: la cabecera lleva línea de 2 px del color del tema y te
   expect(e.f).toBe('16px');
 });
 
-test('Tabla en fichas (móvil): los rótulos de columna llevan tinte y texto del color del tema', async ({ page, viewport }) => {
-  test.skip(!viewport || viewport.width > 480, 'las fichas solo existen hasta 480 px');
+test('Tabla en fichas (móvil): los rótulos de columna son texto en mayúsculas del color del tema, sin pastilla', async ({ page, viewport }) => {
+  test.skip(!viewport || viewport.width > 699, 'las fichas solo existen por debajo de 700 px');
   await page.goto('/teoria/ef-t6-6-3-5');
   const et = page.locator('.compare.fichas .et').first();
   await et.waitFor();
-  const e = await et.evaluate(el => { const c = getComputedStyle(el); return { bg: c.backgroundColor, f: c.fontSize, w: c.fontWeight }; });
-  expect(e.bg).not.toBe('rgba(0, 0, 0, 0)');
+  const e = await et.evaluate(el => { const c = getComputedStyle(el); return { bg: c.backgroundColor, f: c.fontSize, t: c.textTransform }; });
+  expect(e.bg).toBe('rgba(0, 0, 0, 0)');
+  expect(e.t).toBe('uppercase');
   expect(e.f).toBe('13px');
 });
