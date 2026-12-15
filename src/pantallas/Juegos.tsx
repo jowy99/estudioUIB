@@ -1,6 +1,6 @@
 // Pantalla de juegos: catálogo y «Elige cómo jugar».
 import './juegos.css';
-import { useState } from 'preact/hooks';
+import { useState, useRef, useEffect } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import type { Paquete, Diagrama } from '../contenido/esquema.ts';
 import { disponibles } from '../estudio/juego.ts';
@@ -41,6 +41,9 @@ function erroresDe(paquetes: Paquete[], eventos: Datos['eventos']): number {
 /* ── Elegir asignatura ────────────────────────────────────── */
 
 export interface OpcionesElegir { titulo?: string; sub?: string; accion?: string; seguir?: boolean; tiene?: (p: Paquete) => boolean; meta?: (p: Paquete) => string; vacio?: string }
+
+export interface OpcionAsig { id: string; nombreCorto: string; meta: string; tiene: boolean }
+export interface SelectorAsig { actual: string; elegir: (id: string) => void; opciones: OpcionAsig[] }
 
 export function ElegirAsignatura({ datos, elegir, titulo = 'Juegos', sub = '¿De qué asignatura quieres jugar?', accion = 'Jugar', seguir = true, tiene: hay, meta, vacio = 'Sin preguntas todavía' }: { datos: Datos; elegir: (id: string) => void } & OpcionesElegir): preact.JSX.Element {
   const id = seguir ? ultimaJugada(datos.paquetes, datos.eventos) : null;
@@ -106,7 +109,7 @@ function primerApartadoConDiagrama(paquetes: Paquete[], d: Diagrama): string | n
 
 /* ── Catálogo de juegos ───────────────────────────────────── */
 
-export function Juegos({ datos, selector }: { datos: Datos; selector?: { actual: string; cambiar: () => void } }): preact.JSX.Element {
+export function Juegos({ datos, selector }: { datos: Datos; selector?: SelectorAsig }): preact.JSX.Element {
   const { paquetes } = datos;
   const disp = disponibles(paquetes);
 
@@ -135,9 +138,38 @@ export function Juegos({ datos, selector }: { datos: Datos; selector?: { actual:
         <h1 class="jg-h1">Juegos</h1>
         <p class="jg-sub">Aprende jugando con lo que estudias</p>
         {selector && (() => {
-          const a = PLAN_3.find(p => p.id === selector.actual);
-          return a && (
-            <button type="button" class="jg-asig" style={{ '--c': a.color.claro, '--cd': a.color.oscuro }} onClick={selector.cambiar}><i /> {a.nombreCorto} <span>· Cambiar</span></button>
+          const INI: Record<string, string> = { ef: 'EF', ce1: 'CE', od: 'OB', ap: 'AP', mu: 'MU', ti: 'RT' };
+          const opcionActual: OpcionAsig | undefined = selector.opciones.find(o => o.id === selector.actual);
+          const a = PLAN_3.find(p => p.id === selector.actual)!;
+          const [abierto, setAbierto] = useState(false);
+          const raiz = useRef<HTMLDivElement>(null);
+          useEffect(() => {
+            if (!abierto) return;
+            const cerrar = (e: PointerEvent) => { if (raiz.current && !raiz.current.contains(e.target as Node)) setAbierto(false); };
+            const tecla = (e: KeyboardEvent) => { if (e.key === 'Escape') { setAbierto(false); raiz.current?.querySelector<HTMLButtonElement>('.asb')?.focus(); } };
+            document.addEventListener('pointerdown', cerrar);
+            document.addEventListener('keydown', tecla);
+            return () => { document.removeEventListener('pointerdown', cerrar); document.removeEventListener('keydown', tecla); };
+          }, [abierto]);
+          return (
+            <div class="asb-w" ref={raiz}>
+              <button type="button" class="asb" style={{ '--c': a.color.claro, '--cd': a.color.oscuro }} aria-expanded={abierto} aria-controls="asb-menu" onClick={() => setAbierto(!abierto)}>
+                <span class="asb-t"><small>ASIGNATURA</small><b>{a.nombreCorto}</b><em>{opcionActual?.meta ?? ''}</em></span>
+                <span class="asb-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
+              </button>
+              {abierto && (
+                <div class="asb-m" id="asb-menu">
+                  {selector.opciones.map(o => { const p = PLAN_3.find(x => x.id === o.id)!; const on = o.id === selector.actual;
+                    return (
+                      <button type="button" class={`opc${on ? ' on' : ''}`} style={{ '--c': p.color.claro, '--cd': p.color.oscuro }} disabled={!o.tiene} aria-current={on ? 'true' : undefined} onClick={() => { setAbierto(false); if (!on) selector.elegir(o.id); }}>
+                        <span class="ini" aria-hidden="true">{INI[o.id] ?? o.nombreCorto.slice(0, 2).toUpperCase()}</span>
+                        <span class="nm"><b>{o.nombreCorto}</b><small>{o.meta}</small></span>
+                        <em class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></em>
+                      </button>
+                    ); })}
+                </div>
+              )}
+            </div>
           );
         })()}
         <div class="jg-reg" role="group" aria-label="Estilo de las definiciones">
@@ -393,25 +425,33 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
         <span class="jg-ir">Jugar ya<i><Icono id="i-arrow" /></i></span>
       </button>
       <div class="jg-h">O elige temas <small>Toca para marcar</small></div>
-      <div class="jg-temas">
-        {temas.map(({ t, n }) => (
-          <button
-            class={`jg-tx${elegidos.has(t.id) ? ' on' : ''}${n === 0 ? ' off' : ''}`}
-            disabled={n === 0}
-            aria-pressed={elegidos.has(t.id)}
-            onClick={() => alternar(t.id)}
-          >
-            <span class="n">{t.numero}</span>
-            <b>{t.titulo}</b>
-            <small>{n ? `${n} ${unidad(juego.id, n)}` : 'Aún sin preguntas'}</small>
-          </button>
-        ))}
-      </div>
-      {elegidos.size > 0 && (
-        <button class="jg-empezar" onClick={() => jugar(`tipo=${juego.id}&temas=${[...elegidos].join(',')}&n=10`)}>
-          Empezar con {elegidos.size} {elegidos.size === 1 ? 'tema' : 'temas'}
-        </button>
-      )}
+      {(() => {
+        const disp = temas.filter(({ n }) => n > 0);
+        const todos = elegidos.size === 0 || elegidos.size === disp.length;
+        const total = disp.reduce((s, { n }) => s + n, 0);
+        return (
+          <>
+            <div class="cuad">
+              <button type="button" class="cx todos-w" aria-pressed={todos} onClick={() => setElegidos(new Set())}>
+                <b>Toda la asignatura</b>
+                <small>{disp.length} {disp.length === 1 ? 'tema' : 'temas'} · {total} {unidad(juego.id, total)}</small>
+              </button>
+              {temas.map(({ t, n }) => (
+                <button type="button" class="cx" disabled={n === 0} aria-pressed={!todos && elegidos.has(t.id)} onClick={() => alternar(t.id)}>
+                  <span class="n">{t.numero}</span>
+                  <b>{t.titulo}</b>
+                  <small>{n ? `${n} ${unidad(juego.id, n)}` : 'Aún sin preguntas'}</small>
+                </button>
+              ))}
+            </div>
+            <div class="barra-j">
+              <button type="button" class="jg-empezar" onClick={() => jugar(`tipo=${juego.id}&temas=${(todos ? disp.map(({ t }) => t.id) : [...elegidos]).join(',')}&n=10`)}>
+                {todos ? 'Jugar con toda la asignatura →' : `Jugar con ${elegidos.size} ${elegidos.size === 1 ? 'tema' : 'temas'} →`}
+              </button>
+            </div>
+          </>
+        );
+      })()}
       {errores > 0 && (juego.id === 'test' || juego.id === 'vf' || juego.id === 'contrarreloj') && (
         <button class="jg-errores" onClick={() => jugar(`tipo=${juego.id}&solo=errores&n=${errores}`)}>
           <Icono id="i-errors" />Solo para reforzar<span>{errores}</span>

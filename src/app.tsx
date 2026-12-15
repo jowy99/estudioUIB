@@ -4,11 +4,12 @@ import { lazy, Suspense } from 'preact/compat';
 import { Sprite } from './ui/Iconos.tsx';
 import { Estado } from './ui/Estado.tsx';
 import { BarraSuperior, BarraInferior, CabeceraMovil, type Seccion } from './ui/Navegacion.tsx';
-import { useRuta, type Ruta, navegar } from './router.ts';
+import { useRuta, type Ruta } from './router.ts';
 import { useDatos } from './datos/useDatos.ts';
 import { Inicio } from './pantallas/Inicio.tsx';
 import { Estudiar, Errores } from './pantallas/Secciones.tsx';
 import { Juegos, JuegoInicio, ElegirAsignatura } from './pantallas/Juegos.tsx';
+import { PLAN_3 } from './contenido/plan.ts';
 import type { Datos } from './datos/useDatos.ts';
 import { asignaturaDeUrl, asignaturaActual, type Eleccion } from './estudio/asignatura.ts';
 
@@ -57,11 +58,12 @@ function PorAsignatura({ datos, ruta, visita, setVisita }: { datos: Datos; ruta:
     ? (deUrl ?? visita ?? (datos.paquetes.length === 1 ? datos.paquetes[0]!.asignatura.id : null))
     : (deUrl ?? visita ?? asignaturaActual(datos.paquetes, datos.eventos, eleccion));
   useEffect(() => { if (id && id !== visita) setVisita(id); }, [id]);
+  const opciones = PLAN_3.map(p => { const pkg = datos.paquetes.find(q => q.asignatura.id === p.id); const tiene = pkg != null && pkg.temas.length > 0 && pkg.actividades.length > 0; return { id: p.id, nombreCorto: p.nombreCorto, tiene, meta: pkg && tiene ? `${pkg.temas.length === 1 ? '1 tema' : `${pkg.temas.length} temas`} · ${pkg.actividades.length} preguntas` : 'Sin preguntas todavía' }; });
   const filtrado = useMemo(() => ({ ...datos, paquetes: datos.paquetes.filter(p => p.asignatura.id === id) }), [datos, id]);
   if (id === null) return <ElegirAsignatura datos={datos} elegir={elegir} />;
   return ruta.nombre === 'juego' ? <JuegoInicio datos={filtrado} tipo={ruta.tipo} />
     : ruta.nombre === 'jugar' ? <Jugar datos={filtrado} />
-    : <Juegos datos={filtrado} selector={{ actual: id, cambiar: () => { navegar('/juegos'); setVisita(null); } }} />;
+    : <Juegos datos={filtrado} selector={{ actual: id, elegir, opciones }} />;
 }
 
 import { Buscador } from './ui/Buscador.tsx';
