@@ -94,7 +94,7 @@ export function BarraSuperior({ actual, errores }: { actual: Seccion | null; err
 /** Cabecera para dispositivos móviles. */
 export function CabeceraMovil(): JSX.Element {
   return (
-    <div class="mhead">
+    <header class="mhead">
       <a class="brand" href="/" aria-label="Brot, inicio" onClick={alPulsarEnlace}>
         <span class="logo">
           <Icono id="i-sprout" />
@@ -105,7 +105,7 @@ export function CabeceraMovil(): JSX.Element {
         <button class="iconbtn" type="button" onClick={() => dispatchEvent(new Event('abrir-buscador'))} aria-label="Buscar (⌘K)" title="Buscar (⌘K)"><Icono id="i-search" /></button>
         <BotonTema />
       </span>
-    </div>
+    </header>
   );
 }
 
