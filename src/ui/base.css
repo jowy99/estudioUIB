@@ -83,6 +83,7 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 }
 .tabs a[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);anchor-name:--tab-m}
 .tabs a[aria-current="page"] svg.i{stroke-width:2.2}
+[data-theme="light"] .tabs a[aria-current="page"] .tab-txt{color:color-mix(in srgb,var(--accent) 90%,#000)}
 .tabs .badge{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;font-size:12.5px;background:var(--aviso);color:#fff}
 
 
