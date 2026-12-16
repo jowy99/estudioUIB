@@ -1,5 +1,6 @@
 // Pantalla de fechas de examen.
 import './examenes.css';
+import '../ui/cuadricula.css';
 import { useRef, useState, useEffect } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import { recargarDatos } from '../datos/useDatos.ts';
@@ -14,6 +15,8 @@ import { alPulsarEnlace, navegar } from '../router.ts';
 import { ics } from '../estudio/semana.ts';
 import { sugerencias, type TemaLectura } from '../estudio/simulacros.ts';
 import { plan } from '../estudio/plan.ts';
+import { SelectorAsignatura } from '../ui/SelectorAsignatura.tsx';
+import type { SelectorAsig } from '../ui/SelectorAsignatura.tsx';
 
 export function temasLectura(datos: Datos): TemaLectura[] {
   return datos.paquetes.flatMap(p => p.temas.map(t => ({ id: t.id, titulo: `${p.asignatura.nombreCorto} · Tema ${t.numero}`, apartados: t.subtemas.flatMap(s => s.apartados.map(a => a.id)) })));
@@ -48,6 +51,14 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
       })
     : [];
   const tienePreguntas = temasConPreguntas.some(x => x.n > 0);
+
+  // Opciones para SelectorAsignatura en la sección de práctica
+  const opcionesPractica: SelectorAsig['opciones'] = PLAN_3.map(a => {
+    const p = datos.paquetes.find(pk => pk.asignatura.id === a.id);
+    const disp = p ? disponibles([p], { asignatura: a.id }) : { test: 0, vf: 0 };
+    const total = disp.test + disp.vf;
+    return { id: a.id, nombreCorto: a.nombreCorto, meta: total === 0 ? 'Sin preguntas todavía' : total === 1 ? '1 pregunta' : `${total} preguntas`, tiene: total > 0 };
+  });
 
   useEffect(() => { if (new URLSearchParams(location.search).get('nuevo')) dialogo.current?.showModal(); }, []);
   useEffect(() => { setTemasF([]); }, [asig]);
@@ -223,26 +234,29 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           {/* Paso 1: Asignatura */}
           <div class="ex-campo">
             <span class="ex-et">1. Asignatura</span>
-            <select aria-label="Asignatura" value={asigPractica} onInput={e => {
-              const val = (e.target as HTMLSelectElement).value;
-              setAsigPractica(val);
-              setTemasEx(new Set());
-            }}>
-              {PLAN_3.map(a => (
-                <option value={a.id}>{a.nombreCorto}</option>
-              ))}
-            </select>
+            <SelectorAsignatura selector={{ actual: asigPractica, elegir: id => { setAsigPractica(id); setTemasEx(new Set()); }, opciones: opcionesPractica }} />
           </div>
           {/* Paso 2 y 3: alcance y ajustes (solo si tiene preguntas) */}
           {tienePreguntas ? (
             <>
               <div class="ex-campo">
-                <span class="ex-et">2. Temas <small>{temasEx.size ? `${temasEx.size} marcados` : 'Sin marcar: todos'}</small></span>
-                <div class="ex-chips">
+                <span class="ex-et">2. Temas <small>{temasEx.size ? `${temasEx.size} marcados` : 'Toda la asignatura'}</small></span>
+                <div class="cuad" style={{ '--c': 'var(--brand)' }}>
+                  {(() => {
+                    const activos = temasConPreguntas.filter(x => x.n > 0);
+                    const totalPreguntas = activos.reduce((s, { n }) => s + n, 0);
+                    return (
+                      <button type="button" class="cx todos-w" aria-pressed={temasEx.size === 0} onClick={() => setTemasEx(new Set())}>
+                        <b>Toda la asignatura</b>
+                        <small>{activos.length} {activos.length === 1 ? 'tema' : 'temas'} · {totalPreguntas} {totalPreguntas === 1 ? 'pregunta' : 'preguntas'}</small>
+                      </button>
+                    );
+                  })()}
                   {temasConPreguntas.map(({ t, n }) => (
-                    <button class="ex-chip" aria-pressed={temasEx.has(t.id)} onClick={() => alternar(t.id)}>
-                      {t.numero}. {t.titulo}
-                      {n > 0 && <small>({n})</small>}
+                    <button type="button" class="cx" disabled={n === 0} aria-pressed={temasEx.has(t.id)} onClick={() => alternar(t.id)}>
+                      <span class="n">{t.numero}</span>
+                      <b>{t.titulo}</b>
+                      <small>{n === 1 ? '1 pregunta' : n ? `${n} preguntas` : 'Aún sin preguntas'}</small>
                     </button>
                   ))}
                 </div>

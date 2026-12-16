@@ -1,4 +1,5 @@
 // Pantalla de juegos: catálogo y «Elige cómo jugar».
+import '../ui/cuadricula.css';
 import './juegos.css';
 import { useState } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
