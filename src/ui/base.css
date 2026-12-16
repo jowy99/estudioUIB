@@ -72,9 +72,10 @@ input[type="checkbox"][role="switch"]:checked::before{translate:18px 0}
 /* Fundido bajo la barra: el contenido se apaga al pasar por debajo (solo donde hay barra inferior). */
 body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;
   background:linear-gradient(to top,var(--bg) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,transparent)}
-.tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1}
+.tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1;align-content:center;gap:2px}
 .tabs a:active{transform:scale(.94)}
 .tabs a svg.i{width:24px;height:24px}
+.tabs .tab-txt{font-size:11px;line-height:13px;font-weight:600;white-space:nowrap}
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .tabs{bottom:var(--tabs-bottom);padding:var(--s1)}
   .tabs a{height:40px}

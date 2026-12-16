@@ -130,6 +130,18 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   });
+  // En pantallas estrechas, bajar para ver la respuesta correcta marcada
+  useEffect(() => {
+    if (elegida !== null && window.innerWidth < 360) {
+      const correcta = document.querySelector('.p-juego button.opt.right');
+      const hoja = document.querySelector('.p-juego .hoja');
+      if (correcta && hoja) {
+        const cimas = [...document.querySelectorAll('.p-juego button.opt.right, .p-juego button.opt.wrong')].map(o => o.getBoundingClientRect().top);
+        // La más alta de las dos queda bajo la cabecera; si no caben, manda que la correcta quede sobre la hoja.
+        window.scrollBy(0, Math.max(Math.min(...cimas) - 70, correcta.getBoundingClientRect().bottom - hoja.getBoundingClientRect().top + 8));
+      }
+    }
+  }, [elegida]);
 
   const volver = minutos ? '/' : `/juegos/${tipo}`;
   const nombre = minutos ? 'Inicio' : reloj ? 'Contrarreloj' : tipo === 'vf' ? 'Verdadero o falso' : 'Test';
@@ -195,6 +207,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
         {defs && (
           <div class="g-defs">{conceptosDe(a, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = definicionDe(c, leerRegistro()).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
         )}
+      </section>
+      <div class="hoja" aria-live="polite">
         {!reloj && elegida !== null && (
           <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
             <h2>{ok ? '¡Correcto!' : 'No es esta'}</h2>
@@ -208,13 +222,13 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
             </span>
           </div>
         )}
-      </section>
-      {!reloj && (
-        <nav class="gnav" aria-label="Preguntas">
-          <button class="btn soft" disabled={i === 0} onClick={anterior}>← Anterior</button>
-          <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{ultima ? 'Ver resultados' : 'Siguiente →'}</button>
-        </nav>
-      )}
+        {!reloj && (
+          <nav class="gnav" aria-label="Preguntas">
+            <button class="btn soft" disabled={i === 0} onClick={anterior}>← Anterior</button>
+            <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{ultima ? 'Ver resultados' : 'Siguiente →'}</button>
+          </nav>
+        )}
+      </div>
     </div>
   );
 }

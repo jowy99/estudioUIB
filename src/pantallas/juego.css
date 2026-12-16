@@ -121,6 +121,23 @@ button.linkish{background:none;min-height:44px;padding:0;text-align:left}
 [data-theme="dark"] .p-juego .opt.right .k{color:var(--on-accent)}
 [data-theme="dark"] .p-juego .opt.wrong .k{color:var(--on-accent)}
 
-[data-theme="dark"] .fb-in{background:var(--surface-float);box-shadow:0 0 0 1px var(--line-strong),0 24px 64px rgb(0 0 0/.6)}
+
+/* La corrección y la navegación no crean caja propia salvo en la hoja de móvil. */
+.p-juego .hoja{display:contents}
+@media (max-width:699.98px){
+  .p-juego .hoja:has(.corr){display:flex;flex-direction:column;gap:var(--s2);position:fixed;left:8px;right:8px;bottom:calc(var(--tabs-bottom) + 66px);z-index:30;max-height:52vh;padding:var(--s4);border-radius:24px;background:var(--surface);box-shadow:0 -8px 32px rgb(0 0 0/.22)}
+  .p-juego .hoja:has(.corr) .corr{margin:0;padding:0;background:none;box-shadow:none;border-radius:0;overflow:auto;min-height:0}
+  .p-juego .hoja:has(.corr) .gnav{position:static;margin:0;padding:0;background:none;box-shadow:none;flex:none}
+  .p-juego .hoja .fb-links{flex-direction:column;align-items:flex-start;gap:0}
+  .p-juego .hoja .linkish{min-height:44px;margin:0}
+  .p-juego:has(.corr){padding-bottom:300px}
+}
 
 [data-theme="light"] .opt.right{background:var(--ok-soft)}
+/* Pantallas estrechas: la hoja ocupa menos y la página puede subir para no tapar la respuesta correcta. */
+@media (max-width:359px){
+  .p-juego .hoja:has(.corr){max-height:40vh}
+  .p-juego:has(.hoja .corr){padding-bottom:60vh}
+}
+
+[data-theme="dark"] .fb-in{background:var(--surface-float);box-shadow:0 0 0 1px var(--line-strong),0 24px 64px rgb(0 0 0/.6)}
