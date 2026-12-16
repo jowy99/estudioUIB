@@ -31,15 +31,23 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
   const [n, setN] = useState(20);
   const [temasF, setTemasF] = useState<string[]>([]);
   const [revisando, setRevisando] = useState<Evento | null>(null);
-  // Temas con preguntas de test o V/F
-  const temas = datos.paquetes.flatMap(p => p.temas.map(t => {
-    const d = disponibles([p], { asignatura: p.asignatura.id, temas: [t.id] });
-    return { t, asig: p.asignatura.nombreCorto, n: d.test + d.vf };
-  })).filter(x => x.n > 0);
-  const variasAsig = new Set(temas.map(x => x.asig)).size > 1;
+  // Asignatura seleccionada para práctica (paso 1 del flujo)
+  const [asigPractica, setAsigPractica] = useState<string>(PLAN_3[0]!.id);
   const alternar = (id: string) => setTemasEx(prev => { const s = new Set(prev); if (s.has(id)) s.delete(id); else s.add(id); return s; });
-  const empezar = (simulacro: boolean) => navegar(`/examen?n=${n}${temasEx.size ? `&temas=${[...temasEx].join(',')}` : ''}${simulacro ? '&modo=simulacro' : ''}`);
+  const empezar = (simulacro: boolean) => {
+    // Sin temas marcados = todos los de la asignatura elegida (nunca las demás)
+    const ids = temasEx.size ? [...temasEx] : temasConPreguntas.filter(x => x.n > 0).map(x => x.t.id);
+    navegar(`/examen?n=${n}&temas=${ids.join(',')}${simulacro ? '&modo=simulacro' : ''}`);
+  };
   const temasAsig = datos.paquetes.find(p => p.asignatura.id === asig)?.temas ?? [];
+  const paquetePractica = datos.paquetes.find(p => p.asignatura.id === asigPractica);
+  const temasConPreguntas = paquetePractica
+    ? paquetePractica.temas.map(t => {
+        const d = disponibles([paquetePractica], { asignatura: paquetePractica.asignatura.id, temas: [t.id] });
+        return { t, n: d.test + d.vf };
+      })
+    : [];
+  const tienePreguntas = temasConPreguntas.some(x => x.n > 0);
 
   useEffect(() => { if (new URLSearchParams(location.search).get('nuevo')) dialogo.current?.showModal(); }, []);
   useEffect(() => { setTemasF([]); }, [asig]);
@@ -88,6 +96,17 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
     return PLAN_3.find(a => a.id === asigId)?.nombreCorto ?? asigId;
   }
   const temasDe = (id: string) => datos.paquetes.find(p => p.asignatura.id === id)?.temas.map(t => t.id) ?? [];
+  // Resuelve la asignatura a partir de un ID de tema
+  const asigDeTema = (temaId: string): { id: string; nombre: string } | null => {
+    for (const p of datos.paquetes) for (const t of p.temas) if (t.id === temaId) return { id: p.asignatura.id, nombre: p.asignatura.nombreCorto };
+    return null;
+  };
+  // Obtiene la asignatura de un evento de examen (de los temas almacenados)
+  const asigDelEvento = (e: Evento): { id: string; nombre: string } | null => {
+    const temas = Array.isArray(e.datos.temas) ? e.datos.temas.map(String) : [];
+    if (temas.length === 0) return null;
+    return asigDeTema(temas[0]!);
+  };
 
   const sug = sugerencias(datos.eventos, temasLectura(datos), datos.examenes, new Date(), datos.simulacros);
 
@@ -164,45 +183,72 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
         <section aria-labelledby="ex-hist">
           <h2 class="ex-h2" id="ex-hist">Últimos exámenes</h2>
           <ul class="ex-lista">
-            {examenesCompletados.slice(0, 5).map(e => {
-              const nota = Number(e.datos.nota);
-              const aciertos = Number(e.datos.aciertos);
-              const total = Number(e.datos.total);
-              const fecha = new Date(e.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
-              const isSimulacro = e.datos.juego === 'simulacro';
-              const temas = Array.isArray(e.datos.temas) ? e.datos.temas.map(String) : [];
-              const temasTexto = temas.length ? `${temas.length} ${temas.length === 1 ? 'tema' : 'temas'}` : 'General';
-              return (
-                <li class="card ex-item ex-historial">
-                  <button type="button" class="ex-hist-b" onClick={() => setRevisando(e)}>
-                    <span class={`ex-cuenta${nota >= 5 ? '' : ' urgente'}`} style={nota >= 7 ? '--c:var(--ok)' : undefined}>
-                      <b>{nota.toLocaleString('es-ES', { maximumFractionDigits: 1 })}</b><small>/10</small>
-                    </span>
-                    <span class="ex-t">
-                      <b>{isSimulacro ? 'Simulacro' : 'Examen'} · {temasTexto}</b>
-                      <small>{fecha} · {aciertos} de {total} correctas · Revisar</small>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
+            {examenesCompletados
+              .filter(e => {
+                // Filtrar por asignatura seleccionada
+                const a = asigDelEvento(e);
+                return !a || a.id === asigPractica;
+              })
+              .slice(0, 5)
+              .map(e => {
+                const nota = Number(e.datos.nota);
+                const aciertos = Number(e.datos.aciertos);
+                const total = Number(e.datos.total);
+                const fecha = new Date(e.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+                const isSimulacro = e.datos.juego === 'simulacro';
+                const temas = Array.isArray(e.datos.temas) ? e.datos.temas.map(String) : [];
+                const asig = asigDelEvento(e);
+                const temasTexto = temas.length ? `${temas.length} ${temas.length === 1 ? 'tema' : 'temas'}` : 'General';
+                return (
+                  <li class="card ex-item ex-historial">
+                    <button type="button" class="ex-hist-b" onClick={() => setRevisando(e)}>
+                      <span class={`ex-cuenta${nota >= 5 ? '' : ' urgente'}`} style={nota >= 7 ? '--c:var(--ok)' : undefined}>
+                        <b>{nota.toLocaleString('es-ES', { maximumFractionDigits: 1 })}</b><small>/10</small>
+                      </span>
+                      <span class="ex-t">
+                        <b>{asig ? `${asig.nombre} · ` : ''}{isSimulacro ? 'Simulacro' : 'Examen'} · {temasTexto}</b>
+                        <small>{fecha} · {aciertos} de {total} correctas · Revisar</small>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
           </ul>
         </section>
       )}
 
       <section class="ex-modos" aria-labelledby="ex-prac">
         <h2 class="ex-h2" id="ex-prac">Practicar para el simulacro</h2>
-        {temas.length === 0
-          ? <div class="card ex-vacio"><b>Aún no hay preguntas</b><p>Cuando tus apuntes tengan preguntas de test o de verdadero o falso podrás hacer exámenes de práctica.</p></div>
-          : <div class="card ex-prac">
+        <div class="card ex-prac">
+          {/* Paso 1: Asignatura */}
+          <div class="ex-campo">
+            <span class="ex-et">1. Asignatura</span>
+            <select aria-label="Asignatura" value={asigPractica} onInput={e => {
+              const val = (e.target as HTMLSelectElement).value;
+              setAsigPractica(val);
+              setTemasEx(new Set());
+            }}>
+              {PLAN_3.map(a => (
+                <option value={a.id}>{a.nombreCorto}</option>
+              ))}
+            </select>
+          </div>
+          {/* Paso 2 y 3: alcance y ajustes (solo si tiene preguntas) */}
+          {tienePreguntas ? (
+            <>
               <div class="ex-campo">
-                <span class="ex-et">Temas <small>{temasEx.size ? `${temasEx.size} marcados` : 'Sin marcar: todos'}</small></span>
+                <span class="ex-et">2. Temas <small>{temasEx.size ? `${temasEx.size} marcados` : 'Sin marcar: todos'}</small></span>
                 <div class="ex-chips">
-                  {temas.map(({ t, asig }) => <button class="ex-chip" aria-pressed={temasEx.has(t.id)} onClick={() => alternar(t.id)}>{variasAsig ? `${asig} · ` : ''}{t.numero}. {t.titulo}</button>)}
+                  {temasConPreguntas.map(({ t, n }) => (
+                    <button class="ex-chip" aria-pressed={temasEx.has(t.id)} onClick={() => alternar(t.id)}>
+                      {t.numero}. {t.titulo}
+                      {n > 0 && <small>({n})</small>}
+                    </button>
+                  ))}
                 </div>
               </div>
               <div class="ex-campo">
-                <span class="ex-et">Preguntas</span>
+                <span class="ex-et">3. Preguntas</span>
                 <div class="segmentos" role="group" aria-label="Número de preguntas">
                   {[10, 20, 30].map(x => <button aria-pressed={n === x} onClick={() => setN(x)}>{x}</button>)}
                 </div>
@@ -212,7 +258,14 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
                 <button class="btn soft" onClick={() => empezar(true)}>Simulacro de {n} min</button>
               </div>
               <p class="ex-regla">Nota sobre 10. Cada fallo resta un tercio en test y uno en verdadero o falso; en blanco no resta. El simulacro se entrega solo al acabar el tiempo.</p>
-            </div>}
+            </>
+          ) : (
+            <div class="ex-sin-preguntas">
+              <p><b>Sin preguntas todavía</b></p>
+              <p>Esta asignatura aún no tiene contenido de test. Pronto habrá preguntas de práctica.</p>
+            </div>
+          )}
+        </div>
       </section>
 
       <dialog class="ex-dialogo" ref={dialogo} aria-labelledby="ex-dt" onClick={e => { if (e.target === e.currentTarget) dialogo.current?.close(); }}>

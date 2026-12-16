@@ -1,7 +1,7 @@
-// Intérprete del Markdown permitido en el contenido: **negrita**, *cursiva* y [[id|texto]].
+// Intérprete del Markdown permitido en el contenido: **negrita**, *cursiva*, [[id|texto]] y URLs sueltas.
 // Solo trocea el texto; la pantalla pinta cada trozo como elemento, nunca con innerHTML.
 
-export interface Trozo { texto: string; negrita?: true; cursiva?: true; concepto?: string }
+export interface Trozo { texto: string; negrita?: true; cursiva?: true; concepto?: string; url?: string }
 
 interface Formato { negrita: boolean; cursiva: boolean }
 
@@ -60,7 +60,18 @@ function analizar(md: string, f: Formato, salida: Trozo[]) {
   vaciar();
 }
 
-const igual = (a: Trozo, b: Trozo) => a.negrita === b.negrita && a.cursiva === b.cursiva && a.concepto === undefined && b.concepto === undefined;
+const igual = (a: Trozo, b: Trozo) => a.negrita === b.negrita && a.cursiva === b.cursiva && a.concepto === undefined && b.concepto === undefined && a.url === undefined && b.url === undefined;
+
+const URL_SUELTA = /(https?:\/\/[^\s<>]*[^\s<>.,;:!?)\]»"'])/;
+
+/** Una URL suelta se muestra como su dominio: la dirección entera no cabe en el móvil. */
+function enlazar(t: Trozo): Trozo[] {
+  if (t.concepto !== undefined) return [t];
+  return t.texto.split(URL_SUELTA).flatMap((texto, i): Trozo[] => {
+    if (i % 2) return [{ ...t, texto: texto.replace(/^https?:\/\/(www\.)?/, '').split(/[/?#]/)[0]!, url: texto }];
+    return texto ? [{ ...t, texto }] : [];
+  });
+}
 
 export function trocear(md: string): Trozo[] {
   const crudo: Trozo[] = [];
@@ -70,7 +81,7 @@ export function trocear(md: string): Trozo[] {
     const ultimo = salida[salida.length - 1];
     if (ultimo && igual(ultimo, t)) ultimo.texto += t.texto; else salida.push(t);
   }
-  return salida;
+  return salida.flatMap(enlazar);
 }
 
 export type TablaMd = { antes: string; cabecera: string[]; filas: string[][]; despues: string };

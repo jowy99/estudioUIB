@@ -13,7 +13,10 @@ import { CONFIG_SIMULACROS } from '../estudio/simulacros.ts';
 export interface Datos { paquetes: Paquete[]; eventos: Evento[]; examenes: FechaExamen[]; simulacros: ConfigSimulacros; objetivo: number; descanso: number[] }
 
 // Paquetes que vienen con la web (cada uno en su propio fragmento, se carga bajo demanda)
-const INCLUIDOS = [() => import('../../contenido/22123-ciencies-experimentals-1/paquete.json')];
+const INCLUIDOS = [
+  () => import('../../contenido/22123-ciencies-experimentals-1/paquete.json'),
+  () => import('../../contenido/22121-educacio-fisica/paquete.json'),
+];
 
 async function cargar(): Promise<Datos> {
   for (const imp of INCLUIDOS) {

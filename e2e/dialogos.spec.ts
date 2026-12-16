@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 test('Buscador: tras cerrar con Escape se reabre con el botón y con Ctrl+K', async ({ page }) => {
   await page.goto('/');
   await page.waitForSelector('main');
+  await expect(page.getByText('Cargando…')).toHaveCount(0);   // el buscador se monta con los datos: un clic antes se pierde
   const boton = page.getByRole('button', { name: /^Buscar/ }).first();
   await boton.click();
   await expect(page.locator('dialog.bx-dialogo[open]')).toHaveCount(1);
@@ -22,6 +23,7 @@ test('Buscador: tras cerrar con Escape se reabre con el botón y con Ctrl+K', as
 test('Examen: Escape cierra el aviso de entrega', async ({ page }) => {
   await page.goto('/examen?n=10');
   await page.waitForSelector('main');
+  await expect(page.getByText('Cargando…')).toHaveCount(0);   // el buscador se monta con los datos: un clic antes se pierde
   await page.getByRole('button', { name: /entregar/i }).first().click();
   await expect(page.locator('.fb[role="dialog"].show')).toHaveCount(1);
   await page.waitForTimeout(150);   // el escuchador de teclas se vuelve a registrar tras pintar
@@ -45,6 +47,7 @@ test('Nuevo simulacro: pulsar fuera lo cierra y al reabrirlo conserva lo escrito
 test('Buscador: Ctrl+K lo reabre aunque llegue en la misma tarea en que se cierra (#33)', async ({ page }) => {
   await page.goto('/');
   await page.waitForSelector('main');
+  await expect(page.getByText('Cargando…')).toHaveCount(0);   // el buscador se monta con los datos: un clic antes se pierde
   await page.getByRole('button', { name: /^Buscar/ }).first().click();
   await expect(page.locator('dialog.bx-dialogo[open]')).toHaveCount(1);
   await page.evaluate(() => {

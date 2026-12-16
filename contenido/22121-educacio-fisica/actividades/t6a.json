@@ -1,0 +1,918 @@
+{
+ "conceptos": [
+  {
+   "id": "t6a-c-model-per-a-la-salut",
+   "apartado": "t6-6-1-1",
+   "termino": "Model per a la Salut",
+   "definicion": "Model crucial per minimitzar problemes de salut, amb l'objectiu de fomentar un efecte durador i permanent en la pràctica d'exercici físic a la població infantil i jove.",
+   "sencilla": "Un pla per ajudar els nens i joves a fer exercici de manera habitual i duradora, reduint al mínim els problemes de salut."
+  },
+  {
+   "id": "t6a-c-salut-oms-1948",
+   "apartado": "t6-6-1-2",
+   "termino": "Salut (OMS, 1948)",
+   "definicion": "Un estat de complet benestar físic, mental i social, i no tan sols l'absència d'afeccions o malalties.",
+   "sencilla": "Estar bé no només perquè no estiguis malalt, sinó perquè tens benestar físic, mental i social."
+  },
+  {
+   "id": "t6a-c-competencia-motriu",
+   "apartado": "t6-6-1-3",
+   "termino": "Competència motriu",
+   "definicion": "Elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius; habilitats motrius executades amb intel·ligència.",
+   "sencilla": "Saber moure't bé i amb intel·ligència per resoldre situacions que requereixen habilitats físiques."
+  },
+  {
+   "id": "t6a-c-capacitat-cardiorespiratoria",
+   "apartado": "t6-6-1-4",
+   "termino": "Capacitat cardiorespiratòria",
+   "definicion": "La capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+   "sencilla": "La teva capacitat per fer exercici fort i durant molt de temps gràcies al bon funcionament del cor i els pulmons."
+  },
+  {
+   "id": "t6a-c-atp-adenosina-trifosfat",
+   "apartado": "t6-6-1-5",
+   "termino": "ATP (Adenosina trifosfat)",
+   "definicion": "Energia d'ús immediat, font immediata d'energia per a totes les funcions, emmagatzemada als teixits corporals en quantitats petites i que es forma a partir de complexos processos bioquímics.",
+   "sencilla": "L'energia que tens a l'instant per moure't, però que s'esgota molt ràpidament."
+  },
+  {
+   "id": "t6a-c-fosfocreatina-pcr",
+   "apartado": "t6-6-1-5",
+   "termino": "Fosfocreatina (PCr)",
+   "definicion": "Una font d'energia no immediata, emmagatzemada als teixits corporals, capaç de reposar ràpidament les reserves d'ATP.",
+   "sencilla": "Una reserva d'energia que serveix per recarregar ràpidament l'energia immediata quan s'esgota."
+  },
+  {
+   "id": "t6a-c-etapa-esponja",
+   "apartado": "t6-6-1-1",
+   "termino": "Etapa esponja",
+   "definicion": "Concepte que descriu les etapes de la infància i l'adolescència com a moments vitals amb canvis significatius on les idees i maneres de fer calen fort, tant per a bé com per a mal.",
+   "sencilla": "El moment de la vida en què els nens i adolescents aprenen i absorbeixen tot el que els envolta com una esponja."
+  },
+  {
+   "id": "t6a-c-capacitat-motriu",
+   "apartado": "t6-6-1-3",
+   "termino": "Capacitat motriu",
+   "definicion": "Predisposició motriu que comprèn les capacitats coordinatives (consciència i domini del cos en moviment, implementació del moviment a l’espai i adequació temporal del moviment) i les capacitats condicionals (força, resistència, flexibilitat i velocitat).",
+   "sencilla": "El potencial natural que tens per moure't bé, que inclou tant el control del cos com la força i la velocitat."
+  },
+  {
+   "id": "t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv",
+   "apartado": "t6-6-1-5",
+   "termino": "Sistema energètic de molta producció, molt explosiva però de recorregut relativament curt",
+   "definicion": "Sistema de l'ATP i la PCr, de molta producció i molt explosiu però de recorregut relativament curt.",
+   "sencilla": "L'energia que fas servir quan fas un esforç molt fort però molt ràpid, que s'acaba durant molt poc temps."
+  },
+  {
+   "id": "t6a-c-glucolisi",
+   "apartado": "t6-6-1-7",
+   "termino": "Glucòlisi",
+   "definicion": "Procés mitjançant el qual el glucogen ha de ser descompost en glucosa i finalment en ATP.",
+   "sencilla": "Descompondre el glucogen en glucosa i energia."
+  },
+  {
+   "id": "t6a-c-acid-lactic",
+   "apartado": "t6-6-1-7",
+   "termino": "Àcid làctic",
+   "definicion": "Subproducte del procés per mirar de generar més ATP quan les demandes d'oxigen són tan altes que no tenim capacitat suficient per mantenir el nivell d'exigència.",
+   "sencilla": "Residu que es genera quan falta oxigen per fer energia."
+  },
+  {
+   "id": "t6a-c-glucolisi-anaerobica",
+   "apartado": "t6-6-1-7",
+   "termino": "Glucòlisi anaeròbica",
+   "definicion": "Via de la glucòlisi relacionada amb la insuficiència d'oxigen a la cèl·lula muscular.",
+   "sencilla": "Fer energia sense tenir prou oxigen."
+  },
+  {
+   "id": "t6a-c-cicle-de-krebs",
+   "apartado": "t6-6-1-8",
+   "termino": "Cicle de Krebs",
+   "definicion": "Procés pel qual s'obté energia del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes amb presència constant d'oxigen.",
+   "sencilla": "Cicle que fa servir oxigen per treure energia dels aliments."
+  },
+  {
+   "id": "t6a-c-lipolisi",
+   "apartado": "t6-6-1-8",
+   "termino": "Lipòlisi",
+   "definicion": "Via de captació d'energia on s'utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang dins del sistema aeròbic.",
+   "sencilla": "Treure energia dels greixos."
+  },
+  {
+   "id": "t6a-c-pic-maxim-d-o2",
+   "apartado": "t6-6-1-9",
+   "termino": "Pic màxim d'O2",
+   "definicion": "Factor fisiològic del desenvolupament evolutiu que correspon a la despesa cardíaca i a la capacitat dels músculs d'extraure i utilitzar energia.",
+   "sencilla": "El que depèn del que bomba el cor i de com els músculs extreuen i fan servir l'energia."
+  },
+  {
+   "id": "t6a-c-llindar-del-lactat",
+   "apartado": "t6-6-1-9",
+   "termino": "Llindar del lactat",
+   "definicion": "Factor que indica que els infants tenen una activitat glucolítica baixa, són més dependents del sistema aeròbic, produeixen menys lactat i patixen menor fatiga.",
+   "sencilla": "En els infants: produeixen menys lactat, depenen més del sistema aeròbic i es cansen menys."
+  },
+  {
+   "id": "t6a-c-capacitat-anaerobica",
+   "apartado": "t6-6-1-10",
+   "termino": "Capacitat anaeròbica",
+   "definicion": "Capacitat que millora evolutivament i madurativament gràcies a l'increment de la massa muscular, l'increment de l'activitat glucolítica i la millora de la coordinació neuromuscular.",
+   "sencilla": "Poder fer esforços forts i ràpids sense oxigen."
+  },
+  {
+   "id": "t6a-c-vo2pico",
+   "apartado": "t6-6-1-11",
+   "termino": "VO2pico",
+   "definicion": "Variable que es pot maximitzar en el disseny de sessions mitjançant factors com la genètica, la condició física inicial, el tipus d'exercici, la freqüència, la durada i la intensitat.",
+   "sencilla": "El valor que es vol millorar amb l'entrenament aeròbic."
+  }
+ ],
+ "actividades": [
+  {
+   "tipo": "test",
+   "id": "t6a-q1",
+   "apartado": "t6-6-1-1",
+   "conceptos": [
+    "t6a-c-model-per-a-la-salut",
+    "t6a-c-etapa-esponja"
+   ],
+   "pregunta": "Quina és la finalitat principal del Model per a la Salut en l'àmbit de l'educació física infantil i juvenil?",
+   "correcta": "Provocar un efecte perdurable i permanent en la pràctica d'exercici físic.",
+   "distractores": [
+    "Maximitzar el rendiment esportiu específic en competicions de l'etapa escolar.",
+    "Eliminar completament qualsevol tipus de malaltia crònica en la població adulta.",
+    "Incrementar la massa muscular esquelètica mitjançant càrregues de pes elevades."
+   ],
+   "explicacion": "L'objectiu del model és fomentar un efecte durador sobre els hàbits saludables, no el rendiment esportiu ni la curació de malalties.",
+   "pasaje": "Provocar un efecte perdurable i permanent en població infantil i jove de pràctica d'exercici físic."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q2",
+   "apartado": "t6-6-1-2",
+   "conceptos": [
+    "t6a-c-salut-oms-1948"
+   ],
+   "pregunta": "Segons la definició de l'OMS de 1948, com es conceptualitza la salut?",
+   "correcta": "Com un estat de complet benestar físic, mental i social.",
+   "distractores": [
+    "Com la absència d'afeccions o malalties agudes detectades mèdicament.",
+    "Com la capacitat física per realitzar activitats de alta intensitat diàriament.",
+    "Com el resultat d'una dieta equilibrada i l'absència total d'estrès laboral."
+   ],
+   "explicacion": "La definició de l'OMS estableix que la salut va més enllà de l'absència de malaltia, incloent el benestar físic, mental i social.",
+   "pasaje": "La salut és un estat de complet benestar físic, mental i social, i no tan sols la absència d’afeccions o malalties."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q3",
+   "apartado": "t6-6-1-3",
+   "conceptos": [
+    "t6a-c-competencia-motriu",
+    "t6a-c-capacitat-motriu"
+   ],
+   "pregunta": "Quina diferència fonamental estableixen entre competència motriu i capacitat motriu?",
+   "correcta": "La competència implica execució intel·ligent i eficaç, mentre la capacitat és una predisposició motriu.",
+   "distractores": [
+    "La competència es refereix a la força física i la capacitat a la velocitat de reacció.",
+    "La competència és innata i genètica, mentre la capacitat s'adquireix mitjançant l'entrenament.",
+    "La competència es mesura amb testos fisiològics i la capacitat amb observació directa."
+   ],
+   "explicacion": "La competència és l'execució amb intel·ligència i eficiència, i la capacitat és una predisposició que inclou aspectes coordinatius i condicionals.",
+   "pasaje": "Competència motriu: elaboració i execució eficaces i eficients... Capacitat motriu: predisposició motriu."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q4",
+   "apartado": "t6-6-1-3",
+   "conceptos": [
+    "t6a-c-capacitat-cardiorespiratoria",
+    "t6a-c-competencia-motriu"
+   ],
+   "pregunta": "Quina relació hi ha entre la condició física relacionada amb la salut i els indicadors de salut segons l'esquema d'Ortega et al. (2008)?",
+   "correcta": "La capacitat aeròbica es relaciona amb l'adipositat i la salut mental.",
+   "distractores": [
+    "La capacitat muscular i la velocitat s'associen directament amb factors de risc cardiovascular.",
+    "La capacitat aeròbica està relacionada exclusivament amb la salut òssia i dental.",
+    "La força de prensió manual prediu directament el risc de desenvolupar càncer."
+   ],
+   "explicacion": "La taula de relacions mostra clarament que la capacitat aeròbica s'associa amb adipositat/obesitat i salut mental, mentre que altres components tenen altres associacions.",
+   "pasaje": "Capacitat aeròbica | Adipositat/obesitat ... Capacitat aeròbica | Salut mental"
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q5",
+   "apartado": "t6-6-1-3",
+   "conceptos": [
+    "t6a-c-capacitat-cardiorespiratoria",
+    "t6a-c-atp-adenosina-trifosfat"
+   ],
+   "pregunta": "Quina afirmació descriu correctament el paper de l'ATP?",
+   "correcta": "És la font immediata d'energia emmagatzemada en quantitats petites als teixits.",
+   "distractores": [
+    "És una reserva energètica principal que permet cobrir distàncies de més de 800 milles.",
+    "Es genera exclusivament a través del procés de lipòlisi durant l'exercici aeròbic.",
+    "Representa la via principal per a l'obtenció d'energia en activitats de llarga durada."
+   ],
+   "explicacion": "L'ATP és la font immediata d'energia, s'emmagatzema en quantitats petites i altres reserves serveixen per reposar-lo.",
+   "pasaje": "Font immediata d’energia per a totes les funcions... S’emmagatzemen als teixits corporals... en quantitats petites."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q6",
+   "apartado": "t6-6-1-3",
+   "conceptos": [
+    "t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv",
+    "t6a-c-fosfocreatina-pcr"
+   ],
+   "pregunta": "Quina funció principal té la fosfocreatina (PCr) dins del sistema energètic?",
+   "correcta": "Renovar ràpidament les reserves d'ATP mitjançant la reacció amb ADP.",
+   "distractores": [
+    "Proporcionar energia durant hores mitjançant la oxidació de greixos sèrics.",
+    "Generar àcid làctic per augmentar la intensitat de l'esforç muscular prolongat.",
+    "Actuar com a font d'energia principal en activitats de duració superior a dos minuts."
+   ],
+   "explicacion": "La PCr es descriu com una font capaç de reposar ràpidament l'ATP, essent part d'un sistema explosiu i de curta durada.",
+   "pasaje": "La PCr renova ràpidament els magatzems d’ATP mitjançant la reacció amb ADP, que torna a formar ATP."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q7",
+   "apartado": "t6-6-1-4",
+   "conceptos": [
+    "t6a-c-capacitat-cardiorespiratoria"
+   ],
+   "pregunta": "Quin indicador individual considera l'OMS com la millor mesura de la capacitat cardiorespiratòria?",
+   "correcta": "El VO2máx",
+   "distractores": [
+    "La freqüència cardíaca de descans",
+    "El perímetre de cintura",
+    "El temps de recuperació post-exercici"
+   ],
+   "explicacion": "El VO2máx és l'indicador individual de referència per mesurar aquesta capacitat.",
+   "pasaje": "VO2máx millor indicador individual de la CC (OMS)."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q8",
+   "apartado": "t6-6-1-5",
+   "conceptos": [
+    "t6a-c-atp-adenosina-trifosfat",
+    "t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv"
+   ],
+   "pregunta": "Com són les reserves d’ATP del cos humà?",
+   "correcta": "Són molt petites però constitueixen la font immediata d'energia per a totes les funcions corporals.",
+   "distractores": [
+    "Són abundants i s'emmagatzemen principalment al teixit adipós per a ús a llarg termini.",
+    "Són la font d'energia principal durant activitats de duració prolongada i baixa intensitat.",
+    "Es generen exclusivament a partir de la descomposició de greixos en presència d'oxigen."
+   ],
+   "explicacion": "L'ATP s'emmagatzema en quantitats petites, principalment als músculs, però és la reducció màxima de fonts d'energia disponibles per a qualsevol funció del cos.",
+   "pasaje": "S’emmagatzemen als teixits corporals, principalment als músculs, però en quantitats petites."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q10",
+   "apartado": "t6-6-1-6",
+   "conceptos": [
+    "t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv",
+    "t6a-c-atp-adenosina-trifosfat"
+   ],
+   "pregunta": "Davant d'una activitat física de màxima intensitat i molt curta duració (menys de 10-15 segons), quin sistema energètic predomina?",
+   "correcta": "El sistema ATP-PCr, per la seva capacitat de producció explosiva però de recorregut curt.",
+   "distractores": [
+    "El sistema glucolític anaeròbic, per la seva alta producció de potència a mitjana intensitat.",
+    "El sistema de betaoxidació aeròbic, per la seva màxima capacitat de resistència total.",
+    "La glucòlisi aeròbica, per la seva dependència constant de la captació d'oxigen suficient."
+   ],
+   "explicacion": "El sistema ATP-PCr és un sistema de molta producció i molt explosiu, però de recorregut relativament curt, adequat per a activitats de curta duració.",
+   "pasaje": "Sistema energètic de molta producció, molt explosiva però de recorregut relativament curt."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q11",
+   "apartado": "t6-6-1-4",
+   "conceptos": [
+    "t6a-c-capacitat-cardiorespiratoria"
+   ],
+   "pregunta": "Quina relació directa hi ha entre la capacitat aeròbica i la salut?",
+   "correcta": "Una bona capacitat aeròbica disminueix el risc de patir malalties cardiovasculars i augmenta l'esperança de vida.",
+   "distractores": [
+    "Una baixa capacitat aeròbica millora la dependència del sistema energètic aeròbic en infants.",
+    "Una alta capacitat aeròbica augmenta la producció de bioproductes durant l'exercici.",
+    "La capacitat aeròbica no té relació directa amb l'estat del sistema metabòlic."
+   ],
+   "explicacion": "Una bona capacitat aeròbica redueix el risc de malalties cardiovasculars i augmenta l'esperança de vida.",
+   "pasaje": "Relació directa de bona capacitat aeròbica amb la disminució de risc de patir o desenvolupar malalties cardiovasculars i directament augmenta l’esperança de vida."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q12",
+   "apartado": "t6-6-1-5",
+   "conceptos": [
+    "t6a-c-atp-adenosina-trifosfat",
+    "t6a-c-fosfocreatina-pcr"
+   ],
+   "pregunta": "Per què el cos necessita sistemes de captació d'energia diferents de l'ATP i la PCr per a activitats de llarga duració?",
+   "correcta": "Perquè tant l'ATP com la PCr són magatzems molt reduïts que aporten energia durant molt poc temps.",
+   "distractores": [
+    "Perquè l'ATP i la PCr no s'emmagatzemen als teixits corporals i són inexistents en repòs.",
+    "Perquè el cos humà no té la capacitat metabòlica per processar carbohidrats i greixos simultàniament.",
+    "Perquè els processos d'obtenció d'energia a partir de greixos són més ràpids que els de l'ATP."
+   ],
+   "explicacion": "Les reserves d'ATP i PCr són explosives però molt reduïdes, de manera que el cos necessita emmagatzemar carbohidrats, greixos i proteïnes per sostenir la demanda energètica a mig i llarg termini.",
+   "pasaje": "Tenir molt en compte que tant ATP com PCr son quantitats d’energia molt explosives però molt reduïdes i que poden aportar energia durant molt poc temps."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q13",
+   "apartado": "t6-6-1-7",
+   "conceptos": [
+    "t6a-c-glucolisi",
+    "t6a-c-acid-lactic"
+   ],
+   "pregunta": "Quina afirmació descriu correctament el paper de l'àcid làctic en el context del sistema glucolític?",
+   "correcta": "Es considera un subproducte del procés de generació d'ATP quan hi ha una insuficiència d'oxigen a la cèl·lula muscular.",
+   "distractores": [
+    "És la font principal d'energia immediata que permet mantenir esforços de màxima intensitat durant més de dos minuts sense fatiga.",
+    "S'acumula exclusivament en el teixit adipós com a reserva energètica per ser utilitzada durant les fases de recuperació post-exercici.",
+    "Actua com a catalitzador que elimina la necessitat de glucogen muscular en activitats d'intensitat moderada i llarga duració."
+   ],
+   "explicacion": "L'àcid làctic es genera com a subproducte quan les demandes d'oxigen superen la capacitat de manteniment del nivell d'exigència, indicant una situació d'intensitat alta però amb una duració superior als sistemes ATP-PCr.",
+   "pasaje": "estarem acumulant el que es coneix com a àcid làctic (subproducte del procés per mirar de generar més ATP)"
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q14",
+   "apartado": "t6-6-1-8",
+   "conceptos": [
+    "t6a-c-cicle-de-krebs",
+    "t6a-c-lipolisi"
+   ],
+   "pregunta": "Quina característica defineix el sistema de betaoxidació (aeròbic)?",
+   "correcta": "És un procés que requereix presència constant d'oxigen i utilitza la glucòlisi aeròbica i la lipòlisi per processar carbohidrats i greixos.",
+   "distractores": [
+    "Funciona de manera independent de l'oxigen, basant-se únicament en la descomposició de la fosfocreatina per a l'alliberament ràpid d'energia.",
+    "Utilitza exclusivament les proteïnes musculars com a substrat energètic principal, generant una producció de potència màxima en poques fraccions de segon.",
+    "És un sistema anaeròbic que predomina en activitats de curta duració (menys de 10 segons) on la demanda d'ATP és immediata i explosiva."
+   ],
+   "explicacion": "La betaoxidació és el procés aeròbic que processa nutrients mitjançant el Cicle de Krebs, distingint dues vies: glucòlisi aeròbica (glucogen/glucosa) i lipòlisi (triglicèrids/àcids grassos).",
+   "pasaje": "Sistema per el qual s’obté energia del processament aeròbic, és a dir, amb presencia constant de la captació suficient d’oxigen... a través del procés conegut com a CICLE DE KREBS."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q15",
+   "apartado": "t6-6-1-9",
+   "conceptos": [
+    "t6a-c-pic-maxim-d-o2",
+    "t6a-c-llindar-del-lactat"
+   ],
+   "pregunta": "Com influeix l'edat en la capacitat de generació d'àcid làctic i la dependència energètica en els infants?",
+   "correcta": "A menys edat, l'infant és més dependent del sistema aeròbic, genera menys àcid làctic i pateix menor fatiga durant l'exercici.",
+   "distractores": [
+    "A mesura que l'infant creix, la seva dependència del sistema aeròbic augmenta significativament, reduint la necessitat de glucòlisi anaeròbica.",
+    "Els infants presenten una activitat glucolítica molt alta des dels 5 anys, la qual cosa provoca una acumulació ràpida de lactat i una recuperació lenta.",
+    "El pic màxim d'O2 en els infants és inferior al dels adults perquè la mida del cor i el volum sanguini són molt més grans, limitant la despesa cardíaca."
+   ],
+   "explicacion": "Els infants tenen una activitat glucolítica baixa i són més dependents del sistema aeròbic, cosa que resulta en menys producció de lactat i menor fatiga.",
+   "pasaje": "A menys edat, l’infant és més dependent del sistema de captació d’oxigen i, per tant, genera menys àcid làctic... sofreixen menor fatiga i recuperen més ràpid."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q16",
+   "apartado": "t6-6-1-7",
+   "conceptos": [
+    "t6a-c-glucolisi-anaerobica",
+    "t6a-c-glucolisi"
+   ],
+   "pregunta": "Quina és la diferència fonamental entre la glucòlisi anaeròbica i la glucòlisi aeròbica?",
+   "correcta": "La glucòlisi anaeròbica es relaciona amb la insuficiència d'oxigen a la cèl·lula muscular, mentre que l'aeròbica requereix presència constant d'oxigen.",
+   "distractores": [
+    "La glucòlisi anaeròbica utilitza exclusivament greixos com a font d'energia, mentre que l'aeròbica utilitza glucogen muscular per a esforços de curta duració.",
+    "La glucòlisi anaeròbica és un sistema de producció d'energia lenta i de gran capacitat, mentre que l'aeròbica és ràpida però de capacitat mínima.",
+    "La glucòlisi anaeròbica es produeix durant activitats de més de 5 minuts, mentre que l'aeròbica es limita a activitats de menys de 30 segons."
+   ],
+   "explicacion": "La glucòlisi anaeròbica està vinculada a la manca d'oxigen a la cèl·lula muscular, diferenciant-la del procés aeròbic.",
+   "pasaje": "La glucòlisi pot ser anaeròbica o aeròbica; la primera es relaciona amb la insuficiència d’oxigen a la cèl·lula muscular."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q17",
+   "apartado": "t6-6-1-8",
+   "conceptos": [
+    "t6a-c-lipolisi",
+    "t6a-c-cicle-de-krebs"
+   ],
+   "pregunta": "Quins substrats energètics s'utilitzen principalment durant la via de la lipòlisi dins del sistema aeròbic?",
+   "correcta": "Triglicèrids musculars i àcids grassos lliures en sang.",
+   "distractores": [
+    "Glucogen hepàtic i glucosa sèrica, ja que són les fonts principals per a la glucòlisi aeròbica en situacions de baixa intensitat.",
+    "Fosfocreatina i ATP emmagatzemat al teixit muscular, essencials per a la producció explosiva d'energia en les primeres fases de l'exercici.",
+    "Proteïna muscular i aminoàcids lliures, que constitueixen la font energètica dominant en activitats d'ultradistància sense ingesta calòrica."
+   ],
+   "explicacion": "La lipòlisi és la via on s'utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang, a diferència de la glucòlisi aeròbica.",
+   "pasaje": "la LIPÒLISI A. (a on s’utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang)"
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q18",
+   "apartado": "t6-6-1-9",
+   "conceptos": [
+    "t6a-c-pic-maxim-d-o2",
+    "t6a-c-capacitat-anaerobica"
+   ],
+   "pregunta": "Quin factor fisiològic explica la millora de la capacitat anaeròbica amb l'avanç de l'edat?",
+   "correcta": "L'increment de la massa muscular i l'increment de l'activitat glucolítica.",
+   "distractores": [
+    "La disminució de la dependència del sistema aeròbic i l'augment de la capacitat de recuperació ràpida de la fosfocreatina.",
+    "L'augment de la mida del cor i del volum del corrent sanguini, que incrementa la despesa cardíaca màxima.",
+    "La millora de l'economia de carrera que redueix significativament la despesa d'oxigen durant l'esforç físic."
+   ],
+   "explicacion": "El desenvolupament de la capacitat anaeròbica depèn de tres factors: l'increment de la massa muscular, l'increment de l'activitat glucolítica i la millora de la coordinació neuromuscular.",
+   "pasaje": "3 factors del desenvolupament de la capacitat: increment de la massa muscular, increment activitat glucolítica, millora de la coordinació neuromuscular."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q19",
+   "apartado": "t6-6-1-10",
+   "conceptos": [
+    "t6a-c-capacitat-anaerobica"
+   ],
+   "pregunta": "Quins factors determinen el desenvolupament i la millora de la capacitat anaeròbica?",
+   "correcta": "Increment de la massa muscular, activitat glucolítica i coordinació neuromuscular.",
+   "distractores": [
+    "Reducció de la massa muscular, dependència del sistema aeròbic i menor producció de lactat.",
+    "Augment de la capacitat de recuperació de la fosfocreatina i menor fatiga muscular.",
+    "Disminució de la intensitat de l'esforç, major economia de carrera i reducció de la despesa d'oxigen."
+   ],
+   "explicacion": "Hi ha tres factors clau per al desenvolupament d'aquesta capacitat.",
+   "pasaje": "3 factors del desenvolupament de la capacitat: increment de la massa muscular, increment activitat glucolítica, millora de la coordinació neuromuscular."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q20",
+   "apartado": "t6-6-1-10",
+   "conceptos": [
+    "t6a-c-capacitat-anaerobica"
+   ],
+   "pregunta": "Com afecta l'augment de l'edat a les característiques de la capacitat anaeròbica?",
+   "correcta": "Augmenta la capacitat d'obtenció d'energia per glucòlisi anaeròbica, augmenta la fatiga i disminueix la capacitat de recuperació.",
+   "distractores": [
+    "Disminueix la producció de lactat, augmenta la dependència del sistema aeròbic i redueix la fatiga.",
+    "Millora l'economia de carrera i redueix significativament la despesa d'oxigen durant l'esforç.",
+    "Augmenta la capacitat de recuperació ràpida de la fosfocreatina i millora la resposta cardiorespiratòria."
+   ],
+   "explicacion": "A més edat hi ha més capacitat glucolítica però també més fatiga i menys recuperació.",
+   "pasaje": "A més edat, més capacitat d’obtenció d’energia per glucòlisi anaeròbica (+ràpids, +potència, +fatiga, -capacitat de recuperació)."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q21",
+   "apartado": "t6-6-1-11",
+   "conceptos": [
+    "t6a-c-vo2pico"
+   ],
+   "pregunta": "Quin factor és considerat crucial per maximitzar el VO2pico en joves?",
+   "correcta": "La intensitat, des del 85% de la FC màxima fins a exercici a màxim esforç.",
+   "distractores": [
+    "L'edat, ja que cal ajustar l'entrenament a períodes específics de maduració biològica.",
+    "La durada de la sessió, que ha de ser obligatòriament superior a 60 minuts per sessió.",
+    "El tipus d'exercici continu únicament, ja que l'entrenament intervàl·lic no mostra bons resultats."
+   ],
+   "explicacion": "La intensitat és el factor crucial, especificant el rang de freqüència cardíaca.",
+   "pasaje": "Intensitat: factor crucial, des del 85% de la FC màxima fins a exercici a màxim esforç."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q22",
+   "apartado": "t6-6-1-11",
+   "conceptos": [
+    "t6a-c-vo2pico"
+   ],
+   "pregunta": "Quina recomanació sobre la freqüència i el tipus d'exercici es dona per millorar el VO2pico?",
+   "correcta": "Tres sessions setmanals, podent funcionar tant el treball continu com l'intervàl·lic.",
+   "distractores": [
+    "Una única sessió setmanal de durada molt llarga sense interrupcions ni variacions d'intensitat.",
+    "Cinc sessions setmanals exclusivament amb exercicis de baixa intensitat i llarga durada.",
+    "Dos sessions setmanals obligatòriament amb entrenament de força i sense implicació de grups musculars grans."
+   ],
+   "explicacion": "El temari estableix una freqüència de tres sessions i la validesa de dos formats d'exercici.",
+   "pasaje": "Freqüència: tres sessions setmanals... Tipus d’exercici: poden funcionar tant el treball continu com l’intervàl·lic..."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q23",
+   "apartado": "t6-6-1-12",
+   "conceptos": [
+    "t6a-c-capacitat-cardiorespiratoria"
+   ],
+   "pregunta": "Quins enfocaments metodològics simultanis són apropiats per al context escolar i la millora de les capacitats?",
+   "correcta": "Repeticions d’esprints, exercicis d’alta intensitat, circuits i activitats intermitents.",
+   "distractores": [
+    "Només activitats de carrera contínua a baixa intensitat sense variacions ni canvis de ritme.",
+    "Exercicis estàtics de flexibilitat prolongada i respiració diafragmàtica sense moviment.",
+    "Competicions de resistència de llarga durada sense descansos ni modificacions de les regles."
+   ],
+   "explicacion": "Els enfocaments mixts són apropiats per a l'escola.",
+   "pasaje": "Els mètodes per a un enfocament mixt són les repeticions d’esprints, exercicis d’alta intensitat, circuits, activitats intermitents..."
+  },
+  {
+   "tipo": "test",
+   "id": "t6a-q24",
+   "apartado": "t6-6-1-12",
+   "conceptos": [
+    "t6a-c-capacitat-cardiorespiratoria"
+   ],
+   "pregunta": "Quina és la recomanació general de freqüència i intensitat per millorar les capacitats aeròbica i anaeròbica?",
+   "correcta": "Més de 3 vegades per setmana i més del 85% de la freqüència cardíaca màxima.",
+   "distractores": [
+    "Una vegada per setmana i una intensitat inferior al 50% de la freqüència cardíaca màxima.",
+    "Dues vegades per setmana i una intensitat compresa entre el 60% i el 70% de la FC màxima.",
+    "Quatre vegades per setmana però amb una intensitat molt baixa per evitar la fatiga muscular."
+   ],
+   "explicacion": "La taula de recomanacions generals especifica clarament aquests valors mínims de freqüència i intensitat.",
+   "pasaje": "Freqüència: Més de 3 vegades per setmana... Intensitat: Més del 85% de la FC..."
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf1",
+   "apartado": "t6-6-1-1",
+   "conceptos": [
+    "t6a-c-model-per-a-la-salut",
+    "t6a-c-etapa-esponja"
+   ],
+   "afirmacion": "L'infància i l'adolescència són etapes fonamentals per fomentar un efecte durador en la pràctica d'exercici físic, ja que es tracta de moments vitals amb canvis significatius on les idees i maneres de fer calen fort, actuant com un concepte esponja.",
+   "explicacion": "Aquesta afirmació és vertadera. L'objectiu del model és provocar un efecte perdurable en la població infantil i jove. Aquestes etapes són vitals perquè són moments en la vida d'una persona on les idees i maneres de fer calen fort, tant per lo positiu com per lo negatiu, sota el concepte d'esponja.",
+   "pasaje": "Infància i adolescència son etapes fonamentals. Son dues etapes vitals amb canvis significatius tant fisiològics com psicològics i hem de tenir clar que son moments en la vida d’una persona o les idees i les maneres de fer calen fort, tant per lo positiu com per lo negatiu (concepte esponja).",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf2",
+   "apartado": "t6-6-1-3",
+   "conceptos": [
+    "t6a-c-competencia-motriu",
+    "t6a-c-capacitat-motriu"
+   ],
+   "afirmacion": "La competència motriu implica l'elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius, mentre que la capacitat motriu es refereix a la predisposició motriu que comprèn capacitats coordinatives i condicionals.",
+   "explicacion": "La competència motriu és l'elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius. La capacitat motriu és una predisposició motriu que inclou les capacitats coordinatives (consciència i domini del cos, implementació de l'espai i adequació temporal) i les condicionals (força, resistència, flexibilitat i velocitat).",
+   "pasaje": "Competència motriu: elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius... Capacitat motriu: predisposició motriu. Comprèn les capacitats coordinatives (consciència i domini del cos en moviment, implementació del moviment a l’espai i adequació temporal del moviment) i les capacitats condicionals (força, resistència, flexibilitat i velocitat).",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf3",
+   "apartado": "t6-6-1-4",
+   "conceptos": [
+    "t6a-c-capacitat-cardiorespiratoria"
+   ],
+   "afirmacion": "La capacitat cardiorespiratòria representa una mesura directa de l'estat general de salut d'una persona i de manera específica de l'estat del sistema cardiovascular, respiratori i metabòlic.",
+   "explicacion": "Verdader: La capacitat cardiorespiratòria (CC) és la capacitat general dels sistemes cardiovascular i respiratori per realitzar exercici vigorós de manera prolongada. A més, la CC representa una mesura directa de l'estat general de salut i de l'estat específic dels sistemes cardiovascular, respiratori i metabòlic.",
+   "pasaje": "La CC representa una mesura directa de l’estat general de salut d’una persona i de manera específica de l’estat del sistema cardiovascular, respiratori i metabòlic. CC: és la capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf4",
+   "apartado": "t6-6-1-5",
+   "conceptos": [
+    "t6a-c-atp-adenosina-trifosfat",
+    "t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv"
+   ],
+   "afirmacion": "L'ATP és la font immediata d'energia per a totes les funcions del cos humà i s'emmagatzema als teixits corporals, principalment als músculs, però en quantitats petites, constituint un sistema energètic de molta producció i molt explosiu però de recorregut relativament curt.",
+   "explicacion": "La molècula d'ATP és la reducció màxima de les fonts d'energia disponibles per a qualsevol funció del cos i s'emmagatzema als teixits corporals, principalment als músculs, però en quantitats petites. A més, es descriu com un sistema energètic de molta producció i molt explosiu, però de recorregut relativament curt.",
+   "pasaje": "La molècula d’ATP és la reducció màxima de les fonts d’energia disponibles per a qualsevol funció del cos humà. S’emmagatzemen als teixits corporals, principalment als músculs, però en quantitats petites... Sistema energètic de molta producció, molt explosiva però de recorregut relativament curt.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf5",
+   "apartado": "t6-6-1-5",
+   "conceptos": [
+    "t6a-c-fosfocreatina-pcr"
+   ],
+   "afirmacion": "La fosfocreatina és una font d'energia no immediata emmagatzemada als teixits corporals que és capaç de reposar ràpidament les reserves d'ATP.",
+   "explicacion": "Verdader: La fosfocreatina (PCr) és una font d'energia no immediata, emmagatzemada als teixits corporals, amb la capacitat de reposar ràpidament les reserves d'ATP.",
+   "pasaje": "La fosfocreatina (PCr) és una font d’energia no immediata, emmagatzemada als teixits corporals, capaç de reposar ràpidament les reserves d’ATP.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf6",
+   "apartado": "t6-6-1-6",
+   "conceptos": [
+    "t6a-c-fosfocreatina-pcr"
+   ],
+   "afirmacion": "En el sistema ATP-PCr, la molècula d'ATP es trenca i allibera energia, mentre que la PCr renova ràpidament els magatzems d'ATP mitjançant la reacció amb ADP per tornar a formar ATP, en un procés de reaccions químiques que es retroalimenten.",
+   "explicacion": "La molècula d'ATP es trenca i allibera energia, i la PCr renova ràpidament els magatzems d'ATP mitjançant la reacció amb ADP, que torna a formar ATP. Aquestes reaccions es retroalimenten per aconseguir alliberar més energia a partir d'aquest sistema.",
+   "pasaje": "La molècula d’ATP es trenca i allibera energia. La PCr renova ràpidament els magatzems d’ATP mitjançant la reacció amb ADP, que torna a formar ATP. Aquestes reaccions es retroalimenten.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf7",
+   "apartado": "t6-6-1-7",
+   "conceptos": [
+    "t6a-c-glucolisi",
+    "t6a-c-acid-lactic"
+   ],
+   "afirmacion": "El sistema glucolític es sosté en el glucogen muscular i, quan les demandes d'oxigen de l'exercici físic són tan altes que no hi ha capacitat suficient per mantenir el nivell d'exigència, s'acumula l'àcid làctic com a subproducte del procés per generar més ATP.",
+   "explicacion": "La glucòlisi anaeròbica es relaciona amb la insuficiència d'oxigen a la cèl·lula muscular. Si les demandes d'oxigen són tan altes que no tenim capacitat suficient per mantenir el nivell d'exigència, estarem acumulant l'àcid làctic, que és el subproducte del procés per mirar de generar més ATP.",
+   "pasaje": "El que hem d’entendre i tenir clar és que si les demandes d’oxigen de l’exercici físic son tant altes que no tenim capacitat suficient per mantenir el nivell d’exigència, estarem acumulant el que es coneix com a àcid làctic (subproducte del procés per mirar de generar més ATP)",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf8",
+   "apartado": "t6-6-1-8",
+   "conceptos": [
+    "t6a-c-cicle-de-krebs",
+    "t6a-c-lipolisi"
+   ],
+   "afirmacion": "El sistema de betaoxidació obté energia del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes a través del cicle de Krebs, i inclou dues vies de captació d'energia: la glucòlisi aeròbica i la lipòlisi.",
+   "explicacion": "Aquest sistema es basa en la presència constant d'oxigen per processar nutrients mitjançant el cicle de Krebs. Les dues vies de captació són la glucòlisi aeròbica, que processa sobretot glucogen muscular i glucosa en sang, i la lipòlisi, que utilitza triglicèrids musculars i àcids grassos lliures en sang.",
+   "pasaje": "Sistema per el qual s’obté energia del processament aeròbic, és a dir, amb presencia constant de la captació suficient d’oxigen, del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes a través del procés conegut com a CICLE DE KREBS. Aquest procés té dues vies de captació d’energia: GLUCÒLISI A. (a on es posen en processament sobretot glucogen muscular i glucosa en sang) i la LIPÒLISI A. (a on s’utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang)",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf9",
+   "apartado": "t6-6-1-9",
+   "conceptos": [
+    "t6a-c-pic-maxim-d-o2",
+    "t6a-c-llindar-del-lactat"
+   ],
+   "afirmacion": "En referència al pic màxim d'oxigen, les millores venen donades per l'augment de la mida corporal, del cor i del volum del corrent sanguini, mentre que els infants són més dependents del sistema de captació d'oxigen, generen menys àcid làctic i recuperen més ràpid.",
+   "explicacion": "L'evolució del pic màxim d'oxigen està lligada a factors fisiològics com l'augment de la mida corporal i cardíaca. A menys edat, la major dependència del sistema aeròbic provoca una menor producció de lactat, una menor fatiga i una recuperació més ràpida.",
+   "pasaje": "Aquestes millores venen donades per l’augment de la mida corporal, l’augment de la mida del cor i del volum del corrent sanguini. A menys edat, l’infant és més dependent del sistema de captació d’oxigen i, per tant, genera menys àcid làctic però té menys capacitat de generar esforços de molta intensitat durant temps llargs, sofreixen menor fatiga i recuperen més ràpid.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf10",
+   "apartado": "t6-6-1-10",
+   "conceptos": [
+    "t6a-c-capacitat-anaerobica"
+   ],
+   "afirmacion": "La millora evolutiva de la capacitat anaeròbica es deu a l'increment de la massa muscular, l'increment de l'activitat glucolítica i la millora de la coordinació neuromuscular.",
+   "explicacion": "Aquests tres factors fisiològics són els responsables del desenvolupament de la capacitat anaeròbica a mesura que avança la maduració.",
+   "pasaje": "3 factors del desenvolupament de la capacitat: increment de la massa muscular, increment activitat glucolítica, millora de la coordinació neuromuscular.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf11",
+   "apartado": "t6-6-1-11",
+   "conceptos": [
+    "t6a-c-vo2pico"
+   ],
+   "afirmacion": "Per maximitzar el VO2pico en joves, la genètica influeix en la resposta a l'entrenament, es recomanen tres sessions setmanals de 30 a 60 minuts, i la intensitat és un factor crucial que pot anar des del 85% de la FC màxima fins a exercici a màxim esforç.",
+   "explicacion": "Els factors per al disseny de sessions inclouen la freqüència (tres sessions/setmana), la durada (30-60 min) i una intensitat alta (des del 85% FC màxima) com a element clau, tot i que la genètica també determina la resposta individual.",
+   "pasaje": "Genètica: influeix en la resposta a l’entrenament... Freqüència: tres sessions setmanals. Durada: 30–60 minuts per sessió. Intensitat: factor crucial, des del 85% de la FC màxima fins a exercici a màxim esforç.",
+   "verdadera": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf12",
+   "apartado": "t6-6-1-1",
+   "conceptos": [
+    "t6a-c-model-per-a-la-salut",
+    "t6a-c-etapa-esponja"
+   ],
+   "afirmacion": "El Model per a la Salut té com a objectiu principal minimitzar problemes de salut a través d'una única sessió d'exercici físic intensiu, sense necessitat de fomentar hàbits duradors en la població infantil i jove.",
+   "explicacion": "Fals: L'objectiu del Model per a la Salut és provocar un efecte perdurable i permanent en la població infantil i jove de pràctica d'exercici físic, ja que l'infància i l'adolescència són etapes fonamentals per minimitzar problemes de salut.",
+   "pasaje": "Provocar un efecte perdurable i permanent en població infantil i jove de pràctica d’exercici físic.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf13",
+   "apartado": "t6-6-1-3",
+   "conceptos": [
+    "t6a-c-competencia-motriu",
+    "t6a-c-capacitat-motriu"
+   ],
+   "afirmacion": "La capacitat motriu es defineix com l'elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius, mentre que la competència motriu comprèn les predisposicions coordinatives i condicionals.",
+   "explicacion": "Fals: La competència motriu implica l'elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius, mentre que la capacitat motriu es refereix a la predisposició motriu que comprèn capacitats coordinatives i condicionals.",
+   "pasaje": "Competència motriu: elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius; habilitats motrius executades amb intel·ligència.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf14",
+   "apartado": "t6-6-1-5",
+   "conceptos": [
+    "t6a-c-atp-adenosina-trifosfat",
+    "t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv"
+   ],
+   "afirmacion": "Les reserves d'ATP són tan grans que permeten cobrir distàncies de diverses milles sense necessitat de ser reposades per altres sistemes energètics com la fosfocreatina o els carbohidrats.",
+   "explicacion": "Fals: La molècula d'ATP s'emmagatzema als teixits corporals, principalment als músculs, però en quantitats petites, constituint un sistema energètic de molta producció i molt explosiu però de recorregut relativament curt.",
+   "pasaje": "La molècula d’ATP és la reducció màxima de les fonts d’energia disponibles per a qualsevol funció del cos humà. S’emmagatzemen als teixits corporals, principalment als músculs, però en quantitats petites.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf15",
+   "apartado": "t6-6-1-7",
+   "conceptos": [
+    "t6a-c-glucolisi",
+    "t6a-c-acid-lactic"
+   ],
+   "afirmacion": "La glucòlisi anaeròbica és un procés que requereix una presència constant i suficient d'oxigen a la cèl·lula muscular per evitar l'acumulació d'àcid làctic i mantenir l'energia.",
+   "explicacion": "Fals: La glucòlisi pot ser anaeròbica o aeròbica; la primera es relaciona amb la insuficiència d’oxigen a la cèl·lula muscular, cosa que provoca l'acumulació d'àcid làctic com a subproducte.",
+   "pasaje": "La glucòlisi pot ser anaeròbica o aeròbica; la primera es relaciona amb la insuficiència d’oxigen a la cèl·lula muscular.",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf16",
+   "apartado": "t6-6-1-8",
+   "conceptos": [
+    "t6a-c-cicle-de-krebs",
+    "t6a-c-lipolisi"
+   ],
+   "afirmacion": "Dins del sistema de betaoxidació, la lipòlisi és la via de captació d'energia on es posen en processament sobretot el glucogen muscular i la glucosa en sang.",
+   "explicacion": "Fals: La lipòlisi és la via on s’utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang, mentre que la glucòlisi aeròbica és on es posen en processament sobretot glucogen muscular i glucosa en sang.",
+   "pasaje": "Aquest procés té dues vies de captació d’energia: GLUCÒLISI A. (a on es posen en processament sobretot glucogen muscular i glucosa en sang) i la LIPÒLISI A. (a on s’utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang)",
+   "verdadera": false
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf17",
+   "apartado": "t6-6-1-1",
+   "conceptos": [
+    "t6a-c-model-per-a-la-salut",
+    "t6a-c-etapa-esponja"
+   ],
+   "afirmacion": "La salut, segons l'Organització Mundial de la Salut el 1948, es defineix com un estat d'absència total d'afeccions o malalties que permeti el benestar físic i mental.",
+   "explicacion": "Fals: La salut és un estat de complet benestar físic, mental i social, i no tan sols l'absència d'afeccions o malalties.",
+   "pasaje": "La salut és un estat de complet benestar físic, mental i social, i no tan sols la absència d'afeccions o malalties",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf18",
+   "apartado": "t6-6-1-3",
+   "conceptos": [
+    "t6a-c-capacitat-motriu"
+   ],
+   "afirmacion": "Les capacitats coordinatives, com la consciència i domini del cos en moviment, formen part de les capacitats condicionals que inclouen força, resistència, flexibilitat i velocitat.",
+   "explicacion": "Fals: Les capacitats coordinatives i les capacitats condicionals són dos grups diferenciats dins de la capacitat motriu.",
+   "pasaje": "Comprèn les capacitats coordinatives (consciència i domini del cos en moviment, implementació del moviment a l’espai i adequació temporal del moviment) i les capacitats condicionals (força, resistència, flexibilitat i velocitat).",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf19",
+   "apartado": "t6-6-1-4",
+   "conceptos": [
+    "t6a-c-capacitat-cardiorespiratoria"
+   ],
+   "afirmacion": "El component genètic de la capacitat cardiorespiratòria, mesurada mitjançant el VO2máx, ronda un percentatge del 80-90%, deixant molt poc marge per a la millora mitjançant entrenaments específics.",
+   "explicacion": "Fals: El component genètic ronda el llindar del 40-65%, per tant el % restant és millorable a través d’entrenaments destinats a la millora de la capacitat cardiorespiratòria.",
+   "pasaje": "El component genètic ronda el llindar del 40-65%, per tant el % restant és millorable a través d’entrenaments destinats a la millora de la capacitat cardiorespiratòria.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf20",
+   "apartado": "t6-6-1-5",
+   "conceptos": [
+    "t6a-c-atp-adenosina-trifosfat",
+    "t6a-c-sistema-energetic-de-molta-produccio-molt-explosiv"
+   ],
+   "afirmacion": "La molècula d'ATP s'emmagatzema en grans quantitats als teixits corporals, principalment als músculs, per permetre un sistema energètic de producció moderada i de llarga durada.",
+   "explicacion": "Fals: L'ATP s'emmagatzema als teixits corporals, principalment als músculs, però en quantitats petites, constituint un sistema energètic de molta producció i molt explosiu però de recorregut relativament curt.",
+   "pasaje": "S’emmagatzemen als teixits corporals, principalment als músculs, però en quantitats petites.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf21",
+   "apartado": "t6-6-1-7",
+   "conceptos": [
+    "t6a-c-glucolisi-anaerobica",
+    "t6a-c-acid-lactic"
+   ],
+   "afirmacion": "La glucòlisi anaeròbica es relaciona amb la suficiència d’oxigen a la cèl·lula muscular, evitant així l'acumulació d'àcid làctic durant activitats d'intensitat alta.",
+   "explicacion": "Fals: La glucòlisi anaeròbica es relaciona amb la insuficiència d’oxigen a la cèl·lula muscular.",
+   "pasaje": "La glucòlisi pot ser anaeròbica o aeròbica; la primera es relaciona amb la insuficiència d’oxigen a la cèl·lula muscular.",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "vf",
+   "id": "t6a-vf22",
+   "apartado": "t6-6-1-8",
+   "conceptos": [
+    "t6a-c-cicle-de-krebs",
+    "t6a-c-lipolisi"
+   ],
+   "afirmacion": "Dins del sistema de betaoxidació, la glucòlisi aeròbica és la via de captació d'energia on s’utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang.",
+   "explicacion": "Fals: La lipòlisi és la via on s’utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang, mentre que la glucòlisi aeròbica processa glucogen muscular i glucosa en sang.",
+   "pasaje": "GLUCÒLISI A. (a on es posen en processament sobretot glucogen muscular i glucosa en sang) i la LIPÒLISI A. (a on s’utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang)",
+   "verdadera": false,
+   "rebuscada": true
+  },
+  {
+   "tipo": "clasificar",
+   "id": "t6a-cl1",
+   "apartado": "t6-6-1-6",
+   "conceptos": [
+    "t6a-c-atp-adenosina-trifosfat",
+    "t6a-c-fosfocreatina-pcr"
+   ],
+   "enunciado": "Quin sistema energètic és?",
+   "categorias": [
+    {
+     "id": "c",
+     "nombre": "ATP-PCr (fosfagen)"
+    },
+    {
+     "id": "d",
+     "nombre": "Glucolític"
+    },
+    {
+     "id": "e",
+     "nombre": "Betaoxidació (aeròbic)"
+    }
+   ],
+   "elementos": [
+    {
+     "texto": "No supera els 10-15 segons d'activitat.",
+     "categoria": "c",
+     "explicacion": "El sistema es caracteritza per activitats de curta duració que no poden mantenir-se més enllà d'aquest límit temporal."
+    },
+    {
+     "texto": "La fosfocreatina reacciona amb l'ADP per tornar a formar ATP de manera immediata.",
+     "categoria": "c",
+     "explicacion": "Aquesta reacció química permet renovar ràpidament els magatzems d'ATP, mantenint el subministrament energètic durant esforços molt breus."
+    },
+    {
+     "texto": "És un sistema de molta producció i molt explosiu, però de recorregut relativament curt.",
+     "categoria": "c",
+     "explicacion": "Les reserves d'energia són molt reduïdes i s'esgoten ràpidament, tot i que permeten alliberar gran quantitat d'energia en molt poc temps."
+    },
+    {
+     "texto": "La capacitat de producció total d'ATP és mínima.",
+     "categoria": "c",
+     "explicacion": "Degut a les quantitats molt reduïdes d'ATP i PCr emmagatzemades, el volum total d'energia que pot generar és limitat."
+    },
+    {
+     "texto": "S'associa a proves de 100 metres.",
+     "categoria": "c",
+     "explicacion": "Aquesta distància de velocitat pura requereix un esforç màxim i molt breu, característic del rendiment d'aquest sistema."
+    },
+    {
+     "texto": "Les activitats duren aproximadament entre 30 i 120 segons.",
+     "categoria": "d",
+     "explicacion": "Aquest sistema cobreix esforços de duració intermèdia, superant el límit del sistema ATP-PCr però sense arribar a la resistència prolongada."
+    },
+    {
+     "texto": "S'acumula àcid làctic quan les demandes d'oxigen superen la capacitat de manteniment.",
+     "categoria": "d",
+     "explicacion": "L'àcid làctic es genera com a subproducte del procés per intentar generar més ATP quan no hi ha prou oxigen disponible."
+    },
+    {
+     "texto": "Es denomina glucòlisi anaeròbica quan hi ha insuficiència d'oxigen a la cèl·lula muscular.",
+     "categoria": "d",
+     "explicacion": "Aquesta via de producció s’activa específicament en condicions de manca d'oxigen per descompondre el glucogen en glucosa i ATP."
+    },
+    {
+     "texto": "S'associa a proves de 200 a 800 metres.",
+     "categoria": "d",
+     "explicacion": "Aquestes distàncies requereixen una intensitat molt alta que supera la capacitat aeròbica immediata però no arriba a l'esforç màxim absolut."
+    },
+    {
+     "texto": "Requereix una presència constant i suficient de captació d'oxigen.",
+     "categoria": "e",
+     "explicacion": "El sistema només pot funcionar de manera eficient quan hi ha un subministrament continu d'oxigen als teixits."
+    },
+    {
+     "texto": "El processament es realitza a través del CICLE DE KREBS.",
+     "categoria": "e",
+     "explicacion": "Aquest cicle metabòlic és el responsable de descompondre els nutrients per alliberar energia de manera aeròbica."
+    },
+    {
+     "texto": "Inclou la glucòlisi aeròbica i la lipòlisi aeròbica com a vies de captació.",
+     "categoria": "e",
+     "explicacion": "El sistema utilitza dues rutes metabòliques diferents per processar carbohidrats i greixos respectivament."
+    },
+    {
+     "texto": "Utilitza sobretot triglicèrids musculars i àcids grassos lliures en sang.",
+     "categoria": "e",
+     "explicacion": "Aquests substrats són els principals fonts energètiques durant la via de lipòlisi aeròbica."
+    },
+    {
+     "texto": "S'associa a proves de 5.000 metres o ultradistància.",
+     "categoria": "e",
+     "explicacion": "Aquestes proves requereixen un rendiment sostingut i eficient, característic del domini del sistema aeròbic."
+    }
+   ]
+  }
+ ]
+}

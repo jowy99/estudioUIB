@@ -3,5 +3,35 @@
     "codigo": "R-01",
     "texto": "estudio de 3.º geip · uib",
     "motivo": "El pie (src/ui/pie.css) es solo de escritorio por diseño; en móvil la marca ya está en la navegación. Decidido por el usuario el 7-12-2026."
+  },
+  {
+    "codigo": "R-01",
+    "texto": "ciències experimentals i la seva didàctica i (biologia-química)",
+    "motivo": "Portada de Juegos: en móvil las tarjetas muestran solo el nombre corto. Decidido por el usuario el 14-12-2026."
+  },
+  {
+    "codigo": "R-01",
+    "texto": "educació física i hàbits saludables",
+    "motivo": "Portada de Juegos: en móvil las tarjetas muestran solo el nombre corto. Decidido por el usuario el 14-12-2026."
+  },
+  {
+    "codigo": "R-01",
+    "texto": "observació i documentació",
+    "motivo": "Portada de Juegos: en móvil las tarjetas muestran solo el nombre corto. Decidido por el usuario el 14-12-2026."
+  },
+  {
+    "codigo": "R-01",
+    "texto": "educació artística i estètica. fonaments",
+    "motivo": "Portada de Juegos: en móvil las tarjetas muestran solo el nombre corto. Decidido por el usuario el 14-12-2026."
+  },
+  {
+    "codigo": "R-01",
+    "texto": "educació artística: música",
+    "motivo": "Portada de Juegos: en móvil las tarjetas muestran solo el nombre corto. Decidido por el usuario el 14-12-2026."
+  },
+  {
+    "codigo": "R-01",
+    "texto": "mitjans i recursos tecnològics",
+    "motivo": "Portada de Juegos: en móvil las tarjetas muestran solo el nombre corto. Decidido por el usuario el 14-12-2026."
   }
 ]

@@ -8,8 +8,10 @@ import { useRuta, type Ruta } from './router.ts';
 import { useDatos } from './datos/useDatos.ts';
 import { Inicio } from './pantallas/Inicio.tsx';
 import { Estudiar, Errores } from './pantallas/Secciones.tsx';
-import { Juegos, JuegoInicio } from './pantallas/Juegos.tsx';
+import { Juegos, JuegoInicio, ElegirAsignatura } from './pantallas/Juegos.tsx';
+import { PLAN_3 } from './contenido/plan.ts';
 import type { Datos } from './datos/useDatos.ts';
+import { asignaturaDeUrl, asignaturaActual, type Eleccion } from './estudio/asignatura.ts';
 
 // Pantallas que se cargan al abrirlas (el arranque solo lleva Inicio, navegación y catálogos)
 const Teoria = lazy(() => import('./pantallas/Teoria.tsx').then(m => ({ default: m.Teoria })));
@@ -38,11 +40,37 @@ function Jugar({ datos }: { datos: Datos }) {
     : tipo === 'clasificar' ? <Clasifica key={k} datos={datos} /> : tipo === 'ordenar' ? <Ordena key={k} datos={datos} />
     : tipo === 'mudo' ? <Mudo key={k} datos={datos} /> : tipo === 'explica' ? <Explica key={k} datos={datos} /> : tipo === 'parte' ? <Parte key={location.search} datos={datos} /> : <Partida key={k} datos={datos} />;
 }
+
+// Juegos nunca mezcla asignaturas: las tres rutas de juego reciben solo el paquete de la actual.
+const CLAVE_ASIG = 'brot-juegos-asignatura';
+function PorAsignatura({ datos, ruta, visita, setVisita }: { datos: Datos; ruta: Extract<Ruta, { nombre: 'juegos' | 'juego' | 'jugar' }>; visita: string | null; setVisita: (v: string | null) => void }) {
+  const [eleccion, setEleccion] = useState<Eleccion | null>(() => {
+    try { return JSON.parse(localStorage.getItem(CLAVE_ASIG) ?? 'null'); } catch { return null; }
+  });
+  const elegir = (id: string) => {
+    const nueva = { id, fecha: new Date().toISOString() };
+    setEleccion(nueva);
+    setVisita(id);
+    try { localStorage.setItem(CLAVE_ASIG, JSON.stringify(nueva)); } catch { /* sin almacenamiento: dura la sesión */ }
+  };
+  const deUrl = asignaturaDeUrl(datos.paquetes, new URLSearchParams(location.search));
+  const id = ruta.nombre === 'juegos'
+    ? (deUrl ?? visita ?? (datos.paquetes.length === 1 ? datos.paquetes[0]!.asignatura.id : null))
+    : (deUrl ?? visita ?? asignaturaActual(datos.paquetes, datos.eventos, eleccion));
+  useEffect(() => { if (id && id !== visita) setVisita(id); }, [id]);
+  const opciones = PLAN_3.map(p => { const pkg = datos.paquetes.find(q => q.asignatura.id === p.id); const tiene = pkg != null && pkg.temas.length > 0 && pkg.actividades.length > 0; return { id: p.id, nombreCorto: p.nombreCorto, tiene, meta: pkg && tiene ? `${pkg.temas.length === 1 ? '1 tema' : `${pkg.temas.length} temas`} · ${pkg.actividades.length} preguntas` : 'Sin preguntas todavía' }; });
+  const filtrado = useMemo(() => ({ ...datos, paquetes: datos.paquetes.filter(p => p.asignatura.id === id) }), [datos, id]);
+  if (id === null) return <ElegirAsignatura datos={datos} elegir={elegir} />;
+  return ruta.nombre === 'juego' ? <JuegoInicio datos={filtrado} tipo={ruta.tipo} />
+    : ruta.nombre === 'jugar' ? <Jugar datos={filtrado} />
+    : <Juegos datos={filtrado} selector={{ actual: id, elegir, opciones }} />;
+}
+
 import { Buscador } from './ui/Buscador.tsx';
 import { Avisos } from './ui/Toast.tsx';
 import { Pie } from './ui/Pie.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
-import { useState, useEffect } from 'preact/hooks';
+import { useState, useEffect, useMemo } from 'preact/hooks';
 
 function SinRed() {
   const [on, setOn] = useState(navigator.onLine);
@@ -72,6 +100,9 @@ function seccion(r: Ruta): Seccion | null {
 export function App() {
   const ruta = useRuta();
   const datos = useDatos();
+  const [visita, setVisita] = useState<string | null>(null);
+  const enJuegos = seccion(ruta) === 'juegos';
+  useEffect(() => { if (!enJuegos) setVisita(null); }, [enJuegos]);
   const nErrores = datos ? erroresPendientes(datos.eventos).length : 0;   // una vez por pintado, para las dos barras
   return (
     <>
@@ -87,9 +118,7 @@ export function App() {
             : ruta.nombre === 'teoria' ? <Teoria datos={datos} apartado={ruta.apartado} />
             : ruta.nombre === 'estudiar' ? <Estudiar datos={datos} />
             : ruta.nombre === 'errores' ? <Errores datos={datos} />
-            : ruta.nombre === 'juegos' ? <Juegos datos={datos} />
-            : ruta.nombre === 'juego' ? <JuegoInicio datos={datos} tipo={ruta.tipo} />
-            : ruta.nombre === 'jugar' ? <Jugar datos={datos} />
+            : ruta.nombre === 'juegos' || ruta.nombre === 'juego' || ruta.nombre === 'jugar' ? <PorAsignatura datos={datos} ruta={ruta} visita={visita} setVisita={setVisita} />
             : ruta.nombre === 'examenes' ? <Examenes datos={datos} />
             : ruta.nombre === 'examen' ? <Examen key={location.search} datos={datos} />
             : ruta.nombre === 'semana' ? <Semana datos={datos} />

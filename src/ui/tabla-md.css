@@ -16,6 +16,7 @@
 
 .md-fila > div {
   padding: var(--s1) 0;
+  overflow-wrap: anywhere;
 }
 
 .md-fila > div:first-child {

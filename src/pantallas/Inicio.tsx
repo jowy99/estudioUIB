@@ -190,7 +190,7 @@ export function Inicio({ datos }: { datos: Datos }) {
           const p = paquetes.find(x => x.asignatura.id === a.id);
           if (!p) return (
             <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
-              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3 title={a.nombre}>{a.nombreCorto}</h3></span>
+              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
               <span class="empty">Sin apuntes todavía</span>
             </a>
           );
@@ -199,7 +199,7 @@ export function Inicio({ datos }: { datos: Datos }) {
           const conceptos = [...new Set(p.actividades.flatMap(x => x.conceptos))];
           return (
             <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
-              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3 title={a.nombre}>{a.nombreCorto}</h3></span>
+              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
               <span class="meters"><Medidor etiqueta="Progreso" valor={prog} /><Medidor etiqueta="Dominio" valor={dominio(eventos, conceptos)} /></span>
             </a>
           );

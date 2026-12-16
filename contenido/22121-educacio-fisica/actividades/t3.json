@@ -1,0 +1,620 @@
+{
+ "conceptos": [
+  {
+   "id": "t3-c-salut",
+   "apartado": "t3-3-1",
+   "termino": "Salut",
+   "definicion": "En el model, la salut es planteja com a objectiu i resultat; la formació ha d'incidir en diversos dominis, especialment el socioafectiu i el motor.",
+   "sencilla": "La salut és allò que es vol aconseguir amb la formació."
+  },
+  {
+   "id": "t3-c-motivacio-intrinseca",
+   "apartado": "t3-3-1",
+   "termino": "Motivació intrínseca",
+   "definicion": "Impuls intern que es genera mitjançant activitats rellevants, l'autonomia i la capacitat de prendre decisions de l'alumnat.",
+   "sencilla": "Ganes de fer-ho per plaer propi, no per una nota."
+  },
+  {
+   "id": "t3-c-resposta-afectiva",
+   "apartado": "t3-3-1",
+   "termino": "Resposta afectiva positiva",
+   "definicion": "Que les sessions d'EF generin una resposta emocional positiva en l'alumnat.",
+   "sencilla": "Gaudir i sentir-se bé amb l'activitat física."
+  },
+  {
+   "id": "t3-c-intensitat",
+   "apartado": "t3-3-2",
+   "termino": "Intensitat",
+   "definicion": "Indicador de la demanda metabòlica de l'activitat física.",
+   "sencilla": "Quanta energia gastes en fer l'activitat."
+  },
+  {
+   "id": "t3-c-mode",
+   "apartado": "t3-3-2",
+   "termino": "Mode",
+   "definicion": "Naturalesa de l'activitat en funció de les habilitats o capacitats implicades (força, cardio, etc.).",
+   "sencilla": "El tipus d'activitat que fas."
+  },
+  {
+   "id": "t3-c-frequencia",
+   "apartado": "t3-3-2",
+   "termino": "Freqüència",
+   "definicion": "Nombre de sessions diàries o setmanals d'activitat física.",
+   "sencilla": "Quantes vegades al dia o a la setmana t'exercites."
+  },
+  {
+   "id": "t3-c-durada",
+   "apartado": "t3-3-2",
+   "termino": "Durada",
+   "definicion": "Temps real d'activitat dins un marc específic.",
+   "sencilla": "Quants minuts o hores dura l'activitat."
+  },
+  {
+   "id": "t3-c-met",
+   "apartado": "t3-3-3",
+   "termino": "MET",
+   "definicion": "Unitat metabòlica de repòs, equivalent a 3,5 ml O₂/kg/min.",
+   "sencilla": "Una mesura del que gastes en repòs."
+  },
+  {
+   "id": "t3-c-obesitat",
+   "apartado": "t3-3-6",
+   "termino": "Obesitat",
+   "definicion": "Tema que s'aborda amb l'evolució mundial (1975-2014), la inactivitat física del 70-80% de la població adolescent i els determinants de la salut, com l'IMC (interval normal: 18,5-24,9 kg/m²).",
+   "sencilla": "Es relaciona amb el pes i l'estatura (IMC) i amb ser poc actiu."
+  },
+  {
+   "id": "t3-c-tcm",
+   "apartado": "t3-3-7",
+   "termino": "Temps de compromís motor (TCM)",
+   "definicion": "Indicador de l’èxit pedagògic i l’aprenentatge; l’objectiu és que superi el 50 % del temps.",
+   "sencilla": "El temps que l'alumne realment es mou i participa a classe."
+  },
+  {
+   "id": "t3-c-competencia-motriu",
+   "apartado": "t3-3-8",
+   "termino": "Competència motriu",
+   "definicion": "Procés dinàmic que evoluciona segons l'edat i les experiències de la persona, les seves capacitats i les habilitats. És la capacitat d'orientar i regular els seus propis moviments, comprendre els aspectes perceptius i cognitius i generar una resposta adaptada a una situació concreta.",
+   "sencilla": "Saber què fer i com fer-ho amb el cos, adaptant-se a cada situació."
+  },
+  {
+   "id": "t3-c-feedback",
+   "apartado": "t3-3-8",
+   "termino": "Feedback",
+   "definicion": "Informació que es dona sobre el rendiment motor: intrínsec (informació pròpia i interna) o extrínsec (informació d'una altra persona, externa).",
+   "sencilla": "La informació que rebem sobre com ho estem fent, que pot venir de dins nostre o d'una altra persona."
+  }
+ ],
+ "actividades": [
+  {
+   "tipo": "test",
+   "id": "t3-q1",
+   "apartado": "t3-3-1",
+   "conceptos": [
+    "t3-c-salut",
+    "t3-c-motivacio-intrinseca"
+   ],
+   "pregunta": "Segons el model d'educació per a la salut, quina ha de ser la relació entre salut i formació?",
+   "correcta": "La salut com a objectiu i resultat de la formació.",
+   "distractores": [
+    "La salut com a prerrequisit per a l'aprenentatge motor.",
+    "La salut com a tema teòric sense incidència pràctica.",
+    "La salut exclusivament vinculada al rendiment esportiu."
+   ],
+   "explicacion": "El model planteja la salut com a objectiu i resultat; la formació ha d'incidir en els dominis socioafectiu i motor.",
+   "pasaje": "El model planteja la salut com a objectiu i resultat."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q2",
+   "apartado": "t3-3-1",
+   "conceptos": [
+    "t3-c-motivacio-intrinseca"
+   ],
+   "pregunta": "Quins elements cal promoure per generar motivació intrínseca en l'alumnat?",
+   "correcta": "Activitats rellevants, autonomia i capacitat de prendre decisions.",
+   "distractores": [
+    "Recompenses externes, notes alfabetes i comparació constant amb els companys de classe.",
+    "Repeticions constants dels mateixos exercicis fins a l'automatització mecànica del moviment.",
+    "Imitació exclusiva del professor sense intervenció pròpia ni capacitat de decisió."
+   ],
+   "explicacion": "La motivació intrínseca es genera mitjançant activitats rellevants, l'autonomia i la capacitat de prendre decisions.",
+   "pasaje": "Cal promoure la motivació intrínseca mitjançant activitats rellevants, l'autonomia i la capacitat de prendre decisions de l'alumnat."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q3",
+   "apartado": "t3-3-2",
+   "conceptos": [
+    "t3-c-intensitat",
+    "t3-c-mode",
+    "t3-c-frequencia",
+    "t3-c-durada"
+   ],
+   "pregunta": "Quines són les quatre dimensions de l'activitat física?",
+   "correcta": "Intensitat, mode, freqüència i durada.",
+   "distractores": [
+    "Velocitat, resistència, força i flexibilitat.",
+    "Individual, col·lectiva, competitiva i recreativa.",
+    "Preventiva, correctiva, de reforç i de manteniment."
+   ],
+   "explicacion": "Les quatre dimensions de l'AF són intensitat, mode, freqüència i durada.",
+   "pasaje": "cal considerar quatre dimensions de l'AF: Intensitat, Mode, Freqüència, Durada."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q4",
+   "apartado": "t3-3-3",
+   "conceptos": [
+    "t3-c-met"
+   ],
+   "pregunta": "A quin valor equival un MET?",
+   "correcta": "3,5 ml O₂/kg/min.",
+   "distractores": [
+    "5,0 ml O₂/kg/min.",
+    "1,5 ml O₂/kg/min.",
+    "3,5 ml CO₂/kg/min."
+   ],
+   "explicacion": "Un MET equival a la unitat metabòlica de repòs, que és 3,5 ml O₂/kg/min.",
+   "pasaje": "Un MET equival a la unitat metabòlica de repòs (3,5 ml O₂/kg/min)."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q5",
+   "apartado": "t3-3-3",
+   "conceptos": [
+    "t3-c-intensitat",
+    "t3-c-met"
+   ],
+   "pregunta": "Segons la classificació per METs, quina intensitat correspon a un valor de 4,5?",
+   "correcta": "Intensitat moderada.",
+   "distractores": [
+    "Intensitat lleugera.",
+    "Intensitat vigorosa.",
+    "No correspon a cap categoria establerta."
+   ],
+   "explicacion": "Una intensitat moderada és ≥3 i <6 METs; 4,5 es troba dins aquest rang.",
+   "pasaje": "Moderada ≥3 i <6."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q6",
+   "apartado": "t3-3-4",
+   "conceptos": [
+    "t3-c-mode"
+   ],
+   "pregunta": "Quins tipus d'activitat es distingeixen segons el mode?",
+   "correcta": "Aeròbiques, anaeròbiques, de reforç muscular, de caràcter esportiu i altres com flexibilitat i equilibri.",
+   "distractores": [
+    "Individuals, col·lectives, mixtes i familiars, segons el nombre de participants implicats en cada activitat.",
+    "Intenses, moderades, lleugeres i extremes, segons la demanda metabòlica i els METs que requereixen.",
+    "Resistència, velocitat, agilitat i coordinació, segons les capacitats físiques bàsiques que prioritzen."
+   ],
+   "explicacion": "El mode distingeix activitats aeròbiques, anaeròbiques, de reforç muscular, de caràcter esportiu i altres com flexibilitat i equilibri.",
+   "pasaje": "Es distingeixen les activitats aeròbiques (amb matisos), anaeròbiques (amb diferents manifestacions), de reforç muscular (amb variants), de caràcter esportiu (competicions, jocs, etc.) i altres activitats, com flexibilitat i equilibri."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q7",
+   "apartado": "t3-3-5",
+   "conceptos": [
+    "t3-c-frequencia",
+    "t3-c-durada"
+   ],
+   "pregunta": "Quina és la recomanació d'activitat física diària de l'OMS per a infants i adolescents?",
+   "correcta": "60 minuts d'activitat física diària.",
+   "distractores": [
+    "30 minuts d'activitat física diària.",
+    "90 minuts d'activitat física diària.",
+    "120 minuts setmanals d'activitat física."
+   ],
+   "explicacion": "Les recomanacions de l'OMS presenten 60 minuts d'AF diària per a infants i adolescents.",
+   "pasaje": "Les recomanacions de l'OMS presentades són 60 minuts d'AF diària per a infants i adolescents."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q8",
+   "apartado": "t3-3-6",
+   "conceptos": [
+    "t3-c-obesitat"
+   ],
+   "pregunta": "Quin és el rang d'IMC considerat normal?",
+   "correcta": "18,5-24,9 kg/m².",
+   "distractores": [
+    "20,0-28,0 kg/m².",
+    "17,0-22,0 kg/m².",
+    "22,0-30,0 kg/m²."
+   ],
+   "explicacion": "L'IMC normal és 18,5-24,9 kg/m².",
+   "pasaje": "IMC = peso (kg) / estatura al cuadrado (m²) = 18,5_24,9"
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q9",
+   "apartado": "t3-3-6",
+   "conceptos": [
+    "t3-c-obesitat"
+   ],
+   "pregunta": "Quin percentatge de la població adolescent es troba inactiu físicament?",
+   "correcta": "El 70-80%.",
+   "distractores": [
+    "El 40-50%.",
+    "El 50-60%.",
+    "El 85-95%."
+   ],
+   "explicacion": "El 70-80% de la població adolescent és inactiva físicament.",
+   "pasaje": "70-80% població adolescent inactius físicament."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q10",
+   "apartado": "t3-3-7",
+   "conceptos": [
+    "t3-c-tcm"
+   ],
+   "pregunta": "Quin objectiu es marca per al temps de compromís motor (TCM)?",
+   "correcta": "Que superi el 50 % del temps.",
+   "distractores": [
+    "Que no passi del 25 % del temps.",
+    "Que sigui exactament el 35 % del temps.",
+    "Que quedi entre el 10 % i el 20 % del temps."
+   ],
+   "explicacion": "L’objectiu és que el temps de compromís motor superi el 50 % del temps de classe.",
+   "pasaje": "La presentació situa l'objectiu per sobre del 50% del temps."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q11",
+   "apartado": "t3-3-7",
+   "conceptos": [
+    "t3-c-tcm"
+   ],
+   "pregunta": "Quins factors influeixen en el temps de compromís motor?",
+   "correcta": "Edat, motivació, continguts, estil d'ensenyança, instal·lacions, tipus de sessió i organització de les tasques.",
+   "distractores": [
+    "La durada total de la sessió, la temperatura ambiental i l'horari en què es imparteix la classe.",
+    "La condició física prèvia de l'alumnat, el gènere i l'edat cronològica exclusivament.",
+    "El nivell socioeconòmic de les famílies i les instal·lacions esportives de la ciutat."
+   ],
+   "explicacion": "Hi influeixen l'edat, la motivació, els continguts, l'estil d'ensenyança, les instal·lacions, el tipus de sessió i l'organització de les tasques.",
+   "pasaje": "Hi influeixen l'edat, la motivació, els continguts, l'estil d'ensenyança, les instal·lacions, el tipus de sessió i l'organització de les tasques."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q12",
+   "apartado": "t3-3-9",
+   "conceptos": [
+    "t3-c-tcm"
+   ],
+   "pregunta": "Quin tipus de TCM és el més recomanable per a la salut?",
+   "correcta": "TCM d'intensitat moderada o vigorosa (MVPA).",
+   "distractores": [
+    "TCM d'intensitat lleugera durant tota la sessió per evitar lesions i fatiga excessiva.",
+    "TCM exclusivament aeròbic amb intensitat constant sense variar els tipus d'activitat.",
+    "TCM de baixa intensitat amb moltes pauses per permetre la recuperació entre exercicis."
+   ],
+   "explicacion": "És important que la major part del TCM sigui d'intensitat moderada o vigorosa (MVPA).",
+   "pasaje": "És important que la major part del TCM sigui d'intensitat moderada o vigorosa (MVPA)."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q13",
+   "apartado": "t3-3-8",
+   "conceptos": [
+    "t3-c-competencia-motriu"
+   ],
+   "pregunta": "De quines fases consta l'aprenentatge motriu?",
+   "correcta": "Inicial, intermèdia i final.",
+   "distractores": [
+    "Planificació, execució i avaluació.",
+    "Teòrica, pràctica i avaluativa.",
+    "Conèixer, saber i fer."
+   ],
+   "explicacion": "L'aprenentatge motriu consta de tres fases: inicial, intermèdia i final.",
+   "pasaje": "L'aprenentatge motriu implica saber què fer i com fer-ho, i consta de tres fases: inicial, intermèdia i final."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf1",
+   "apartado": "t3-3-8",
+   "conceptos": [
+    "t3-c-competencia-motriu"
+   ],
+   "afirmacion": "L'aprenentatge motriu consta de tres fases: inicial, intermèdia i final.",
+   "verdadera": true,
+   "explicacion": "Correcte: l'aprenentatge motriu passa per tres fases successives.",
+   "rebuscada": false,
+   "pasaje": "consta de tres fases: inicial, intermèdia i final."
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q14",
+   "apartado": "t3-3-10",
+   "conceptos": [
+    "t3-c-competencia-motriu",
+    "t3-c-feedback"
+   ],
+   "pregunta": "Quins elements són necessaris per desenvolupar la competència motriu?",
+   "correcta": "Adaptar programes a l'edat i nivell, activitats amb autonomia, oferir informació competent, coneixement del nivell inicial, objectius realistes i feedback.",
+   "distractores": [
+    "Augmentar la durada de totes les sessions, intensificar els exercicis i reduir els temps de descans entre ells.",
+    "Eliminar completament la competició, eliminar els exercicis estructurats i substituir-ho tot per jocs lliures sense regles.",
+    "Canviar exclusivament les instal·lacions esportives, adquirir material nou i augmentar el pressupost de l'àrea d'educació física."
+   ],
+   "explicacion": "Per desenvolupar la CM cal adaptar programes a l'edat i nivell, oferir activitats amb alts nivells d'autonomia, informació competent, coneixement del nivell inicial, objectius realistes i feedback.",
+   "pasaje": "Adaptar programes a l'edat i nivell de l'alumne. Activitats amb alts nivells d'autonomia. Oferir informació competent. Coneixement previ del nivell inicial. Objectius realistes i feedback."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf2",
+   "apartado": "t3-3-10",
+   "conceptos": [
+    "t3-c-obesitat"
+   ],
+   "afirmacion": "La fórmula de l'IMC es calcula com a pes en kg dividit per l'estatura al quadrat en metres.",
+   "verdadera": true,
+   "explicacion": "Correcte: IMC = pes (kg) / estatura² (m²).",
+   "rebuscada": false,
+   "pasaje": "IMC = peso (kg) / estatura al cuadrado (m²) = 18,5_24,9"
+  },
+  {
+   "tipo": "test",
+   "id": "t3-q15",
+   "apartado": "t3-3-11",
+   "conceptos": [
+    "t3-c-competencia-motriu"
+   ],
+   "pregunta": "Com s'aborda la salut en el currículum general?",
+   "correcta": "Com a objectiu transversal per impartir coneixements i hàbits saludables des de les diferents matèries.",
+   "distractores": [
+    "Com a contingut exclusiu i obligatori de la assignatura d'educació física, sense vinculació amb les altres matèries.",
+    "Només com a tema opcional que es treballa a través de projectes extraescolars i activitats complementàries.",
+    "Exclusivament a través de campanyes de prevenció externes portades a terme per institucions sanitàries."
+   ],
+   "explicacion": "La salut ocupa un lloc rellevant en el currículum general com a objectiu transversal, des de les diferents matèries.",
+   "pasaje": "La salut ocupa un lloc rellevant en el currículum general (Objectiu transversal → Des de les diferents matèries impartir uns coneixements i hàbits saludables des de la dimensió física, psicològica i social)."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf3",
+   "apartado": "t3-3-11",
+   "conceptos": [
+    "t3-c-salut"
+   ],
+   "afirmacion": "La salut és un objectiu transversal que es pot treballar des de les diferents matèries.",
+   "verdadera": true,
+   "explicacion": "Correcte: la salut ocupa un lloc rellevant en el currículum general com a objectiu transversal.",
+   "rebuscada": false,
+   "pasaje": "La salut ocupa un lloc rellevant en el currículum general (Objectiu transversal → Des de les diferents matèries impartir uns coneixements i hàbits saludables des de la dimensió física, psicològica i social)."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf4",
+   "apartado": "t3-3-1",
+   "conceptos": [
+    "t3-c-salut",
+    "t3-c-motivacio-intrinseca"
+   ],
+   "afirmacion": "El model planteja la salut com a prerrequisit de la formació.",
+   "verdadera": false,
+   "explicacion": "Fals: El model planteja la salut com a objectiu i resultat, no com a prerrequisit.",
+   "rebuscada": false,
+   "pasaje": "El model planteja la salut com a objectiu i resultat."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf5",
+   "apartado": "t3-3-1",
+   "conceptos": [
+    "t3-c-resposta-afectiva"
+   ],
+   "afirmacion": "Les sessions d'EF han de procurar generar una resposta afectiva positiva.",
+   "verdadera": true,
+   "explicacion": "Les sessions d'EF han de procurar que generin una resposta afectiva positiva.",
+   "rebuscada": false,
+   "pasaje": "procurar que les sessions d'EF generin una resposta afectiva positiva."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf6",
+   "apartado": "t3-3-2",
+   "conceptos": [
+    "t3-c-intensitat"
+   ],
+   "afirmacion": "La intensitat és l'indicador de la demanda metabòlica de l'activitat física.",
+   "verdadera": true,
+   "explicacion": "La intensitat és efectivament l'indicador de la demanda metabòlica.",
+   "rebuscada": false,
+   "pasaje": "Intensitat: indicador de la demanda metabòlica."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf7",
+   "apartado": "t3-3-2",
+   "conceptos": [
+    "t3-c-mode"
+   ],
+   "afirmacion": "El mode fa referència al nombre de sessions setmanals d'activitat.",
+   "verdadera": false,
+   "explicacion": "Fals: el mode fa referència a la naturalesa de l'activitat en funció de les habilitats o capacitats implicades; la freqüència és el nombre de sessions.",
+   "rebuscada": true,
+   "pasaje": "Mode: naturalesa de l'activitat (força, cardio, etc.). Freqüència: nombre de sessions diàries o setmanals."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf9",
+   "apartado": "t3-3-3",
+   "conceptos": [
+    "t3-c-intensitat"
+   ],
+   "afirmacion": "Una activitat de 6 METs es classifica com a intensitat vigorosa.",
+   "verdadera": true,
+   "explicacion": "Verdadera: segons la taula de la secció 3.3, la intensitat vigorosa correspon a ≥6 METs, per tant, 6 METs s'hi classifica correctament.",
+   "rebuscada": true,
+   "pasaje": "Moderada ≥3 i <6; Vigorosa ≥6."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf10",
+   "apartado": "t3-3-3",
+   "conceptos": [
+    "t3-c-intensitat"
+   ],
+   "afirmacion": "Una activitat de 2,8 METs es classifica com a intensitat lleugera.",
+   "verdadera": true,
+   "explicacion": "Correcte: la intensitat lleugera és >1,5 i <3 METs, i 2,8 es troba dins aquest rang.",
+   "rebuscada": false,
+   "pasaje": "Lleugera >1,5 i <3."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf12",
+   "apartado": "t3-3-5",
+   "conceptos": [
+    "t3-c-frequencia",
+    "t3-c-durada"
+   ],
+   "afirmacion": "L'OMS recomana 30 minuts d'activitat física diària per a infants i adolescents.",
+   "verdadera": false,
+   "explicacion": "Fals: l'OMS recomana 60 minuts d'AF diària per a infants i adolescents.",
+   "rebuscada": true,
+   "pasaje": "Les recomanacions de l'OMS presentades són 60 minuts d'AF diària per a infants i adolescents."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf13",
+   "apartado": "t3-3-6",
+   "conceptos": [
+    "t3-c-obesitat"
+   ],
+   "afirmacion": "El 70-80% de la població adolescent és inactiva físicament.",
+   "verdadera": true,
+   "explicacion": "Correcte: aquesta dada reflecteix el nivell d'inactivitat física entre els adolescents.",
+   "rebuscada": false,
+   "pasaje": "70-80% població adolescent inactius físicament."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf14",
+   "apartado": "t3-3-7",
+   "conceptos": [
+    "t3-c-tcm"
+   ],
+   "afirmacion": "El temps de compromís motor és un indicador de l'èxit pedagògic i l'aprenentatge.",
+   "verdadera": true,
+   "explicacion": "Correcte: el TCM és un indicador de l'èxit pedagògic i l'aprenentatge.",
+   "rebuscada": false,
+   "pasaje": "El temps de compromís motor (TCM) és un indicador de l'èxit pedagògic i l'aprenentatge."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf15",
+   "apartado": "t3-3-7",
+   "conceptos": [
+    "t3-c-tcm"
+   ],
+   "afirmacion": "L'única variable que influeix en el temps de compromís motor és l'edat de l'alumnat.",
+   "verdadera": false,
+   "explicacion": "Fals: hi influeixen múltiples variables com la motivació, els continguts, l'estil d'ensenyança, les instal·lacions, el tipus de sessió i l'organització de les tasques.",
+   "rebuscada": true,
+   "pasaje": "Hi influeixen l'edat, la motivació, els continguts, l'estil d'ensenyança, les instal·lacions, el tipus de sessió i l'organització de les tasques."
+  },
+  {
+   "tipo": "clasificar",
+   "id": "t3-cl1",
+   "apartado": "t3-3-2",
+   "conceptos": [
+    "t3-c-intensitat",
+    "t3-c-mode",
+    "t3-c-frequencia",
+    "t3-c-durada"
+   ],
+   "enunciado": "Quina dimensió de l'activitat física descriu cada cas?",
+   "categorias": [
+    {
+     "id": "intensitat",
+     "nombre": "Intensitat"
+    },
+    {
+     "id": "mode",
+     "nombre": "Mode"
+    },
+    {
+     "id": "frequencia",
+     "nombre": "Freqüència"
+    },
+    {
+     "id": "durada",
+     "nombre": "Durada"
+    }
+   ],
+   "elementos": [
+    {
+     "texto": "7 MET",
+     "categoria": "intensitat",
+     "explicacion": "La intensitat indica la demanda metabòlica."
+    },
+    {
+     "texto": "Activitat vigorosa",
+     "categoria": "intensitat",
+     "explicacion": "La intensitat es classifica en lleugera, moderada o vigorosa."
+    },
+    {
+     "texto": "Treball de força",
+     "categoria": "mode",
+     "explicacion": "El mode és la naturalesa de l’activitat."
+    },
+    {
+     "texto": "Exercici aeròbic",
+     "categoria": "mode",
+     "explicacion": "El mode és la naturalesa de l’activitat."
+    },
+    {
+     "texto": "Tres sessions per setmana",
+     "categoria": "frequencia",
+     "explicacion": "La freqüència és el nombre de sessions diàries o setmanals."
+    },
+    {
+     "texto": "Dues sessions al dia",
+     "categoria": "frequencia",
+     "explicacion": "La freqüència és el nombre de sessions diàries o setmanals."
+    },
+    {
+     "texto": "45 minuts per sessió",
+     "categoria": "durada",
+     "explicacion": "La durada és el temps real d’activitat."
+    },
+    {
+     "texto": "20 minuts de joc continu",
+     "categoria": "durada",
+     "explicacion": "La durada és el temps real d’activitat."
+    }
+   ]
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf16",
+   "apartado": "t3-3-2",
+   "conceptos": [
+    "t3-c-durada"
+   ],
+   "afirmacion": "La durada fa referència al nombre de sessions diàries o setmanals d’activitat física.",
+   "verdadera": false,
+   "explicacion": "Fals: això és la freqüència; la durada és el temps real d’activitat.",
+   "pasaje": "Durada: temps real d’activitat dins un marc específic."
+  },
+  {
+   "tipo": "vf",
+   "id": "t3-vf17",
+   "apartado": "t3-3-1",
+   "conceptos": [
+    "t3-c-salut"
+   ],
+   "afirmacion": "En el model d’educació per a la salut, la formació ha d’incidir només en el domini motor.",
+   "verdadera": false,
+   "explicacion": "Fals: ha d’incidir en diversos dominis, especialment el socioafectiu i el motor.",
+   "rebuscada": true,
+   "pasaje": "La formació ha d’incidir en diversos dominis, especialment el socioafectiu i el motor."
+  }
+ ]
+}

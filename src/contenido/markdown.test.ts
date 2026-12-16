@@ -84,3 +84,14 @@ describe('partirTabla', () => {
     });
   });
 });
+
+describe('trocear: URLs', () => {
+  it('convierte una URL en un trozo con el dominio como texto, sin la puntuación final', () => {
+    expect(trocear('Mira https://www.youtube.com/watch?v=1YXv&feature=emb_logo.')).toEqual([
+      { texto: 'Mira ' }, { texto: 'youtube.com', url: 'https://www.youtube.com/watch?v=1YXv&feature=emb_logo' }, { texto: '.' },
+    ]);
+  });
+  it('conserva el formato de la negrita que la envuelve', () => {
+    expect(trocear('**http://www.caib.es/sites/educasalut/ca/**')).toEqual([{ texto: 'caib.es', url: 'http://www.caib.es/sites/educasalut/ca/', negrita: true }]);
+  });
+});

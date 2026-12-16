@@ -11,6 +11,7 @@ import { dominioConceptos, dominioDe } from '../estudio/dominio.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 import { NavContexto } from '../ui/NavContexto.tsx';
+import { dibujoDe } from './dibujos.ts';
 
 const pct = (n: number) => Math.round(n);
 const conceptosDe = (p: Paquete, apartados: Set<string>) =>
@@ -93,11 +94,12 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
     const ahora = !leido && (s.apartados.some(a => a.id === ultimo) || hechos > 0);
     const siguiente = s.apartados.find(a => !leidos.has(a.id)) ?? s.apartados[0];
     const v = pct(hechos / s.apartados.length * 100);
+    const dibujo = dibujoDe(p!.asignatura.id, s.id, i);
     return (
       <li key={s.id}>
         <a class={`tile${leido ? ' read' : ahora ? ' now' : ''}`} href={`/teoria/${siguiente?.id ?? ''}`} onClick={e => { if (eligiendo) { e.preventDefault(); alternar(s.id); } else alPulsarEnlace(e); }}>
           <span class="no">{s.numero}</span>
-          <svg class="deco" aria-hidden="true"><use href={`#d-${i % 7}`} /></svg>
+          {dibujo && <svg class="deco" aria-hidden="true"><use href={`#${dibujo}`} /></svg>}
           <span class="name">{s.titulo}</span>
           {ahora && <span class="bar" role="progressbar" aria-label="Leído" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></span>}
           <span class="foot">
@@ -120,6 +122,16 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>
           <div style={{ minWidth: 0 }}><h1 id="s-title">{nombre}</h1><p class="meta">{meta}</p></div>
         </div>
+        {p.asignatura.id === 'ef' && (
+          <svg class="art" viewBox="0 0 258 212" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+            <g fill="none" stroke="var(--cx)" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke-width="30" d="M150 70l-24 48" />
+              <path stroke-width="21" d="M126 118l48 16-12 46M126 118l-34 26-46-4M147 74l34 28 36-18M147 74l-40 4-20 32" />
+              <path stroke-width="7" d="M8 196h224M20 62h54M4 94h58M24 164h30" />
+            </g>
+            <circle cx="176" cy="30" r="23" fill="var(--cx)" />
+          </svg>
+        )}
         <div class="hero-stats">
           <Anillo valor={progreso} nombre="Progreso" detalle="lo que has recorrido" />
           <Anillo valor={dom} nombre="Dominio" detalle="lo que ya sabes" />

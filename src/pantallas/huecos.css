@@ -6,7 +6,7 @@
   .hc-hueco.bien{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok)}
   .hc-hueco.mal{border:2px solid var(--warn);background:var(--warn-soft);color:var(--warn);animation:shake .3s}
   .hc-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
-  .hc-chip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:46px;padding:0 var(--s4);border-radius:14px;background:var(--surface-2);font-weight:700;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 1px 0 rgb(0 0 0/.05)}
+  .hc-chip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:46px;padding:var(--s2) var(--s4);line-height:1.3;border-radius:14px;background:var(--surface-2);font-weight:700;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 1px 0 rgb(0 0 0/.05)}
   .hc-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .hc-chip:active{cursor:grabbing}
   .hc-chip.usada{opacity:.35}

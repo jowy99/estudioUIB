@@ -31,6 +31,7 @@ function Md({ md, glosario }: { md: string; glosario: Abrir }) {
   return <>{trocear(md).map(t => {
     let el: preact.ComponentChild = t.texto;
     if (t.concepto) { const id = t.concepto; el = <span class="term" role="button" tabIndex={0} data-concepto={id} onClick={e => glosario(id, e.currentTarget)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); glosario(id, e.currentTarget); } }}>{t.texto}</span>; }
+    if (t.url) el = <a href={t.url} target="_blank" rel="noopener noreferrer">{t.texto}</a>;
     if (t.cursiva) el = <em>{el}</em>;
     if (t.negrita) el = <strong>{el}</strong>;
     return el;
@@ -46,14 +47,14 @@ function Tabla({ b, g }: { b: Extract<Bloque, { tipo: 'tabla' }>; g: Abrir }) {
   const [vistas, setVistas] = useState<Set<string>>(new Set());
   const ver = (k: string) => setVistas(v => new Set(v).add(k));
   return (
-    <div class={`cmp-wrap${ocultas ? ' hide-answers' : ''}`}>
-      <div class="cmp-head"><h3>{b.titulo}</h3>
-        <button class="small-btn" aria-pressed={ocultas} onClick={() => { setOcultas(!ocultas); setVistas(new Set()); }}>{ocultas ? 'Mostrar respuestas' : 'Ocultar respuestas'}</button></div>
+    <div class={`cmp-wrap${b.plano ? ' plano' : ''}${ocultas ? ' hide-answers' : ''}`}>
+      {!b.plano && (<div class="cmp-head"><h3>{b.titulo}</h3>
+        <button class="small-btn" aria-pressed={ocultas} onClick={() => { setOcultas(!ocultas); setVistas(new Set()); }}>{ocultas ? 'Mostrar respuestas' : 'Ocultar respuestas'}</button></div>)}
       <div style={{ overflowX: 'auto' }}>
-        <table class="compare">
+        <table class={`compare${b.columnas.length >= 2 ? ' fichas' : ''}`}>
           <thead><tr><th scope="col">{b.esquina ?? ''}</th>{b.columnas.map(c => <th scope="col"><Md md={c} glosario={g} /></th>)}</tr></thead>
           <tbody>{b.filas.map((f, i) => <tr><th scope="row"><Md md={f.cabecera} glosario={g} /></th>
-            {f.celdas.map((c, j) => { const k = `${i}-${j}`; return <td class={vistas.has(k) ? 'shown' : ''} onClick={() => ocultas && ver(k)}><Md md={c} glosario={g} /></td>; })}</tr>)}</tbody>
+            {f.celdas.map((c, j) => { const k = `${i}-${j}`; return <td class={vistas.has(k) ? 'shown' : ''} onClick={() => ocultas && ver(k)}>{b.columnas.length >= 2 ? <span class="et" aria-hidden="true"><Md md={b.columnas[j]!} glosario={g} /></span> : null}<Md md={c} glosario={g} /></td>; })}</tr>)}</tbody>
         </table>
       </div>
     </div>
@@ -305,12 +306,26 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const cambiarRegistro = (r: 'coloquial' | 'tecnico') => { setRegistro(r); try { localStorage.setItem('brot-registro', r); } catch { /* noop */ } };
   const etiqueta = (x: Apartado) => `${x.numero}. ${x.titulo}`;
 
+  const lista = (ap: typeof s.apartados) => (
+    <ol>{ap.map(x => (
+      <li><a href={`/teoria/${x.id}`} onClick={alPulsarEnlace} aria-current={x.id === a.id ? 'true' : undefined}>
+        <span class={`st${leidos.has(x.id) ? ' ok' : x.id === a.id ? ' now' : ''}`}>{leidos.has(x.id) && <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}</span>{etiqueta(x)}</a></li>))}</ol>
+  );
+  // Educació Física: un tema con varios bloques (T6) se pliega y solo se abre el que se está leyendo.
+  const porBloques = p.asignatura.id === 'ef' && t.subtemas.length > 1;
   const toc = (
-    <nav class="toc" aria-label={`Apartados de ${s.numero}. ${s.titulo}`}>
-      <h2>{s.numero}. {s.titulo}</h2>
-      <ol>{s.apartados.map(x => (
-        <li><a href={`/teoria/${x.id}`} onClick={alPulsarEnlace} aria-current={x.id === a.id ? 'true' : undefined}>
-          <span class={`st${leidos.has(x.id) ? ' ok' : x.id === a.id ? ' now' : ''}`}>{leidos.has(x.id) && <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}</span>{etiqueta(x)}</a></li>))}</ol>
+    <nav class="toc" aria-label={porBloques ? `Apartados de ${t.titulo}` : `Apartados de ${s.numero}. ${s.titulo}`}>
+      {porBloques ? (<>
+        <h2>{t.titulo}</h2>
+        {t.subtemas.map(b => (
+          <details key={`${b.id}-${s.id}`} class="toc-bloque" open={b.id === s.id}>
+            <summary><span>{b.numero}. {b.titulo}</span><small>{b.apartados.filter(x => leidos.has(x.id)).length}/{b.apartados.length}</small></summary>
+            {lista(b.apartados)}
+          </details>))}
+      </>) : (<>
+        <h2>{s.numero}. {s.titulo}</h2>
+        {lista(s.apartados)}
+      </>)}
       <p class="toc-vistas"><a class="vista-btn" href={`/esquema/${t.id}?desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-esquema" />Esquema del tema</a><a class="vista-btn" href={`/esquema/${t.id}?vista=mapa&desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-mapa" />Mapa conceptual</a></p>
     </nav>
   );

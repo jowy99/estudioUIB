@@ -12,4 +12,5 @@ test('con CSP estricta el tema se aplica antes de pulsar el botón', async ({ pa
   await expect(page.locator('html')).toHaveAttribute('data-theme', /^(light|dark)$/);
   const visibles = await page.locator('.iconbtn:has(.sun):visible').first().evaluate(b => [...b.querySelectorAll('svg')].filter(s => getComputedStyle(s).display !== 'none').length);
   expect(visibles).toBe(1);
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
