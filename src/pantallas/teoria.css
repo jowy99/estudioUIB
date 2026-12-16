@@ -191,7 +191,7 @@ details.more .body{padding-bottom:var(--s4);font-size:16.5px}
 .gloss .row{display:flex;gap:var(--s2);margin-top:var(--s3)}
 
 /* Barra de lectura en móvil */
-.readbar{position:fixed;left:10px;right:10px;bottom:calc(var(--tabs-bottom) + 60px + var(--s2));z-index:20;display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:var(--s2);padding:var(--s1);border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);box-shadow:var(--shadow)}
+.readbar{position:fixed;left:10px;right:10px;bottom:calc(var(--tabs-bottom) + var(--tabs-mas) + 60px + var(--s2));z-index:20;display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:var(--s2);padding:var(--s1);border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);box-shadow:var(--shadow)}
 
 .readbar a,.readbar button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:44px;padding:0 var(--s4);border-radius:999px;font-weight:700;font-size:15px}
 
@@ -210,7 +210,7 @@ details.more .body{padding-bottom:var(--s4);font-size:16.5px}
   .readbar .mid[aria-label="Tamaño de letra"]{min-width:52px}
 }
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
-  .readbar{bottom:calc(var(--tabs-bottom) + 48px + var(--s2))}
+  .readbar{bottom:calc(var(--tabs-bottom) + var(--tabs-mas) + 48px + var(--s2))}
 }
 
 dialog.sheet{border:0;padding:var(--s4);margin:auto 0 0;width:100%;max-width:none;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--surface);color:var(--fg);max-height:80vh}
@@ -251,7 +251,7 @@ dialog.sheet .toc{display:block}
 .practica-ap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin:var(--s5) 0 var(--s3);padding:var(--s4);border-radius:var(--r-lg);background:var(--accent-soft);color:var(--accent);text-decoration:none}
 .practica-ap span{display:grid;gap:2px}.practica-ap small{color:var(--muted);font-size:13px}
 .retomar{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 var(--s4);border:0;border-radius:var(--r-md);background:var(--accent-soft);color:var(--fg);font:600 15px var(--font);cursor:pointer}
-.arriba{position:fixed;right:16px;bottom:calc(var(--tabs-bottom) + 60px + var(--s2) + 54px + var(--s2));z-index:35;width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);font:700 20px var(--font);cursor:pointer}
+.arriba{position:fixed;right:16px;bottom:calc(var(--tabs-bottom) + var(--tabs-mas) + 60px + var(--s2) + 54px + var(--s2));z-index:35;width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);box-shadow:var(--shadow);font:700 20px var(--font);cursor:pointer}
 }
 
 body.concentrado .top,body.concentrado .mhead,body.concentrado .tabs,body.concentrado::after{display:none!important}
@@ -262,9 +262,9 @@ body.concentrado .p-teoria aside{display:none}
 .conc button{all:unset;cursor:pointer;min-height:36px;padding:0 var(--s3);border-radius:999px;background:var(--surface-2);font-weight:600;font-size:14px}
 .conc button:focus-visible{outline:3px solid var(--accent)}
 
-.volver-juego{position:fixed;left:var(--s4);bottom:calc(var(--tabs-bottom) + 60px + var(--s2) + 54px + var(--s3));z-index:25;display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s4);border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+.volver-juego{position:fixed;left:var(--s4);bottom:calc(var(--tabs-bottom) + var(--tabs-mas) + 60px + var(--s2) + 54px + var(--s3));z-index:25;display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s4);border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
 .volver-juego svg.i{transform:scaleX(-1)}
-@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){.volver-juego{bottom:calc(var(--tabs-bottom) + 48px + var(--s2) + 54px + var(--s3))}}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){.volver-juego{bottom:calc(var(--tabs-bottom) + var(--tabs-mas) + 48px + var(--s2) + 54px + var(--s3))}}
 @media (min-width:1000px) and (hover:hover) and (pointer:fine){.volver-juego{bottom:var(--s5);left:var(--s5)}}
 body.concentrado .volver-juego{display:none}
 button.tool.tool-tam{display:none}

@@ -4,7 +4,7 @@ Actualizado: 2026-12-16. El histórico detallado de relevos está en git (`git l
 ## Ahora (16-12, tarde)
 - Fusionados en `desarrollo`: #82 (Educació Física) y #57. Sin publicar a `main`.
 - Abiertos sin fusionar: #83 (PWA, CI verde), #84 (accesibilidad), #80 (dependencias).
-- `feature/mejoras-movil`: PR a `desarrollo` abierto sin fusionar. A 320 px `pantallas.mjs` marca margen < 16 px en los enlaces de la barra inferior (decidir si es excepción).
+- `feature/mejoras-movil`: PR a `desarrollo` abierto sin fusionar. Barra inferior: por debajo de 360 px solo la pestaña activa lleva nombre (elegido el 16-12).
 - `fix/seguridad-servidor`: hallazgos de la auditoría corregidos, commit local; subirlo lo decide el usuario.
 - Pendiente del usuario: mejora de «marcar pregunta» (ver maqueta antes de decidir).
 

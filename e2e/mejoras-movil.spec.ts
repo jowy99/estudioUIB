@@ -55,13 +55,25 @@ test('buscador: cada término y apartado dice de qué tema sale', async ({ page 
   expect(sinDonde).toBe(0);
 });
 
-test('barra de abajo: nombres siempre visibles y misma altura', async ({ page }) => {
-  await page.goto('/');
-  const textos = page.locator('nav.tabs .tab-txt');
-  await expect(textos).toHaveCount(await page.locator('nav.tabs a').count());
-  for (const t of await textos.all()) {
-    await expect(t).toBeVisible();
-    expect((await t.boundingBox())!.width).toBeGreaterThan(10);
+test('barra de abajo: por debajo de 360 px solo la activa lleva nombre; si no, todas', async ({ page }) => {
+  await page.goto('/estudiar');
+  const estrecha = page.viewportSize()!.width < 360;
+  const enlaces = page.locator('nav.tabs a');
+  await expect(enlaces).toHaveCount(5);
+  for (const a of await enlaces.all()) {
+    const activa = await a.getAttribute('aria-current') === 'page';
+    if (!estrecha || activa) await expect(a.locator('.tab-txt')).toBeVisible();
+    else await expect(a.locator('.tab-txt')).toBeHidden();
+    const caja = (await a.boundingBox())!;
+    expect(Math.round(caja.height)).toBe(estrecha ? 56 : 48);
+    expect(caja.width).toBeGreaterThanOrEqual(44);
   }
-  expect(Math.round((await page.locator('nav.tabs a').first().boundingBox())!.height)).toBe(48);
+  if (estrecha) await expect(page.locator('nav.tabs a[aria-current="page"]')).toHaveCSS('padding-left', '16px');
+});
+
+test('barra de abajo: la barra de lectura no la solapa', async ({ page }) => {
+  await page.goto('/teoria/ef-t1-1-1');
+  const lectura = (await page.locator('.readbar').boundingBox())!;
+  const barra = (await page.locator('nav.tabs').boundingBox())!;
+  expect(lectura.y + lectura.height).toBeLessThanOrEqual(barra.y);
 });
