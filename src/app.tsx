@@ -103,6 +103,12 @@ export function App() {
   const [visita, setVisita] = useState<string | null>(null);
   const enJuegos = seccion(ruta) === 'juegos';
   useEffect(() => { if (!enJuegos) setVisita(null); }, [enJuegos]);
+  const [vez, setVez] = useState(0);
+  useEffect(() => {
+    const reiniciar = () => { setVisita(null); setVez(v => v + 1); };
+    addEventListener('ir-seccion', reiniciar);
+    return () => removeEventListener('ir-seccion', reiniciar);
+  }, []);
   const nErrores = datos ? erroresPendientes(datos.eventos).length : 0;   // una vez por pintado, para las dos barras
   return (
     <>
@@ -110,7 +116,7 @@ export function App() {
       <BarraSuperior actual={seccion(ruta)} errores={nErrores} />
       <CabeceraMovil />
       <main>
-        <Barrera key={location.pathname}>
+        <Barrera key={`${location.pathname}#${vez}`}>
           <Suspense fallback={<p class="note" aria-live="polite">Cargando…</p>}>
           {!datos ? <p class="note" aria-live="polite">Cargando…</p>
             : ruta.nombre === 'inicio' ? <Inicio datos={datos} />

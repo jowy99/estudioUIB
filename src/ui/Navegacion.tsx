@@ -42,6 +42,12 @@ export function BotonTema(): JSX.Element {
   );
 }
 
+/** Navega a la sección y avisa para que empiece desde su inicio, aunque ya se esté en ella. */
+function alPulsarSeccion(e: MouseEvent): void {
+  alPulsarEnlace(e);
+  if (e.defaultPrevented) dispatchEvent(new Event('ir-seccion'));
+}
+
 /** Barra superior de navegación. */
 export function BarraSuperior({ actual, errores }: { actual: Seccion | null; errores: number }): JSX.Element {
   const headerRef = useRef<HTMLElement>(null);
@@ -74,7 +80,7 @@ export function BarraSuperior({ actual, errores }: { actual: Seccion | null; err
         {APARTADOS.filter(({ seccion }) => seccion !== 'errores').map(({ seccion, texto, href, icono }) => (
           <a
             href={href}
-            onClick={alPulsarEnlace}
+            onClick={alPulsarSeccion}
             aria-current={actual === seccion ? 'page' : undefined}
           >
             <Icono id={icono} />
@@ -117,7 +123,7 @@ export function BarraInferior({ actual, errores }: { actual: Seccion | null; err
         <a
           key={seccion}
           href={href}
-          onClick={alPulsarEnlace}
+          onClick={alPulsarSeccion}
           aria-label={seccion === 'inicio' && errores > 0 ? `${texto}, ${errores} ${errores === 1 ? "pregunta para reforzar" : "preguntas para reforzar"}` : texto}
           title={texto}
           aria-current={actual === seccion ? 'page' : undefined}
