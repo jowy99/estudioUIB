@@ -143,14 +143,19 @@ describe('API', () => {
     await new Promise<void>(r => otro.close(() => r()));
   });
 
-  it('un acierto olvida los fallos anteriores de esa IP (no hace falta reiniciar el servidor)', async () => {
-    const otro = crearServidor(abrir(':memory:'), { clave: 'una-clave-de-prueba-ok' });
+  it('un acierto no reinicia el contador de fallos; los fallos caducan solos tras BLOQUEO_MS sin fallar', async () => {
+    let t = 0;
+    const otro = crearServidor(abrir(':memory:'), { clave: 'una-clave-de-prueba-ok', ahora: () => t });
     await new Promise<void>(r => otro.listen(0, '127.0.0.1', r));
     const url = `http://127.0.0.1:${(otro.address() as AddressInfo).port}/api/eventos`;
-    for (let i = 0; i < LIMITE_FALLOS - 1; i++) expect((await fetch(url, { headers: { 'x-brot-clave': 'mala' } })).status).toBe(401);
-    expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-de-prueba-ok' } })).status).toBe(200);
-    for (let i = 0; i < LIMITE_FALLOS - 1; i++) expect((await fetch(url, { headers: { 'x-brot-clave': 'mala' } })).status).toBe(401);
-    expect((await fetch(url, { headers: { 'x-brot-clave': 'una-clave-de-prueba-ok' } })).status).toBe(200);
+    const pedir = async (clave: string) => (await fetch(url, { headers: { 'x-brot-clave': clave } })).status;
+    for (let i = 0; i < LIMITE_FALLOS - 1; i++) expect(await pedir('mala')).toBe(401);
+    expect(await pedir('una-clave-de-prueba-ok')).toBe(200);
+    expect(await pedir('mala')).toBe(401);
+    expect(await pedir('una-clave-de-prueba-ok')).toBe(429);   // el acierto intermedio no borró los 9 fallos
+    t += BLOQUEO_MS + 1;
+    for (let i = 0; i < LIMITE_FALLOS - 1; i++) expect(await pedir('mala')).toBe(401);
+    expect(await pedir('una-clave-de-prueba-ok')).toBe(200);   // lo anterior caducó: se cuenta desde cero
     await new Promise<void>(r => otro.close(() => r()));
   });
 
