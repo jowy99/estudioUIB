@@ -132,7 +132,7 @@ mark.exam{background:none;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--ac
 .compare thead th:first-child{width:40%}
 @media (min-width:700px){.compare thead th:first-child{width:28%}}
 /* En móvil las columnas se ajustan al contenido: con ancho fijo se partían las palabras. */
-@media (max-width:699px){.compare:not(.fichas){table-layout:auto;overflow-wrap:break-word}.compare:not(.fichas) tbody th,.compare:not(.fichas) tbody td{padding-inline:10px}}
+@media (max-width:699px){.compare:not(.fichas){table-layout:auto;overflow-wrap:break-word}.compare:not(.fichas) tbody th,.compare:not(.fichas) tbody td{padding-inline:10px;overflow-wrap:break-word}}
 .compare .et{display:none}
 @media (max-width:699px){
   .compare.fichas,.compare.fichas tbody,.compare.fichas tr,.compare.fichas tbody th,.compare.fichas td{display:block;width:auto}

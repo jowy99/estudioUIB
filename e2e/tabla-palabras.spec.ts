@@ -9,6 +9,8 @@ for (const id of ['ef-t1-1-8', 'ef-t4-4-9', 'ef-t6-6-1-3', 't4-8-1']) {
     const malas = await page.evaluate(() => {
       const out: string[] = [];
       for (const t of document.querySelectorAll('main table')) {
+        // `anywhere` deja partir una palabra en cuanto la fuente es algo más ancha (CI en Linux).
+        if (innerWidth < 700 && !t.classList.contains('fichas') && [...t.querySelectorAll('tbody th, tbody td')].some(c => getComputedStyle(c).overflowWrap === 'anywhere')) out.push('anywhere');
         const walker = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
         let n: Node | null;
         while ((n = walker.nextNode())) for (const m of (n as Text).data.matchAll(/[\p{L}\p{N}%]+/gu)) {
