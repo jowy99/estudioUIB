@@ -122,6 +122,16 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>
           <div style={{ minWidth: 0 }}><h1 id="s-title">{nombre}</h1><p class="meta">{meta}</p></div>
         </div>
+        {p.asignatura.id === 'ef' && (
+          <svg class="art" viewBox="0 0 258 212" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+            <g fill="none" stroke="var(--cx)" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke-width="30" d="M150 70l-24 48" />
+              <path stroke-width="21" d="M126 118l48 16-12 46M126 118l-34 26-46-4M147 74l34 28 36-18M147 74l-40 4-20 32" />
+              <path stroke-width="7" d="M8 196h224M20 62h54M4 94h58M24 164h30" />
+            </g>
+            <circle cx="176" cy="30" r="23" fill="var(--cx)" />
+          </svg>
+        )}
         <div class="hero-stats">
           <Anillo valor={progreso} nombre="Progreso" detalle="lo que has recorrido" />
           <Anillo valor={dom} nombre="Dominio" detalle="lo que ya sabes" />
