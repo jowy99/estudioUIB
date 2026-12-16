@@ -10,6 +10,7 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'fonts/*.woff2', 'iconos/apple-touch-icon.png'],
       manifest: {
+        id: '/',
         name: 'Brot',
         short_name: 'Brot',
         description: 'Estudia tus asignaturas del grado de Educación',
@@ -17,16 +18,27 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        background_color: '#f2f2f6',
-        theme_color: '#f2f2f6',
+        background_color: '#f2f2f7',
+        theme_color: '#f2f2f7',
         icons: [
           { src: '/iconos/icono-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/iconos/icono-512.png', sizes: '512x512', type: 'image/png' },
           { src: '/iconos/icono-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
+        screenshots: [
+          { src: '/capturas/movil-inicio.png', sizes: '780x1688', type: 'image/png', form_factor: 'narrow', label: 'Inicio' },
+          { src: '/capturas/movil-juegos.png', sizes: '780x1688', type: 'image/png', form_factor: 'narrow', label: 'Juegos' },
+          { src: '/capturas/ancha-inicio.png', sizes: '1280x800', type: 'image/png', form_factor: 'wide', label: 'Inicio en pantalla grande' },
+        ],
+        shortcuts: [
+          { name: 'Juegos', url: '/juegos', icons: [{ src: '/iconos/icono-192.png', sizes: '192x192' }] },
+          { name: 'Exámenes', url: '/examenes', icons: [{ src: '/iconos/icono-192.png', sizes: '192x192' }] },
+          { name: 'Apuntes', url: '/apuntes', icons: [{ src: '/iconos/icono-192.png', sizes: '192x192' }] },
+        ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globIgnores: ['**/capturas/**', '**/arranque/**'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         importScripts: ['push-sw.js'],
