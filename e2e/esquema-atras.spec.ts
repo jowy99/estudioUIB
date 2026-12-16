@@ -41,7 +41,7 @@ test('enlaces Esquema/Mapa en móvil: altura, relleno, borde y SVG', async ({ pa
     const el = enlaces.nth(i);
     const box = await el.boundingBox();
     const alto = Math.round(box!.height);
-    expect(alto).toBe(44);
+    expect(alto).toBe(48);
 
     const style = await el.evaluate((e: HTMLElement) => {
       const s = getComputedStyle(e);

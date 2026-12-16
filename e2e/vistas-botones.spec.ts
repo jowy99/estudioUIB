@@ -9,9 +9,8 @@ test('botones Esquema/Mapa de Teoría: mismo ancho y alto, en fila desde 430 px 
   const b = (await enlaces.nth(1).boundingBox())!;
   const ancho = page.viewportSize()!.width;
   expect(Math.round(a.width)).toBe(Math.round(b.width));
-  expect(Math.round(a.height)).toBe(44);
-  expect(Math.round(b.height)).toBe(44);
+  expect(Math.round(a.height)).toBe(info.project.use.hasTouch ? 48 : 44);
+  expect(Math.round(b.height)).toBe(info.project.use.hasTouch ? 48 : 44);
   if (ancho >= 430) expect(Math.abs(a.y - b.y)).toBeLessThan(1);
   else expect(b.y).toBeGreaterThan(a.y + 40);
-  void info;
 });

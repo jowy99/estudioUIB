@@ -5,7 +5,7 @@
 .opt.sel{box-shadow:inset 0 0 0 2px var(--cx);background:color-mix(in srgb,var(--cx) 14%,var(--surface-2))}
 .opt.sel .k{background:var(--cx);color:var(--on-accent)}
 .ex-texto{width:100%;padding:var(--s3);border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:500 16px/1.5 var(--font);resize:vertical}
-.ex-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;gap:var(--s3);max-width:760px;margin:0 auto;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));background:var(--bg)}
+.ex-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;gap:var(--s3);max-width:760px;margin:0 auto;padding:var(--s3) calc(var(--s4) + var(--sar)) calc(var(--s3) + env(safe-area-inset-bottom)) calc(var(--s4) + var(--sal));background:var(--bg)}
 @media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){.ex-nav{bottom:calc(var(--tabs-bottom) + 62px)}}
 .ex-nav .btn{flex:1;min-width:0;max-width:220px}
 @media (max-width:359px){.ex-nav .btn svg{display:none}}
