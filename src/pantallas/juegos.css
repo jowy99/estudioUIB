@@ -84,7 +84,7 @@
 .asb-w{position:relative;margin-top:var(--s3)}
 .asb{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;min-height:80px;padding:var(--s4);border-radius:18px;background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--fg);border:2px solid var(--c);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .asb-t{display:grid;gap:2px;min-width:0}
-.asb-t small{font:700 12px var(--font);letter-spacing:.1em;color:var(--fg);opacity:.75}
+.asb-t small{font:700 13px var(--font);letter-spacing:.1em;color:var(--fg);opacity:.75}
 .asb-t b{font:600 20px/1.25 var(--font);letter-spacing:-.01em}
 .asb-t em{font:500 14px var(--font);font-style:normal;color:var(--muted)}
 .asb-c{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--c)}
@@ -106,10 +106,6 @@
 .opc .ck{flex:none;width:28px;height:28px;border-radius:50%;display:none;place-items:center;background:var(--c);color:#fff}
 .opc.on .ck{display:grid}
 .opc .ck svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-[data-theme="dark"] .p-juegos .asb{--c:var(--cd);background:color-mix(in srgb,var(--cd) 26%,var(--surface))}
-[data-theme="dark"] .p-juegos .opc{--c:var(--cd);background:color-mix(in srgb,var(--cd) 24%,var(--surface))}
-[data-theme="dark"] .p-juegos .opc:disabled{background:color-mix(in srgb,var(--cd) 13%,var(--surface))}
-[data-theme="dark"] .p-juegos .opc .ini,[data-theme="dark"] .p-juegos .opc .ck{color:#0b1020}
 
 /* Selector de asignatura: tarjetas */
 .jg-sel-rej{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
@@ -140,6 +136,11 @@
 .jg-sel-card.off .jg-sel-fondo{color:var(--muted)}
 @media (min-width:700px){.jg-sel-card{min-height:220px;padding:var(--s5)}.jg-sel-card b{font-size:20px}.jg-sel-card small{display:block}.jg-sel-pie{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.jg-sel-pill{margin-left:auto}}
 }
+[data-theme="dark"] .p-juegos .asb{--c:var(--cd)!important;background:color-mix(in srgb,var(--cd) 26%,var(--surface))}
+[data-theme="dark"] .p-juegos .opc{--c:var(--cd)!important;background:color-mix(in srgb,var(--cd) 24%,var(--surface))}
+[data-theme="dark"] .p-juegos .opc:disabled{background:color-mix(in srgb,var(--cd) 13%,var(--surface))}
+[data-theme="dark"] .p-juegos .opc .ini,[data-theme="dark"] .p-juegos .opc .ck{color:#0b1020}
+[data-theme="dark"] .p-juegos .asb-t em{color:var(--fg)}
 
 /* Tema oscuro */
 [data-theme="dark"] .p-juegos .jg-tarjeta{background:color-mix(in srgb,var(--c) 22%,var(--surface))}

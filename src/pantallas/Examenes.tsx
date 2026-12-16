@@ -223,7 +223,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           {/* Paso 1: Asignatura */}
           <div class="ex-campo">
             <span class="ex-et">1. Asignatura</span>
-            <select value={asigPractica} onInput={e => {
+            <select aria-label="Asignatura" value={asigPractica} onInput={e => {
               const val = (e.target as HTMLSelectElement).value;
               setAsigPractica(val);
               setTemasEx(new Set());

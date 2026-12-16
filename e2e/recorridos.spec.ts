@@ -28,11 +28,15 @@ test('examen: entregar en blanco pide confirmación y da nota', async ({ page })
 test('subrayar en Teoría y verlo en «Tus notas» de Apuntes', async ({ page }) => {
   await page.goto('/teoria/t4-1-1');
   await page.locator('.prose p').first().waitFor();
-  await page.evaluate(() => {
-    const n = document.createTreeWalker(document.querySelector('.prose p')!, NodeFilter.SHOW_TEXT).nextNode()!;
-    const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 25);
-    getSelection()!.removeAllRanges(); getSelection()!.addRange(r);
-  });
+  // El oyente de la selección se registra tras el pintado: reintenta hasta que aparezca la barra.
+  await expect(async () => {
+    await page.evaluate(() => {
+      const n = document.createTreeWalker(document.querySelector('.prose p')!, NodeFilter.SHOW_TEXT).nextNode()!;
+      const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 25);
+      getSelection()!.removeAllRanges(); getSelection()!.addRange(r);
+    });
+    await expect(page.locator('.sel-barra')).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
   await page.locator('.sel-barra').getByRole('button', { name: 'Subrayar' }).click();
   await expect(page.locator('.mis-notas .subs li')).toHaveCount(1);
   await page.goto('/apuntes#notas');
