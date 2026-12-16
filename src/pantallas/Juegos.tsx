@@ -395,6 +395,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
     );
   }
 
+  const cant = Math.min(10, temas.find(({ t }) => t.id === temaActual!.id)?.n ?? 10);
   const errores = erroresDe(paquetes, datos.eventos);
   const [elegidos, setElegidos] = useState<Set<string>>(new Set());
 
@@ -420,7 +421,7 @@ export function JuegoInicio({ datos, tipo }: { datos: Datos; tipo: string }): pr
       </div>
       <button class="jg-rapida" onClick={() => jugar(`tipo=${juego.id}&temas=${temaActual!.id}&n=10&errores=1`)}>
         <span class="jg-eb">PARTIDA RÁPIDA</span>
-        <span class="jg-rt">10 preguntas de «{temaActual.titulo}»</span>
+        <span class="jg-rt">{cant} {unidad(juego.id, cant)} de «{temaActual.titulo}»</span>
         <span class="jg-rp">{errores ? (errores === 1 ? "Lo que estás estudiando, con tu pregunta a reforzar primero." : `Lo que estás estudiando, con tus ${errores} preguntas a reforzar primero.`) : 'Lo que estás estudiando ahora.'}</span>
         <span class="jg-ir">Jugar ya<i><Icono id="i-arrow" /></i></span>
       </button>

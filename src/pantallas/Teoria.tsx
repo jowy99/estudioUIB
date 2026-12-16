@@ -344,11 +344,13 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
             <button aria-pressed={registro === 'tecnico'} onClick={() => cambiarRegistro('tecnico')}><Icono id="i-tecnico" />Técnico</button>
           </div>
           {registro === 'coloquial' && !tieneSencillo && <p class="reg-aviso" role="note">Todavía sin versión coloquial: se muestra la técnica.</p>}
-          <p class="vistas-movil"><a class="vista-btn" href={`/esquema/${t.id}?desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-esquema" />Esquema del tema</a><a class="vista-btn" href={`/esquema/${t.id}?vista=mapa&desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-mapa" />Mapa conceptual</a></p>
-          <div class="tools">
-            <button class="tool tool-tam" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
-            <button class="tool" onClick={() => { void copiar(preguntaApartado(p.asignatura.nombre, etiqueta(a), a.bloques, p.asignatura.idioma)).then(ok => avisar(ok ? 'Pregunta copiada: pégala en claude.ai' : 'No se pudo copiar', ok ? 'ok' : 'error')); }}><Icono id="i-notes" />Preguntar a Claude</button>
-            <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
+          <div class="herr">
+            <p class="vistas-movil"><a class="vista-btn" href={`/esquema/${t.id}?desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-esquema" />Esquema<span class="largo"> del tema</span></a><a class="vista-btn" href={`/esquema/${t.id}?vista=mapa&desde=${a.id}`} onClick={alPulsarEnlace}><Icono id="i-mapa" />Mapa<span class="largo"> conceptual</span></a></p>
+            <div class="tools">
+              <button class="tool tool-tam" aria-label="Tamaño de letra" onClick={cambiarTam}><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.6h4.2" /></svg>Aa</button>
+              <button class="tool" onClick={() => { void copiar(preguntaApartado(p.asignatura.nombre, etiqueta(a), a.bloques, p.asignatura.idioma)).then(ok => avisar(ok ? 'Pregunta copiada: pégala en claude.ai' : 'No se pudo copiar', ok ? 'ok' : 'error')); }}><Icono id="i-notes" />Preguntar a Claude</button>
+              <button class="tool" onClick={() => { setFoco(true); setConc(true); }}><Icono id="i-sun" />Concentración</button>
+            </div>
           </div>
           {retomar != null && <button class="retomar" onClick={() => { scrollTo({ top: retomar, behavior: reducedMotion ? 'auto' : 'smooth' }); setRetomar(null); }}>Seguir donde lo dejaste ↓</button>}
           {sinFragmento && (conceptoPanel || actividadPanel) && (

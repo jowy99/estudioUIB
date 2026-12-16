@@ -101,6 +101,9 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
             ))}
           </div>
         </div>
+      </section>
+      {arrastre && <span class="hc-fantasma" style={{ left: `${arrastre.x}px`, top: `${arrastre.y}px` }} aria-hidden="true">{arrastre.texto}</span>}
+      <div class="hoja" aria-live="polite">
         {respondida && (
           <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
             <h2>{ok ? '¡Correcto!' : 'No es esta'}</h2>
@@ -108,11 +111,10 @@ export function Huecos({ datos }: { datos: Datos }): preact.JSX.Element {
             <span class="fb-links"><a class="linkish" href={destinoPorQue({ id: p.id, apartado: p.apartado, conceptos: [p.concepto] }, datos.paquetes.flatMap(k => k.conceptos))} onClick={alPulsarEnlace}><Icono id="i-study" /><span>Ver la teoría</span></a></span>
           </div>
         )}
-      </section>
-      {arrastre && <span class="hc-fantasma" style={{ left: `${arrastre.x}px`, top: `${arrastre.y}px` }} aria-hidden="true">{arrastre.texto}</span>}
-      <nav class="gnav" aria-label="Preguntas">
-        <button class="btn primary" disabled={!respondida} onClick={siguiente}>{i + 1 >= preguntas.length ? 'Ver resultados' : 'Siguiente →'}</button>
-      </nav>
+        <nav class="gnav" aria-label="Preguntas">
+          <button class="btn primary" disabled={!respondida} onClick={siguiente}>{i + 1 >= preguntas.length ? 'Ver resultados' : 'Siguiente →'}</button>
+        </nav>
+      </div>
     </div>
   );
 }

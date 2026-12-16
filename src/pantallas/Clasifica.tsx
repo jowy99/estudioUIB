@@ -84,16 +84,18 @@ export function Clasifica({ datos }: { datos: Datos }): preact.JSX.Element {
             disabled={elegida !== null} onClick={() => elegir(c.id)}>{c.nombre}</button>
         ))}
       </div>
-      {elegida !== null && (
-        <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
-          <h2>{ok ? '¡Correcto!' : `Es de «${act.categorias.find(c => c.id === el.categoria)?.nombre ?? ''}»`}</h2>
-          {el.explicacion && <p><Md md={el.explicacion} /></p>}
-          <span class="fb-links"><a class="linkish" href={destinoPorQue(act, datos.paquetes.flatMap(p => p.conceptos))} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a></span>
-        </div>
-      )}
-      <nav class="gnav" aria-label="Preguntas">
-        <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{i + 1 >= orden.length ? 'Ver resultados' : 'Siguiente →'}</button>
-      </nav>
+      <div class="hoja" aria-live="polite">
+        {elegida !== null && (
+          <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
+            <h2>{ok ? '¡Correcto!' : `Es de «${act.categorias.find(c => c.id === el.categoria)?.nombre ?? ''}»`}</h2>
+            {el.explicacion && <p><Md md={el.explicacion} /></p>}
+            <span class="fb-links"><a class="linkish" href={destinoPorQue(act, datos.paquetes.flatMap(p => p.conceptos))} onClick={alPulsarEnlace}><Icono id="i-study" /><span>¿Por qué? Ver en la teoría</span></a></span>
+          </div>
+        )}
+        <nav class="gnav" aria-label="Preguntas">
+          <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{i + 1 >= orden.length ? 'Ver resultados' : 'Siguiente →'}</button>
+        </nav>
+      </div>
     </div>
   );
 }

@@ -124,7 +124,7 @@ export function BarraInferior({ actual, errores }: { actual: Seccion | null; err
         >
           <Icono id={icono} />
           {seccion === 'inicio' && errores > 0 ? <span class="badge" aria-hidden="true">{errores}</span> : null}
-          <span class="sr">{texto}</span>
+          <span class="tab-txt">{texto}</span>
         </a>
       ))}
     </nav>

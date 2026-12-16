@@ -26,7 +26,8 @@ async function revisar(page: Page) {
       if (!vis(el) || el.closest('.prose p, .prose li, .prose td, .toc ol, dialog:not([open]), .fb:not(.show)')) return false;
       const r = el.getBoundingClientRect(); return r.height < 40 || r.width < 40;
     }).map(nombre).slice(0, 5);
-    const letraPequena = [...document.querySelectorAll('main *')].filter(el => vis(el) && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && parseFloat(getComputedStyle(el).fontSize) < 12.4 && !el.closest('svg')).map(nombre).slice(0, 5);
+    // En móvil, los 4 rótulos bajo icono de Teoría van a 11 px, como los de la barra de abajo (diseño aprobado el 16-12).
+    const letraPequena = [...document.querySelectorAll('main *')].filter(el => vis(el) && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent!.trim()) && parseFloat(getComputedStyle(el).fontSize) < (innerWidth < 700 && el.closest('.p-teoria .herr') ? 10.9 : 12.4) && !el.closest('svg')).map(nombre).slice(0, 5);
     const barra = document.querySelector('.tabs'); let tapadoPorBarra = false;
     if (barra && vis(barra)) {
       scrollTo(0, document.documentElement.scrollHeight);
