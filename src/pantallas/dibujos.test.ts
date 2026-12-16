@@ -29,6 +29,10 @@ describe('tarjetas de Educació Física', () => {
     for (const id of usados) expect(iconos).toContain(`<symbol id="${id}"`);
   });
 
+  it('la tarjeta de técnica con material propio usa el aro y el cono', () => {
+    expect(dibujoDe('ef', 'ef-t1-6', 0)).toBe('d-ef-aros');
+  });
+
   it('no inventa dibujo para tarjetas desconocidas y no cambia Ciències', () => {
     expect(dibujoDe('ef', 'ef-t9-1', 0)).toBeUndefined();
     expect(dibujoDe('ce1', 't1-1', 8)).toBe('d-1');
