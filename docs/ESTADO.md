@@ -1,5 +1,12 @@
 # Estado · estudio-uib
-Actualizado: 2026-12-09. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
+Actualizado: 2026-12-16. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
+
+## Ahora (16-12, tarde)
+- Fusionados en `desarrollo`: #82 (Educació Física) y #57. Sin publicar a `main`.
+- Abiertos sin fusionar: #83 (PWA, CI verde), #84 (accesibilidad), #80 (dependencias).
+- `feature/mejoras-movil`: mejoras móviles en commits locales, sin push ni PR (falta permiso).
+- `fix/seguridad-servidor`: hallazgos de la auditoría corregidos, commit local; subirlo lo decide el usuario.
+- Pendiente del usuario: mejora de «marcar pregunta» (ver maqueta antes de decidir).
 
 ## Dónde estamos
 - `main` (producción, https://brot.joelarnaud.com) = 61cccd6 (8-12). `desarrollo` va por delante: bloques 1 y 2 fusionados el 9-12 (PR #65-#68): selector de preguntas con historial (#58-#60), Encuentra la parte (#62), Mudo (#61), botón de vuelta, interruptor Coloquial|Técnico, dibujos de Teoría con nombres en los lados y términos que se parten (#63/#64). Sin publicar a `main`.
