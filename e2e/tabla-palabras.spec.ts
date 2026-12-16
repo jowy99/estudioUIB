@@ -19,6 +19,12 @@ for (const id of ['ef-t1-1-8', 'ef-t4-4-9', 'ef-t6-6-1-3', 't4-8-1']) {
         }
         const caja = t.parentElement!.getBoundingClientRect();
         if (t.getBoundingClientRect().right > caja.right + 1) out.push('desborda');
+        // Margen para fuentes más anchas (en Linux, con 4 px de holgura, la tabla se salía a 320).
+        if (innerWidth < 360 && !t.classList.contains('fichas')) {
+          const el = t as HTMLElement; el.style.width = 'min-content';
+          const holgura = caja.width - el.offsetWidth; el.style.width = '';
+          if (holgura < 16) out.push(`holgura ${Math.round(holgura)}`);
+        }
       }
       return out;
     });
