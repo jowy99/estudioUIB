@@ -290,4 +290,7 @@ body.concentrado .p-teoria{padding-bottom:96px}
   .p-teoria .herr svg{width:22px;height:22px;margin:0;flex:none}
   .p-teoria .herr .largo{display:none}
 }
+@media (max-width:359px){
+  .p-teoria .herr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .p-teoria.focus .herr{display:none}

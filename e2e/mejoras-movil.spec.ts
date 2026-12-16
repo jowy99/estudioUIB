@@ -15,15 +15,17 @@ test('teoría: «Entendido» no se parte', async ({ page }) => {
   expect(lineas).toBe(1);
 });
 
-test('teoría: las cuatro herramientas van en una fila de iconos', async ({ page }) => {
+test('teoría: las cuatro herramientas van en una fila de iconos (2×2 por debajo de 360 px)', async ({ page }) => {
   await page.goto('/teoria/ef-t1-1-1');
   const herr = page.locator('.herr').locator('a:visible, button:visible');
   await expect(herr).toHaveCount(4);
   const cajas = await Promise.all([0, 1, 2, 3].map(async i => (await herr.nth(i).boundingBox())!));
-  for (const c of cajas) {
-    expect(Math.abs(c.y - cajas[0]!.y)).toBeLessThan(1);
+  const columnas = page.viewportSize()!.width < 360 ? 2 : 4;
+  for (const [i, c] of cajas.entries()) {
+    expect(Math.abs(c.y - cajas[i - (i % columnas)]!.y)).toBeLessThan(1);
     expect(c.height).toBeGreaterThanOrEqual(56);
   }
+  expect(new Set(cajas.map(c => Math.round(c.y))).size).toBe(4 / columnas);
   const recortados = await herr.evaluateAll(es => es.filter(e => e.scrollWidth > e.clientWidth + 1).length);
   expect(recortados).toBe(0);
 });
