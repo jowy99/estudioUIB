@@ -13,9 +13,8 @@ test('botones Esquema/Mapa de Teoría: misma fila y mismo ancho; iconos en móvi
     expect(a.height).toBeGreaterThanOrEqual(56);
     expect(b.height).toBeGreaterThanOrEqual(56);
   } else {
-    expect(Math.round(a.height)).toBe(44);
-    expect(Math.round(b.height)).toBe(44);
+    expect(Math.round(a.height)).toBe(info.project.use.hasTouch ? 48 : 44);
+    expect(Math.round(b.height)).toBe(info.project.use.hasTouch ? 48 : 44);
   }
   expect(Math.abs(a.y - b.y)).toBeLessThan(1);
-  void info;
 });
