@@ -5,7 +5,7 @@ self.addEventListener('push', (evento) => {
   evento.waitUntil(self.registration.showNotification(aviso.titulo, {
     body: aviso.cuerpo,
     icon: '/iconos/icono-192.png',
-    badge: '/iconos/icono-192.png',
+    badge: '/iconos/insignia-96.png',
     tag: 'brot-aviso',
     data: { url: aviso.url },
   }));
