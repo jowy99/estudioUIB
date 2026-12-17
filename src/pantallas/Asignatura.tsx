@@ -28,6 +28,7 @@ function Anillo({ valor, nombre, detalle }: { valor: number; nombre: string; det
 /** «fuentes/22123/T4_Els_grans_grups_d_organismes_CA.md» → «Tema 4 · Els grans grups d organismes» */
 function nombreFuente(f: string) {
   const base = f.replace(/^.*\//, '').replace(/\.(md|pdf)$/i, '').replace(/_(CA|ES|EN)$/, '');
+  if (base === 'Apunts_Biologia_Brot') return 'Apunts de biologia';
   const m = /^T(\d+)_(.*)$/.exec(base);
   return m ? `Tema ${m[1]} · ${m[2]!.replaceAll('_', ' ').replace(/ d /g, ' d\u2019').replace(/ l /g, ' l\u2019')}` : base.replaceAll('_', ' ');
 }

@@ -1,8 +1,14 @@
 import { defineConfig } from 'vitest/config';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { fileURLToPath } from 'node:url';
+// Las pruebas de interfaz usan un paquete de Ciències congelado: no dependen de los apuntes de cada curso.
+const paqueteFijo = process.env.BROT_E2E_CE1;
 
 export default defineConfig({
+  resolve: {
+    alias: paqueteFijo ? [{ find: /^.*contenido\/22123-ciencies-experimentals-1\/paquete\.json$/, replacement: fileURLToPath(new URL(paqueteFijo, import.meta.url)) }] : [],
+  },
   plugins: [
     preact(),
     VitePWA({

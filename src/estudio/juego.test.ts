@@ -180,7 +180,7 @@ describe('Relaciona con el banco real', () => {
   const paquete = JSON.parse(readFileSync('contenido/22123-ciencies-experimentals-1/paquete.json', 'utf8')) as Paquete;
   const conDefinicion = paquete.conceptos.filter(c => c.estado !== 'borrador' && c.definicion).map(c => c.id).sort();
   it('con tema elegido salen todos sus términos con definición', () => {
-    expect(conceptos([paquete], { temas: ['t4'] }).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
+    expect(conceptos([paquete], { temas: paquete.temas.map(t => t.id) }).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
   });
   it('sin tema salen los de todos los temas', () => {
     expect(conceptos([paquete]).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
