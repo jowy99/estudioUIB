@@ -1,5 +1,7 @@
 # Estado · estudio-uib
 
+> 17-12 (orquestador, plazo 11:25): relevo en `.equipo/estado.md` con el diseño decidido de U3+F2, F1, F6, U4 (encargos E1-E4) y U5 (variantes). Aún sin código nuevo.
+
 > 17-12 09:30 (MANDA): PR #87 (`fix/repaso-iphone` → `desarrollo`) abierto, sin fusionar. Elegido por el usuario: U3, U4, U5, F6, F1+F2 (U6: dos tamaños de letra, ya existe en Teoría «Aa» 17/21 px: no tocar, decírselo). U1, U2 no. Rama nueva `feature/mejoras-ui`: F3 HECHO (commit en `feature/mejoras-ui`, sin push; falta pantallas al cerrar bloque). Orden: U3 → F2 → F1 → F6 → U4 → U5 (dibujos: variantes para elegir). Maqueta: `.equipo/manana/prop/index.html`.
 
 > 17-12 (noche): `fix/repaso-iphone` cerrado en local, sin push: repaso iPhone P1-P7, cabeceras (microscopio, arte 196×160) y temas de Exámenes a 1 columna <360 px. e2e completo 1678 pasan y 6 fallaban por decimales en una prueba, ya corregida (ese archivo repetido: pasa; el resto no se ha repetido). Propuestas sin implementar en `docs/PROPUESTAS.md`. Siguiente: elegir propuestas; decidir push/PR.
