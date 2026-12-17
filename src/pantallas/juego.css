@@ -97,6 +97,8 @@ button.linkish{background:none;min-height:44px;padding:0;text-align:left}
 .btn.soft{background:var(--surface);box-shadow:var(--shadow)}
 @media (max-width:399px){ .stats{gap:var(--s2)} .stats b{font-size:19px} .qcard{padding:var(--s4)} .fb-actions .btn{width:100%;margin-left:0} }
   @media (prefers-reduced-motion:reduce){ .screen.on,.opt.wrong{animation:none} .fb{transition:none} }
+  .qdudosa{min-height:44px;gap:var(--s1)}
+  .qdudosa svg{width:18px;height:18px}
 }
 
 [data-theme="dark"] .fb::before{background:rgb(0 0 0/.55)}

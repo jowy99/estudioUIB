@@ -20,12 +20,28 @@ describe('mazo', () => {
   });
 });
 describe('plan', () => {
-  const temas = [{ id: 't', titulo: 'T', apartados: ['1', '2', '3', '4', '5'] }];
+  const temas = [{ id: 't', titulo: 'T', apartados: ['1', '2', '3', '4', '5'], asignatura: 'x' }];
   it('reparte lo pendiente y deja el último día para repasar', () => {
     const p = plan({ id: 's', asignatura: 'x', titulo: 's', fecha: '2026-12-05' }, temas, new Set(['1']), new Date(2026, 11, 1, 9));
     expect(p.map(d => d.apartados.length)).toEqual([2, 1, 1, 0]); expect(p.at(-1)!.repaso).toBe(true);
   });
   it('vacío si el simulacro ya pasó', () => { expect(plan({ id: 's', asignatura: 'x', titulo: 's', fecha: '2026-11-01' }, temas, new Set(), new Date(2026, 11, 1))).toEqual([]); });
+  it('sin temas marcados: solo los de la asignatura del simulacro', () => {
+    const temasXY = [
+      { id: 'tx', titulo: 'Tx', apartados: ['1', '2'], asignatura: 'x' },
+      { id: 'ty', titulo: 'Ty', apartados: ['3', '4', '5'], asignatura: 'y' },
+    ];
+    const p = plan({ id: 's', asignatura: 'x', titulo: 's', fecha: '2026-12-05' }, temasXY, new Set(), new Date(2026, 11, 1, 9));
+    expect(p.flatMap(d => d.apartados)).toEqual(['1', '2']);
+  });
+  it('con temas marcados: manda la lista aunque haya temas de otra asignatura', () => {
+    const temasXY = [
+      { id: 'tx', titulo: 'Tx', apartados: ['1', '2'], asignatura: 'x' },
+      { id: 'ty', titulo: 'Ty', apartados: ['3', '4', '5'], asignatura: 'y' },
+    ];
+    const p = plan({ id: 's', asignatura: 'x', titulo: 's', fecha: '2026-12-05', temas: ['ty'] }, temasXY, new Set(), new Date(2026, 11, 1, 9));
+    expect(p.flatMap(d => d.apartados)).toEqual(['3', '4', '5']);
+  });
 });
 
 import { confusiones } from './confusiones.ts';

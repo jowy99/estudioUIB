@@ -1,5 +1,8 @@
 # Estado · estudio-uib
-Actualizado: 2026-12-16. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
+
+> 17-12 (MANDA): `feature/mejoras-ui`, con commits y sin push ni PR. Hecho: U3, U4 (ayuda `?`), U5 (dibujos), F1, F2, F3, F6 (dudosas) y tres fallos (plan de toda la asignatura, «Hoy toca», «Practicar» tapaba un enlace). typecheck y vitest (495) pasan; e2e completo: 1818 pasan y 1 falló por la propia prueba, corregida (ese archivo 270/270; el resto no se ha repetido). `pantallas.mjs`: solo ruido conocido en `/`, `/examen` y `/repaso/5`. PR #87 (`fix/repaso-iphone` → `desarrollo`) abierto sin fusionar. Siguiente: decidir push y PR.
+
+Actualizado: 2026-12-17. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
 
 ## Ahora (16-12, tarde)
 - Fusionados en `desarrollo`: #82 (Educació Física) y #57. Sin publicar a `main`.

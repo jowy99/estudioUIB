@@ -6,6 +6,7 @@ import {
   dominioConcepto,
   dominio,
   fusionar,
+  dudosas,
   type TipoEvento,
   type Evento,
 } from './eventos.ts';
@@ -187,5 +188,38 @@ describe('fusionar', () => {
     expect(r2[0]!.id).toBe('e1');
     expect(r2[1]!.id).toBe('e2');
     expect(r2[2]!.id).toBe('e3');
+  });
+});
+
+// ── dudosas ───────────────────────────────────────────────────────
+
+describe('dudosas', () => {
+  it('devuelve las actividades marcadas como dudosas', () => {
+    const eventos: Evento[] = [
+      e('e1', 'marca', { actividad: 'q1', dudosa: true }, 0),
+      e('e2', 'respuesta', { actividad: 'q2', conceptos: ['a'], acierto: true }, 1),
+      e('e3', 'marca', { actividad: 'q3', dudosa: true }, 2),
+    ];
+
+    expect(dudosas(eventos)).toEqual(['q1', 'q3']);
+  });
+
+  it('manda la última marca aunque los eventos lleguen desordenados', () => {
+    const eventos: Evento[] = [
+      e('e1', 'marca', { actividad: 'q1', dudosa: true }, 0),
+      e('e2', 'marca', { actividad: 'q1', dudosa: false }, 2),
+      e('e3', 'marca', { actividad: 'q2', dudosa: true }, 1),
+    ];
+
+    expect(dudosas(eventos)).toEqual(['q2']);
+  });
+
+  it('ignora eventos de otro tipo', () => {
+    const eventos: Evento[] = [
+      e('e1', 'respuesta', { actividad: 'q1', conceptos: ['a'], acierto: false }, 0),
+      e('e2', 'apartado-leido', { apartado: 't1' }, 1),
+    ];
+
+    expect(dudosas(eventos)).toEqual([]);
   });
 });

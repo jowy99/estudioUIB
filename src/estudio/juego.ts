@@ -148,6 +148,20 @@ export function partida(acts: Actividad[], tipo: Exclude<TipoJuego, 'relaciona'>
   return elegidas.map(a => a.tipo === 'test' ? { actividad: a, ...opcionesTest(a, h.get(a.id)?.orden, azar) } : { actividad: a });
 }
 
+/** Repaso de fallos: mezcla test y verdadero/falso (los demás tipos no se juegan en Partida). */
+export function sesionFallos(acts: Actividad[], errores: string[], n: number, azar: () => number = Math.random, h: Map<string, Visto> = new Map()): Pregunta[] {
+  const falladas = acts.filter(a => (a.tipo === 'test' || a.tipo === 'vf') && errores.includes(a.id));
+  return barajar(falladas, azar).slice(0, n)
+    .map(a => a.tipo === 'test' ? { actividad: a, ...opcionesTest(a, h.get(a.id)?.orden, azar) } : { actividad: a });
+}
+
+/** Enlace al repaso de los fallos (test y V/F) de unos temas; null si no hay ninguno. */
+export function enlaceFallos(paquetes: Paquete[], errores: string[], temas: string[]): { href: string; n: number } | null {
+  if (!temas.length) return null;
+  const n = sesionFallos(actividades(paquetes, { temas }), errores, Infinity).length;
+  return n ? { href: `/jugar?tipo=test&solo=errores&temas=${temas.join(',')}&n=${n}`, n } : null;
+}
+
 /** ¿Es correcta la respuesta? test: texto de la opción; vf: boolean; ordenar: pasos en orden;
  *  clasificar: categoría elegida para cada elemento (mismo orden que `elementos`). */
 export function corregir(a: Actividad, respuesta: unknown): boolean {

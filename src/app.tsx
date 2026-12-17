@@ -9,6 +9,7 @@ import { useDatos } from './datos/useDatos.ts';
 import { Inicio } from './pantallas/Inicio.tsx';
 import { Estudiar, Errores } from './pantallas/Secciones.tsx';
 import { Juegos, JuegoInicio, ElegirAsignatura } from './pantallas/Juegos.tsx';
+import type { SelectorAsig } from './ui/SelectorAsignatura.tsx';
 import { PLAN_3 } from './contenido/plan.ts';
 import type { Datos } from './datos/useDatos.ts';
 import { asignaturaDeUrl, asignaturaActual, type Eleccion } from './estudio/asignatura.ts';
@@ -58,7 +59,7 @@ function PorAsignatura({ datos, ruta, visita, setVisita }: { datos: Datos; ruta:
     ? (deUrl ?? visita ?? (datos.paquetes.length === 1 ? datos.paquetes[0]!.asignatura.id : null))
     : (deUrl ?? visita ?? asignaturaActual(datos.paquetes, datos.eventos, eleccion));
   useEffect(() => { if (id && id !== visita) setVisita(id); }, [id]);
-  const opciones = PLAN_3.map(p => { const pkg = datos.paquetes.find(q => q.asignatura.id === p.id); const tiene = pkg != null && pkg.temas.length > 0 && pkg.actividades.length > 0; return { id: p.id, nombreCorto: p.nombreCorto, tiene, meta: pkg && tiene ? `${pkg.temas.length === 1 ? '1 tema' : `${pkg.temas.length} temas`} · ${pkg.actividades.length} preguntas` : 'Sin preguntas todavía' }; });
+  const opciones: SelectorAsig['opciones'] = PLAN_3.map(p => { const pkg = datos.paquetes.find(q => q.asignatura.id === p.id); const tiene = pkg != null && pkg.temas.length > 0 && pkg.actividades.length > 0; return { id: p.id, nombreCorto: p.nombreCorto, tiene, meta: pkg && tiene ? `${pkg.temas.length === 1 ? '1 tema' : `${pkg.temas.length} temas`} · ${pkg.actividades.length} preguntas` : 'Sin preguntas todavía' }; });
   const filtrado = useMemo(() => ({ ...datos, paquetes: datos.paquetes.filter(p => p.asignatura.id === id) }), [datos, id]);
   if (id === null) return <ElegirAsignatura datos={datos} elegir={elegir} />;
   return ruta.nombre === 'juego' ? <JuegoInicio datos={filtrado} tipo={ruta.tipo} />
@@ -67,6 +68,7 @@ function PorAsignatura({ datos, ruta, visita, setVisita }: { datos: Datos; ruta:
 }
 
 import { Buscador } from './ui/Buscador.tsx';
+import { Atajos } from './ui/Atajos.tsx';
 import { Avisos } from './ui/Toast.tsx';
 import { Pie } from './ui/Pie.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
@@ -103,6 +105,12 @@ export function App() {
   const [visita, setVisita] = useState<string | null>(null);
   const enJuegos = seccion(ruta) === 'juegos';
   useEffect(() => { if (!enJuegos) setVisita(null); }, [enJuegos]);
+  const [vez, setVez] = useState(0);
+  useEffect(() => {
+    const reiniciar = () => { setVisita(null); setVez(v => v + 1); };
+    addEventListener('ir-seccion', reiniciar);
+    return () => removeEventListener('ir-seccion', reiniciar);
+  }, []);
   const nErrores = datos ? erroresPendientes(datos.eventos).length : 0;   // una vez por pintado, para las dos barras
   return (
     <>
@@ -110,7 +118,7 @@ export function App() {
       <BarraSuperior actual={seccion(ruta)} errores={nErrores} />
       <CabeceraMovil />
       <main>
-        <Barrera key={location.pathname}>
+        <Barrera key={`${location.pathname}#${vez}`}>
           <Suspense fallback={<p class="note" aria-live="polite">Cargando…</p>}>
           {!datos ? <p class="note" aria-live="polite">Cargando…</p>
             : ruta.nombre === 'inicio' ? <Inicio datos={datos} />
@@ -132,6 +140,7 @@ export function App() {
       </main>
       <Pie />
       {datos && <Buscador datos={datos} />}
+      <Atajos />
       <Avisos />
       <SinRed />
       <BarraInferior actual={seccion(ruta)} errores={nErrores} />

@@ -1,12 +1,14 @@
 // Pantalla de fechas de examen.
 import './examenes.css';
+import '../ui/cuadricula.css';
 import { useRef, useState, useEffect } from 'preact/hooks';
 import type { Datos } from '../datos/useDatos.ts';
 import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
 import { diasHasta, type FechaExamen, enlacePractica, URGENTE } from '../estudio/examenes.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
-import { disponibles } from '../estudio/juego.ts';
+import { disponibles, enlaceFallos } from '../estudio/juego.ts';
+import { erroresPendientes } from '../estudio/resumen.ts';
 import { apartadosLeidos } from '../datos/eventos.ts';
 import type { Evento } from '../datos/eventos.ts';
 import { RevisionExamen } from '../ui/RevisionExamen.tsx';
@@ -14,9 +16,11 @@ import { alPulsarEnlace, navegar } from '../router.ts';
 import { ics } from '../estudio/semana.ts';
 import { sugerencias, type TemaLectura } from '../estudio/simulacros.ts';
 import { plan } from '../estudio/plan.ts';
+import { SelectorAsignatura } from '../ui/SelectorAsignatura.tsx';
+import type { SelectorAsig } from '../ui/SelectorAsignatura.tsx';
 
 export function temasLectura(datos: Datos): TemaLectura[] {
-  return datos.paquetes.flatMap(p => p.temas.map(t => ({ id: t.id, titulo: `${p.asignatura.nombreCorto} · Tema ${t.numero}`, apartados: t.subtemas.flatMap(s => s.apartados.map(a => a.id)) })));
+  return datos.paquetes.flatMap(p => p.temas.map(t => ({ id: t.id, titulo: `${p.asignatura.nombreCorto} · Tema ${t.numero}`, apartados: t.subtemas.flatMap(s => s.apartados.map(a => a.id)), asignatura: p.asignatura.id })));
 }
 export function nombreApartado(datos: Datos, id: string): string {
   for (const p of datos.paquetes) for (const t of p.temas) for (const s of t.subtemas) for (const a of s.apartados) if (a.id === id) return `${a.numero} ${a.titulo}`;
@@ -48,6 +52,14 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
       })
     : [];
   const tienePreguntas = temasConPreguntas.some(x => x.n > 0);
+
+  // Opciones para SelectorAsignatura en la sección de práctica
+  const opcionesPractica: SelectorAsig['opciones'] = PLAN_3.map(a => {
+    const p = datos.paquetes.find(pk => pk.asignatura.id === a.id);
+    const disp = p ? disponibles([p], { asignatura: a.id }) : { test: 0, vf: 0 };
+    const total = disp.test + disp.vf;
+    return { id: a.id, nombreCorto: a.nombreCorto, meta: total === 0 ? 'Sin preguntas todavía' : total === 1 ? '1 pregunta' : `${total} preguntas`, tiene: total > 0 };
+  });
 
   useEffect(() => { if (new URLSearchParams(location.search).get('nuevo')) dialogo.current?.showModal(); }, []);
   useEffect(() => { setTemasF([]); }, [asig]);
@@ -158,20 +170,21 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
                     <b>{e.titulo}</b>
                     <small>{nombreCorto(e.asignatura)} · {fechaLarga}</small>
                     <small>{e.temas?.length ? `${e.temas.length} ${e.temas.length === 1 ? 'tema' : 'temas'}` : 'Toda la asignatura'}</small>
-                    {d > 0 && diasPlan.length > 0 && <details class="ex-plan"><summary>Ver plan · {diasPlan.length} días</summary>
-                      <ol>{diasPlan.map((di, i) => {
-                        const etiqueta = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : new Date(di.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
-                        let texto: preact.ComponentChild;
-                        if (di.apartados.length === 0 && !di.repaso) texto = 'Repasa y practica';
-                        else if (di.repaso && i > 0 && diasPlan[i - 1]!.repaso) texto = 'Repasa y practica';
-                        else if (di.repaso) texto = 'Repaso: refuerzo y simulacro de prueba';
-                        else texto = di.apartados.length > 0 ? <span class="ex-aps">{di.apartados.map(id => <a class="ex-ap" href={`/teoria/${id}`} onClick={alPulsarEnlace} title={nombreApartado(datos, id)}>{nombreApartado(datos, id).split(' ')[0]}</a>)}</span> : (() => { const prev = i > 0 ? diasPlan[i - 1] : null; return prev && prev.repaso ? null : 'Repasa y practica'; })();
-                        return <li class={i === 0 ? 'hoy' : ''}><b>{etiqueta}</b><span>{texto}</span></li>;
-                      })}</ol>
-                    </details>}
                   </span>
                   {d >= 0 && <a class="btn soft ex-prac-btn" href={enlacePractica(e, temasDe(e.asignatura))} onClick={alPulsarEnlace}>Practicar</a>}
                   <button class="iconbtn" aria-label={`Borrar ${e.titulo}`} onClick={() => borrar(e.id)}>✕</button>
+                  {d > 0 && diasPlan.length > 0 && <details class="ex-plan"><summary>Ver plan · {diasPlan.length} días</summary>
+                    <ol>{diasPlan.map((di, i) => {
+                      const etiqueta = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : new Date(di.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
+                      let texto: preact.ComponentChild;
+                      if (di.apartados.length === 0 && !di.repaso) texto = 'Repasa y practica';
+                      else if (i === 0 && di.repaso && di.apartados.length === 0) { const f = enlaceFallos(datos.paquetes, erroresPendientes(datos.eventos), e.temas?.length ? e.temas : temasDe(e.asignatura)); texto = f ? <a class="ex-ap ex-fallos" href={f.href} onClick={alPulsarEnlace}>Repasar {f.n} {f.n === 1 ? 'fallo' : 'fallos'}</a> : 'Repasa y practica'; }
+                      else if (di.repaso && i > 0 && diasPlan[i - 1]!.repaso) texto = 'Repasa y practica';
+                      else if (di.repaso) texto = 'Repaso: refuerzo y simulacro de prueba';
+                      else texto = di.apartados.length > 0 ? <span class="ex-aps">{di.apartados.map(id => <a class="ex-ap" href={`/teoria/${id}`} onClick={alPulsarEnlace} title={nombreApartado(datos, id)}>{nombreApartado(datos, id).split(' ')[0]}</a>)}</span> : (() => { const prev = i > 0 ? diasPlan[i - 1] : null; return prev && prev.repaso ? null : 'Repasa y practica'; })();
+                      return <li class={i === 0 ? 'hoy' : ''}><b>{etiqueta}</b><span>{texto}</span></li>;
+                    })}</ol>
+                  </details>}
                 </li>
               );
             })}
@@ -223,26 +236,29 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           {/* Paso 1: Asignatura */}
           <div class="ex-campo">
             <span class="ex-et">1. Asignatura</span>
-            <select aria-label="Asignatura" value={asigPractica} onInput={e => {
-              const val = (e.target as HTMLSelectElement).value;
-              setAsigPractica(val);
-              setTemasEx(new Set());
-            }}>
-              {PLAN_3.map(a => (
-                <option value={a.id}>{a.nombreCorto}</option>
-              ))}
-            </select>
+            <SelectorAsignatura selector={{ actual: asigPractica, elegir: id => { setAsigPractica(id); setTemasEx(new Set()); }, opciones: opcionesPractica }} />
           </div>
           {/* Paso 2 y 3: alcance y ajustes (solo si tiene preguntas) */}
           {tienePreguntas ? (
             <>
               <div class="ex-campo">
-                <span class="ex-et">2. Temas <small>{temasEx.size ? `${temasEx.size} marcados` : 'Sin marcar: todos'}</small></span>
-                <div class="ex-chips">
+                <span class="ex-et">2. Temas <small>{temasEx.size ? `${temasEx.size} marcados` : 'Toda la asignatura'}</small></span>
+                <div class="cuad" style={{ '--c': 'var(--brand)' }}>
+                  {(() => {
+                    const activos = temasConPreguntas.filter(x => x.n > 0);
+                    const totalPreguntas = activos.reduce((s, { n }) => s + n, 0);
+                    return (
+                      <button type="button" class="cx todos-w" aria-pressed={temasEx.size === 0} onClick={() => setTemasEx(new Set())}>
+                        <b>Toda la asignatura</b>
+                        <small>{activos.length} {activos.length === 1 ? 'tema' : 'temas'} · {totalPreguntas} {totalPreguntas === 1 ? 'pregunta' : 'preguntas'}</small>
+                      </button>
+                    );
+                  })()}
                   {temasConPreguntas.map(({ t, n }) => (
-                    <button class="ex-chip" aria-pressed={temasEx.has(t.id)} onClick={() => alternar(t.id)}>
-                      {t.numero}. {t.titulo}
-                      {n > 0 && <small>({n})</small>}
+                    <button type="button" class="cx" disabled={n === 0} aria-pressed={temasEx.has(t.id)} onClick={() => alternar(t.id)}>
+                      <span class="n">{t.numero}</span>
+                      <b>{t.titulo}</b>
+                      <small>{n === 1 ? '1 pregunta' : n ? `${n} preguntas` : 'Aún sin preguntas'}</small>
                     </button>
                   ))}
                 </div>
@@ -263,6 +279,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
             <div class="ex-sin-preguntas">
               <p><b>Sin preguntas todavía</b></p>
               <p>Esta asignatura aún no tiene contenido de test. Pronto habrá preguntas de práctica.</p>
+              {paquetePractica ? <a class="btn soft" href={`/asignatura/${asigPractica}`} onClick={alPulsarEnlace}>Leer la teoría</a> : <a class="btn soft" href="/estudiar" onClick={alPulsarEnlace}>Ver asignaturas</a>}
             </div>
           )}
         </div>
@@ -302,7 +319,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           <ul>
             {sug.map(s => (
               <li class="card ex-sug-i">
-                <span><b>{s.motivo}</b><small>{s.atrasada ? 'Ya toca' : new Date(s.fecha + 'T12').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</small></span>
+                <span><b>{s.motivo}</b><small>{s.atrasada ? 'Ya toca' : new Date(s.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</small></span>
                 <button class="btn soft" onClick={() => anadir(s)}>Añadir</button>
               </li>
             ))}

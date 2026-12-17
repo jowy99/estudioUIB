@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { Paquete } from '../contenido/esquema.ts';
 import type { Actividad } from '../contenido/esquema.ts';
 import type { Evento } from '../datos/eventos.ts';
-import { actividades, azarDe, conceptos, conSemilla, corregir, disponibles, nota, partida, equilibrarVF, historial, opcionesTest, porHistorial } from './juego.ts';
+import { actividades, azarDe, conceptos, conSemilla, corregir, disponibles, enlaceFallos, nota, partida, equilibrarVF, historial, opcionesTest, porHistorial, sesionFallos } from './juego.ts';
 import type { Visto } from './juego.ts';
 
 const test = (id: string, apartado: string, estado = 'aprobado') => ({ tipo: 'test', id, apartado, conceptos: ['c1'], dificultad: 2, origen: 'original', estado, pregunta: `¿${id}?`, correcta: 'sí', distractores: ['no', 'quizá'], explicacion: 'x' });
@@ -47,6 +47,25 @@ describe('juego', () => {
     expect(nota(8, 2, 10)).toBe(7.5);
     expect(nota(10, 0, 10)).toBe(10);
     expect(nota(0, 10, 10)).toBe(0);
+  });
+});
+
+describe('sesionFallos', () => {
+  it('con un error de tipo test y otro vf devuelve los dos', () => {
+    const acts = [test('q1', 'a1'), vf('v1', 'a1'), test('q2', 'a1')] as Actividad[];
+    const r = sesionFallos(acts, ['q1', 'v1'], 10, conSemilla(1));
+    expect(r.map(p => p.actividad.id).sort()).toEqual(['q1', 'v1']);
+  });
+  it('ignora actividades no falladas', () => {
+    const acts = [test('q1', 'a1'), test('q2', 'a1'), test('q3', 'a1')] as Actividad[];
+    const r = sesionFallos(acts, ['q2'], 10, conSemilla(1));
+    expect(r).toHaveLength(1);
+    expect(r[0]!.actividad.id).toBe('q2');
+  });
+  it('respeta n=1', () => {
+    const acts = [test('q1', 'a1'), test('q2', 'a1')] as Actividad[];
+    const r = sesionFallos(acts, ['q1', 'q2'], 1, conSemilla(1));
+    expect(r).toHaveLength(1);
   });
 });
 
@@ -165,5 +184,39 @@ describe('Relaciona con el banco real', () => {
   });
   it('sin tema salen los de todos los temas', () => {
     expect(conceptos([paquete]).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
+  });
+});
+
+describe('enlaceFallos', () => {
+  it('con un fallo test y otro vf de los temas pedidos devuelve n=2 y el href exacto', () => {
+    const p = {
+      asignatura: { id: 'ce1' },
+      temas: [{ id: 't1', subtemas: [{ id: 't1-1', apartados: [{ id: 'a1' }] }] }],
+      conceptos: [],
+      actividades: [test('q1', 'a1'), test('q2', 'a1'), vf('v1', 'a1')] as Actividad[],
+    } as unknown as Paquete;
+    const r = enlaceFallos([p], ['q1', 'v1'], ['t1']);
+    expect(r).toEqual({
+      href: '/jugar?tipo=test&solo=errores&temas=t1&n=2',
+      n: 2,
+    });
+  });
+  it('sin fallos en esos temas devuelve null', () => {
+    const p = {
+      asignatura: { id: 'ce1' },
+      temas: [{ id: 't1', subtemas: [{ id: 't1-1', apartados: [{ id: 'a1' }] }] }],
+      conceptos: [],
+      actividades: [test('q1', 'a1'), test('q2', 'a1')] as Actividad[],
+    } as unknown as Paquete;
+    expect(enlaceFallos([p], ['v1'], ['t1'])).toBeNull();
+  });
+  it('con temas vacío devuelve null', () => {
+    const p = {
+      asignatura: { id: 'ce1' },
+      temas: [{ id: 't1', subtemas: [{ id: 't1-1', apartados: [{ id: 'a1' }] }] }],
+      conceptos: [],
+      actividades: [test('q1', 'a1')] as Actividad[],
+    } as unknown as Paquete;
+    expect(enlaceFallos([p], ['q1'], [])).toBeNull();
   });
 });

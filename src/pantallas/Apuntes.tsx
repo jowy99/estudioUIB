@@ -5,6 +5,8 @@ import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 import { ElegirAsignatura } from './Juegos.tsx';
+import { SelectorAsignatura } from '../ui/SelectorAsignatura.tsx';
+import { PLAN_3 } from '../contenido/plan.ts';
 import type { TemaResumen } from '../estudio/resumen-propio.ts';
 import { normalizar } from '../estudio/buscar.ts';
 import type { Datos } from '../datos/useDatos.ts';
@@ -88,7 +90,7 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
       <p class="ap-sub">Glosario · {nombreCorto} · {conceptosAsig.length} {conceptosAsig.length === 1 ? 'término' : 'términos'}</p>
 
       {asignaturas.length > 1 && (
-        <button type="button" class="btn soft" onClick={() => { setAsig(null); setFiltro(''); setRepasando(false); }}>Cambiar de asignatura</button>
+        <SelectorAsignatura selector={{ actual: asig!, elegir: id => { setAsig(id); setFiltro(''); setRepasando(false); }, opciones: PLAN_3.map(p => { const pkg = datos.paquetes.find(q => q.asignatura.id === p.id); const tiene = pkg != null && pkg.conceptos.length > 0; return { id: p.id, nombreCorto: p.nombreCorto, tiene, meta: tiene ? `${pkg.conceptos.length} ${pkg.conceptos.length === 1 ? 'término' : 'términos'}` : 'Sin glosario todavía' }; }) }} />
       )}
 
       <div class="ap-acciones">

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 const casos: [string, string][] = [
   ['/', '.racha'], ['/', '.iconbtn'], ['/asignatura/ef', '.tema-vistas a'], ['/asignatura/ef', '.sel-toggle'],
   ['/apuntes', '.segmentos button'], ['/teoria/ef-t1-1-1', '.tools .tool'], ['/teoria/ef-t1-1-1', '.vista-btn'],
-  ['/teoria/ef-t1-1-1', '.readbar .mid'], ['/examenes', '.ex-chip'], ['/examenes', '.segmentos button'],
+  ['/teoria/ef-t1-1-1', '.readbar .mid'], ['/examenes', '.ex-modos button.cx'], ['/examenes', '.segmentos button'],
   ['/semana', '.se-dias button'], ['/repaso/5', '.cerrar'],
 ];
 
