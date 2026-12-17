@@ -115,7 +115,7 @@ export function Inicio({ datos }: { datos: Datos }) {
             const hoyPlan = (() => {
               for (const e of proximos) {
                 const p = plan(e, temasLectura(datos), apartadosLeidos(eventos), ahora);
-                if (p.length > 0 && new Date(p[0]!.fecha + 'T12').toDateString() === ahora.toDateString()) return { ...p[0]!, examen: e };
+                if (p.length > 0 && new Date(p[0]!.fecha + 'T12:00').toDateString() === ahora.toDateString()) return { ...p[0]!, examen: e };
               }
               return null;
             })();
@@ -129,7 +129,7 @@ export function Inicio({ datos }: { datos: Datos }) {
                   {proximos.length > 0 && <a class="ex-mas" href="/examenes?nuevo=1" onClick={alPulsarEnlace} aria-label="Añadir simulacro">+</a>}
                 </div>
                 {proximos.length === 0 ? sug.length > 0
-                  ? <p class="ex-vacio">Te sugiero: <b>{sug[0]!.motivo}</b> · {sug[0]!.atrasada ? 'ya toca' : new Date(sug[0]!.fecha + 'T12').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}</p>
+                  ? <p class="ex-vacio">Te sugiero: <b>{sug[0]!.motivo}</b> · {sug[0]!.atrasada ? 'ya toca' : new Date(sug[0]!.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}</p>
                   : <p class="ex-vacio">Apunta la fecha y te avisaré de los días que quedan.</p>
                 : <>
                   <ul class="ex-prox">

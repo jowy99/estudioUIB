@@ -319,7 +319,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
           <ul>
             {sug.map(s => (
               <li class="card ex-sug-i">
-                <span><b>{s.motivo}</b><small>{s.atrasada ? 'Ya toca' : new Date(s.fecha + 'T12').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</small></span>
+                <span><b>{s.motivo}</b><small>{s.atrasada ? 'Ya toca' : new Date(s.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })}</small></span>
                 <button class="btn soft" onClick={() => anadir(s)}>Añadir</button>
               </li>
             ))}
