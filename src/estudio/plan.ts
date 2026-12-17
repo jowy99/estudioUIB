@@ -12,7 +12,7 @@ export function plan(sim: FechaExamen, temas: TemaLectura[], leidos: Set<string>
   const [a, m, d] = sim.fecha.split('-').map(Number);
   const dias = Math.round((new Date(a!, m! - 1, d!).getTime() - hoy.getTime()) / DIA);
   if (dias <= 0) return [];
-  const suyos = temas.filter(t => sim.temas?.length ? sim.temas.includes(t.id) : true);
+  const suyos = temas.filter(t => sim.temas?.length ? sim.temas.includes(t.id) : t.asignatura === sim.asignatura);
   const pendientes = suyos.flatMap(t => t.apartados).filter(x => !leidos.has(x));
   const lectura = Math.max(1, dias - 1);            // días para leer; el último, repaso
   const r: DiaPlan[] = [];

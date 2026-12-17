@@ -20,7 +20,7 @@ import { SelectorAsignatura } from '../ui/SelectorAsignatura.tsx';
 import type { SelectorAsig } from '../ui/SelectorAsignatura.tsx';
 
 export function temasLectura(datos: Datos): TemaLectura[] {
-  return datos.paquetes.flatMap(p => p.temas.map(t => ({ id: t.id, titulo: `${p.asignatura.nombreCorto} · Tema ${t.numero}`, apartados: t.subtemas.flatMap(s => s.apartados.map(a => a.id)) })));
+  return datos.paquetes.flatMap(p => p.temas.map(t => ({ id: t.id, titulo: `${p.asignatura.nombreCorto} · Tema ${t.numero}`, apartados: t.subtemas.flatMap(s => s.apartados.map(a => a.id)), asignatura: p.asignatura.id })));
 }
 export function nombreApartado(datos: Datos, id: string): string {
   for (const p of datos.paquetes) for (const t of p.temas) for (const s of t.subtemas) for (const a of s.apartados) if (a.id === id) return `${a.numero} ${a.titulo}`;
