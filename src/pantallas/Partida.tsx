@@ -20,6 +20,7 @@ import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Cerrar } from '../ui/Cerrar.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { teclaAjena } from '../ui/teclado.ts';
 
 const SEGUNDOS = 60;
 const COLOR: Record<string, [string, string]> = { repaso: ['#6d5dd3', '#c4bbff'], test: ['#5b63c7', '#a9b3ff'], vf: ['#c2571b', '#ffb48f'], contrarreloj: ['#8e3d8a', '#e3a6df'] };
@@ -123,7 +124,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   // Teclado: 1-4 (o V/F) para responder, Intro para seguir
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (!actual || acabada) return;
+      if (!actual || acabada || teclaAjena(e)) return;
       if (e.key === 'Enter' && elegida !== null && !reloj) {
         if (e.target instanceof Element && e.target.closest('button, a, input, summary, select')) return;
         e.preventDefault(); siguiente(); return;
