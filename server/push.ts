@@ -121,7 +121,11 @@ export async function enviarDebidos(db: DatabaseSync, enviar: Enviar, ahoraMs: n
     if (ultimo !== '' && ultimo >= `${dia} ${franja}`) continue;
     db.prepare('UPDATE suscripciones SET ultimo = ? WHERE endpoint = ?').run(`${dia} ${franja}`, s.endpoint);   // se marca antes: un fallo no repite el aviso cada minuto
     try { await enviar(s, avisoDe(fallados(db))); enviados++; }
-    catch (e) { if ([404, 410].includes((e as { statusCode?: number }).statusCode ?? 0)) baja(db, s.endpoint); }
+    catch (e) {
+      const codigo = (e as { statusCode?: number }).statusCode;
+      console.error('push fallido', codigo ?? (e as Error).name);
+      if (codigo === 404 || codigo === 410) baja(db, s.endpoint);
+    }
   }
   return enviados;
 }
@@ -130,6 +134,6 @@ export async function enviarDebidos(db: DatabaseSync, enviar: Enviar, ahoraMs: n
 export function crearEnvio(v: { publica: string; privada: string; contacto: string }): Enviar {
   webpush.setVapidDetails(v.contacto, v.publica, v.privada);
   return async (s, a) => {
-    await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(a), { TTL: 6 * 3600 });
+    await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(a), { TTL: 6 * 3600, urgency: 'high' });
   };
 }
