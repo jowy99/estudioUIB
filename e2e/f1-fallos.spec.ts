@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import paquete from '../contenido/22123-ciencies-experimentals-1/paquete.json' with { type: 'json' };
+import paquete from './fixtures/ce1/paquete.json' with { type: 'json' };
 
 // Con todo el tema leído, el día de repaso del plan lleva a repasar los fallos de sus temas.
 test.use({ actionTimeout: 8000 });
