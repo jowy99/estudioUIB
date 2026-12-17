@@ -208,7 +208,7 @@ describe('enlaceFallos', () => {
       conceptos: [],
       actividades: [test('q1', 'a1'), test('q2', 'a1')] as Actividad[],
     } as unknown as Paquete;
-    expect(enlaceFallos([p], ['q1', 'v1'], ['t1'])).toBeNull();
+    expect(enlaceFallos([p], ['v1'], ['t1'])).toBeNull();
   });
   it('con temas vacío devuelve null', () => {
     const p = {
