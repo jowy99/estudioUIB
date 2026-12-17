@@ -144,16 +144,15 @@ export function TarjetaAvisos(): preact.JSX.Element | null {
           {error && <p class="av-error" role="alert">{error}</p>}
         </div>
         {muestraSwitch && (
-          <label class="av-sw">
-            <span class="av-sw-t">Activar</span>
-            <input
-              type="checkbox"
-              role="switch"
-              checked={activado}
-              disabled={cargandoSwitch}
-              onChange={activado ? desactivar : activar}
-            />
-          </label>
+          <button
+            type="button"
+            class={activado ? 'av-pastilla on' : 'av-pastilla'}
+            aria-label={activado ? 'Activado: desactivar avisos' : 'Activar avisos'}
+            disabled={cargandoSwitch}
+            onClick={activado ? desactivar : activar}
+          >
+            {activado ? <><span aria-hidden="true">✓ </span>Activado</> : 'Activar'}
+          </button>
         )}
       </div>
 
