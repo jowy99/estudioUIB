@@ -1,4 +1,6 @@
 # Estado · estudio-uib
+
+> 17-12 (noche): `fix/repaso-iphone` cerrado en local, sin push: repaso iPhone P1-P7, cabeceras (microscopio, arte 196×160) y temas de Exámenes a 1 columna <360 px. e2e completo 1678 pasan y 6 fallaban por decimales en una prueba, ya corregida (ese archivo repetido: pasa; el resto no se ha repetido). Propuestas sin implementar en `docs/PROPUESTAS.md`. Siguiente: elegir propuestas; decidir push/PR.
 Actualizado: 2026-12-16. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
 
 ## Ahora (16-12, tarde)
