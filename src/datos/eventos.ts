@@ -146,3 +146,12 @@ export function fusionar(a: Evento[], b: Evento[]): Evento[] {
 
   return ordenar([...mapa.values()]);
 }
+
+/** Preguntas marcadas como dudosas: manda la última marca de cada actividad. */
+export function dudosas(eventos: Evento[]): string[] {
+  const estado = new Map<string, boolean>();
+  for (const e of ordenar(eventos)) {
+    if (e.tipo === 'marca' && typeof e.datos.actividad === 'string') estado.set(e.datos.actividad, e.datos.dudosa === true);
+  }
+  return [...estado].filter(([, d]) => d).map(([id]) => id);
+}
