@@ -277,6 +277,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
             <div class="ex-sin-preguntas">
               <p><b>Sin preguntas todavía</b></p>
               <p>Esta asignatura aún no tiene contenido de test. Pronto habrá preguntas de práctica.</p>
+              {paquetePractica ? <a class="btn soft" href={`/asignatura/${asigPractica}`} onClick={alPulsarEnlace}>Leer la teoría</a> : <a class="btn soft" href="/estudiar" onClick={alPulsarEnlace}>Ver asignaturas</a>}
             </div>
           )}
         </div>

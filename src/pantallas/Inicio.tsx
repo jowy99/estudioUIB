@@ -47,6 +47,11 @@ export function Inicio({ datos }: { datos: Datos }) {
   const leidos = apartadosLeidos(eventos);
   const errores = erroresPendientes(eventos);
   const repaso = estadoRepaso(actividades(paquetes), eventos, ahora);
+  // Recuento de errores jugables (solo test y vf), mismo cálculo que Secciones.tsx
+  const jugablesRepaso = errores.filter(id => {
+    for (const p of paquetes) { const a = p.actividades.find(x => x.id === id); if (a && (a.tipo === 'test' || a.tipo === 'vf')) return true; }
+    return false;
+  }).length;
   const r = racha(eventos, ahora, datos.objetivo);
   const m = misiones(eventos, ahora);
   const sug = sugerencias(datos.eventos, temasLectura(datos), datos.examenes, ahora, datos.simulacros);
@@ -98,9 +103,10 @@ export function Inicio({ datos }: { datos: Datos }) {
           {errores.length > 0 && (
             <div class="rep-refuerzo">
               <a class="rep-refuerzo-t" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><span>{errores.length === 1 ? 'pregunta para reforzar' : 'preguntas para reforzar'}</span></a>
-              <a class="btn primary" href={`/jugar?tipo=test&solo=errores&n=${errores.length}`} onClick={alPulsarEnlace}>Reforzar ahora</a>
+              {jugablesRepaso > 0 && <a class="btn primary" href={`/jugar?tipo=test&solo=errores&n=${jugablesRepaso}`} onClick={alPulsarEnlace}>Reforzar ahora</a>}
             </div>
           )}
+          {repaso.pendientes.length === 0 && repaso.nuevas.length === 0 && <a class="btn soft rep-adelantar" href="/jugar?tipo=test" onClick={alPulsarEnlace}>Hacer un test</a>}
         </section>
 
         <section class="card" id="examen" aria-labelledby="h-examen">

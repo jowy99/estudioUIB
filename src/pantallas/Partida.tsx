@@ -8,7 +8,7 @@ import { destinoPorQue } from '../estudio/porque.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades, azarDe, corregir, enunciado, historial, opcionesTest, partida, type Pregunta } from '../estudio/juego.ts';
+import { actividades, azarDe, corregir, enunciado, historial, opcionesTest, partida, sesionFallos, type Pregunta } from '../estudio/juego.ts';
 import { sesionRepaso } from '../estudio/repaso.ts';
 import { copiar, preguntaActividad } from '../estudio/claude.ts';
 import { localizar } from '../contenido/util.ts';
@@ -50,7 +50,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const errores = erroresPendientes(datos.eventos);
     let acts = actividades(datos.paquetes, temas ? { temas } : {});
-    if (q.get('solo') === 'errores') acts = acts.filter(a => errores.includes(a.id));
+    if (q.get('solo') === 'errores') return sesionFallos(acts, errores, Number(q.get('n') ?? 10) || 10, azar, h);
     const concepto = q.get('concepto');
     if (concepto) acts = acts.filter(a => a.conceptos.includes(concepto));
     const lista = q.get('conceptos')?.split(',');

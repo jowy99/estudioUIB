@@ -56,6 +56,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           <div style={{ minWidth: 0 }}><h1 id="s-title">{nombre}</h1><p class="meta">{meta}</p></div>
         </div>
         <p class="meta" style={{ marginTop: 16 }}>Todavía no hay apuntes de esta asignatura. Cuando se añadan, aparecerán aquí sus temas, juegos y exámenes.</p>
+        <a class="btn soft" style={{ marginTop: 16 }} href="/estudiar" onClick={alPulsarEnlace}>Ver otras asignaturas</a>
       </section>
     </div>
   );

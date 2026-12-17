@@ -19,6 +19,9 @@
 
 .sec-vacio { padding: var(--s5); margin-top: var(--s3); }
 .sec-vacio p { color: var(--muted); margin-top: var(--s1); }
+.sec-vacio .btn { margin-top: var(--s1); }
+
+.sec-repasar { align-self: flex-start; margin-bottom: var(--s3); }
 
 /* Errores */
 article.sec-item { flex-wrap: nowrap; }
