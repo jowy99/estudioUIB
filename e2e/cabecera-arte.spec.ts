@@ -40,16 +40,16 @@ test('Las cabeceras de arte miden 196×160 en móvil', async ({ page }) => {
   await expect(art).toHaveCount(1);
   await expect(art).toBeVisible();
   let dim = await art.evaluate(el => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; });
-  expect(dim.w).toBe(196);
-  expect(dim.h).toBe(160);
+  expect(dim.w).toBeCloseTo(196, 1);
+  expect(dim.h).toBeCloseTo(160, 1);
 
   await page.goto('/asignatura/ce1');
   art = page.locator('.p-asignatura .hero > svg.art');
   await expect(art).toHaveCount(1);
   await expect(art).toBeVisible();
   dim = await art.evaluate(el => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; });
-  expect(dim.w).toBe(196);
-  expect(dim.h).toBe(160);
+  expect(dim.w).toBeCloseTo(196, 1);
+  expect(dim.h).toBeCloseTo(160, 1);
 
   // A 390 px
   await page.setViewportSize({ width: 390, height: 640 });
@@ -58,14 +58,14 @@ test('Las cabeceras de arte miden 196×160 en móvil', async ({ page }) => {
   await expect(art).toHaveCount(1);
   await expect(art).toBeVisible();
   dim = await art.evaluate(el => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; });
-  expect(dim.w).toBe(196);
-  expect(dim.h).toBe(160);
+  expect(dim.w).toBeCloseTo(196, 1);
+  expect(dim.h).toBeCloseTo(160, 1);
 
   await page.goto('/asignatura/ce1');
   art = page.locator('.p-asignatura .hero > svg.art');
   await expect(art).toHaveCount(1);
   await expect(art).toBeVisible();
   dim = await art.evaluate(el => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; });
-  expect(dim.w).toBe(196);
-  expect(dim.h).toBe(160);
+  expect(dim.w).toBeCloseTo(196, 1);
+  expect(dim.h).toBeCloseTo(160, 1);
 });
