@@ -1,6 +1,7 @@
 # Estado · estudio-uib
 
 > 17-12 (noche): `fix/repaso-iphone` cerrado en local, sin push: repaso iPhone P1-P7, cabeceras (microscopio, arte 196×160) y temas de Exámenes a 1 columna <360 px. e2e completo 1678 pasan y 6 fallaban por decimales en una prueba, ya corregida (ese archivo repetido: pasa; el resto no se ha repetido). Propuestas sin implementar en `docs/PROPUESTAS.md`. Siguiente: elegir propuestas; decidir push/PR.
+> 17-12 (mañana): prueba nueva `e2e/selector-oscuro.spec.ts` (18/18; falla sin las reglas de oscuro). Pendiente, en este orden: e2e completo, `pantallas.mjs` en todas las rutas (con `pnpm api` en 8787 y preview en 4187, después del e2e, no a la vez) y preguntar al usuario con AskUserQuestion qué propuestas de `docs/PROPUESTAS.md` quiere (F1-F6, U1-U6; recomendado F2, F1, U3) y si push/PR.
 Actualizado: 2026-12-16. El histórico detallado de relevos está en git (`git log -p docs/ESTADO.md`).
 
 ## Ahora (16-12, tarde)
