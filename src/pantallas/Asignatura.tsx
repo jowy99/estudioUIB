@@ -11,6 +11,7 @@ import { dominioConceptos, dominioDe } from '../estudio/dominio.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 import { NavContexto } from '../ui/NavContexto.tsx';
+import { ArteSinApuntes } from '../ui/ArteSinApuntes.tsx';
 import { dibujoDe } from './dibujos.ts';
 
 const pct = (n: number) => Math.round(n);
@@ -55,6 +56,7 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>
           <div style={{ minWidth: 0 }}><h1 id="s-title">{nombre}</h1><p class="meta">{meta}</p></div>
         </div>
+        <ArteSinApuntes id={id} />
         <p class="meta" style={{ marginTop: 16 }}>Todavía no hay apuntes de esta asignatura. Cuando se añadan, aparecerán aquí sus temas, juegos y exámenes.</p>
         <a class="btn soft" style={{ marginTop: 16 }} href="/estudiar" onClick={alPulsarEnlace}>Ver otras asignaturas</a>
       </section>

@@ -69,3 +69,17 @@ test('Las cabeceras de arte miden 196×160 en móvil', async ({ page }) => {
   expect(dim.w).toBeCloseTo(196, 1);
   expect(dim.h).toBeCloseTo(160, 1);
 });
+
+for (const id of ['od', 'ap', 'mu', 'ti']) {
+  test(`Cabecera sin apuntes (${id}): dibujo de fondo dentro de la tarjeta`, async ({ page }) => {
+    await page.goto(`/asignatura/${id}`);
+    const art = page.locator('.p-asignatura .hero > svg.art');
+    await expect(art).toHaveCount(1);
+    const m = await art.evaluate(el => {
+      const c = getComputedStyle(el), a = el.getBoundingClientRect(), h = el.parentElement!.getBoundingClientRect();
+      return { pos: c.position, z: c.zIndex, op: Number(c.opacity), dentro: a.left >= h.left - 1 && a.right <= h.right + 1 && a.top >= h.top - 1 && a.bottom <= h.bottom + 1, scroll: document.documentElement.scrollWidth > innerWidth };
+    });
+    expect(m).toEqual({ pos: 'absolute', z: '-1', op: expect.any(Number), dentro: true, scroll: false });
+    expect(m.op).toBeLessThan(.2);
+  });
+}
