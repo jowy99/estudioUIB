@@ -92,6 +92,7 @@
 
 @media (max-width:639px){
   .hero{padding:var(--s4)}
+  .hero .art{width:196px;height:160px}
   .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
   .hero .actions .btn{grid-column:1/-1}
   .hero .actions .chip{justify-content:center}
