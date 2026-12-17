@@ -1,5 +1,6 @@
 # Estado · estudio-uib
 
+> 17-12 10:00 (MANDA): en `feature/mejoras-ui` (sin push) hechos U3+F2 y F1 con commit; F6 en curso, falta U4, U5 y cierre. Detalle en `.equipo/estado.md` (RELEVO 10:00).
 > 17-12 (orquestador, plazo 11:25): relevo en `.equipo/estado.md` con el diseño decidido de U3+F2, F1, F6, U4 (encargos E1-E4) y U5 (variantes). Aún sin código nuevo.
 
 > 17-12 09:30 (MANDA): PR #87 (`fix/repaso-iphone` → `desarrollo`) abierto, sin fusionar. Elegido por el usuario: U3, U4, U5, F6, F1+F2 (U6: dos tamaños de letra, ya existe en Teoría «Aa» 17/21 px: no tocar, decírselo). U1, U2 no. Rama nueva `feature/mejoras-ui`: F3 HECHO (commit en `feature/mejoras-ui`, sin push; falta pantallas al cerrar bloque). Orden: U3 → F2 → F1 → F6 → U4 → U5 (dibujos: variantes para elegir). Maqueta: `.equipo/manana/prop/index.html`.
