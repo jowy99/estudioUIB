@@ -11,3 +11,9 @@ test('los términos subrayados son inline, accesibles por teclado y abren el glo
   await page.keyboard.press('Enter');
   await expect(page.locator('.gloss.show')).toBeVisible();
 });
+
+test('teoría no tiene barra de progreso arriba', async ({ page }) => {
+  await page.goto('/teoria/ef-t1-1-1');
+  await expect(page.locator('.p-teoria')).toBeVisible();
+  await expect(page.locator('.lectura')).toHaveCount(0);
+});
