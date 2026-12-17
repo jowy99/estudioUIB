@@ -68,6 +68,7 @@ function PorAsignatura({ datos, ruta, visita, setVisita }: { datos: Datos; ruta:
 }
 
 import { Buscador } from './ui/Buscador.tsx';
+import { Atajos } from './ui/Atajos.tsx';
 import { Avisos } from './ui/Toast.tsx';
 import { Pie } from './ui/Pie.tsx';
 import { erroresPendientes } from './estudio/resumen.ts';
@@ -139,6 +140,7 @@ export function App() {
       </main>
       <Pie />
       {datos && <Buscador datos={datos} />}
+      <Atajos />
       <Avisos />
       <SinRed />
       <BarraInferior actual={seccion(ruta)} errores={nErrores} />
