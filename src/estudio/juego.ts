@@ -155,6 +155,13 @@ export function sesionFallos(acts: Actividad[], errores: string[], n: number, az
     .map(a => a.tipo === 'test' ? { actividad: a, ...opcionesTest(a, h.get(a.id)?.orden, azar) } : { actividad: a });
 }
 
+/** Enlace al repaso de los fallos (test y V/F) de unos temas; null si no hay ninguno. */
+export function enlaceFallos(paquetes: Paquete[], errores: string[], temas: string[]): { href: string; n: number } | null {
+  if (!temas.length) return null;
+  const n = sesionFallos(actividades(paquetes, { temas }), errores, Infinity).length;
+  return n ? { href: `/jugar?tipo=test&solo=errores&temas=${temas.join(',')}&n=${n}`, n } : null;
+}
+
 /** ¿Es correcta la respuesta? test: texto de la opción; vf: boolean; ordenar: pasos en orden;
  *  clasificar: categoría elegida para cada elemento (mismo orden que `elementos`). */
 export function corregir(a: Actividad, respuesta: unknown): boolean {

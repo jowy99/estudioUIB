@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { Paquete } from '../contenido/esquema.ts';
 import type { Actividad } from '../contenido/esquema.ts';
 import type { Evento } from '../datos/eventos.ts';
-import { actividades, azarDe, conceptos, conSemilla, corregir, disponibles, nota, partida, equilibrarVF, historial, opcionesTest, porHistorial, sesionFallos } from './juego.ts';
+import { actividades, azarDe, conceptos, conSemilla, corregir, disponibles, enlaceFallos, nota, partida, equilibrarVF, historial, opcionesTest, porHistorial, sesionFallos } from './juego.ts';
 import type { Visto } from './juego.ts';
 
 const test = (id: string, apartado: string, estado = 'aprobado') => ({ tipo: 'test', id, apartado, conceptos: ['c1'], dificultad: 2, origen: 'original', estado, pregunta: `¿${id}?`, correcta: 'sí', distractores: ['no', 'quizá'], explicacion: 'x' });
@@ -184,5 +184,39 @@ describe('Relaciona con el banco real', () => {
   });
   it('sin tema salen los de todos los temas', () => {
     expect(conceptos([paquete]).filter(c => c.definicion).map(c => c.id).sort()).toEqual(conDefinicion);
+  });
+});
+
+describe('enlaceFallos', () => {
+  it('con un fallo test y otro vf de los temas pedidos devuelve n=2 y el href exacto', () => {
+    const p = {
+      asignatura: { id: 'ce1' },
+      temas: [{ id: 't1', subtemas: [{ id: 't1-1', apartados: [{ id: 'a1' }] }] }],
+      conceptos: [],
+      actividades: [test('q1', 'a1'), test('q2', 'a1'), vf('v1', 'a1')] as Actividad[],
+    } as unknown as Paquete;
+    const r = enlaceFallos([p], ['q1', 'v1'], ['t1']);
+    expect(r).toEqual({
+      href: '/jugar?tipo=test&solo=errores&temas=t1&n=2',
+      n: 2,
+    });
+  });
+  it('sin fallos en esos temas devuelve null', () => {
+    const p = {
+      asignatura: { id: 'ce1' },
+      temas: [{ id: 't1', subtemas: [{ id: 't1-1', apartados: [{ id: 'a1' }] }] }],
+      conceptos: [],
+      actividades: [test('q1', 'a1'), test('q2', 'a1')] as Actividad[],
+    } as unknown as Paquete;
+    expect(enlaceFallos([p], ['q1', 'v1'], ['t1'])).toBeNull();
+  });
+  it('con temas vacío devuelve null', () => {
+    const p = {
+      asignatura: { id: 'ce1' },
+      temas: [{ id: 't1', subtemas: [{ id: 't1-1', apartados: [{ id: 'a1' }] }] }],
+      conceptos: [],
+      actividades: [test('q1', 'a1')] as Actividad[],
+    } as unknown as Paquete;
+    expect(enlaceFallos([p], ['q1'], [])).toBeNull();
   });
 });

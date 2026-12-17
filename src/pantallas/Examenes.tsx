@@ -7,7 +7,8 @@ import { recargarDatos } from '../datos/useDatos.ts';
 import { guardarAjuste } from '../datos/db.ts';
 import { diasHasta, type FechaExamen, enlacePractica, URGENTE } from '../estudio/examenes.ts';
 import { PLAN_3 } from '../contenido/plan.ts';
-import { disponibles } from '../estudio/juego.ts';
+import { disponibles, enlaceFallos } from '../estudio/juego.ts';
+import { erroresPendientes } from '../estudio/resumen.ts';
 import { apartadosLeidos } from '../datos/eventos.ts';
 import type { Evento } from '../datos/eventos.ts';
 import { RevisionExamen } from '../ui/RevisionExamen.tsx';
@@ -174,6 +175,7 @@ export function Examenes({ datos }: { datos: Datos }): preact.JSX.Element {
                         const etiqueta = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : new Date(di.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' });
                         let texto: preact.ComponentChild;
                         if (di.apartados.length === 0 && !di.repaso) texto = 'Repasa y practica';
+                        else if (i === 0 && di.repaso && di.apartados.length === 0) { const f = enlaceFallos(datos.paquetes, erroresPendientes(datos.eventos), e.temas?.length ? e.temas : temasDe(e.asignatura)); texto = f ? <a class="ex-ap ex-fallos" href={f.href} onClick={alPulsarEnlace}>Repasar {f.n} {f.n === 1 ? 'fallo' : 'fallos'}</a> : 'Repasa y practica'; }
                         else if (di.repaso && i > 0 && diasPlan[i - 1]!.repaso) texto = 'Repasa y practica';
                         else if (di.repaso) texto = 'Repaso: refuerzo y simulacro de prueba';
                         else texto = di.apartados.length > 0 ? <span class="ex-aps">{di.apartados.map(id => <a class="ex-ap" href={`/teoria/${id}`} onClick={alPulsarEnlace} title={nombreApartado(datos, id)}>{nombreApartado(datos, id).split(' ')[0]}</a>)}</span> : (() => { const prev = i > 0 ? diasPlan[i - 1] : null; return prev && prev.repaso ? null : 'Repasa y practica'; })();
