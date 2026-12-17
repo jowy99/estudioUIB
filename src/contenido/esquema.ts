@@ -25,6 +25,7 @@ const Aula = z.object({ tipo: z.literal('aula'), md, alternativas: z.array(md).d
 const Tabla = z.object({
   tipo: z.literal('tabla'),
   titulo: z.string().min(1),
+  plano: z.boolean().optional(), // sin cabecera con título ni botón «Ocultar respuestas»
   esquina: z.string().optional(), // encabezado de la columna de las filas
   columnas: z.array(z.string()).min(1),
   filas: z.array(z.object({ cabecera: z.string().min(1), celdas: z.array(md) })).min(1),

@@ -11,6 +11,8 @@ import { dominioConceptos, dominioDe } from '../estudio/dominio.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
 import { NavContexto } from '../ui/NavContexto.tsx';
+import { ArteSinApuntes } from '../ui/ArteSinApuntes.tsx';
+import { dibujoDe } from './dibujos.ts';
 
 const pct = (n: number) => Math.round(n);
 const conceptosDe = (p: Paquete, apartados: Set<string>) =>
@@ -26,6 +28,7 @@ function Anillo({ valor, nombre, detalle }: { valor: number; nombre: string; det
 /** «fuentes/22123/T4_Els_grans_grups_d_organismes_CA.md» → «Tema 4 · Els grans grups d organismes» */
 function nombreFuente(f: string) {
   const base = f.replace(/^.*\//, '').replace(/\.(md|pdf)$/i, '').replace(/_(CA|ES|EN)$/, '');
+  if (base === 'Apunts_Biologia_Brot') return 'Apunts de biologia';
   const m = /^T(\d+)_(.*)$/.exec(base);
   return m ? `Tema ${m[1]} · ${m[2]!.replaceAll('_', ' ').replace(/ d /g, ' d\u2019').replace(/ l /g, ' l\u2019')}` : base.replaceAll('_', ' ');
 }
@@ -54,7 +57,9 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>
           <div style={{ minWidth: 0 }}><h1 id="s-title">{nombre}</h1><p class="meta">{meta}</p></div>
         </div>
+        <ArteSinApuntes id={id} />
         <p class="meta" style={{ marginTop: 16 }}>Todavía no hay apuntes de esta asignatura. Cuando se añadan, aparecerán aquí sus temas, juegos y exámenes.</p>
+        <a class="btn soft" style={{ marginTop: 16 }} href="/estudiar" onClick={alPulsarEnlace}>Ver otras asignaturas</a>
       </section>
     </div>
   );
@@ -93,11 +98,12 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
     const ahora = !leido && (s.apartados.some(a => a.id === ultimo) || hechos > 0);
     const siguiente = s.apartados.find(a => !leidos.has(a.id)) ?? s.apartados[0];
     const v = pct(hechos / s.apartados.length * 100);
+    const dibujo = dibujoDe(p!.asignatura.id, s.id, i);
     return (
       <li key={s.id}>
         <a class={`tile${leido ? ' read' : ahora ? ' now' : ''}`} href={`/teoria/${siguiente?.id ?? ''}`} onClick={e => { if (eligiendo) { e.preventDefault(); alternar(s.id); } else alPulsarEnlace(e); }}>
           <span class="no">{s.numero}</span>
-          <svg class="deco" aria-hidden="true"><use href={`#d-${i % 7}`} /></svg>
+          {dibujo && <svg class="deco" aria-hidden="true"><use href={`#${dibujo}`} /></svg>}
           <span class="name">{s.titulo}</span>
           {ahora && <span class="bar" role="progressbar" aria-label="Leído" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></span>}
           <span class="foot">
@@ -120,6 +126,27 @@ export function Asignatura({ datos, id }: { datos: Datos; id: string }) {
           <span class="mono" aria-hidden="true"><Icono id={icono} /></span>
           <div style={{ minWidth: 0 }}><h1 id="s-title">{nombre}</h1><p class="meta">{meta}</p></div>
         </div>
+        {p.asignatura.id === 'ef' && (
+          <svg class="art" viewBox="0 0 258 212" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+            <g fill="none" stroke="var(--cx)" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke-width="30" d="M150 70l-24 48" />
+              <path stroke-width="21" d="M126 118l48 16-12 46M126 118l-34 26-46-4M147 74l34 28 36-18M147 74l-40 4-20 32" />
+              <path stroke-width="7" d="M8 196h224M20 62h54M4 94h58M24 164h30" />
+            </g>
+            <circle cx="176" cy="30" r="23" fill="var(--cx)" />
+          </svg>
+        )}
+        {p.asignatura.id === 'ce1' && (
+          <svg class="art" viewBox="0 0 258 212" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+            <g fill="none" stroke="var(--cx)" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke-width="30" d="M110 34l46 62" />
+              <path stroke-width="12" d="M92 16l26 0" />
+              <path stroke-width="21" d="M174 70c42 30 40 96-14 120M84 192h140" />
+              <path stroke-width="12" d="M84 138h90" />
+              <circle cx="128" cy="116" r="6" stroke-width="7" />
+            </g>
+          </svg>
+        )}
         <div class="hero-stats">
           <Anillo valor={progreso} nombre="Progreso" detalle="lo que has recorrido" />
           <Anillo valor={dom} nombre="Dominio" detalle="lo que ya sabes" />

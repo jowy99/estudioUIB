@@ -7,7 +7,7 @@ import type { Datos } from '../datos/useDatos.ts';
 import { apartadosLeidos, dominio } from '../datos/eventos.ts';
 import { diasEstudiados, erroresPendientes, misiones, ultimoApartado } from '../estudio/resumen.ts';
 import { diasHasta, enlacePractica, URGENTE } from '../estudio/examenes.ts';
-import { actividades } from '../estudio/juego.ts';
+import { actividades, enlaceFallos } from '../estudio/juego.ts';
 import { estadoRepaso } from '../estudio/repaso.ts';
 import { racha } from '../estudio/semana.ts';
 import { minutosSemana } from '../estudio/tiempo.ts';
@@ -47,6 +47,11 @@ export function Inicio({ datos }: { datos: Datos }) {
   const leidos = apartadosLeidos(eventos);
   const errores = erroresPendientes(eventos);
   const repaso = estadoRepaso(actividades(paquetes), eventos, ahora);
+  // Recuento de errores jugables (solo test y vf), mismo cálculo que Secciones.tsx
+  const jugablesRepaso = errores.filter(id => {
+    for (const p of paquetes) { const a = p.actividades.find(x => x.id === id); if (a && (a.tipo === 'test' || a.tipo === 'vf')) return true; }
+    return false;
+  }).length;
   const r = racha(eventos, ahora, datos.objetivo);
   const m = misiones(eventos, ahora);
   const sug = sugerencias(datos.eventos, temasLectura(datos), datos.examenes, ahora, datos.simulacros);
@@ -98,9 +103,10 @@ export function Inicio({ datos }: { datos: Datos }) {
           {errores.length > 0 && (
             <div class="rep-refuerzo">
               <a class="rep-refuerzo-t" href="/errores" onClick={alPulsarEnlace}><b>{errores.length}</b><span>{errores.length === 1 ? 'pregunta para reforzar' : 'preguntas para reforzar'}</span></a>
-              <a class="btn primary" href={`/jugar?tipo=test&solo=errores&n=${errores.length}`} onClick={alPulsarEnlace}>Reforzar ahora</a>
+              {jugablesRepaso > 0 && <a class="btn primary" href={`/jugar?tipo=test&solo=errores&n=${jugablesRepaso}`} onClick={alPulsarEnlace}>Reforzar ahora</a>}
             </div>
           )}
+          {repaso.pendientes.length === 0 && repaso.nuevas.length === 0 && <a class="btn soft rep-adelantar" href="/jugar?tipo=test" onClick={alPulsarEnlace}>Hacer un test</a>}
         </section>
 
         <section class="card" id="examen" aria-labelledby="h-examen">
@@ -109,10 +115,13 @@ export function Inicio({ datos }: { datos: Datos }) {
             const hoyPlan = (() => {
               for (const e of proximos) {
                 const p = plan(e, temasLectura(datos), apartadosLeidos(eventos), ahora);
-                if (p.length > 0 && new Date(p[0]!.fecha + 'T12').toDateString() === ahora.toDateString()) return p[0];
+                if (p.length > 0 && new Date(p[0]!.fecha + 'T12:00').toDateString() === ahora.toDateString()) return { ...p[0]!, examen: e };
               }
               return null;
             })();
+            const fallos = hoyPlan && hoyPlan.repaso && !hoyPlan.apartados.length
+              ? enlaceFallos(datos.paquetes, errores, hoyPlan.examen.temas?.length ? hoyPlan.examen.temas : datos.paquetes.find(p => p.asignatura.id === hoyPlan.examen.asignatura)?.temas.map(t => t.id) ?? [])
+              : null;
             return (
               <>
                 <div class="ex-cab">
@@ -120,7 +129,7 @@ export function Inicio({ datos }: { datos: Datos }) {
                   {proximos.length > 0 && <a class="ex-mas" href="/examenes?nuevo=1" onClick={alPulsarEnlace} aria-label="Añadir simulacro">+</a>}
                 </div>
                 {proximos.length === 0 ? sug.length > 0
-                  ? <p class="ex-vacio">Te sugiero: <b>{sug[0]!.motivo}</b> · {sug[0]!.atrasada ? 'ya toca' : new Date(sug[0]!.fecha + 'T12').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}</p>
+                  ? <p class="ex-vacio">Te sugiero: <b>{sug[0]!.motivo}</b> · {sug[0]!.atrasada ? 'ya toca' : new Date(sug[0]!.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}</p>
                   : <p class="ex-vacio">Apunta la fecha y te avisaré de los días que quedan.</p>
                 : <>
                   <ul class="ex-prox">
@@ -128,7 +137,7 @@ export function Inicio({ datos }: { datos: Datos }) {
                       <li><span class={`ex-dias${d <= URGENTE ? ' urgente' : ''}`}><b>{d === 0 ? 'Hoy' : d}</b>{d > 0 && <small>{d === 1 ? 'día' : 'días'}</small>}</span>
                         <span class="ex-info"><b>{e.titulo}</b><small>{PLAN_3.find(a => a.id === e.asignatura)?.nombreCorto ?? ''}</small></span></li>); })}
                   </ul>
-                  {hoyPlan && (hoyPlan.apartados.length || hoyPlan.repaso) && <a class="ex-hoy" href={hoyPlan.apartados.length ? `/teoria/${hoyPlan.apartados[0]}` : '/repaso/10'} onClick={alPulsarEnlace}><small>Hoy toca</small><b>{hoyPlan.repaso ? 'Repaso para el simulacro' : hoyPlan.apartados.map(id => nombreApartado(datos, id).split(' ')[0]).join(', ')}</b></a>}
+                  {hoyPlan && (hoyPlan.apartados.length || hoyPlan.repaso) && <a class="ex-hoy" href={hoyPlan.apartados.length ? `/teoria/${hoyPlan.apartados[0]}` : fallos?.href ?? '/repaso/10'} onClick={alPulsarEnlace}><small>Hoy toca</small><b>{fallos ? `Repasar ${fallos.n} ${fallos.n === 1 ? 'fallo' : 'fallos'}` : hoyPlan.repaso ? 'Repaso para el simulacro' : hoyPlan.apartados.map(id => nombreApartado(datos, id).split(' ')[0]).join(', ')}</b></a>}
                   {proximos[0] && diasHasta(proximos[0]!.fecha, ahora) <= URGENTE && <a class="ex-repasa" href={enlacePractica(proximos[0]!, datos.paquetes.find(p => p.asignatura.id === proximos[0]!.asignatura)?.temas.map(t => t.id) ?? [])} onClick={alPulsarEnlace}>Practica hoy lo que entra<Icono id="i-arrow" /></a>}
                   {proximos.length > 2 && <a class="ex-todos" href="/examenes" onClick={alPulsarEnlace}>Ver los {proximos.length} exámenes</a>}
                 </>}
@@ -190,7 +199,7 @@ export function Inicio({ datos }: { datos: Datos }) {
           const p = paquetes.find(x => x.asignatura.id === a.id);
           if (!p) return (
             <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
-              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3 title={a.nombre}>{a.nombreCorto}</h3></span>
+              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
               <span class="empty">Sin apuntes todavía</span>
             </a>
           );
@@ -199,7 +208,7 @@ export function Inicio({ datos }: { datos: Datos }) {
           const conceptos = [...new Set(p.actividades.flatMap(x => x.conceptos))];
           return (
             <a class="subject" href={`/asignatura/${a.id}`} onClick={alPulsarEnlace} style={color(a.color)}>
-              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3 title={a.nombre}>{a.nombreCorto}</h3></span>
+              <span class="top-row"><span class="mono" aria-hidden="true"><Icono id={a.icono} /></span><h3>{a.nombre}</h3></span>
               <span class="meters"><Medidor etiqueta="Progreso" valor={prog} /><Medidor etiqueta="Dominio" valor={dominio(eventos, conceptos)} /></span>
             </a>
           );

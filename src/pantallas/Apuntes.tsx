@@ -4,6 +4,9 @@ import { useState, useMemo, useRef } from 'preact/hooks';
 import { Tarjetas } from '../ui/Tarjetas.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { ElegirAsignatura } from './Juegos.tsx';
+import { SelectorAsignatura } from '../ui/SelectorAsignatura.tsx';
+import { PLAN_3 } from '../contenido/plan.ts';
 import type { TemaResumen } from '../estudio/resumen-propio.ts';
 import { normalizar } from '../estudio/buscar.ts';
 import type { Datos } from '../datos/useDatos.ts';
@@ -30,8 +33,8 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
   );
 
   // Por defecto, la primera asignatura con conceptos
-  const primera = paquetes[0]?.asignatura.id ?? null;
-  const [asig, setAsig] = useState<string | null>(primera);
+  // Con varias asignaturas se empieza en la pantalla de elegir; con una sola, directo al glosario
+  const [asig, setAsig] = useState<string | null>(paquetes.length === 1 ? paquetes[0]!.asignatura.id : null);
 
   const asignaturas = useMemo(() =>
     paquetes.map(p => p.asignatura),
@@ -80,21 +83,14 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
         ? <Estado tipo="vacio" titulo="Tu resumen está vacío" texto="Subraya frases en la teoría o escribe notas: aparecerán aquí ordenadas por tema." acciones={[{ texto: 'Ir a la teoría', href: `/asignatura/${datos.paquetes[0]?.asignatura.id}`, principal: true }]} />
         : <MiResumen resumen={r} />
       })() : <>
+      {asig === null ? (
+        <ElegirAsignatura datos={{ ...datos, paquetes }} elegir={setAsig} titulo="" sub="¿De qué asignatura quieres ver el glosario?" accion="Ver" seguir={false}
+          tiene={p => p.conceptos.length > 0} meta={p => `${p.conceptos.length} ${p.conceptos.length === 1 ? 'término' : 'términos'}`} vacio="Sin glosario todavía" />
+      ) : <>
       <p class="ap-sub">Glosario · {nombreCorto} · {conceptosAsig.length} {conceptosAsig.length === 1 ? 'término' : 'términos'}</p>
 
       {asignaturas.length > 1 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--s2)', marginBottom: 'var(--s2)' }}>
-          {asignaturas.map(a => (
-            <button
-              key={a.id}
-              class="chip"
-              aria-pressed={asig === a.id}
-              onClick={() => setAsig(a.id)}
-            >
-              {a.nombreCorto}
-            </button>
-          ))}
-        </div>
+        <SelectorAsignatura selector={{ actual: asig!, elegir: id => { setAsig(id); setFiltro(''); setRepasando(false); }, opciones: PLAN_3.map(p => { const pkg = datos.paquetes.find(q => q.asignatura.id === p.id); const tiene = pkg != null && pkg.conceptos.length > 0; return { id: p.id, nombreCorto: p.nombreCorto, tiene, meta: tiene ? `${pkg.conceptos.length} ${pkg.conceptos.length === 1 ? 'término' : 'términos'}` : 'Sin glosario todavía' }; }) }} />
       )}
 
       <div class="ap-acciones">
@@ -160,6 +156,7 @@ export function Apuntes({ datos }: { datos: Datos }): preact.JSX.Element {
       {filtrados.length === 0 && !repasando && (
         <p class="ap-vacio">Ningún término con «{filtro}».</p>
       )}
+      </>}
 
       </>}
       {paquetes.length === 0 && vista === 'glosario' && (

@@ -64,7 +64,7 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
     return (
       <section class="tarjetas" aria-labelledby="tj-h">
         <div class="tj-cab">
-          <h3 id="tj-h">Lo esencial</h3>
+          <h2 id="tj-h">Lo esencial</h2>
           <p class="tj-cuenta">Te quedan {restantes.length} · sabes {sabidas.size}</p>
         </div>
         <p class="tj-ayuda">Piensa la definición y toca la tarjeta para comprobarla.</p>
@@ -118,7 +118,7 @@ export function Tarjetas({ tarjetas, md, valorar }: { tarjetas: Tarjeta[]; md: (
   return (
     <section class="tarjetas" aria-labelledby="tj-h">
       <div class="tj-cab">
-        <h3 id="tj-h">Lo esencial</h3>
+        <h2 id="tj-h">Lo esencial</h2>
         <span class="tj-cuenta">{vistas} de {total} vistas</span>
       </div>
       <p class="tj-ayuda">Piensa la definición y toca la tarjeta para comprobarla.</p>

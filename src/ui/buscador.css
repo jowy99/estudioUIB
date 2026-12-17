@@ -124,6 +124,15 @@
     white-space: nowrap;
   }
 
+  .bx-donde {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent);
+  }
+
   .bx-ent {
     color: var(--accent);
     font-weight: 800;

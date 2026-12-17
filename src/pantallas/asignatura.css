@@ -4,6 +4,8 @@
 /* ── Pantalla de asignatura (v2: más visual) ─────────── */
 
 .hero{padding:var(--s5);background:color-mix(in srgb,var(--cx) var(--tint),var(--surface));display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero .art{position:absolute;z-index:-1;pointer-events:none;opacity:.11;right:0;top:0;width:min(76%,340px);height:100%}
 .hero-top{display:flex;gap:var(--s4);align-items:center;min-width:0}
 .hero .mono{width:52px;height:52px;border-radius:15px}
 .hero .mono svg.i{width:28px;height:28px}
@@ -90,6 +92,7 @@
 
 @media (max-width:639px){
   .hero{padding:var(--s4)}
+  .hero .art{width:196px;height:160px}
   .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
   .hero .actions .btn{grid-column:1/-1}
   .hero .actions .chip{justify-content:center}
@@ -135,3 +138,4 @@
 [data-theme="dark"] .selbar{box-shadow:var(--shadow),0 12px 36px rgb(0 0 0/.5)}
 [data-theme="dark"] .deco{opacity:.26}
 [data-theme="dark"] .tile:not(.read):not(.now) .deco{opacity:.18}
+[data-theme="dark"] .p-asignatura .hero .art{opacity:.13}

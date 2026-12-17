@@ -200,7 +200,7 @@ export function Buscador({ datos }: { datos: Datos }): preact.JSX.Element {
     return (
       <button class={`bx-fila${on ? ' on' : ''}`} role="option" id={`bx-${k}`} aria-selected={on ? 'true' : undefined} onClick={() => elegir(r)} onMouseMove={() => setActivo(k)}>
         <span class={`bx-ic ${tono}`}>{etiqueta}</span>
-        <span class="bx-t"><b>{r.titulo}</b><em>{r.extracto}</em></span>
+        <span class="bx-t"><b>{r.titulo}</b>{r.donde && <span class="bx-donde">{r.donde}</span>}<em>{r.extracto}</em></span>
         {on && <span class="bx-ent">↵</span>}
       </button>
     );

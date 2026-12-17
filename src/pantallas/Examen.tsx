@@ -13,6 +13,7 @@ import { calificar, duracion, prepararExamen, REGLAS, type PreguntaExamen, type 
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { teclaAjena } from '../ui/teclado.ts';
 import { informe } from '../estudio/informe.ts';
 
 const textoRespuesta = (a: Actividad, r: RespuestaExamen) => r === undefined ? 'En blanco' : a.tipo === 'vf' ? (r ? 'Verdadero' : 'Falso') : String(r);
@@ -63,7 +64,7 @@ export function Examen({ datos }: { datos: Datos }): preact.JSX.Element {
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && confirmar) { setConfirmar(false); return; }
-      if (entregado || (e.target as HTMLElement).tagName === 'TEXTAREA') return;
+      if (entregado || confirmar || teclaAjena(e)) return;
       const p = preguntas[i]; if (!p) return;
       if (e.key === 'ArrowLeft') { ir(i - 1); return; }
       if (e.key === 'ArrowRight') { ir(i + 1); return; }

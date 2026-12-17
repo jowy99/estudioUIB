@@ -7,7 +7,7 @@ import type { FechaExamen } from './examenes.ts';
 export interface ConfigSimulacros { intervalos: number[]; general: number; aprobado: number; repetir: number; activo: boolean }
 export const CONFIG_SIMULACROS: ConfigSimulacros = { intervalos: [3, 7, 14, 30], general: 14, aprobado: 6, repetir: 2, activo: true };
 
-export interface TemaLectura { id: string; titulo: string; apartados: string[] }
+export interface TemaLectura { id: string; titulo: string; apartados: string[]; asignatura?: string }
 export interface Sugerencia { temas: string[]; fecha: string; motivo: string; atrasada: boolean }
 
 const DIA = 86_400_000;

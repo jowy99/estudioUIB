@@ -30,8 +30,8 @@ test('enlaces Esquema/Mapa en escritorio: altura, relleno, borde y SVG', async (
   }
 });
 
-test('enlaces Esquema/Mapa en móvil: altura, relleno, borde y SVG', async ({ page }, info) => {
-  test.skip(info.project.name !== '390');
+test('enlaces Esquema/Mapa en tableta: altura, relleno, borde y SVG', async ({ page }, info) => {
+  test.skip(info.project.name !== '768');
   await page.goto('/teoria/t4-1-2');
 
   const enlaces = page.locator('.vistas-movil a');
@@ -41,7 +41,7 @@ test('enlaces Esquema/Mapa en móvil: altura, relleno, borde y SVG', async ({ pa
     const el = enlaces.nth(i);
     const box = await el.boundingBox();
     const alto = Math.round(box!.height);
-    expect(alto).toBe(44);
+    expect(alto).toBe(48);
 
     const style = await el.evaluate((e: HTMLElement) => {
       const s = getComputedStyle(e);

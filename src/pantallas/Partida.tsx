@@ -8,17 +8,19 @@ import { destinoPorQue } from '../estudio/porque.ts';
 import { Md } from '../ui/Md.tsx';
 import type { Datos } from '../datos/useDatos.ts';
 import { registrar } from '../datos/db.ts';
-import { actividades, azarDe, corregir, enunciado, historial, opcionesTest, partida, type Pregunta } from '../estudio/juego.ts';
+import { actividades, azarDe, corregir, enunciado, historial, opcionesTest, partida, sesionFallos, type Pregunta } from '../estudio/juego.ts';
 import { sesionRepaso } from '../estudio/repaso.ts';
 import { copiar, preguntaActividad } from '../estudio/claude.ts';
 import { localizar } from '../contenido/util.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
+import { dudosas } from '../datos/eventos.ts';
 import { definicionDe, leerRegistro } from '../estudio/registro.ts';
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { avisar } from '../ui/Toast.tsx';
 import { Icono } from '../ui/Iconos.tsx';
 import { Cerrar } from '../ui/Cerrar.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { teclaAjena } from '../ui/teclado.ts';
 
 const SEGUNDOS = 60;
 const COLOR: Record<string, [string, string]> = { repaso: ['#6d5dd3', '#c4bbff'], test: ['#5b63c7', '#a9b3ff'], vf: ['#c2571b', '#ffb48f'], contrarreloj: ['#8e3d8a', '#e3a6df'] };
@@ -50,7 +52,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     const temas = q.get('temas')?.split(',').filter(Boolean);
     const errores = erroresPendientes(datos.eventos);
     let acts = actividades(datos.paquetes, temas ? { temas } : {});
-    if (q.get('solo') === 'errores') acts = acts.filter(a => errores.includes(a.id));
+    if (q.get('solo') === 'errores') return sesionFallos(acts, errores, Number(q.get('n') ?? 10) || 10, azar, h);
+    if (q.get('solo') === 'dudosas') return sesionFallos(acts, dudosas(datos.eventos), Number(q.get('n') ?? 10) || 10, azar, h);
     const concepto = q.get('concepto');
     if (concepto) acts = acts.filter(a => a.conceptos.includes(concepto));
     const lista = q.get('conceptos')?.split(',');
@@ -77,6 +80,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   }, [i, elegidas, resultados, quedan, acabada]);
   const [defs, setDefs] = useState(false);
   const toggleDefs = () => setDefs(d => !d);
+  const [marcas, setMarcas] = useState<Record<string, boolean>>({});
   const inicio = useRef(Date.now());
   const actual = preguntas[i];
 
@@ -120,7 +124,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   // Teclado: 1-4 (o V/F) para responder, Intro para seguir
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (!actual || acabada) return;
+      if (!actual || acabada || teclaAjena(e)) return;
       if (e.key === 'Enter' && elegida !== null && !reloj) {
         if (e.target instanceof Element && e.target.closest('button, a, input, summary, select')) return;
         e.preventDefault(); siguiente(); return;
@@ -130,6 +134,18 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
     };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   });
+  // En pantallas estrechas, bajar para ver la respuesta correcta marcada
+  useEffect(() => {
+    if (elegida !== null && window.innerWidth < 360) {
+      const correcta = document.querySelector('.p-juego button.opt.right');
+      const hoja = document.querySelector('.p-juego .hoja');
+      if (correcta && hoja) {
+        const cimas = [...document.querySelectorAll('.p-juego button.opt.right, .p-juego button.opt.wrong')].map(o => o.getBoundingClientRect().top);
+        // La más alta de las dos queda bajo la cabecera; si no caben, manda que la correcta quede sobre la hoja.
+        window.scrollBy(0, Math.max(Math.min(...cimas) - 70, correcta.getBoundingClientRect().bottom - hoja.getBoundingClientRect().top + 8));
+      }
+    }
+  }, [elegida]);
 
   const volver = minutos ? '/' : `/juegos/${tipo}`;
   const nombre = minutos ? 'Inicio' : reloj ? 'Contrarreloj' : tipo === 'vf' ? 'Verdadero o falso' : 'Test';
@@ -171,6 +187,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   const a = actual!.actividad;
   const ok = elegida !== null ? corregir(a, elegida) : null;
   const claseOpcion = (valor: unknown) => elegida === null ? 'opt' : corregir(a, valor) ? 'opt right' : valor === elegida ? 'opt wrong' : 'opt dim';
+  const marcada = marcas[a.id] ?? dudosas(datos.eventos).includes(a.id);
   const ultima = i + 1 >= preguntas.length;
   return (
     <div class="p-juego" style={estilo}>
@@ -183,7 +200,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
       </div>
       <section class="screen on" aria-live="polite">
         <div class="card qcard">
-          <div class="qmeta"><span>{a.tipo === 'vf' ? '¿Verdadero o falso?' : 'Elige la respuesta correcta'}</span><span>{reloj ? 'Contrarreloj' : minutos ? `Repaso de ${minutos} min` : 'Sin límite de tiempo'}</span></div>
+          <div class="qmeta"><span>{a.tipo === 'vf' ? '¿Verdadero o falso?' : 'Elige la respuesta correcta'}</span><span>{reloj ? 'Contrarreloj' : minutos ? `Repaso de ${minutos} min` : 'Sin límite de tiempo'}</span><button type="button" class={`btn ${marcada ? 'primary' : 'soft'} qdudosa`} aria-pressed={marcada} onClick={() => { setMarcas(m => ({ ...m, [a.id]: !marcada })); void registrar('marca', { actividad: a.id, dudosa: !marcada }); }}><Icono id="i-flag" />Dudosa</button></div>
           <h1 class="qtext"><Md md={enunciado(a)} /></h1>
           <div class="opts">
             {a.tipo === 'vf'
@@ -195,6 +212,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
         {defs && (
           <div class="g-defs">{conceptosDe(a, datos.paquetes.flatMap(p => p.conceptos)).map(c => { const def = definicionDe(c, leerRegistro()).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, ''); return <p key={c.id}><b>{c.termino}</b> {def}</p>; })}</div>
         )}
+      </section>
+      <div class="hoja" aria-live="polite">
         {!reloj && elegida !== null && (
           <div class={`corr ${ok ? 'ok' : 'bad'}`} role="region" aria-label="Corrección">
             <h2>{ok ? '¡Correcto!' : 'No es esta'}</h2>
@@ -208,13 +227,13 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
             </span>
           </div>
         )}
-      </section>
-      {!reloj && (
-        <nav class="gnav" aria-label="Preguntas">
-          <button class="btn soft" disabled={i === 0} onClick={anterior}>← Anterior</button>
-          <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{ultima ? 'Ver resultados' : 'Siguiente →'}</button>
-        </nav>
-      )}
+        {!reloj && (
+          <nav class="gnav" aria-label="Preguntas">
+            <button class="btn soft" disabled={i === 0} onClick={anterior}>← Anterior</button>
+            <button class="btn primary" disabled={elegida === null} onClick={siguiente}>{ultima ? 'Ver resultados' : 'Siguiente →'}</button>
+          </nav>
+        )}
+      </div>
     </div>
   );
 }

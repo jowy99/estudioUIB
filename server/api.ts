@@ -31,7 +31,7 @@ const MAX_CUERPO = 2_000_000;                 // 2 MB por petición
 const MAX_DATOS_EVENTO = 200_000;             // caracteres del JSON de `datos` de un evento (una nota larga cabe de sobra)
 const MAX_VALOR_AJUSTE = 16_000;              // caracteres del JSON del valor de un ajuste
 const MAX_BYTES_LECTURA = 1_000_000;          // lo máximo que devuelve de una vez GET /api/eventos (el resto, en la vuelta siguiente)
-const MAX_CUENTAS = 2000;                     // altas en total (cada una deja una base abierta)
+const MAX_CUENTAS = 10;                       // altas en total (cada una deja una base abierta)
 const MAX_EVENTOS = 2000;                     // por petición
 const DIAS_COPIA = 30;
 const ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -51,7 +51,7 @@ export function abrir(ruta: string): DatabaseSync {
 interface EventoIn { id: string; tipo: string; fecha: string; dispositivo: string; datos: Record<string, unknown> }
 const esEvento = (e: unknown): e is EventoIn => {
   const x = e as EventoIn;
-  return !!x && typeof x.id === 'string' && x.id.length <= 64 && TIPOS.has(x.tipo) && typeof x.fecha === 'string' && !Number.isNaN(Date.parse(x.fecha))
+  return !!x && typeof x.id === 'string' && x.id.length <= 64 && TIPOS.has(x.tipo) && typeof x.fecha === 'string' && x.fecha.length <= 40 && !Number.isNaN(Date.parse(x.fecha))
     && typeof x.dispositivo === 'string' && x.dispositivo.length <= 64 && !!x.datos && typeof x.datos === 'object' && !Array.isArray(x.datos) && JSON.stringify(x.datos).length <= MAX_DATOS_EVENTO;
 };
 
@@ -198,7 +198,8 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
   }
 
   return createServer(async (req, res) => {
-    const url = new URL(req.url ?? '/', 'http://x');
+    let url: URL;
+    try { url = new URL(req.url ?? '/', 'http://x'); } catch { res.writeHead(400); res.end(); return; }
     const { ip: ipReal, cubo: ip } = ipCliente(req);   // `ip` es la clave de los límites (IPv6 por bloque /64); `ipReal`, la dirección entera (Turnstile)
     if (escrituras.size > 5000) for (const [k, v] of escrituras) if (!v.some(x => ahora() - x < 60_000)) escrituras.delete(k);   // poda: que los mapas no crezcan sin límite
     if (fallos.size > 5000) for (const [k, v] of fallos) if (v.hasta <= ahora() && v.t + BLOQUEO_MS <= ahora()) fallos.delete(k);
@@ -209,7 +210,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
       if (bloqueada && bloqueada.hasta > ahora()) return json(res, 429, { error: 'demasiados intentos con clave incorrecta, espera unos minutos' });
       // Un 409 (nombre o clave ya en uso) también cuenta como fallo: si no, el alta se podría usar para
       // probar qué nombres o claves existen sin pasar nunca por el bloqueo de LIMITE_FALLOS.
-      const fallar = () => { const n = (fallos.get(ip)?.n ?? 0) + 1; fallos.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0, t: ahora() }); };
+      const fallar = () => { const p = fallos.get(ip); const n = (p && ahora() - p.t < BLOQUEO_MS ? p.n : 0) + 1; fallos.set(ip, { n, hasta: n >= LIMITE_FALLOS ? ahora() + BLOQUEO_MS : 0, t: ahora() }); };
       if (req.method === 'POST' && url.pathname === '/api/cuentas') {
         if (!opciones.alta) return json(res, 404, { error: 'no existe' });
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
@@ -243,7 +244,6 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });   // frena a quien prueba claves
         return json(res, 401, { error: 'clave incorrecta' });
       }
-      fallos.delete(ip);   // clave correcta: se olvidan los fallos anteriores de esta IP
       // PDF del resumen (#29): solo datos validados; el HTML lo hace el servidor con el texto escapado.
       if (req.method === 'POST' && url.pathname === '/api/pdf') {
         const t = ahora(), hechos = (pdfs.get(ip) ?? []).filter(x => t - x < 60_000);
@@ -278,7 +278,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         if (limitar(ip)) return json(res, 429, { error: 'demasiadas peticiones' });
         const b = await cuerpo(req) as { confirmar?: unknown } | null;
         if (b?.confirmar !== true) return json(res, 400, { error: 'falta confirmar: true' });
-        db.exec('DELETE FROM eventos; DELETE FROM ajustes;');
+        db.exec('DELETE FROM eventos; DELETE FROM ajustes; DELETE FROM suscripciones;');
         return json(res, 200, { ok: true });
       }
       if (url.pathname === '/api/push/clave' && req.method === 'GET') {
@@ -299,7 +299,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
         const desde = Math.max(0, Number(url.searchParams.get('desde')) || 0);
         const todas = leer.all(desde, 1000) as { seq: number; id: string; tipo: string; fecha: string; dispositivo: string; datos: string }[];
         let bytes = 0, corte = todas.length;   // tope de bytes por respuesta: lo que sobre se baja en la vuelta siguiente (mas: true)
-        for (let i = 0; i < todas.length; i++) { bytes += todas[i]!.datos.length + 200; if (bytes > MAX_BYTES_LECTURA && i > 0) { corte = i; break; } }
+        for (let i = 0; i < todas.length; i++) { bytes += todas[i]!.datos.length + todas[i]!.fecha.length + 200; if (bytes > MAX_BYTES_LECTURA && i > 0) { corte = i; break; } }
         const filas = todas.slice(0, corte);
         return json(res, 200, { eventos: filas.map(f => ({ id: f.id, tipo: f.tipo, fecha: f.fecha, dispositivo: f.dispositivo, datos: JSON.parse(f.datos) })), cursor: filas.at(-1)?.seq ?? desde, mas: corte < todas.length || filas.length === 1000, ultimo: (maximo.get() as { m: number }).m });   // ultimo: si el cliente va por delante (copia restaurada), debe volver a empezar
       }
@@ -321,7 +321,7 @@ export function crearServidor(espacio: DatabaseSync | Espacios, opciones: { turn
           return json(res, 200, { ok: true, nuevos });
         }
         const lista = Array.isArray(b?.ajustes) ? b!.ajustes as { clave?: unknown; valor?: unknown; fecha?: unknown }[] : null;
-        if (!lista || !lista.every(a => typeof a.clave === 'string' && AJUSTES.has(a.clave) && typeof a.fecha === 'string' && !Number.isNaN(Date.parse(a.fecha)) && a.valor !== undefined && JSON.stringify(a.valor).length <= MAX_VALOR_AJUSTE)) return json(res, 400, { error: 'ajustes no válidos' });
+        if (!lista || !lista.every(a => typeof a.clave === 'string' && AJUSTES.has(a.clave) && typeof a.fecha === 'string' && a.fecha.length <= 40 && !Number.isNaN(Date.parse(a.fecha)) && a.valor !== undefined && JSON.stringify(a.valor).length <= MAX_VALOR_AJUSTE)) return json(res, 400, { error: 'ajustes no válidos' });
         for (const a of lista) ajuste.run(a.clave as string, JSON.stringify(a.valor), a.fecha as string);
         return json(res, 200, { ok: true });
       }

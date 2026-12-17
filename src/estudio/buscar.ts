@@ -9,6 +9,7 @@ export interface Resultado {
   extracto: string;      // definición · trozo del texto alrededor de la coincidencia · «Asignatura · 4.1»
   apartado?: string;     // a dónde llevar
   asignatura: string;    // paquete.asignatura.nombreCorto
+  donde?: string;        // «Ed. Física · Tema 1 · 1.1»: de qué parte sale el término o apartado
 }
 
 /** Quita el Markdown permitido: negritas, cursivas y enlaces [[id|texto]]. */
@@ -55,14 +56,20 @@ export function buscar(paquetes: Paquete[], consulta: string, max = 30): Resulta
   for (const p of paquetes) {
     const asignatura = p.asignatura.nombreCorto;
     const numeros = new Map<string, string>();
-    for (const c of p.conceptos) {
-      const t = normalizar(c.termino);
-      if (t.includes(q)) terminos.push({ tipo: 'termino', id: c.id, titulo: c.termino, extracto: recortar(sinMarcas(c.definicion), 120), apartado: c.apartado, asignatura, empieza: t.startsWith(q) });
-    }
+    const lugar = new Map<string, { tema: number; numero: string }>();
     for (const t of p.temas) for (const s of t.subtemas) for (const a of s.apartados) {
       numeros.set(a.id, a.numero);
+      lugar.set(a.id, { tema: t.numero, numero: a.numero });
+    }
+    for (const c of p.conceptos) {
+      const t = normalizar(c.termino);
+      if (!t.includes(q)) continue;
+      const l = c.apartado ? lugar.get(c.apartado) : undefined;
+      terminos.push({ tipo: 'termino', id: c.id, titulo: c.termino, extracto: recortar(sinMarcas(c.definicion), 120), apartado: c.apartado, asignatura, empieza: t.startsWith(q), donde: l ? `${asignatura} · Tema ${l.tema} · ${l.numero}` : asignatura });
+    }
+    for (const t of p.temas) for (const s of t.subtemas) for (const a of s.apartados) {
       const limpio = sinMarcas(`${a.titulo}. ${textoDeBloques(a.bloques)}`);
-      if (normalizar(limpio).includes(q)) apartados.push({ tipo: 'apartado', id: a.id, titulo: `${a.numero}. ${a.titulo}`, extracto: extracto(limpio, q), apartado: a.id, asignatura });
+      if (normalizar(limpio).includes(q)) apartados.push({ tipo: 'apartado', id: a.id, titulo: `${a.numero}. ${a.titulo}`, extracto: extracto(limpio, q), apartado: a.id, asignatura, donde: `${asignatura} · Tema ${t.numero}` });
     }
     for (const a of p.actividades) {
       if (a.estado === 'borrador' || !normalizar(enunciado(a)).includes(q)) continue;

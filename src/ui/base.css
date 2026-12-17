@@ -5,8 +5,10 @@ h1,h2,h3,p{margin:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-:root{--tabs-bottom:calc(var(--s1) + max(0px, env(safe-area-inset-bottom) - var(--s4)))}
-html{scroll-padding-bottom:calc(var(--tabs-bottom) + 60px + var(--s3))}
+:root{--tabs-bottom:calc(var(--s1) + max(0px, env(safe-area-inset-bottom) - var(--s4)));--tabs-mas:0px}
+:root{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+body{padding-left:var(--sal);padding-right:var(--sar)}
+html{scroll-padding-bottom:calc(var(--tabs-bottom) + var(--tabs-mas) + 60px + var(--s3))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
@@ -49,7 +51,7 @@ input[type="checkbox"][role="switch"]:checked::before{translate:18px 0}
 .tabs,.pill{position:relative;overflow:hidden;
   background:color-mix(in srgb,var(--surface) 52%,transparent);
   -webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%)}
-.tabs{left:10px;right:10px;bottom:var(--tabs-bottom);z-index:20;position:fixed;
+.tabs{left:calc(10px + var(--sal));right:calc(10px + var(--sar));bottom:var(--tabs-bottom);z-index:20;position:fixed;
   display:flex;justify-content:space-between;gap:var(--s1);padding:6px;border-radius:999px;
   border:1px solid rgb(255 255 255/.5);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.95),inset 0 -1px 0 rgb(15 20 40/.05),0 14px 34px rgb(15 20 40/.18),0 2px 6px rgb(15 20 40/.1)}
@@ -72,9 +74,10 @@ input[type="checkbox"][role="switch"]:checked::before{translate:18px 0}
 /* Fundido bajo la barra: el contenido se apaga al pasar por debajo (solo donde hay barra inferior). */
 body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;
   background:linear-gradient(to top,var(--bg) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,transparent)}
-.tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1}
+.tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1;align-content:center;gap:2px}
 .tabs a:active{transform:scale(.94)}
 .tabs a svg.i{width:24px;height:24px}
+.tabs .tab-txt{font-size:11px;line-height:13px;font-weight:600;white-space:nowrap}
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .tabs{bottom:var(--tabs-bottom);padding:var(--s1)}
   .tabs a{height:40px}
@@ -82,6 +85,15 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 }
 .tabs a[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);anchor-name:--tab-m}
 .tabs a[aria-current="page"] svg.i{stroke-width:2.2}
+[data-theme="light"] .tabs a[aria-current="page"] .tab-txt{color:color-mix(in srgb,var(--accent) 90%,#000)}
+/* Con menos de 360 px no caben cinco nombres: solo la activa lo lleva. */
+@media (max-width:359px){
+  :root{--tabs-mas:8px}
+  .tabs a{height:56px}
+  .tabs a[aria-current="page"]{flex:none;padding:0 16px}
+  .tabs a:not([aria-current="page"]) .tab-txt{display:none}
+}
+
 .tabs .badge{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;font-size:12.5px;background:var(--aviso);color:#fff}
 
 
@@ -178,4 +190,11 @@ html{-webkit-tap-highlight-color:transparent}
 [data-theme="light"] .bx-dialogo::backdrop,[data-theme="light"] dialog.ap-detalle::backdrop{background:rgb(0 0 0/.3)}
 @media (hover:none){
   [data-theme="light"] a.card:hover,[data-theme="light"] [role="button"].card:hover{box-shadow:var(--shadow)}
+}
+
+/* Objetivos táctiles (PWA B y E): 44 px mínimo (Apple); 48 px con dedo (Android). */
+body .racha,body .tema-vistas a,body .segmentos button,body .tools .tool{min-height:44px}
+@media (pointer:coarse){
+  body .racha,body .tema-vistas a,body .segmentos button,body .tools .tool,body .brand,body a.nvc,body .sel-toggle,body .dm-sub summary,body .vista-btn,body .seg button,body .ex-chip,body .se-dias button{min-height:48px}
+  body .iconbtn,body .cerrar,body .readbar .mid,body .readbar .nextb{min-width:48px;min-height:48px}
 }

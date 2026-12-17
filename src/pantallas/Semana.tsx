@@ -33,7 +33,7 @@ export function Semana({ datos }: { datos: Datos }): preact.JSX.Element {
         <h2 id="se-tiempo">Tiempo de estudio</h2>
         <p class="se-tiempo-total">{total >= 60 ? `${Math.floor(total / 60)} h ${total % 60}` : total} min</p>
         {total === 0
-          ? <p class="se-vacio">Aún no hay minutos esta semana. Se cuentan solos mientras estudias o juegas.</p>
+          ? <><p class="se-vacio">Aún no hay minutos esta semana. Se cuentan solos mientras estudias o juegas.</p><a class="btn soft" href="/estudiar" onClick={alPulsarEnlace}>Empezar a estudiar</a></>
           : <div class="se-barras" role="img" aria-label={`Minutos por día: lunes ${mins[0]}, martes ${mins[1]}, miércoles ${mins[2]}, jueves ${mins[3]}, viernes ${mins[4]}, sábado ${mins[5]}, domingo ${mins[6]}`}>
               {mins.map((m, i) => (
                 <div class={`se-col${i === hoy ? ' hoy' : ''}`}>

@@ -6,6 +6,7 @@ import { registrar } from '../datos/db.ts';
 import { limpiarSeleccion, nota, subrayados } from '../estudio/marcas.ts';
 import { pintar, resaltadoDisponible } from '../ui/subrayar.ts';
 import { alPulsarEnlace } from '../router.ts';
+import { avisar } from '../ui/Toast.tsx';
 
 interface Seleccion { texto: string; x: number; y: number }
 
@@ -54,7 +55,12 @@ export function useMarcas(raiz: RefObject<HTMLElement | null>, apartado: string,
   const limpiar = () => { getSelection()?.removeAllRanges(); setSel(null); };
   const acciones = {
     subrayar: () => { if (sel) void registrar('subrayado', { apartado, texto: sel.texto }); limpiar(); },
-    quitar: (id: string) => { void registrar('subrayado', { quita: id }); limpiar(); },
+    quitar: (id: string) => {
+      const quitado = subs.find(s => s.id === id);
+      void registrar('subrayado', { quita: id });
+      if (quitado) avisar('Subrayado quitado', 'ok', 6000, { texto: 'Deshacer', hacer: () => void registrar('subrayado', { apartado, texto: quitado.texto }) });
+      limpiar();
+    },
     aNotas: () => { if (sel) setTexto(t => `${t ? t.replace(/\s+$/, '') + '\n\n' : ''}«${sel.texto}»\n`); limpiar(); },
   };
   return { subs, sel, yaSubrayado, texto, setTexto, acciones };
