@@ -68,3 +68,5 @@
 }
 
 }
+
+@media (max-width:359px){.ex-prac .cuad{grid-template-columns:1fr}}

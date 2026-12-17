@@ -50,3 +50,13 @@ test('Exámenes: practicar usa la tarjeta de asignatura y la cuadrícula con «T
   await todos.click();
   await expect(temas.first()).toHaveAttribute('aria-pressed', 'false');
 });
+
+test('Exámenes: temas a una columna a 320 y a dos a 390', async ({ page }) => {
+  const columnas = () => page.locator('.ex-prac .cuad').evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/examenes');
+  await expect(page.locator('.ex-prac .cuad')).toBeVisible();
+  expect(await columnas()).toBe(1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await columnas()).toBe(2);
+});
