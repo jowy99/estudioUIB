@@ -10,8 +10,9 @@
 .av-vacio{color:var(--muted);font-size:14px;min-height:44px;display:flex;align-items:center}
 .av-add{width:100%;min-height:48px;margin-top:var(--s3);padding:0 var(--s5);border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:16px}
 .av-add:disabled{opacity:1;background:var(--surface-2);color:var(--muted)}
-.av-sw{min-height:44px;display:inline-flex;align-items:center}
-.av-sw-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.av-pastilla{flex:none;min-height:44px;padding:0 var(--s5);border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:15px}
+.av-pastilla.on{background:var(--accent-soft);color:var(--accent)}
+.av-pastilla:disabled{opacity:.6}
 .av-abrir{width:100%;min-height:48px;margin-top:var(--s3);padding:var(--s2) var(--s4);border-radius:var(--r-lg);background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:space-between}
 .av-hoja{margin:auto auto 0;width:100%;max-width:520px;height:78dvh;max-height:78dvh;padding:0;border:0;border-radius:22px 22px 0 0;background:var(--surface);color:var(--fg);overflow:hidden}
 .av-hoja[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
