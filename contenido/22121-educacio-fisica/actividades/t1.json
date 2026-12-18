@@ -4,106 +4,91 @@
    "id": "t1-c-models-pedagocics",
    "apartado": "t1-1-1",
    "termino": "Models pedagògics",
-   "definicion": "Marc teòric sistemàtic que estableix les bases, normes i directrius per al procés d'ensenyament i aprenentatge en una institució educativa, definint què s'ensenya, com, per què, per a qui i com s'avalua, per tal d'assolir objectius formatius concrets als estudiants.",
-   "sencilla": "El pla general que segueix el professor per decidir què ensenya, com ho fa, a qui, per què i com avalua."
+   "definicion": "Marc teòric sistemàtic que estableix les bases, normes i directrius per al procés d'ensenyament i aprenentatge en una institució educativa, definint què s'ensenya, com, per què, per a qui i com s'avalua, per tal d'assolir objectius formatius concrets als estudiants."
   },
   {
    "id": "t1-c-aprenentatge-cooperatiu",
    "apartado": "t1-1-3",
    "termino": "Aprenentatge cooperatiu",
-   "definicion": "Model basat en el treball de grups petits i heterogenis, amb co-responsabilitat en l'aprenentatge, on els estudiants aprenen amb, de i per altres estudiants.",
-   "sencilla": "Aprendries treballant en petits grups amb companys diferents, on tothom és responsable del que aprenen junts."
+   "definicion": "Model basat en el treball de grups petits i heterogenis, amb co-responsabilitat en l'aprenentatge, on els estudiants aprenen amb, de i per altres estudiants."
   },
   {
    "id": "t1-c-educacio-esportiva",
    "apartado": "t1-1-4",
    "termino": "Educació Esportiva",
-   "definicion": "Model basat en el treball en equip i la cessió de responsabilitat a l'alumnat per fomentar-ne l'autonomia en l'àmbit escolar, vivint l'esport tal com es viu en la pràctica real.",
-   "sencilla": "Portaries l'esport real a l'escola, jugant en equip i assumint responsabilitats com es fa en la pràctica esportiva real."
+   "definicion": "Model basat en el treball en equip i la cessió de responsabilitat a l'alumnat per fomentar-ne l'autonomia en l'àmbit escolar, vivint l'esport tal com es viu en la pràctica real."
   },
   {
    "id": "t1-c-comprensiu-iniciacio",
    "apartado": "t1-1-5",
    "termino": "Comprensiu d'iniciació esportiva",
-   "definicion": "Model que busca potenciar els resultats d'aprenentatge que ofereixen els jocs esportius i ensenyar els principis bàsics dels esports per afavorir-ne la millor transferència.",
-   "sencilla": "Aprendries esports jugant de forma modificada, entenent la tàctica abans que la tècnica pura."
+   "definicion": "Model que busca potenciar els resultats d'aprenentatge que ofereixen els jocs esportius i ensenyar els principis bàsics dels esports per afavorir-ne la millor transferència."
   },
   {
    "id": "t1-c-responsabilitat-personal-social",
    "apartado": "t1-1-6",
    "termino": "Responsabilitat personal i social",
-   "definicion": "Model que fa servir l'E.F. i l'A.F. com a eines pedagògiques per al desenvolupament integral dels alumnes, treballant valors com el respecte, l'esforç i l'autonomia a través de 5 nivells de responsabilitat.",
-   "sencilla": "Aprendries valors com el respecte i l'esforç a través de l'esport, assumint cada vegada més responsabilitat."
+   "definicion": "Model que fa servir l'E.F. i l'A.F. com a eines pedagògiques per al desenvolupament integral dels alumnes, treballant valors com el respecte, l'esforç i l'autonomia a través de 5 nivells de responsabilitat."
   },
   {
    "id": "t1-c-educacio-aventura",
    "apartado": "t1-1-7",
    "termino": "Educació en Aventura",
-   "definicion": "Educació experimental que cerca l'aventura provocant la utilització de tots els sentits, basada en la resolució de problemes, la superació de barreres i la cooperació.",
-   "sencilla": "Aprendries resolent reptes i superant obstacles físics i mentals, utilitzant tots els sentits."
+   "definicion": "Educació experimental que cerca l'aventura provocant la utilització de tots els sentits, basada en la resolució de problemes, la superació de barreres i la cooperació."
   },
   {
    "id": "t1-c-alfabetitzacio-motora",
    "apartado": "t1-1-8",
    "termino": "Alfabetització motora",
-   "definicion": "Model que pretén desenvolupar la motivació, la confiança, la competència física, el coneixement i la comprensió que un alumne hauria de tenir per arribar a uns nivells de pràctica d'activitat física per a tota la vida.",
-   "sencilla": "Aprendries a moure't bé i a tenir motivació i confiança per fer activitat física per poder fer activitat física tota la vida."
+   "definicion": "Model que pretén desenvolupar la motivació, la confiança, la competència física, el coneixement i la comprensió que un alumne hauria de tenir per arribar a uns nivells de pràctica d'activitat física per a tota la vida."
   },
   {
    "id": "t1-c-estil-actitudinal",
    "apartado": "t1-1-9",
    "termino": "Estil actitudinal",
-   "definicion": "Estil que fa de les actituds l'eix vertebrador per aconseguir un millor aprenentatge i una major motivació, buscant experiències positives de tot l'alumnat i evitant l'abandonament de l'E.F. i l'A.F.",
-   "sencilla": "El centre són les actituds: així aprens més, estàs més motivat i no abandones."
+   "definicion": "Estil que fa de les actituds l'eix vertebrador per aconseguir un millor aprenentatge i una major motivació, buscant experiències positives de tot l'alumnat i evitant l'abandonament de l'E.F. i l'A.F."
   },
   {
    "id": "t1-c-ludotecnic",
    "apartado": "t1-1-10",
    "termino": "Model ludotècnic",
-   "definicion": "Model que respon a les metodologies mecanicistes i analítiques dels esports individuals, ensenyant la tècnica a partir del joc, basat en la teoria del condicionament operant de Skinner.",
-   "sencilla": "Aprendries gestos tècnics mitjançant jocs modificats, avançant amb petites passes."
+   "definicion": "Model que respon a les metodologies mecanicistes i analítiques dels esports individuals, ensenyant la tècnica a partir del joc, basat en la teoria del condicionament operant de Skinner."
   },
   {
    "id": "t1-c-autoconstruccio",
    "apartado": "t1-1-11",
    "termino": "Autoconstrucció de material",
-   "definicion": "Procés de dissenyar i construir materials per a la classe que potencia la creativitat dels estudiants i reforça tres elements del constructivisme: aprenentatge actiu, social i creatiu.",
-   "sencilla": "Faríeu el material de classe vosaltres mateixos, inventant tasques i sentint-vos creatius."
+   "definicion": "Procés de dissenyar i construir materials per a la classe que potencia la creativitat dels estudiants i reforça tres elements del constructivisme: aprenentatge actiu, social i creatiu."
   },
   {
    "id": "t1-c-educacio-salut",
    "apartado": "t1-1-12",
    "termino": "Educació per a la salut",
-   "definicion": "Model que posa la salut com a element central de l'E.F., treballant l'organització d'un estil de vida i l'autogestió perquè l'alumnat valori tenir una vida activa.",
-   "sencilla": "Aprendries a cuidar la teva salut i a valorar tenir una vida activa a través de l'Educació Física."
+   "definicion": "Model que posa la salut com a element central de l'E.F., treballant l'organització d'un estil de vida i l'autogestió perquè l'alumnat valori tenir una vida activa."
   },
   {
    "id": "t1-c-hibridacio",
    "apartado": "t1-1-13",
    "termino": "Hibridació de models",
-   "definicion": "Procés que combina elements de diversos models pedagògics en un aprenentatge situat que connecta tots els elements, centrat en l'estudiant: el docent cedeix el protagonisme i la responsabilitat.",
-   "sencilla": "Barrejaries elements de diversos models d'ensenyament, posant l'alumne al centre."
+   "definicion": "Procés que combina elements de diversos models pedagògics en un aprenentatge situat que connecta tots els elements, centrat en l'estudiant: el docent cedeix el protagonisme i la responsabilitat."
   },
   {
    "id": "t1-c-interdependencia-positiva",
    "apartado": "t1-1-3",
    "termino": "Interdependència positiva",
-   "definicion": "Una de les característiques de l'aprenentatge cooperatiu (Johnson & Johnson) i part de la seva estructura.",
-   "sencilla": "És un dels trets de treballar de manera cooperativa en grup."
+   "definicion": "Una de les característiques de l'aprenentatge cooperatiu (Johnson & Johnson) i part de la seva estructura."
   },
   {
    "id": "t1-c-formes-jugades",
    "apartado": "t1-1-5",
    "termino": "Formes jugades",
-   "definicion": "Eina del model comprensiu d'iniciació esportiva: formes jugades per entendre el joc i millorar la tàctica.",
-   "sencilla": "Jocs adaptats on aprens la tàctica de l'esport jugant, no només repetint gestos."
+   "definicion": "Eina del model comprensiu d'iniciació esportiva: formes jugades per entendre el joc i millorar la tàctica."
   },
   {
    "id": "t1-c-nivells-responsabilitat",
    "apartado": "t1-1-6",
    "termino": "Nivells de responsabilitat",
-   "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (de l'I al V), que van del respecte fins a la transferència de valors fora de l'aula.",
-   "sencilla": "Hi ha 5 passos de responsabilitat: comences respectant, després esforçant-te, sent autònom, ajudant els altres i finalment portant aquests valors fora de classe."
+   "definicion": "Estructura del model de responsabilitat personal i social amb 5 nivells (de l'I al V), que van del respecte fins a la transferència de valors fora de l'aula."
   }
  ],
  "actividades": [

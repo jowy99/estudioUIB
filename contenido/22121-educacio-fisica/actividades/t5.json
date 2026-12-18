@@ -4,113 +4,97 @@
    "id": "t5-c-estils-d-ensenyanca",
    "apartado": "t5-5-1",
    "termino": "Estils d’ensenyança",
-   "definicion": "La forma que adopten les relacions didàctiques entre els elements personals del procés d’ensenyament-aprenentatge, tant en l’àmbit tècnic i comunicatiu com en l’organització del grup-classe i les relacions afectives, en funció de les decisions del docent.",
-   "sencilla": "Com es relacionen el professor i l'alumne a classe, com es comuniquen i com s'organitzen, depenent del que decideixi el mestre."
+   "definicion": "La forma que adopten les relacions didàctiques entre els elements personals del procés d’ensenyament-aprenentatge, tant en l’àmbit tècnic i comunicatiu com en l’organització del grup-classe i les relacions afectives, en funció de les decisions del docent."
   },
   {
    "id": "t5-c-aprenentatge-significatiu",
    "apartado": "t5-5-1",
    "termino": "Aprenentatge significatiu",
-   "definicion": "Principi pedagògic que cal afavorir en la intervenció docent, juntament amb l’aprenentatge funcional i individualitzat.",
-   "sencilla": "Aprendre coses que tenen sentit i s'entenen bé."
+   "definicion": "Principi pedagògic que cal afavorir en la intervenció docent, juntament amb l’aprenentatge funcional i individualitzat."
   },
   {
    "id": "t5-c-tecniques-d-ensenyanca",
    "apartado": "t5-5-2",
    "termino": "Tècniques d’ensenyança",
-   "definicion": "Les tres tècniques d’ensenyança són instrucció directa, descobriment i disseny de l’alumne.",
-   "sencilla": "Les tres maneres principals d'ensenyar: el professor explica i l'alumne reprodueix, deixant que descobreixin o deixant que ells dissenyin."
+   "definicion": "Les tres tècniques d’ensenyança són instrucció directa, descobriment i disseny de l’alumne."
   },
   {
    "id": "t5-c-comandament-directe",
    "apartado": "t5-5-3",
    "termino": "Comandament directe",
-   "definicion": "Estil dins la instrucció directa on el professor decideix ritme, continguts, tasques motrius, ordre de presentació i moments d’intervenció, anul·lant el mecanisme de decisió de l’alumnat.",
-   "sencilla": "El profe mana tot: què fem, com ho fem i quan, i l'alumne no pot decidir res."
+   "definicion": "Estil dins la instrucció directa on el professor decideix ritme, continguts, tasques motrius, ordre de presentació i moments d’intervenció, anul·lant el mecanisme de decisió de l’alumnat."
   },
   {
    "id": "t5-c-descobriment-guiat",
    "apartado": "t5-5-4",
    "termino": "Descobriment guiat",
-   "definicion": "Estil on el professor elabora una seqüència de preguntes amb respostes preparades sobre un contingut específic, on cada resposta duu l’alumne cap a la pregunta següent fins a arribar a una única resposta final vàlida.",
-   "sencilla": "El profe fa preguntes amb respostes preparades per guiar l'alumne pas a pas fins a trobar la solució correcta."
+   "definicion": "Estil on el professor elabora una seqüència de preguntes amb respostes preparades sobre un contingut específic, on cada resposta duu l’alumne cap a la pregunta següent fins a arribar a una única resposta final vàlida."
   },
   {
    "id": "t5-c-resolucio-de-problemes",
    "apartado": "t5-5-4",
    "termino": "Resolució de problemes",
-   "definicion": "Estil de descobriment on hi ha múltiples solucions possibles, les respostes dels alumnes es converteixen en el contingut de la sessió i el docent no pot predir exactament quines aniran sorgint.",
-   "sencilla": "Hi ha moltes maneres de resoldre un problema i el profe no sap quines respostes donaran els alumnes."
+   "definicion": "Estil de descobriment on hi ha múltiples solucions possibles, les respostes dels alumnes es converteixen en el contingut de la sessió i el docent no pot predir exactament quines aniran sorgint."
   },
   {
    "id": "t5-c-programa-individualitzat",
    "apartado": "t5-5-5",
    "termino": "Programa individualitzat",
-   "definicion": "Estil on el professor decideix el contingut general i cedeix la programació a l’alumnat, actuant com a orientador per resoldre dubtes i donar feedback.",
-   "sencilla": "El profe diu el tema general, però cada alumne organitza com treballar-lo i el profe només ajuda si cal."
+   "definicion": "Estil on el professor decideix el contingut general i cedeix la programació a l’alumnat, actuant com a orientador per resoldre dubtes i donar feedback."
   },
   {
    "id": "t5-c-estrategia-global-polaritzant-l-atencio",
    "apartado": "t5-5-6",
    "termino": "Estratègia global polaritzant l’atenció",
-   "definicion": "Variant de l’estratègia global on es realitza l’execució total de l’activitat posant èmfasi en un aspecte en concret en funció de l’objectiu.",
-   "sencilla": "Fer tot l'exercici d'una vegada, però fixant-se molt en un detall concret que vulgui el profe."
+   "definicion": "Variant de l’estratègia global on es realitza l’execució total de l’activitat posant èmfasi en un aspecte en concret en funció de l’objectiu."
   },
   {
    "id": "t5-c-organitzacio-mitjancant-circuit",
    "apartado": "t5-5-7",
    "termino": "Organització mitjançant circuit",
-   "definicion": "Forma d’organització de les tasques que permet major temps d’execució motora, major nombre de repeticions, menor temps d’organització i menor temps d’espera, sent més motivant i permetent combinar distintes estratègies d’ensenyament.",
-   "sencilla": "Fer servir circuits perquè hi ha menys temps d’espera, més repeticions i és més motivant."
+   "definicion": "Forma d’organització de les tasques que permet major temps d’execució motora, major nombre de repeticions, menor temps d’organització i menor temps d’espera, sent més motivant i permetent combinar distintes estratègies d’ensenyament."
   },
   {
    "id": "t5-c-organitzacio-analitica",
    "apartado": "t5-5-7",
    "termino": "Organització analítica",
-   "definicion": "Forma d’organització que inclou fileres, activitats individuals, psicomotrius o individualitzades, i aquelles que necessiten pràctica analítica pura, seqüencial o progressiva.",
-   "sencilla": "Feina individual o en fileres per practicar parts concretes o seqüències ordenades."
+   "definicion": "Forma d’organització que inclou fileres, activitats individuals, psicomotrius o individualitzades, i aquelles que necessiten pràctica analítica pura, seqüencial o progressiva."
   },
   {
    "id": "t5-c-avaluacio-diagnostica",
    "apartado": "t5-5-10",
    "termino": "Avaluació diagnòstica",
-   "definicion": "Tipus d’avaluació inicial o diagnòstica que proporciona informació sobre els coneixements o habilitats al començament del procés d’ensenyament-aprenentatge.",
-   "sencilla": "Comprovar què saben o poden fer abans de començar la unitat."
+   "definicion": "Tipus d’avaluació inicial o diagnòstica que proporciona informació sobre els coneixements o habilitats al començament del procés d’ensenyament-aprenentatge."
   },
   {
    "id": "t5-c-avaluacio-formativa",
    "apartado": "t5-5-10",
    "termino": "Avaluació formativa",
-   "definicion": "Tipus d'avaluació contínua que mesura el nivell de progrés de l'alumne i analitza si es va adaptant al procés d'ensenyament.",
-   "sencilla": "Revisar el progrés durant el procés per ajustar la feina si cal."
+   "definicion": "Tipus d'avaluació contínua que mesura el nivell de progrés de l'alumne i analitza si es va adaptant al procés d'ensenyament."
   },
   {
    "id": "t5-c-realisme",
    "apartado": "t5-5-9",
    "termino": "Realisme",
-   "definicion": "Dimensió de l’avaluació autèntica que consisteix en la inclusió de contexts del dia a dia de l’alumnat en les tasques d’avaluació.",
-   "sencilla": "Fer proves amb situacions reals o properes a la vida diària de l’alumne."
+   "definicion": "Dimensió de l’avaluació autèntica que consisteix en la inclusió de contexts del dia a dia de l’alumnat en les tasques d’avaluació."
   },
   {
    "id": "t5-c-avaluacio-final",
    "apartado": "t5-5-10",
    "termino": "Avaluació final",
-   "definicion": "Tipus d’avaluació que determina el resultat del procés d’aprenentatge un cop finalitzat.",
-   "sencilla": "Veure el resultat final després d’haver acabat l’aprenentatge."
+   "definicion": "Tipus d’avaluació que determina el resultat del procés d’aprenentatge un cop finalitzat."
   },
   {
    "id": "t5-c-qualitats-critiques-o-reflexives",
    "apartado": "t5-5-11",
    "termino": "Qualitats crítiques o reflexives",
-   "definicion": "Qualitats crítiques o reflexives del professorat.",
-   "sencilla": "Saber pensar de manera crítica sobre el que es fa."
+   "definicion": "Qualitats crítiques o reflexives del professorat."
   },
   {
    "id": "t5-c-sofit",
    "apartado": "t5-5-12",
    "termino": "SOFIT",
-   "definicion": "Mètode d’observació objectiva i directa dissenyat per avaluar la qualitat de les classes d’Educació Física, mesurant simultàniament els nivells d’activitat física dels alumnes, el context de la classe i les intervencions del docent.",
-   "sencilla": "Una eina per observar i mesurar què fan els alumnes, el context i com intervé el professor."
+   "definicion": "Mètode d’observació objectiva i directa dissenyat per avaluar la qualitat de les classes d’Educació Física, mesurant simultàniament els nivells d’activitat física dels alumnes, el context de la classe i les intervencions del docent."
   }
  ],
  "actividades": [

@@ -14,10 +14,10 @@ const p = JSON.parse(readFileSync(ruta, 'utf8')) as {
 const quitar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const plano = (s: string) => s.replace(/\*\*/g, '').replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2').replace(/\[\[([^\]]+)\]\]/g, '$1');
 const palabras = (s: string) => new Set(quitar(plano(s)).split(/[^a-z0-9]+/).filter(w => w.length >= 4));
-/** Todos los strings de un valor, sin la versión coloquial (`sencillo`), igual que `validar`. */
+/** Todos los strings de un valor, igual que `validar`. */
 const textos = (v: unknown): string[] => typeof v === 'string' ? [v]
   : Array.isArray(v) ? v.flatMap(textos)
-  : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => k === 'sencillo' ? [] : textos(x)) : [];
+  : v && typeof v === 'object' ? Object.entries(v).flatMap(([, x]) => textos(x)) : [];
 
 // Frases de cada apartado: trozos de texto con espacios, partidos tras . ! ? ; (en bruto: tal cual están en el paquete)
 const frases = new Map<string, string[]>();

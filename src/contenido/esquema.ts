@@ -18,7 +18,7 @@ export const Estado = z.enum(['borrador', 'aprobado']);
 const meta = { origen: Origen.default('original'), estado: Estado.default('aprobado') };
 
 // ── Bloques de teoría ────────────────────────────────────
-const Texto = z.object({ tipo: z.literal('texto'), md, sencillo: md.optional() });
+const Texto = z.object({ tipo: z.literal('texto'), md });
 const Idea = z.object({ tipo: z.literal('idea'), md });
 const ErrorFrecuente = z.object({ tipo: z.literal('error'), md });
 const Aula = z.object({ tipo: z.literal('aula'), md, alternativas: z.array(md).default([]), origen: Origen.default('ampliacion') });
@@ -57,7 +57,6 @@ export const Concepto = z.object({
   id,
   termino: z.string().min(1),
   definicion: md,
-  sencilla: md.optional(),
   ejemplos: z.array(md).default([]),
   apartado: id.optional(),
   ...meta,
