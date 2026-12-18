@@ -138,7 +138,6 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
   const [tam, setTam] = useState(() => {
     try { return Number(localStorage.getItem('tam-letra') ?? 0) >= 1 ? 1 : 0; } catch { return 0; }
   });
-  const [avance, setAvance] = useState(0);
   const [retomar, setRetomar] = useState<number | null>(null);
   const [mostrarArriba, setMostrarArriba] = useState(false);
   const artRef = useRef<HTMLElement>(null);
@@ -169,16 +168,11 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
     return () => io.disconnect();
   }, [apartado, !!sitio]);
 
-  // Scroll: progreso, posición y volver arriba
+  // Scroll: posición y volver arriba
   useEffect(() => {
     const r = artRef.current;
     if (!r) return;
     const handler = () => {
-      const rect = r.getBoundingClientRect();
-      const total = rect.height - innerHeight;
-      const av = total <= 0 ? 100 : Math.round(Math.min(Math.max(-rect.top / total * 100, 0), 100));
-      setAvance(p => p === av ? p : av);
-
       const ahora = performance.now();
       if (ahora - (handler._ultimo ?? 0) >= 500) {
         handler._ultimo = ahora;
@@ -332,7 +326,6 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
 
   return (
     <div class={`p-teoria${foco ? ' focus' : ''}`} style={estilo}>
-      <div class="lectura" aria-hidden="true"><i style={{ width: `${avance}%` }} /></div>
       <div class="reader">
         {toc}
         <article ref={artRef} class={sencillo ? 'is-simple' : ''}>

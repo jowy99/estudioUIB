@@ -23,12 +23,8 @@
 body:has(.p-teoria.focus) .top,body:has(.p-teoria.focus) .mhead{display:none!important}
 body:has(.p-teoria.focus) main{padding-top:80px}
 
-.lectura{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}.lectura i{display:block;height:100%;background:var(--accent);transition:width .1s linear}
-
 @scope (.p-teoria) {
 /* ── Teoría interactiva ───────────────────────────────── */
-.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:transparent}
-.progress i{display:block;height:100%;width:0;background:var(--cx);transition:width .1s linear}
 .reader{display:grid;gap:var(--s6);grid-template-columns:minmax(0,1fr);padding-bottom:var(--s7)}
 .toc{display:none}
 .toc h2{font:700 15px var(--display);color:var(--muted);margin:0 0 var(--s2)}
