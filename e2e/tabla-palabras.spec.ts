@@ -1,7 +1,7 @@
 // Las tablas de dos columnas no parten palabras a media letra en pantallas pequeñas.
 import { expect, test } from '@playwright/test';
 
-for (const id of ['ef-t1-1-8', 'ef-t4-4-9', 'ef-t6-6-1-3', 't4-8-1']) {
+for (const id of ['ef-t1-1-6', 'ef-t4-4-9', 'ef-t6-6-1-3', 't4-8-1']) {
   test(`${id}: ninguna palabra partida ni desborde en las tablas`, async ({ page }) => {
     await page.goto(`/teoria/${id}`);
     await page.locator('main table').first().waitFor();
