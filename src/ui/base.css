@@ -52,7 +52,7 @@ input[type="checkbox"][role="switch"]:checked::before{translate:18px 0}
   background:color-mix(in srgb,var(--surface) 52%,transparent);
   -webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%)}
 .tabs{left:calc(10px + var(--sal));right:calc(10px + var(--sar));bottom:var(--tabs-bottom);z-index:20;position:fixed;
-  display:flex;justify-content:space-between;gap:var(--s1);padding:6px;border-radius:999px;
+  display:flex;justify-content:space-between;gap:var(--s1);padding:2px;border-radius:999px;
   border:1px solid rgb(255 255 255/.5);
   box-shadow:inset 0 1px 0 rgb(255 255 255/.95),inset 0 -1px 0 rgb(15 20 40/.05),0 14px 34px rgb(15 20 40/.18),0 2px 6px rgb(15 20 40/.1)}
 [data-theme="dark"] .tabs{border-color:rgb(255 255 255/.16);
@@ -74,7 +74,7 @@ input[type="checkbox"][role="switch"]:checked::before{translate:18px 0}
 /* Fundido bajo la barra: el contenido se apaga al pasar por debajo (solo donde hay barra inferior). */
 body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;
   background:linear-gradient(to top,var(--bg) 30%,color-mix(in srgb,var(--bg) 70%,transparent) 60%,transparent)}
-.tabs a{display:grid;place-items:center;flex:1;min-width:0;height:48px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1;align-content:center;gap:2px}
+.tabs a{display:grid;place-items:center;flex:1;min-width:0;height:56px;border-radius:999px;color:var(--muted);transition:background .15s,color .15s,transform .15s;position:relative;z-index:1;align-content:center;gap:2px}
 .tabs a:active{transform:scale(.94)}
 .tabs a svg.i{width:24px;height:24px}
 .tabs .tab-txt{font-size:11px;line-height:13px;font-weight:600;white-space:nowrap}
@@ -88,8 +88,6 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 [data-theme="light"] .tabs a[aria-current="page"] .tab-txt{color:color-mix(in srgb,var(--accent) 90%,#000)}
 /* Con menos de 360 px no caben cinco nombres: solo la activa lo lleva. */
 @media (max-width:359px){
-  :root{--tabs-mas:8px}
-  .tabs a{height:56px}
   .tabs a[aria-current="page"]{flex:none;padding:0 16px}
   .tabs a:not([aria-current="page"]) .tab-txt{display:none}
 }
