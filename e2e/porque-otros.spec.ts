@@ -6,7 +6,6 @@ async function sinDesborde(page: Page): Promise<void> {
 }
 
 test('Clasifica · sin pasaje ni concepto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   await page.goto('/jugar?tipo=clasificar');
   await page.waitForSelector('button.cl-grupo');
   await page.locator('button.cl-grupo').first().click();
@@ -26,7 +25,6 @@ test('Clasifica · sin pasaje ni concepto', async ({ page }) => {
 });
 
 test('Huecos · con semilla fija', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   await page.goto('/jugar?tipo=huecos&n=1&semilla=1');
   await page.waitForSelector('button.hc-chip');
   await page.locator('button.hc-chip').first().focus();
@@ -47,7 +45,6 @@ test('Huecos · con semilla fija', async ({ page }) => {
 });
 
 test('Examen · Para revisar enlaza a la teoría', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   await page.goto('/examen?n=10');
   await page.locator('.opt').first().waitFor({ state: 'attached' });
   const btnEntregar = page.locator('button:has-text("Entregar")');
@@ -72,7 +69,7 @@ test('Examen · Para revisar enlaza a la teoría', async ({ page }) => {
 
 test('RevisionExamen · examen hecho enlaza a la teoría (responde todo con la 1.ª opción: con 20 preguntas es casi imposible no fallar)', async ({ page }) => {
   test.setTimeout(90_000);
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
+
   await page.goto('/examen?n=20');
   await page.locator('.opt').first().waitFor({ state: 'attached' });
   // El examen muestra una pregunta cada vez: se recorre entera con la 1.ª opción.
