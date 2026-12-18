@@ -70,13 +70,15 @@ test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ p
     await expect(page.locator('.prose')).toBeVisible();
     const hayTexto = await page.evaluate((t) => {
       const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      // Solo cuenta el registro visible (coloquial o técnico): el otro está oculto y la app no resalta en él.
-      const prosa = document.querySelector('.prose')?.cloneNode(true) as HTMLElement | undefined;
-      const oculto = document.querySelector('article')?.classList.contains('is-simple') ? 'p.full' : 'p.simple';
-      prosa?.querySelectorAll(oculto).forEach(e => e.remove());
-      return norm(prosa?.textContent ?? '').includes(norm(t));
+      return norm(document.querySelector('.prose')?.textContent ?? '').includes(norm(t));
     }, termino);
     if (!hayTexto) {
+      // Sin el término en el texto: con pasaje de la actividad se resalta ese pasaje; sin pasaje sale el recuadro.
+      const actSin = new URL(href, 'http://x').searchParams.get('a') ?? '';
+      if (PASAJES[actSin]) {
+        await expect(page.locator('.frag-resaltado'), href).toHaveCount(1, { timeout: 6000 });
+        continue;
+      }
       await expect(page.locator('.porque-panel'), href).toBeVisible({ timeout: 4000 });
       await expect(page.locator('.avisos')).not.toContainText('No he encontrado');
       await expect(page.locator('.frag-resaltado'), href).toHaveCount(0);
