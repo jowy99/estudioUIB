@@ -1,6 +1,9 @@
-# T3. El paper de l’educació física en la promoció dels hàbits de vida saludables
+# T-3. El paper de l’educació física en la promoció dels hàbits de vida saludables
 
-## 1. El paper de l’educació física en la promoció dels hàbits de vida saludables
+## 3. El paper de l’educació física en la promoció dels hàbits de vida saludables
+
+
+L’educació física pot contribuir a la formació d’hàbits saludables mitjançant les característiques de les activitats i la manera d’organitzar les sessions. Aquest tema relaciona les dimensions de l’activitat física amb el compromís motor, la competència motriu i el currículum.
 
 ### 3.1. Educació per a la salut
 
@@ -16,6 +19,8 @@ En parlar d’activitat física, exercici físic i esport, cal considerar quatre
 - **Durada:** temps real d’activitat dins un marc específic.
 
 ### 3.3. Intensitat
+
+La **intensitat** indica la demanda metabòlica que comporta una activitat física. Els MET permeten expressar aquesta demanda i diferenciar els nivells d’intensitat de l’activitat.
 
 Un **MET** equival a la unitat metabòlica de repòs (3,5 ml O₂/kg/min). Segons la intensitat, l’AF pot ser:
 
@@ -37,7 +42,7 @@ Recurs: https://www.who.int/es/news-room/fact-sheets/detail/physical-activity
 
 ### 3.6. Obesitat
 
-L'evolució de l'obesitat mundial entre 1975 i 2014, la inactivitat física del 70-80% dels adolescents i els determinants de la salut com l’IMC.
+Per estudiar l’obesitat i la seva relació amb els hàbits de vida, es tenen en compte l’evolució de l’obesitat, la inactivitat física i els diferents determinants de la salut. També s’introdueix l’índex de massa corporal (IMC).
 
 - Evolució de l’obesitat en el món (1975-2014).
 
@@ -47,12 +52,12 @@ L'evolució de l'obesitat mundial entre 1975 i 2014, la inactivitat física del 
 - Condicions ambientals (entorn físic).
 - Condicions genètiques.
 - Estil de vida i característiques individuals.
-- IMC = pes (kg) / estatura al quadrat (m²). Interval normal: 18,5–24,9
+- IMC → IMC = peso (kg) / estatura al cuadrado (m²) = 18,5_24,9
 - https://www.laverdaddesupeso.es/diagnostico-herramientas/calculadora-imc.html?cid=pse-rz1qd945qw&s_kwcid=AL!10025!3!720739717188!p!!g!!calcula%20el%20imc&gad_source=1&gad_campaignid=21860194040
 
 ### 3.7. Estratègies de temps de compromís motor (TCM)
 
-El **temps de compromís motor (TCM)** és un indicador de l’èxit pedagògic i l’aprenentatge. L’objectiu és que superi el 50 % del temps; es recomana recórrer a eines útils per controlar-lo. Hi influeixen l’edat, la motivació, els continguts, l’estil d’ensenyança, les instal·lacions, el tipus de sessió i l’organització de les tasques.
+El **temps de compromís motor (TCM)** és un indicador de l’èxit pedagògic i l’aprenentatge. La presentació situa l’objectiu per sobre del 50% del temps i recomana recórrer a eines útils per controlar-lo. Hi influeixen l’edat, la motivació, els continguts, l’estil d’ensenyança, les instal·lacions, el tipus de sessió i l’organització de les tasques.
 
 Recurs: https://www.youtube.com/watch?v=Xajt-8tYNAY
 
@@ -87,7 +92,7 @@ L’educació física té un paper crucial en la promoció d’hàbits saludable
 
 ### 3.10. Recursos
 
-Recursos bibliogràfics i enllaços web sobre qualitat de l'educació física, activitat física i salut, i estratègies metodològiques per al compromís i la competència motrius.
+Els recursos originals del tema tracten la qualitat de l’educació física, la relació entre activitat física i salut i les estratègies per millorar el compromís motor i la competència motriu.
 
 - Documental sobre la calidad de la Educación Física:
 - https://www.supportrealteachers.org/no-excuses-a-film-on-quality-physical-education.html
@@ -103,7 +108,7 @@ Recursos bibliogràfics i enllaços web sobre qualitat de l'educació física, a
 
 ### 3.11. Currículum i salut
 
-La salut és un objectiu transversal del currículum que promou hàbits saludables des de les dimensions física, psicològica i social, estretament vinculat al desenvolupament competencial.
+La salut es treballa de manera transversal al currículum, no únicament des de l’educació física. Conèixer les referències curriculars a la salut permet relacionar els hàbits saludables amb el desenvolupament de les competències.
 
 - La salut ocupa un lloc rellevant en el currículum general (Objectiu transversal → Des de les diferents matèries impartir uns coneixements i hàbits saludables des de la dimensió física, psicològica i social).
 - La salut manté una estreta relació amb les competències i contribueix al desenvolupament d’aquestes.
@@ -115,6 +120,6 @@ La salut és un objectiu transversal del currículum que promou hàbits saludabl
 
 ### 3.12. Recurs complementari
 
-Recurs complementari en línia sobre educació física i hàbits saludables disponible a unebook.es.
+Com a recurs complementari del tema, les presentacions inclouen l’enllaç següent.
 
 - https://www.unebook.es/es/ebook/educacio-fisica-i-habits-saludables_E1000025709

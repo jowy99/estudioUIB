@@ -55,12 +55,16 @@
               "titulo": "Hipòtesis històriques i científiques",
               "bloques": [
                 {
-                  "tipo": "lista",
-                  "ordenada": false,
-                  "items": [
-                    "**[[creacionisme|Creacionisme]]:** la vida es va originar per un acte diví.",
-                    "**[[generacio-espontania|Generació espontània]]:** la vida pot sorgir de manera sobtada a partir de matèria inert en descomposició. Per exemple, els cucs de la carn podrida."
-                  ]
+                  "tipo": "texto",
+                  "md": "Al llarg de la història s'han plantejat diferents hipòtesis per explicar com es va originar la vida a la Terra. Entre les primeres explicacions trobam el creacionisme i la generació espontània, que proposen dues maneres diferents d'entendre l'origen de la vida."
+                },
+                {
+                  "tipo": "texto",
+                  "md": "**[[creacionisme|Creacionisme]].** La vida es va originar per un acte diví."
+                },
+                {
+                  "tipo": "texto",
+                  "md": "**[[generacio-espontania|Generació espontània]].** La vida pot sorgir de manera sobtada a partir de matèria inert en descomposició. Per exemple, els cucs de la carn podrida."
                 }
               ],
               "esencial": [],
@@ -72,6 +76,10 @@
               "numero": "1.2",
               "titulo": "Hipòtesis científiques modernes",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Les hipòtesis científiques modernes plantegen dues possibles explicacions sobre l'origen de la vida: que es formàs a partir de processos químics a la Terra primitiva o que la matèria orgànica hi arribàs des de l'exterior."
+                },
                 {
                   "tipo": "texto",
                   "md": "**Hipòtesi del brou primordial o prebiòtic (teoria d'Oparin i Haldane).** La vida es va originar a partir de processos químics en els oceans primitius d'un planeta jove i molt actiu."
@@ -147,6 +155,10 @@
               "numero": "3",
               "titulo": "Cronologia de les primeres formes de vida i de l'evolució",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Des de l'aparició de les primeres formes de vida fins a l'ésser humà, l'evolució ha passat per diferents etapes. La cronologia següent situa els esdeveniments més destacats i permet comparar el temps transcorregut entre ells. Les dates expressades en MA corresponen a milions d'anys."
+                },
                 {
                   "tipo": "tabla",
                   "titulo": "Cronologia de les primeres formes de vida i de l'evolució",
@@ -264,7 +276,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "**Robert Hooke (1665)** va ser el primer a observar cèl·lules al microscopi (cel·les)."
+                  "md": "L'estudi de la cèl·lula està relacionat amb les observacions fetes al microscopi. **Robert Hooke (1665)** va ser el primer a observar cèl·lules al microscopi (cel·les)."
                 }
               ],
               "esencial": [],
@@ -358,6 +370,10 @@
               "titulo": "Teoria cel·lular",
               "bloques": [
                 {
+                  "tipo": "texto",
+                  "md": "La teoria cel·lular explica quin paper té la cèl·lula en els éssers vius, com s'origina i quines funcions du a terme. Es pot estructurar en quatre principis:"
+                },
+                {
                   "tipo": "lista",
                   "ordenada": true,
                   "items": [
@@ -431,7 +447,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La forma de la cèl·lula depèn de la seva funció."
+                  "md": "Dins les cèl·lules eucariotes distingim la cèl·lula animal i la vegetal. Per estudiar-les, ens fixam en els elements i orgànuls que formen part de cadascuna. La forma de la cèl·lula depèn de la seva funció."
                 }
               ],
               "esencial": [],
@@ -445,7 +461,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El dibuix identifica els elements següents:"
+                  "md": "Per estudiar l'estructura de la cèl·lula animal, distingim els elements cel·lulars i els diferents orgànuls que apareixen al dibuix:"
                 },
                 {
                   "tipo": "lista",
@@ -482,7 +498,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El dibuix identifica els elements següents:"
+                  "md": "La cèl·lula vegetal comparteix diversos elements amb l'animal i presenta estructures com la paret cel·lular, els cloroplasts i un vacúol gran. El dibuix identifica els elements següents:"
                 },
                 {
                   "tipo": "lista",
@@ -522,6 +538,10 @@
               "numero": "6",
               "titulo": "Elements cel·lulars",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Per entendre l'estructura de la cèl·lula, cal conèixer els seus elements i la funció que compleix cadascun. Entre aquests elements trobam la membrana, el citoplasma, el nucli i la paret cel·lular."
+                },
                 {
                   "tipo": "tabla",
                   "titulo": "Elements cel·lulars",
@@ -570,10 +590,28 @@
           "ideas": [],
           "apartados": [
             {
+              "id": "t2-7-0",
+              "numero": "7",
+              "titulo": "Orgànuls cel·lulars",
+              "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Els orgànuls cel·lulars duen a terme diferents funcions, com la síntesi i el transport de substàncies, la respiració cel·lular o la divisió de la cèl·lula."
+                }
+              ],
+              "esencial": [],
+              "origen": "original",
+              "estado": "aprobado"
+            },
+            {
               "id": "t2-7-1",
               "numero": "7.1",
               "titulo": "Reticle endoplasmàtic i ribosomes",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "El reticle endoplasmàtic i els ribosomes estan relacionats amb la síntesi de substàncies. Es distingeixen el reticle rugós i el llis segons si tenen ribosomes adossats o no."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -595,7 +633,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Modifica i transporta les proteïnes i els lípids fabricats al reticle endoplasmàtic mitjançant vesícules cap a l'interior o l'exterior de la cèl·lula."
+                  "md": "L'**aparell de Golgi** està relacionat amb les substàncies fabricades al reticle endoplasmàtic. Modifica i transporta les proteïnes i els lípids mitjançant vesícules cap a l'interior o l'exterior de la cèl·lula."
                 }
               ],
               "esencial": [],
@@ -629,6 +667,10 @@
               "numero": "7.4",
               "titulo": "Altres orgànuls",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "A més dels orgànuls relacionats amb la síntesi, el transport i la respiració cel·lular, trobam altres orgànuls amb funcions específiques d'emmagatzematge, digestió, divisió cel·lular i fotosíntesi."
+                },
                 {
                   "tipo": "tabla",
                   "titulo": "Altres orgànuls",
@@ -749,6 +791,10 @@
               "titulo": "Els tres dominis dels éssers vius",
               "bloques": [
                 {
+                  "tipo": "texto",
+                  "md": "Els éssers vius es classifiquen en tres dominis: Archaea, Bacteria i Eukarya. Per distingir-los, ens fixam en la seva organització cel·lular i en els organismes que formen part de cada domini."
+                },
+                {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
@@ -854,10 +900,28 @@
           "ideas": [],
           "apartados": [
             {
+              "id": "t3-4-0",
+              "numero": "4",
+              "titulo": "Arquees, bacteris i protists",
+              "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Dins la diversitat dels éssers vius, estudiam les característiques de les arquees, els bacteris i alguns protists. Aquests grups presenten diferents formes de vida i maneres d'alimentar-se."
+                }
+              ],
+              "esencial": [],
+              "origen": "original",
+              "estado": "aprobado"
+            },
+            {
               "id": "t3-4-1",
               "numero": "4.1",
               "titulo": "Arquees (4.000 MA)",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Les arquees es caracteritzen per la seva semblança amb els bacteris i per la seva presència en diferents ambients, entre els quals destaquen els ambients extrems."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -876,6 +940,10 @@
               "numero": "4.2",
               "titulo": "Bacteris (4.000 MA)",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Els bacteris destaquen per la seva abundància i per la diversitat d'hàbitats i metabolismes que presenten."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -896,6 +964,10 @@
               "numero": "4.3",
               "titulo": "Protists",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Per conèixer els protists, podem comparar dos exemples: els paramecis i l'euglena."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -979,10 +1051,28 @@
           "ideas": [],
           "apartados": [
             {
+              "id": "t3-7-0",
+              "numero": "7",
+              "titulo": "Pèrdua de biodiversitat i protecció",
+              "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "La biodiversitat es pot veure afectada per diferents factors. Per evitar-ne la pèrdua, es plantegen formes de conservació i accions destinades a protegir les espècies i els seus hàbitats."
+                }
+              ],
+              "esencial": [],
+              "origen": "original",
+              "estado": "aprobado"
+            },
+            {
               "id": "t3-7-1",
               "numero": "7.1",
               "titulo": "Causes de la pèrdua de biodiversitat",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "La pèrdua de biodiversitat està relacionada amb diferents causes, entre les quals trobam la destrucció dels hàbitats, els canvis en el medi i la sobreexplotació de les espècies."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -1006,6 +1096,10 @@
               "titulo": "Formes de protecció",
               "bloques": [
                 {
+                  "tipo": "texto",
+                  "md": "Es distingeixen dues formes de conservació de la biodiversitat:"
+                },
+                {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
@@ -1023,6 +1117,10 @@
               "numero": "7.3",
               "titulo": "Accions per evitar la pèrdua de biodiversitat",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Per evitar la pèrdua de biodiversitat, es proposen accions de protecció, recuperació i restauració, així com mesures relacionades amb la investigació, la legislació i l'educació."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -1053,13 +1151,27 @@
           "ideas": [],
           "apartados": [
             {
+              "id": "t3-8-0",
+              "numero": "8",
+              "titulo": "Tipus d'espècies segons l'origen i la distribució",
+              "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Les espècies es poden classificar segons el lloc d'on provenen, la seva distribució geogràfica i els efectes que poden tenir sobre l'ecosistema on viuen. A partir d'aquests criteris distingim les espècies autòctones, introduïdes, endèmiques i invasores."
+                }
+              ],
+              "esencial": [],
+              "origen": "original",
+              "estado": "aprobado"
+            },
+            {
               "id": "t3-8-1",
               "numero": "8.1",
               "titulo": "Espècie autòctona",
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "És un ésser viu originari de l'ecosistema en què viu."
+                  "md": "Una **espècie autòctona** és un ésser viu originari de l'ecosistema en què viu."
                 }
               ],
               "esencial": [],
@@ -1073,7 +1185,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "És una espècie no nativa del lloc en què es considera introduïda. Els seus exemplars han estat transportats pels humans, accidentalment o deliberadament, a una nova ubicació on l'espècie pot arribar a establir-se o no."
+                  "md": "Una **espècie al·lòctona** (també anomenada introduïda, forana o exòtica) és una espècie no nativa del lloc en què es considera introduïda. Els seus exemplars han estat transportats pels humans, accidentalment o deliberadament, a una nova ubicació on l'espècie pot arribar a establir-se o no."
                 },
                 {
                   "tipo": "texto",
@@ -1109,7 +1221,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "És una planta o un animal introduït, de manera intencional o casual, en un ecosistema diferent del seu origen."
+                  "md": "Una **espècie invasora** és una planta o un animal introduït, de manera intencional o casual, en un ecosistema diferent del seu origen."
                 },
                 {
                   "tipo": "texto",
@@ -1129,6 +1241,10 @@
               "numero": "8.5",
               "titulo": "Exemples dels apunts",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Els exemples següents permeten relacionar els diferents tipus d'espècies amb organismes concrets."
+                },
                 {
                   "tipo": "tabla",
                   "titulo": "Exemples dels apunts",
@@ -1216,7 +1332,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Organismes procariotes i unicel·lulars. Es distingeixen dos grups:"
+                  "md": "El **regne Monera** està format per organismes procariotes i unicel·lulars. Es distingeixen dos grups:"
                 },
                 {
                   "tipo": "lista",
@@ -1250,7 +1366,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Organismes eucariotes unicel·lulars o pluricel·lulars. En algun moment tenen mobilitat i, segons els apunts, només tenen en comú que són eucariotes."
+                  "md": "Els **protoctists** són organismes eucariotes unicel·lulars o pluricel·lulars. En algun moment tenen mobilitat i, segons els apunts, només tenen en comú que són eucariotes."
                 },
                 {
                   "tipo": "tabla",
@@ -1387,6 +1503,10 @@
               "titulo": "Classificació de les plantes",
               "bloques": [
                 {
+                  "tipo": "texto",
+                  "md": "Per classificar les plantes, ens fixam en la presència o absència de vasos conductors, flors, fruits i llavors, i en la dependència de l'aigua per reproduir-se."
+                },
+                {
                   "tipo": "tabla",
                   "titulo": "Classificació de les plantes",
                   "esquina": "Grup",
@@ -1463,7 +1583,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El dibuix de la flor identifica les parts següents:"
+                  "md": "A la flor es distingeixen una part masculina i una part femenina, a més d'altres estructures. Les parts que apareixen al dibuix són les següents:"
                 },
                 {
                   "tipo": "lista",
@@ -1512,6 +1632,10 @@
               "numero": "5.1",
               "titulo": "Invertebrats",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Dins els animals invertebrats es distingeixen diversos grups. Alguns inclouen, al seu torn, diferents subgrups, com és el cas dels mol·luscs i els artròpodes."
+                },
                 {
                   "tipo": "tabla",
                   "titulo": "Invertebrats",
@@ -1641,6 +1765,10 @@
               "titulo": "Factors ambientals",
               "bloques": [
                 {
+                  "tipo": "texto",
+                  "md": "Les condicions del medi ambient que afecten els éssers vius es poden agrupar en dos tipus de factors, segons si estan relacionats amb la presència d'altres éssers vius o amb les característiques del medi."
+                },
+                {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
@@ -1682,7 +1810,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "És l'espai físic on viuen els éssers vius. Els seus components són:"
+                  "md": "El **biòtop** és l'espai físic on viuen els éssers vius d'un ecosistema. Els seus components són:"
                 },
                 {
                   "tipo": "lista",
@@ -1704,7 +1832,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Està influïda per molts factors. Els principals factors limitants són la temperatura i la humitat."
+                  "md": "La vida al medi aeri o terrestre està influïda per molts factors. Els principals factors limitants són la temperatura i la humitat."
                 },
                 {
                   "tipo": "texto",
@@ -1750,6 +1878,10 @@
               "titulo": "La vida al medi aquàtic",
               "bloques": [
                 {
+                  "tipo": "texto",
+                  "md": "Al medi aquàtic, la vida està condicionada per factors com la salinitat, la llum i la temperatura de l'aigua."
+                },
+                {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
@@ -1770,7 +1902,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "És el conjunt d'éssers vius que habiten un ecosistema. Està integrada per les poblacions de diverses espècies que habiten l'ecosistema."
+                  "md": "La **biocenosi** és el conjunt d'éssers vius que habiten un ecosistema. Està integrada per les poblacions de diverses espècies que habiten l'ecosistema."
                 }
               ],
               "esencial": [],
@@ -1790,6 +1922,10 @@
               "numero": "4",
               "titulo": "Hàbitat i nínxol ecològic",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Per descriure com viu una espècie dins un ecosistema, cal diferenciar el lloc on habita de la funció que hi compleix. Aquests dos conceptes corresponen a l'hàbitat i al nínxol ecològic."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -1866,6 +2002,20 @@
           "titulo": "Les funcions vitals",
           "ideas": [],
           "apartados": [
+            {
+              "id": "t6-1-0",
+              "numero": "1",
+              "titulo": "Les funcions vitals",
+              "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "El cos humà du a terme tres funcions vitals: nutrició, relació i reproducció. En cadascuna intervenen diferents aparells i sistemes."
+                }
+              ],
+              "esencial": [],
+              "origen": "original",
+              "estado": "aprobado"
+            },
             {
               "id": "t6-1-1",
               "numero": "1.1",
@@ -1950,6 +2100,10 @@
               "titulo": "Reproducció",
               "bloques": [
                 {
+                  "tipo": "texto",
+                  "md": "En la funció de reproducció es distingeixen dos aparells reproductors:"
+                },
+                {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
@@ -1997,6 +2151,10 @@
               "numero": "2.1",
               "titulo": "Boca",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "A la boca, els aliments es tallen en trossos més petits i es mesclen amb la saliva per formar el bol alimentari. En aquest procés intervenen les dents, les glàndules salivals i la llengua."
+                },
                 {
                   "tipo": "texto",
                   "md": "**Dents.** Hi ha 32 dents, distribuïdes segons la seva funció:"
@@ -2064,7 +2222,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es produeix la **deglució** del bol alimentari cap a l'esòfag."
+                  "md": "Després de formar-se a la boca, el bol alimentari passa per la faringe. Aquí es produeix la **deglució** del bol alimentari cap a l'esòfag."
                 }
               ],
               "esencial": [],
@@ -2078,7 +2236,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "És un tub que envia el bol alimentari de la faringe a l'estómac. Al llarg de l'esòfag, el bol continua digerint els hidrats de carboni amb la saliva. El desplaçament es produeix gràcies a les contraccions peristàltiques de les parets."
+                  "md": "L'**esòfag** és un tub que envia el bol alimentari de la faringe a l'estómac. Al llarg de l'esòfag, el bol continua digerint els hidrats de carboni amb la saliva. El desplaçament es produeix gràcies a les contraccions peristàltiques de les parets."
                 }
               ],
               "esencial": [],
@@ -2092,7 +2250,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Hi trobam les glàndules gàstriques, que alliberen a l'estómac pepsina, proteases i àcid clorhídric (pH de 2 a 2,5)."
+                  "md": "Quan el bol alimentari arriba a l'estómac, comença la digestió de les proteïnes. Hi trobam les glàndules gàstriques, que alliberen a l'estómac pepsina, proteases i àcid clorhídric (pH de 2 a 2,5)."
                 },
                 {
                   "tipo": "texto",
@@ -2108,6 +2266,10 @@
               "numero": "2.5",
               "titulo": "Intestí prim",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "A l'intestí prim s'acaba la digestió dels aliments i es produeix l'absorció dels nutrients. Aquests processos tenen lloc en el duodè, el jejú i l'ili."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -2126,6 +2288,10 @@
               "numero": "2.6",
               "titulo": "Intestí gros",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "L'intestí gros és la part del tub digestiu on s'absorbeix l'aigua, es compacten les femtes i, finalment, s'expulsen. Es divideix en tres parts:"
+                },
                 {
                   "tipo": "lista",
                   "ordenada": true,
@@ -2149,10 +2315,28 @@
           "ideas": [],
           "apartados": [
             {
+              "id": "t6-3-0",
+              "numero": "3",
+              "titulo": "Aparell respiratori",
+              "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "L'aparell respiratori transporta l'oxigen a la sang i permet expulsar el diòxid de carboni. El recorregut va des de les fosses nasals fins als alvèols, on es produeix l'intercanvi de gasos."
+                }
+              ],
+              "esencial": [],
+              "origen": "original",
+              "estado": "aprobado"
+            },
+            {
               "id": "t6-3-1",
               "numero": "3.1",
               "titulo": "Fosses nasals",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "A les fosses nasals es troben els elements que intervenen en el filtratge de l'aire i en l'olfacte."
+                },
                 {
                   "tipo": "lista",
                   "ordenada": false,
@@ -2187,6 +2371,10 @@
               "titulo": "Laringe",
               "bloques": [
                 {
+                  "tipo": "texto",
+                  "md": "A la laringe trobam diferents estructures, entre les quals hi ha l'epiglotis i les cordes vocals."
+                },
+                {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
@@ -2207,7 +2395,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Està formada per discs cartilaginosos entapissats de cèl·lules ciliades i glàndules mucolítiques."
+                  "md": "La **tràquea** està formada per discs cartilaginosos entapissats de cèl·lules ciliades i glàndules mucolítiques."
                 }
               ],
               "esencial": [],
@@ -2221,7 +2409,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Bifurcació de la tràquea cap a la dreta i l'esquerra."
+                  "md": "Els **bronquis** són la bifurcació de la tràquea cap a la dreta i l'esquerra."
                 }
               ],
               "esencial": [],
@@ -2235,7 +2423,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Ramificacions dels bronquis que formen l'arbre bronquial."
+                  "md": "Els **bronquíols** són les ramificacions dels bronquis que formen l'arbre bronquial."
                 }
               ],
               "esencial": [],
@@ -2249,7 +2437,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Són saquets situats a cada cap d'un bronquíol (1 × 10⁶ per pulmó, segons els apunts). És on es produeix l'intercanvi de gasos amb la sang per **difusió simple**."
+                  "md": "Els **alvèols** són saquets situats a cada cap d'un bronquíol (1 × 10⁶ per pulmó, segons els apunts). És on es produeix l'intercanvi de gasos amb la sang per **difusió simple**."
                 },
                 {
                   "tipo": "texto",
@@ -2275,7 +2463,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Consta de tres elements: els vasos sanguinis, el líquid circulant (la sang) i el cor."
+                  "md": "L'aparell circulatori sanguini transporta els nutrients i l'oxigen a les cèl·lules a través de la sang. Consta de tres elements: els vasos sanguinis, el líquid circulant (la sang) i el cor."
                 }
               ],
               "esencial": [],
@@ -2287,6 +2475,10 @@
               "numero": "4.1",
               "titulo": "Vasos sanguinis",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "Els vasos sanguinis es diferencien segons el recorregut de la sang respecte del cor i les seves característiques. Es distingeixen tres tipus: venes, artèries i capil·lars."
+                },
                 {
                   "tipo": "tabla",
                   "titulo": "Vasos sanguinis",
@@ -2397,7 +2589,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El dibuix del cor identifica els elements següents:"
+                  "md": "Per entendre el recorregut de la sang pel cor, cal conèixer les seves cavitats, les vàlvules i els vasos sanguinis que hi entren o en surten. El dibuix identifica els elements següents:"
                 },
                 {
                   "tipo": "texto",
@@ -2532,7 +2724,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El dibuix del sistema urinari identifica el ronyó dret, el ronyó esquerre, els dos urèters, la bufeta urinària i la uretra."
+                  "md": "Els ronyons formen part del sistema urinari. A l'esquema d'aquest sistema es poden identificar el ronyó dret, el ronyó esquerre, els dos urèters, la bufeta urinària i la uretra."
                 },
                 {
                   "tipo": "texto",
@@ -2651,7 +2843,7 @@
     {
       "id": "aparell-de-golgi",
       "termino": "Aparell de Golgi",
-      "definicion": "Modifica i transporta les proteïnes i els lípids fabricats al reticle endoplasmàtic mitjançant vesícules cap a l'interior o l'exterior de la cèl·lula.",
+      "definicion": "Modifica i transporta les proteïnes i els lípids mitjançant vesícules cap a l'interior o l'exterior de la cèl·lula.",
       "apartado": "t2-7-2"
     },
     {
@@ -2759,7 +2951,7 @@
     {
       "id": "biotop",
       "termino": "Biòtop",
-      "definicion": "És l'espai físic on viuen els éssers vius.",
+      "definicion": "És l'espai físic on viuen els éssers vius d'un ecosistema.",
       "apartado": "t5-3-1"
     },
     {
