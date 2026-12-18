@@ -1,10 +1,13 @@
-# T2. El model d’ensenyança de l’educació física optimitzat per a la salut
+# T-2. El model d’ensenyança de l’educació física optimitzat per a la salut
 
-## 1. El model d’ensenyança de l’educació física optimitzat per a la salut
+## 2. El model d’ensenyança de l’educació física optimitzat per a la salut
+
+
+Per entendre el model d’educació física optimitzat per a la salut, primer cal distingir els conceptes d’activitat física, exercici, condició física i salut. A partir d’aquests conceptes, estudiam les dades de pràctica física i les propostes de promoció de la salut en l’àmbit escolar.
 
 ### 2.1. Conceptes d’activitat física, exercici, condició física i salut
 
-Es presenten els conceptes d'activitat física, exercici físic, condició física i salut, incloent-hi els seus indicadors i determinants.
+L’activitat física, l’exercici físic i la condició física són conceptes relacionats, però fan referència a aspectes diferents. Distingir-los permet entendre millor la seva relació amb la salut.
 
 - **Activitat física (AF):** qualsevol moviment corporal que provoqui un consum energètic.
 - **Exercici físic (EF):** activitat física planificada, estructurada i repetitiva, amb l’objectiu de millorar o mantenir un o més indicadors de condició física i composició corporal.
@@ -14,7 +17,7 @@ La **salut** és un estat de benestar o equilibri físic, psicològic, socioafec
 
 ### 2.2. Informe 2018: activitat física en infants i adolescents a Espanya
 
-L'Informe 2018 analitza el compliment de les recomanacions d'activitat física i sedentarisme en infants i adolescents espanyols mitjançant la metodologia Active Healthy Kids.
+Per conèixer els nivells d’activitat física dels infants i adolescents a Espanya, l’Informe 2018 analitza el compliment de les recomanacions i diferents indicadors relacionats amb un estil de vida actiu. A continuació es presenta com s’interpreten les seves puntuacions i quines dades recull.
 
 - https://www.activehealthykids.org/spain/
 
@@ -30,6 +33,8 @@ L’Informe 2018 actualitza l’anàlisi de 2016 sobre el grau de compliment de 
 | INC | Incomplet: no hi ha informació disponible |
 
 **Indicadors, recomanacions i dades de l’informe**
+
+L’informe avalua diferents aspectes de l’activitat física i de l’entorn dels infants i adolescents. La taula relaciona cada indicador amb la recomanació corresponent, la puntuació obtinguda i les dades de compliment disponibles.
 
 | Indicador i puntuació | Recomanació | Dades de compliment |
 |---|---|---|
@@ -69,7 +74,7 @@ Això implica escoles promotores de salut, projectes de centre, treball amb altr
 
 ### 2.5. Centres educatius promotors de salut (CEPS)
 
-El programa CEPS promou hàbits saludables en 51 centres de les Illes Balears mitjançant cinc eixos temàtics i sis àrees d'intervenció.
+La promoció de la salut a l’escola no es limita a les classes d’educació física. El programa **CEPS** cerca implicar tota la comunitat educativa perquè el centre esdevingui un entorn que afavoreixi els hàbits saludables i el benestar.
 
 - https://www.youtube.com/watch?v=1YXvT0gK7nQ&feature=emb_logo
 - https://www.youtube.com/channel/UCJG-YwSFTYn814438W3jDuQ/videos
@@ -82,6 +87,8 @@ El programa CEPS promou hàbits saludables en 51 centres de les Illes Balears mi
 El mapa de CEPS de la diapositiva mostra 51 centres participants, distribuïts per les Illes Balears.
 
 **Eixos temàtics i àrees d’intervenció del CEPS**
+
+El programa CEPS diferencia els continguts de salut que es poden treballar (eixos temàtics) i els àmbits del centre on es poden dur a terme les actuacions (àrees d’intervenció).
 
 Cal triar almenys un eix temàtic:
 
@@ -124,6 +131,8 @@ Els cinc components del programa són:
 
 ### 2.7. Programes CATCH i SPARK
 
+El **CATCH** i l’**SPARK** són dos programes dels quals les presentacions recullen materials i recursos didàctics per a l’educació física.
+
 Coordinated Approach To Child Health
 - https://catchinfo.org/modules/physical-education/
 
@@ -139,12 +148,16 @@ L’educació física optimitzada per a la salut pretén proporcionar eines perq
 
 **Quatre accions fonamentals per desenvolupar l’EF saludable**
 
+Per traslladar els objectius de l’educació física saludable a la pràctica, es proposen quatre accions que relacionen les sessions, l’aprenentatge, els interessos de l’alumnat i la col·laboració de la comunitat educativa.
+
 1. Promoure l’activitat física en totes les classes, mostrar passió per l’AF i animar l’alumnat a participar amb un alt grau d’intensitat.
 2. Desenvolupar pràctiques intel·ligents perquè els alumnes aprenguin els beneficis de l’AF per a la salut a partir d’evidències científiques.
 3. Crear un ambient d’aprenentatge que satisfaci les necessitats i expectatives de l’alumnat i tengui en compte els seus interessos en l’elecció dels continguts curriculars.
 4. Unir els esforços de l’escola, la família i la comunitat educativa per promoure hàbits de vida saludables.
 
 **Reptes del model**
+
+El model d’educació física optimitzat per a la salut planteja quatre reptes que combinen els coneixements sobre salut, la participació activa, la competència motriu i la diversió.
 
 - **Repte I:** introduir coneixements sobre activitat física i salut.
 - **Repte II:** fer classes més actives.

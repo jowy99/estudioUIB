@@ -2,7 +2,7 @@
   "formato": 1,
   "generado": {
     "por": "importación de las presentaciones del profesor (transcripción fiel)",
-    "fecha": "2026-12-14",
+    "fecha": "2026-12-18",
     "fuentes": [
       "fuentes/22121/T1_Els_models_pedagogics_EF.md",
       "fuentes/22121/T2_El_model_ensenyanca_EF_salut.md",
@@ -32,35 +32,28 @@
     {
       "id": "ef-t1",
       "numero": 1,
-      "titulo": "Els models pedagògics per a l'ensenyament de l'Educació Física",
+      "titulo": "Els models pedagògics per a l’ensenyament de l’educació física",
       "subtemas": [
         {
           "id": "ef-t1-1",
           "numero": "1",
           "titulo": "Què són i quins hi ha",
           "ideas": [
-            "**Idea central:** els models pedagògics són marcs teòrics que diuen què s'ensenya, com, per què, per a qui i com s'avalua, per aconseguir uns objectius formatius concrets. En Educació Física n'hi ha de bàsics i d'emergents, i es poden combinar (hibridació)."
+            "En aquest tema estudiam els models pedagògics que orienten l’ensenyament de l’educació física. Veurem com s’organitza l’aprenentatge en cada model, quins objectius persegueix i quines estratègies proposa."
           ],
           "apartados": [
             {
               "id": "ef-t1-1-1",
               "numero": "1.1",
-              "titulo": "Què són els MP?",
+              "titulo": "Què són els models pedagògics?",
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Són el conjunt de mètodes, tècniques, processos didàctics i estils d'ensenyament que els docents empren per respondre als interessos i necessitats de l'alumnat."
+                  "md": "Els **[[ef-t1-c-models-pedagocics|models pedagògics]] (MP)** són el conjunt de mètodes, tècniques, processos didàctics i estils d’ensenyament que els docents empren per respondre als interessos i necessitats de l’alumnat. Constitueixen un marc teòric i sistemàtic que estableix les bases, normes i directrius del procés d’ensenyament-aprenentatge per assolir objectius formatius concrets, al llarg d’una situació d’aprenentatge, un trimestre o un curs. Permeten definir què s’ensenya, a qui, com, per què, quan, per qui i com s’avalua."
                 },
                 {
-                  "tipo": "lista",
-                  "ordenada": false,
-                  "items": [
-                    "Són un marc teòric per establir normes i directrius.",
-                    "Responen a les preguntes envers el què, a qui, com procedim, quan i com avaluem.",
-                    "Serveixen per desenvolupar un procés d'ensenyament-aprenentatge durant una situació d'aprenentatge, un trimestre o un curs.",
-                    "Són marcs teòrics i sistemàtics que estableixen les bases, normes i directrius per al procés d'ensenyament i aprenentatge en una institució educativa, definint què s'ensenya, com, per què, per a qui i com s'avalua, per tal d'assolir objectius formatius concrets als estudiants.",
-                    "La pedagogia és la ciència de l'educació que estudia els processos d'aprenentatge i ensenyament."
-                  ]
+                  "tipo": "texto",
+                  "md": "La **pedagogia** és la ciència de l’educació que estudia els processos d’aprenentatge i ensenyament."
                 }
               ],
               "esencial": [],
@@ -70,34 +63,19 @@
             {
               "id": "ef-t1-1-2",
               "numero": "1.2",
-              "titulo": "Quins models existeixen en EF?",
+              "titulo": "Classificació dels models",
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els [[ef-t1-c-models-pedagocics|models pedagògics]] que es poden aplicar en Educació Física es classifiquen en dos tipus: 4 de bàsics i 6 d'emergents. A la taula següent hi ha els noms dels dos grups, que desenvolupem un per un en els apartats 1.3 a 1.12."
+                  "md": "Els [[ef-t1-c-models-pedagocics|models pedagògics]] en educació física es classifiquen en dos grups:"
                 },
                 {
-                  "tipo": "tabla",
-                  "titulo": "Quins models existeixen en EF?",
-                  "esquina": "Tipus",
-                  "columnas": [
-                    "Models"
-                  ],
-                  "filas": [
-                    {
-                      "cabecera": "Bàsics",
-                      "celdas": [
-                        "Aprenentatge cooperatiu, Educació Esportiva, Comprensiu d'Iniciació Esportiva, Responsabilitat Personal i Social"
-                      ]
-                    },
-                    {
-                      "cabecera": "Emergents",
-                      "celdas": [
-                        "Educació en Aventura, Alfabetització motora, Estil actitudinal, Model ludotècnic, Autoconstrucció de material, Educació per a la salut"
-                      ]
-                    }
-                  ],
-                  "plano": true
+                  "tipo": "lista",
+                  "ordenada": false,
+                  "items": [
+                    "**Bàsics:** [[ef-t1-c-aprenentatge-cooperatiu|aprenentatge cooperatiu]], [[ef-t1-c-educacio-esportiva|educació esportiva]], model comprensiu d’iniciació esportiva i [[ef-t1-c-responsabilitat-personal-social|responsabilitat personal i social]].",
+                    "**Emergents:** [[ef-t1-c-educacio-aventura|educació en aventura]], [[ef-t1-c-alfabetitzacio-motora|alfabetització motora]], [[ef-t1-c-estil-actitudinal|estil actitudinal]], [[ef-t1-c-ludotecnic|model ludotècnic]], [[ef-t1-c-autoconstruccio|autoconstrucció de material]] i [[ef-t1-c-educacio-salut|educació per a la salut]]."
+                  ]
                 }
               ],
               "esencial": [],
@@ -119,17 +97,20 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Model basat en el treball de grups petits i heterogenis, amb co-responsabilitat en l'aprenentatge."
+                  "md": "L’**[[ef-t1-c-aprenentatge-cooperatiu|aprenentatge cooperatiu]]** proposa que l’alumnat aprengui amb els altres i assumeixi responsabilitats dins el grup. Per entendre com funciona, cal fixar-se en l’organització dels grups, les relacions entre els alumnes i les tècniques de treball cooperatiu."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "**Definició:** els estudiants aprenen amb, de i per altres estudiants. El docent i l'estudiant actuen com a aprenents.",
-                    "**Característiques** (Johnson & Johnson): [[ef-t1-c-interdependencia-positiva|interdependència positiva]], interacció promotora, responsabilitat individual, habilitats interpersonals i autoavaluació grupal.",
-                    "**Estructura d'[[ef-t1-c-aprenentatge-cooperatiu|aprenentatge cooperatiu]]:** interdependència positiva, interacció promotora, responsabilitat individual, processament grupal i habilitats socials.",
-                    "**Tècniques d'aprenentatge cooperatiu:** resultat col·lectiu, parelles-comprovar-executar, pensa-comparteix-actua i grups d'aprenentatge."
+                    "Model basat en el treball de grups petits i heterogenis.",
+                    "Co-responsabilitat en l’aprenentatge.",
+                    "**Característiques**: [[ef-t1-c-interdependencia-positiva|interdependència positiva]], interacció promotora, responsabilitat individual, habilitats interpersonals i autoavaluació grupal (Johnson & Johnson)."
                   ]
+                },
+                {
+                  "tipo": "texto",
+                  "md": "L’alumnat aprèn amb, de i per a altres estudiants; tant el docent com l’estudiant actuen com a aprenents. L’estructura cooperativa inclou el processament grupal i les habilitats socials. Les tècniques que es proposen són: resultat col·lectiu, parelles-comprovar-executar, pensa-comparteix-actua i grups d’aprenentatge."
                 }
               ],
               "esencial": [],
@@ -139,35 +120,24 @@
             {
               "id": "ef-t1-1-4",
               "numero": "1.4",
-              "titulo": "Educació Esportiva",
+              "titulo": "Educació esportiva",
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'[[ef-t1-c-educacio-esportiva|Educació Esportiva]] porta l'esport a l'escola tal com es viu en la pràctica real: l'alumnat treballa en equip i assumeix responsabilitats, i així guanya autonomia. El model s'aplica en 4 fases: pràctica dirigida, pràctica autònoma, competició i reconeixement."
+                  "md": "El model d’**[[ef-t1-c-educacio-esportiva|educació esportiva]]** cerca que l’alumnat visqui l’esport d’una manera global dins l’escola. El treball en equip i l’autonomia permeten avançar des de la pràctica dirigida fins a la competició i el reconeixement."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "**Definició:** treball en equip i cessió de responsabilitat a l'alumnat per fomentar-ne l'autonomia en l'àmbit escolar.",
-                    "**Pilars fonamentals:** treball en equip i cessió de responsabilitat a l'alumne per fomentar l'autonomia (creació de pràctica esportiva autèntica).",
-                    "Vivència de l'esport que s'ensenya des de la perspectiva global: competència motriu, cultura esportiva i entusiasme per la pràctica (apropar l'esport a l'entorn escolar).",
-                    "Pràctiques esportives reals."
+                    "**Pilars fonamentals**: treball en equip i cessió de responsabilitat a l’alumne per a fomentar l’autonomia (creació de pràctica esportiva autèntica).",
+                    "Vivència de l’esport que s’ensenya des de la perspectiva global: competència motriu, cultura esportiva, entusiasme per la pràctica (apropar l’esport a l’entorn escolar).",
+                    "**4 fases temporals d’aplicació**: pràctica dirigida, pràctica autònoma, competició i de reconeixement."
                   ]
                 },
                 {
                   "tipo": "texto",
-                  "md": "**4 fases temporals d'aplicació:**"
-                },
-                {
-                  "tipo": "lista",
-                  "ordenada": true,
-                  "items": [
-                    "Pràctica dirigida.",
-                    "Pràctica autònoma.",
-                    "Competició (competició formativa).",
-                    "Reconeixement (reconeixement final)."
-                  ]
+                  "md": "La competició té un caràcter formatiu i el reconeixement es produeix al final de la unitat. Es cerquen pràctiques esportives reals i el desenvolupament de les ganes de practicar esport."
                 }
               ],
               "esencial": [],
@@ -185,37 +155,25 @@
             {
               "id": "ef-t1-1-5",
               "numero": "1.5",
-              "titulo": "Comprensiu d'iniciació esportiva",
+              "titulo": "Model comprensiu d’iniciació esportiva",
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El model [[ef-t1-c-comprensiu-iniciacio|comprensiu d'iniciació esportiva]] aprofita els jocs esportius per ensenyar els principis bàsics dels esports i afavorir-ne la transferència. Es treballa amb [[ef-t1-c-formes-jugades|formes jugades]], que milloren la tàctica, i s'organitza en 6 fases, des dels jocs modificats fins a la realització."
+                  "md": "El **model comprensiu d’iniciació esportiva** parteix del joc per afavorir la comprensió dels esports. Combina l’aprenentatge dels principis del joc, la presa de decisions tàctiques i el desenvolupament de les habilitats tècniques."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "**Definició:** potenciar els resultats d'aprenentatge que ofereixen els jocs esportius i ensenyar els principis bàsics dels esports (millor transferència).",
-                    "Utilització de les formes jugades per entendre (millora tàctica).",
+                    "Ensenyar els principis bàsics dels esports (millor transferència).",
+                    "Utilització de les [[ef-t1-c-formes-jugades|formes jugades]] per entendre (millora tàctica).",
                     "Execució de les habilitats específiques de cada esport com a eina de treball de les HMB (millora tècnica significativa).",
-                    "**Elements bàsics:** transferència entre esports, representació, exageració, complexitat tàctica creixent i avaluació autèntica."
+                    "**6 Fases d’implementació i evolucions**: jocs modificats, apreciació del joc, consciència tàctica, presa de decisions, execució tècnica i realització."
                   ]
                 },
                 {
                   "tipo": "texto",
-                  "md": "**6 fases d'implementació i evolucions:**"
-                },
-                {
-                  "tipo": "lista",
-                  "ordenada": true,
-                  "items": [
-                    "Jocs modificats (joc).",
-                    "Apreciació del joc.",
-                    "Consciència tàctica.",
-                    "Presa de decisions adequada.",
-                    "Execució tècnica.",
-                    "Realització."
-                  ]
+                  "md": "Els elements bàsics del model són la transferència entre esports, la representació, l’exageració, la complexitat tàctica creixent i l’avaluació autèntica. Es pretén potenciar els resultats d’aprenentatge que ofereixen els jocs esportius."
                 }
               ],
               "esencial": [],
@@ -229,65 +187,72 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El model de [[ef-t1-c-responsabilitat-personal-social|responsabilitat personal i social]] fa servir l'E.F. i l'A.F. com a eines per al desenvolupament integral de l'alumnat i el treball de valors com el respecte, l'esforç i l'autonomia. S'estructura en 5 [[ef-t1-c-nivells-responsabilitat|nivells de responsabilitat]], de l'I al V."
+                  "md": "L’educació física i l’activitat física poden ser eines per treballar els valors i el desenvolupament integral de l’alumnat. El model de **[[ef-t1-c-responsabilitat-personal-social|responsabilitat personal i social]]** se centra en l’autonomia, el respecte i la capacitat d’assumir responsabilitats, especialment en contextos desfavorables."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "Manca de valors a la societat, treball de valors en contextos desfavorits, potenciar al màxim les capacitats de l'individu.",
-                    "E.F. i A.F.: eines pedagògiques per al desenvolupament integral dels alumnes.",
-                    "Promoció de responsabilitat, autonomia, presa de decisions, aprenentatge de les habilitats que en deriven, assoliment de tots els valors associats, etc.",
-                    "Respecte, autocontrol, esforç, millora personal, autonomia, lideratge, conductes prosocials, esportivitat, etc.",
-                    "Interès per aplicar-lo respecte del currículum d'àrea i el context de l'aula, millorant així la integració social de l'alumnat, les conductes esportives, les habilitats socials i les estratègies reflexives i de lideratge.",
-                    "**4 objectius bàsics:** autoestima, autoactualització, autocomprensió i relacions interpersonals.",
-                    "**4 idees que regeixen el model:** integració, transferència, responsabilitat a l'alumnat i relació alumne-docent."
+                    "Manca de valors a la societat, treball de valors en contexts desfavorables, potenciar al màxim les capacitats de l’individu.",
+                    "E.F. i A.F. → Eines pedagògiques pel desenvolupament integral dels alumnes.",
+                    "Promoció de responsabilitat, autonomia, presa de decisions, aprenentatge de les habilitats que hi deriven, assoliment de tots els valors associats, etc.",
+                    "Respecte, autocontrol, esforç, millora personal, autonomia, lideratge, conductes pro-socials, esportivitat, etc.",
+                    "**4 objectius bàsics**: autoestima, auto-actualització, auto-comprensió i relacions interpersonals.",
+                    "**4 idees que regeixen el model**: integració, transferència, responsabilitat a l’alumnat i relació alumne-docent."
                   ]
                 },
                 {
                   "tipo": "texto",
-                  "md": "**5 nivells de responsabilitat** (estratègies d'aplicació a l'aula):"
+                  "md": "**[[ef-t1-c-nivells-responsabilitat|Nivells de responsabilitat]]**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "L’esquema general inclou un nivell 0 de conductes i actituds irresponsables. Els cinc nivells d’intervenció són (figura adaptada de Merino, 2017):"
                 },
                 {
                   "tipo": "tabla",
                   "titulo": "Responsabilitat personal i social",
                   "esquina": "Nivell",
                   "columnas": [
-                    "Contingut"
+                    "Objectiu i comportaments"
                   ],
                   "filas": [
                     {
-                      "cabecera": "Nivell I",
+                      "cabecera": "I. Respecte",
                       "celdas": [
-                        "RESPETAR. Respeto por los derechos y sentimientos de los demás: opiniones, formas de ser y no actuar con violencia física o verbal."
+                        "Respectar els drets, sentiments, opinions i formes de ser dels altres, sense actuar amb violència física o verbal."
                       ]
                     },
                     {
-                      "cabecera": "Nivell II",
+                      "cabecera": "II. Participació i esforç",
                       "celdas": [
-                        "PARTICIPACIÓN Y ESFUERZO. Intentar nuevas tareas, persistir, redefinición personal del éxito."
+                        "Intentar noves tasques, persistir i redefinir personalment l’èxit."
                       ]
                     },
                     {
-                      "cabecera": "Nivell III",
+                      "cabecera": "III. Autonomia personal",
                       "celdas": [
-                        "AUTONOMÍA PERSONAL. Trabajo autónomo, plan personal de trabajo, afán de superación, coraje para resistir la presión grupal."
+                        "Treball autònom, pla personal de treball, afany de superació i coratge davant la pressió grupal."
                       ]
                     },
                     {
-                      "cabecera": "Nivell IV",
+                      "cabecera": "IV. Ajuda i lideratge",
                       "celdas": [
-                        "AYUDA Y LIDERAZGO. Empatía, actuar sin esperar recompensas extrínsecas."
+                        "Empatia i ajuda sense esperar recompenses extrínseques."
                       ]
                     },
                     {
-                      "cabecera": "Nivell V",
+                      "cabecera": "V. Transferència",
                       "celdas": [
-                        "TRANSFERENCIA. Mostrar respeto, esfuerzo, autonomía, ayuda y liderazgo no sólo en clase sino también fuera de ella."
+                        "Mostrar respecte, esforç, autonomia, ajuda i lideratge no només a classe, sinó també fora del gimnàs."
                       ]
                     }
                   ],
                   "plano": true
+                },
+                {
+                  "tipo": "texto",
+                  "md": "L’esquema general de la presentació també denomina el nivell III «autonomia i lideratge» i el IV «ajuda». L’aplicació del model es relaciona amb el currículum de l’àrea i el context de l’aula, i millora la integració social de l’alumnat, les conductes esportives, les habilitats socials i les estratègies reflexives i de lideratge."
                 }
               ],
               "esencial": [],
@@ -305,31 +270,27 @@
             {
               "id": "ef-t1-1-7",
               "numero": "1.7",
-              "titulo": "Educació en Aventura",
+              "titulo": "Educació en aventura",
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Educació experimental que cerca l'aventura provocant la utilització de tots els sentits."
-                },
-                {
-                  "tipo": "texto",
-                  "md": "**Elements fonamentals:**"
+                  "md": "L’**[[ef-t1-c-educacio-aventura|educació en aventura]]** planteja experiències en què l’alumnat ha de resoldre problemes i superar diferents barreres. Aquestes situacions combinen la cooperació, les habilitats personals i l’ús creatiu dels espais i materials."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "Resolució de problemes.",
-                    "Superació de barreres (físiques, mentals, personals).",
-                    "Requereix d'habilitats específiques (físiques, cognitives i afectives).",
-                    "Cooperació.",
-                    "Ús creatiu d'espais i materials (indoor).",
-                    "Context lúdic."
+                    "Educació experimental que cerca l’aventura provocant la utilització de tots els sentits.",
+                    "Elements fonamentals:",
+                    "Resolució de problemes",
+                    "Superació de barreres (físiques, mentals, personals)",
+                    "Requereix d’habilitats específiques (físiques, cognitives i afectives)",
+                    "Cooperació",
+                    "Us creatiu d’espais i materials (Indoor)",
+                    "Context lúdic",
+                    "https://www.youtube.com/watch?v=NKpziPyFeAQ&feature=youtu.be",
+                    "https://www.youtube.com/watch?v=vuGO24Zue6I&feature=youtu.be"
                   ]
-                },
-                {
-                  "tipo": "texto",
-                  "md": "**Vídeos de la diapositiva:** https://www.youtube.com/watch?v=NKpziPyFeAQ i https://www.youtube.com/watch?v=vuGO24Zue6I."
                 }
               ],
               "esencial": [],
@@ -343,138 +304,44 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'[[ef-t1-c-alfabetitzacio-motora|alfabetització motora]] vol que l'alumne arribi a tenir la motivació, la confiança, la competència física, el coneixement i la comprensió necessaris per mantenir-se actiu tota la vida. Es basa en 9 estratègies educatives i en un esquema de blocs organitzats entorn de la competència motriu."
+                  "md": "L’**[[ef-t1-c-alfabetitzacio-motora|alfabetització motora]]** va més enllà de l’execució de moviments. Cerca que l’alumnat desenvolupi les capacitats, els coneixements, la confiança i la motivació necessaris per mantenir una vida activa."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "Pretén desenvolupar la motivació, la confiança, la competència física, el coneixement i la comprensió que un alumne hauria de tenir per arribar a uns nivells de pràctica d'activitat física per a tota la vida.",
-                    "Visió inclusiva de l'E.F. i l'A.F. al currículum.",
-                    "Vertadera educació global: entorn del coneixement de tot el que l'activitat física pot aportar a l'educació en general de les persones.",
+                    "Pretén desenvolupar la motivació, la confiança, la competència física, el coneixement i la comprensió que un alumne hauria de tenir per arribar a uns nivells de pràctica d’activitat física per a tota la vida.",
+                    "Visió inclusiva de l’E.F. i l’A.F. al currículum.",
+                    "**Vertadera educació global**: entorn del coneixement de tot el que l’activitat física pot aportar a l’educació en general de les persones.",
                     "Estratègies pedagògiques que defineixen el model."
                   ]
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Les 9 estratègies educatives principals del model:** Diversión, Modelado, Diversidad, Constancia, Comprensión, Imaginación, Carácter, Totalidad y Habilidad."
+                  "md": "**Estratègies i continguts de l’alfabetització motora**"
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Esquema del model** (figura de la diapositiva; els blocs s'agrupen entorn de l'etiqueta «Competencia motriz»):"
+                  "md": "Les **nou estratègies educatives principals** són diversió, diversitat, comprensió, caràcter, habilitat, totalitat, imaginació, constància i modelatge."
                 },
                 {
-                  "tipo": "tabla",
-                  "titulo": "Alfabetització motora",
-                  "esquina": "Bloc",
-                  "columnas": [
-                    "Contingut"
-                  ],
-                  "filas": [
-                    {
-                      "cabecera": "Hábitos · Salud e higiene",
-                      "celdas": [
-                        "Actividad física, alimentación, hidratación, sueño y descanso, posturales, higiene personal, primeros auxilios"
-                      ]
-                    },
-                    {
-                      "cabecera": "Hábitos · Comportamentales",
-                      "celdas": [
-                        "Hacia uno mismo, hacia los compañeros, hacia el docente, hacia las reglas, hacia el medio natural"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades integro-motrices · Psicomotrices-perceptivas",
-                      "celdas": [
-                        "Esquema corporal, lateralidad, control tónico y postural, relajación y respiración, percepción espacio-temporal, coordinación (gruesa y fina)"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades integro-motrices · Físico-motrices",
-                      "celdas": [
-                        "Fuerza, resistencia, velocidad, flexibilidad"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades integro-motrices · Senso-motrices",
-                      "celdas": [
-                        "Exteroceptivas, interoceptivas, propioceptivas"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades integro-motrices · Socio-motrices",
-                      "celdas": [
-                        "Cooperación, creación"
-                      ]
-                    },
-                    {
-                      "cabecera": "Medio/entorno",
-                      "celdas": [
-                        "Terrestre, natural, acuático"
-                      ]
-                    },
-                    {
-                      "cabecera": "Iniciación deportiva · Deportes individuales",
-                      "celdas": [
-                        "Sin oposición, con oposición"
-                      ]
-                    },
-                    {
-                      "cabecera": "Iniciación deportiva · Deportes colectivos",
-                      "celdas": [
-                        "Sin oposición, con oposición"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades motrices básicas · Desplazamientos",
-                      "celdas": [
-                        "Marcha y carrera, trepa y reptación, cuadrupedia, deslizamientos"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades motrices básicas · Saltos",
-                      "celdas": [
-                        "Altura, longitud"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades motrices básicas · Giros",
-                      "celdas": [
-                        "Ejes, planos"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades motrices básicas · Manipulaciones",
-                      "celdas": [
-                        "Pases, recepciones, impactos, dejadas, conducciones"
-                      ]
-                    },
-                    {
-                      "cabecera": "Juegos populares · Patio",
-                      "celdas": [
-                        "Sin material, con material"
-                      ]
-                    },
-                    {
-                      "cabecera": "Juegos populares · Tradicionales",
-                      "celdas": [
-                        "Mundo, España, autonómicos"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades artístico-expresivas",
-                      "celdas": [
-                        "Bailes y danzas (mundo, España, Andalucía); representar, comunicar, imitar, interpretar"
-                      ]
-                    },
-                    {
-                      "cabecera": "Habilidades acuáticas",
-                      "celdas": [
-                        "Estilos, primeros auxilios, apneas"
-                      ]
-                    }
-                  ],
-                  "plano": true
+                  "tipo": "texto",
+                  "md": "La competència motriu s’articula en els continguts següents:"
+                },
+                {
+                  "tipo": "lista",
+                  "ordenada": false,
+                  "items": [
+                    "**Hàbits de salut i higiene:** activitat física, alimentació, hidratació, son i descans, hàbits posturals, higiene personal i primers auxilis. **Hàbits comportamentals:** envers un mateix, els companys, el docent, les regles i el medi natural.",
+                    "**Medi/entorn:** terrestre, natural i aquàtic.",
+                    "**Iniciació esportiva:** esports individuals i col·lectius, en ambdós casos amb o sense oposició.",
+                    "**Jocs populars:** de pati amb o sense material, i tradicionals del món, d’Espanya i autonòmics.",
+                    "**Habilitats integromotrius psicomotrius-perceptives:** esquema corporal, lateralitat, control tònic i postural, relaxació i respiració, percepció espaciotemporal i coordinació gruixuda i fina.",
+                    "**Habilitats fisicomotrius:** força, resistència, velocitat i flexibilitat. **Sensomotrius:** exteroceptives, interoceptives i propioceptives. **Sociomotrius:** cooperació i creació.",
+                    "**Habilitats motrius bàsiques:** desplaçaments (marxa i carrera, trepa i reptació, quadrupèdia i lliscaments), salts (altura i longitud), girs (eixos i plans) i manipulacions (passades, recepcions, impactes, deixades i conduccions).",
+                    "**Habilitats artístiques i expressives:** balls i danses del món, d’Espanya i d’Andalusia; representar, comunicar, imitar i interpretar.",
+                    "**Habilitats aquàtiques:** estils, primers auxilis i apnees."
+                  ]
                 }
               ],
               "esencial": [],
@@ -496,17 +363,17 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'[[ef-t1-c-estil-actitudinal|estil actitudinal]] fa de les actituds l'eix de l'aprenentatge, per aconseguir que l'alumnat aprengui més i estigui més motivat. Busca experiències positives per a tot l'alumnat i evitar l'abandonament de l'E.F. i l'A.F."
+                  "md": "En el model d’**[[ef-t1-c-estil-actitudinal|estil actitudinal]]**, les actituds són el punt de partida per afavorir l’aprenentatge i la motivació. Es pretén que tot l’alumnat visqui experiències positives i que l’aprenentatge contribueixi al seu desenvolupament integral."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
                     "Les actituds com a eix vertebrador per aconseguir un millor aprenentatge i una major motivació.",
-                    "Aprenentatge significatiu i funcional de forma integral de l'alumne: motriu, cognitiu, afectiu, interpersonal i d'inserció social.",
-                    "Es cerquen experiències positives de TOT l'alumnat i evitar l'abandonament de l'E.F. i l'A.F.",
+                    "Aprenentatge significatiu i funcional de forma integral de l’alumne: motriu, cognitiu, afectiu, interpersonal i d’inserció social.",
+                    "Es cerquen experiències positives de TOT l’alumnat i evitar l’abandonament de l’E.F i l’A.F.",
                     "Autoavaluació i coavaluació com a elements fonamentals.",
-                    "**3 components de desenvolupament:** activitats corporals intencionades, organització seqüencial cap a les actituds i muntatges finals."
+                    "**3 components de desenvolupament**: activitats corporals intencionades, organització seqüencial cap a les actituds i muntatges finals"
                   ]
                 }
               ],
@@ -521,16 +388,16 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'[[ef-t1-c-educacio-salut|educació per a la salut]] posa la salut al centre de l'E.F. perquè l'alumnat valori tenir una vida activa. Treballa l'organització d'un estil de vida i l'autogestió, i reforça l'autonomia, la competència i les relacions."
+                  "md": "El model d’**[[ef-t1-c-educacio-salut|educació per a la salut]]** situa la salut al centre de l’educació física. L’objectiu és que l’alumnat valori la vida activa i adquireixi autonomia per organitzar el seu propi estil de vida."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "La salut com a element central de l'E.F.",
-                    "L'alumnat ha de valorar tenir una vida activa.",
-                    "Organització d'un estil de vida i de l'autogestió.",
-                    "Reforçar l'autonomia, la competència i les relacions de l'alumnat."
+                    "La salut com a element central de la E.F.",
+                    "Alumnat ha de valorar tenir una vida activa.",
+                    "Organització d’un estil de vida i de l’autogestió.",
+                    "Reforçar l’autonomia, la competència i les relacions de l’alumnat."
                   ]
                 }
               ],
@@ -553,7 +420,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El [[ef-t1-c-ludotecnic|model ludotècnic]] respon a les metodologies mecanicistes i analítiques dels esports individuals: ensenya la tècnica a partir del joc. Avança amb petites passes cap a l'objectiu final, mitjançant jocs modificats que ajuden a adquirir els gestos tècnics."
+                  "md": "El **[[ef-t1-c-ludotecnic|model ludotècnic]]** proposa treballar la tècnica dels esports individuals mitjançant activitats de caràcter lúdic. Els jocs modificats permeten avançar progressivament cap a l’adquisició dels gests tècnics."
                 },
                 {
                   "tipo": "lista",
@@ -561,14 +428,22 @@
                   "items": [
                     "Resposta a les metodologies mecanicistes i analítiques dels esports individuals.",
                     "Aprenentatge tècnic des de plantejaments lúdics.",
-                    "Basat en la cerca de l'objectiu final amb petites passes.",
-                    "Jocs modificats que ajuden a adquirir els gestos tècnics.",
-                    "Basat en la teoria del condicionament operant de Skinner: l'aprenentatge constructivista i l'aprenentatge social per adquirir habilitats tècniques des de la comprensió."
+                    "Basat en la cerca de l’objectiu final amb petites passes.",
+                    "Jocs modificats que ajuden a adquirir els gests tècnics.",
+                    "Basat en la teoria del condicionament operant de Skinner: l’aprenentatge constructivista i l’aprenentatge social per adquirir habilitats tècniques des de la comprensió."
+                  ]
+                },
+                {
+                  "tipo": "lista",
+                  "ordenada": false,
+                  "items": [
+                    "https://www.youtube.com/watch?v=wPVzl2omiQI&feature=youtu.be",
+                    "https://youtu.be/RzBBxzW6M8A"
                   ]
                 },
                 {
                   "tipo": "texto",
-                  "md": "**Vídeos de la diapositiva:** https://www.youtube.com/watch?v=wPVzl2omiQI i https://youtu.be/RzBBxzW6M8A."
+                  "md": "Una sessió del model ludotècnic consta de quatre parts: (1) presentació global i proposta de preguntes o desafiaments; (2) propostes ludotècniques, pràctica i jocs modificats; (3) propostes globals en una situació real o modificada; (4) reflexió i posada en comú."
                 }
               ],
               "esencial": [],
@@ -582,7 +457,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'[[ef-t1-c-autoconstruccio|autoconstrucció de material]] consisteix a dissenyar i construir materials per a la classe. Potencia la creativitat i és un element catalitzador per inventar tasques, i reforça tres elements del constructivisme: aprenentatge actiu, social i creatiu."
+                  "md": "L’**[[ef-t1-c-autoconstruccio|autoconstrucció de material]]** incorpora el disseny i la construcció dels materials al procés d’aprenentatge. D’aquesta manera, la creativitat de l’alumnat també forma part de la preparació i la invenció de les tasques."
                 },
                 {
                   "tipo": "lista",
@@ -590,13 +465,10 @@
                   "items": [
                     "Procés de dissenyar i construir materials.",
                     "Potencia la creativitat dels estudiants.",
-                    "Element catalitzador en plantejaments d'invenció de tasques.",
-                    "Reforça 3 elements del constructivisme: aprenentatge actiu, aprenentatge social i aprenentatge creatiu."
+                    "Element catalitzador en plantejaments de invenció de tasques.",
+                    "**Reforça 3 elements del constructivisme**: aprenentatge actiu, aprenentatge social i aprenentatge creatiu.",
+                    "https://www.youtube.com/watch?v=Ulb9QRX4BIs&feature=youtu.be"
                   ]
-                },
-                {
-                  "tipo": "texto",
-                  "md": "**Vídeo de la diapositiva:** https://www.youtube.com/watch?v=Ulb9QRX4BIs."
                 }
               ],
               "esencial": [],
@@ -618,14 +490,14 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La [[ef-t1-c-hibridacio|hibridació de models]] combina elements de diversos models en un aprenentatge situat, que connecta tots els elements. El procés se centra en l'estudiant: el docent cedeix el protagonisme i la responsabilitat."
+                  "md": "La **[[ef-t1-c-hibridacio|hibridació de models]]** relaciona els elements dels [[ef-t1-c-models-pedagocics|models pedagògics]] dins un procés d’aprenentatge situat i centrat en l’estudiant. El docent hi cedeix part del protagonisme i de la responsabilitat a l’alumnat."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "Aprenentatge situat (connectar tots els elements).",
-                    "Procés centrat en l'estudiant (el docent cedeix el protagonisme i la responsabilitat)."
+                    "Aprenentatge situat (Connectar tots els elements).",
+                    "Procés centrat en l’estudiant (Docent cedeix el protagonisme i responsabilitat)."
                   ]
                 }
               ],
@@ -646,7 +518,9 @@
           "id": "ef-t2-1",
           "numero": "1",
           "titulo": "Conceptes i situació actual",
-          "ideas": [],
+          "ideas": [
+            "Per entendre el model d’educació física optimitzat per a la salut, primer cal distingir els conceptes d’activitat física, exercici, condició física i salut. A partir d’aquests conceptes, estudiam les dades de pràctica física i les propostes de promoció de la salut en l’àmbit escolar."
+          ],
           "apartados": [
             {
               "id": "ef-t2-2-1",
@@ -655,7 +529,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es presenten els conceptes d'[[ef-t2-c-activitat-fisica|activitat física]], [[ef-t2-c-exercici-fisic|exercici físic]], [[ef-t2-c-condicio-fisica|condició física]] i [[ef-t2-c-salut|salut]], incloent-hi els seus indicadors i determinants."
+                  "md": "L’[[ef-t2-c-activitat-fisica|activitat física]], l’[[ef-t2-c-exercici-fisic|exercici físic]] i la [[ef-t2-c-condicio-fisica|condició física]] són conceptes relacionats, però fan referència a aspectes diferents. Distingir-los permet entendre millor la seva relació amb la [[ef-t2-c-salut|salut]]."
                 },
                 {
                   "tipo": "lista",
@@ -682,7 +556,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'Informe 2018 analitza el compliment de les recomanacions d'[[ef-t2-c-activitat-fisica|activitat física]] i [[ef-t2-c-sedentarisme|sedentarisme]] en infants i adolescents espanyols mitjançant la metodologia Active Healthy Kids."
+                  "md": "Per conèixer els nivells d’[[ef-t2-c-activitat-fisica|activitat física]] dels infants i adolescents a Espanya, l’Informe 2018 analitza el compliment de les recomanacions i diferents indicadors relacionats amb un estil de vida actiu. A continuació es presenta com s’interpreten les seves puntuacions i quines dades recull."
                 },
                 {
                   "tipo": "lista",
@@ -693,7 +567,7 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "L’Informe 2018 actualitza l’anàlisi de 2016 sobre el grau de compliment de les recomanacions d’activitat física i sedentarisme en infants i adolescents espanyols. Utilitza la metodologia de la xarxa Active Healthy Kids i pretén impulsar la planificació i posada en marxa de programes de promoció de l’AF perquè la població sigui físicament activa i conscient de la importància d’un estil de vida actiu i saludable."
+                  "md": "L’Informe 2018 actualitza l’anàlisi de 2016 sobre el grau de compliment de les recomanacions d’activitat física i [[ef-t2-c-sedentarisme|sedentarisme]] en infants i adolescents espanyols. Utilitza la metodologia de la xarxa Active Healthy Kids i pretén impulsar la planificació i posada en marxa de programes de promoció de l’AF perquè la població sigui físicament activa i conscient de la importància d’un estil de vida actiu i saludable."
                 },
                 {
                   "tipo": "tabla",
@@ -745,6 +619,10 @@
                 {
                   "tipo": "texto",
                   "md": "**Indicadors, recomanacions i dades de l’informe**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "L’informe avalua diferents aspectes de l’activitat física i de l’entorn dels infants i adolescents. La taula relaciona cada indicador amb la recomanació corresponent, la puntuació obtinguda i les dades de compliment disponibles."
                 },
                 {
                   "tipo": "tabla",
@@ -908,7 +786,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El programa [[ef-t2-c-ceps|CEPS]] promou hàbits saludables en 51 centres de les Illes Balears mitjançant cinc eixos temàtics i sis àrees d'intervenció."
+                  "md": "La promoció de la [[ef-t2-c-salut|salut]] a l’escola no es limita a les classes d’educació física. El programa **[[ef-t2-c-ceps|CEPS]]** cerca implicar tota la comunitat educativa perquè el centre esdevingui un entorn que afavoreixi els hàbits saludables i el benestar."
                 },
                 {
                   "tipo": "lista",
@@ -923,7 +801,7 @@
                   "ordenada": false,
                   "items": [
                     "El programa CEPS està dirigit als centres educatius adscrits a la Conselleria d’Educació i Universitat tant sostinguts amb fons públics com de titularitat privada.",
-                    "Té com a objectius que tota la comunitat educativa adopti hàbits de vida saludable i que el centre educatiu es converteixi en un entorn afavoridor per a la [[ef-t2-c-salut|salut]] i el benestar."
+                    "Té com a objectius que tota la comunitat educativa adopti hàbits de vida saludable i que el centre educatiu es converteixi en un entorn afavoridor per a la salut i el benestar."
                   ]
                 },
                 {
@@ -940,6 +818,10 @@
                 {
                   "tipo": "texto",
                   "md": "**Eixos temàtics i àrees d’intervenció del CEPS**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "El programa CEPS diferencia els continguts de salut que es poden treballar (eixos temàtics) i els àmbits del centre on es poden dur a terme les actuacions (àrees d’intervenció)."
                 },
                 {
                   "tipo": "texto",
@@ -1044,6 +926,10 @@
               "bloques": [
                 {
                   "tipo": "texto",
+                  "md": "El **CATCH** i l’**SPARK** són dos programes dels quals les presentacions recullen materials i recursos didàctics per a l’educació física."
+                },
+                {
+                  "tipo": "texto",
                   "md": "Coordinated Approach To Child Health"
                 },
                 {
@@ -1095,6 +981,10 @@
                   "md": "**Quatre accions fonamentals per desenvolupar l’EF saludable**"
                 },
                 {
+                  "tipo": "texto",
+                  "md": "Per traslladar els objectius de l’educació física saludable a la pràctica, es proposen quatre accions que relacionen les sessions, l’aprenentatge, els interessos de l’alumnat i la col·laboració de la comunitat educativa."
+                },
+                {
                   "tipo": "lista",
                   "ordenada": true,
                   "items": [
@@ -1107,6 +997,10 @@
                 {
                   "tipo": "texto",
                   "md": "**Reptes del model**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "El model d’educació física optimitzat per a la salut planteja quatre reptes que combinen els coneixements sobre salut, la participació activa, la competència motriu i la diversió."
                 },
                 {
                   "tipo": "lista",
@@ -1140,7 +1034,9 @@
           "id": "ef-t3-1",
           "numero": "1",
           "titulo": "Educació per a la salut",
-          "ideas": [],
+          "ideas": [
+            "L’educació física pot contribuir a la formació d’hàbits saludables mitjançant les característiques de les activitats i la manera d’organitzar les sessions. Aquest tema relaciona les dimensions de l’activitat física amb el compromís motor, la competència motriu i el currículum."
+          ],
           "apartados": [
             {
               "id": "ef-t3-3-1",
@@ -1195,7 +1091,11 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Un **[[ef-t3-c-met|MET]]** equival a la unitat metabòlica de repòs (3,5 ml O₂/kg/min). Segons la [[ef-t3-c-intensitat|intensitat]], l’AF pot ser:"
+                  "md": "La **[[ef-t3-c-intensitat|intensitat]]** indica la demanda metabòlica que comporta una activitat física. Els [[ef-t3-c-met|MET]] permeten expressar aquesta demanda i diferenciar els nivells d’intensitat de l’activitat."
+                },
+                {
+                  "tipo": "texto",
+                  "md": "Un **MET** equival a la unitat metabòlica de repòs (3,5 ml O₂/kg/min). Segons la intensitat, l’AF pot ser:"
                 },
                 {
                   "tipo": "tabla",
@@ -1278,7 +1178,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'evolució de l'[[ef-t3-c-obesitat|obesitat]] mundial entre 1975 i 2014, la inactivitat física del 70-80% dels adolescents i els determinants de la [[ef-t3-c-salut|salut]] com l’IMC."
+                  "md": "Per estudiar l’[[ef-t3-c-obesitat|obesitat]] i la seva relació amb els hàbits de vida, es tenen en compte l’evolució de l’obesitat, la inactivitat física i els diferents determinants de la [[ef-t3-c-salut|salut]]. També s’introdueix l’índex de massa corporal (IMC)."
                 },
                 {
                   "tipo": "lista",
@@ -1297,7 +1197,7 @@
                     "Condicions ambientals (entorn físic).",
                     "Condicions genètiques.",
                     "Estil de vida i característiques individuals.",
-                    "IMC = pes (kg) / estatura al quadrat (m²). Interval normal: 18,5–24,9",
+                    "IMC → IMC = peso (kg) / estatura al cuadrado (m²) = 18,5_24,9",
                     "https://www.laverdaddesupeso.es/diagnostico-herramientas/calculadora-imc.html?cid=pse-rz1qd945qw&s_kwcid=AL!10025!3!720739717188!p!!g!!calcula%20el%20imc&gad_source=1&gad_campaignid=21860194040"
                   ]
                 }
@@ -1313,7 +1213,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El **[[ef-t3-c-tcm|temps de compromís motor (TCM)]]** és un indicador de l’èxit pedagògic i l’aprenentatge. L’objectiu és que superi el 50 % del temps; es recomana recórrer a eines útils per controlar-lo. Hi influeixen l’edat, la motivació, els continguts, l’estil d’ensenyança, les instal·lacions, el tipus de sessió i l’organització de les tasques."
+                  "md": "El **[[ef-t3-c-tcm|temps de compromís motor (TCM)]]** és un indicador de l’èxit pedagògic i l’aprenentatge. La presentació situa l’objectiu per sobre del 50% del temps i recomana recórrer a eines útils per controlar-lo. Hi influeixen l’edat, la motivació, els continguts, l’estil d’ensenyança, les instal·lacions, el tipus de sessió i l’organització de les tasques."
                 },
                 {
                   "tipo": "texto",
@@ -1413,7 +1313,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Recursos bibliogràfics i enllaços web sobre qualitat de l'educació física, activitat física i [[ef-t3-c-salut|salut]], i estratègies metodològiques per al compromís i la competència motrius."
+                  "md": "Els recursos originals del tema tracten la qualitat de l’educació física, la relació entre activitat física i [[ef-t3-c-salut|salut]] i les estratègies per millorar el compromís motor i la [[ef-t3-c-competencia-motriu|competència motriu]]."
                 },
                 {
                   "tipo": "lista",
@@ -1433,7 +1333,7 @@
                   "items": [
                     "Estratègies metodològiques per l’increment del compromís motor.",
                     "https://rieoei.org/historico/deloslectores/1631Gomez.pdf",
-                    "Estratègies metodològiques pel desenvolupament de la [[ef-t3-c-competencia-motriu|competència motriu]].",
+                    "Estratègies metodològiques pel desenvolupament de la competència motriu.",
                     "https://www.researchgate.net/publication/312921091_Por_que_es_importante_desarrollar_la_competencia_motriz_en_la_infancia_y_la_adolescencia_Base_para_un_estilo_de_vida_saludable/link/58c1207faca272094400ffa5/download"
                   ]
                 }
@@ -1449,7 +1349,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La [[ef-t3-c-salut|salut]] és un objectiu transversal del currículum que promou hàbits saludables des de les dimensions física, psicològica i social, estretament vinculat al desenvolupament competencial."
+                  "md": "La [[ef-t3-c-salut|salut]] es treballa de manera transversal al currículum, no únicament des de l’educació física. Conèixer les referències curriculars a la salut permet relacionar els hàbits saludables amb el desenvolupament de les competències."
                 },
                 {
                   "tipo": "lista",
@@ -1481,7 +1381,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Recurs complementari en línia sobre educació física i hàbits saludables disponible a unebook.es."
+                  "md": "Com a recurs complementari del tema, les presentacions inclouen l’enllaç següent."
                 },
                 {
                   "tipo": "lista",
@@ -1508,7 +1408,9 @@
           "id": "ef-t4-1",
           "numero": "1",
           "titulo": "CSPAP i factors predictius",
-          "ideas": [],
+          "ideas": [
+            "Els centres escolars disposen de diferents oportunitats per augmentar l’activitat física més enllà de les sessions d’educació física. Estudiam els programes globals de centre i les intervencions durant i fora de l’horari escolar, com els patis actius, les pauses actives o el transport actiu."
+          ],
           "apartados": [
             {
               "id": "ef-t4-4-1",
@@ -1517,13 +1419,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El [[ef-t4-c-programa-cspap|programa CSPAP]] és una aproximació multisectorial que busca que la comunitat educativa sigui més activa mitjançant cinc pilars per assolir 60 minuts d'activitat física moderada a vigorosa."
+                  "md": "El **CSPAP** planteja una intervenció que aprofita diferents moments i agents de la vida escolar per augmentar l’activitat física. El programa combina cinc pilars per contribuir a assolir l’objectiu diari d’activitat física moderada o vigorosa."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "Programa CSPAP → una aproximació multisectorial, en la que els centres escolars cerquen emprar totes les possibilitats per a què la comunitat educativa sigui més activa. PROGRAMA CSPAP (Comprehensive School Physical Activity Program): OBJECTIU D’ASSOLIMENT DE 60’ D’ACTIVITAT FÍSICA [[ef-t4-c-mvpa|MVPA]]."
+                    "[[ef-t4-c-programa-cspap|Programa CSPAP]] → una aproximació multisectorial, en la que els centres escolars cerquen emprar totes les possibilitats per a què la comunitat educativa sigui més activa. PROGRAMA CSPAP (Comprehensive School Physical Activity Program): OBJECTIU D’ASSOLIMENT DE 60’ D’ACTIVITAT FÍSICA [[ef-t4-c-mvpa|MVPA]]."
                   ]
                 },
                 {
@@ -1595,7 +1497,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Mesures basades en els models de Sallis i Bauman que destaquen el paper de l’entorn escolar com a facilitador de l’activitat física mitjançant patis i [[ef-t4-c-pauses-actives|pauses actives]]."
+                  "md": "Els [[ef-t4-c-models-socioecologics|models socioecològics]] de Sallis i Bauman permeten considerar l’entorn escolar a l’hora de fomentar l’activitat física. Dins l’horari lectiu, els patis i les [[ef-t4-c-pauses-actives|pauses actives]] són dues de les opcions que es proposen."
                 },
                 {
                   "tipo": "lista",
@@ -1641,6 +1543,10 @@
                   "md": "**Recomanacions institucionals**"
                 },
                 {
+                  "tipo": "texto",
+                  "md": "La transformació dels patis escolars es pot orientar a partir de les recomanacions de les institucions recollides en el tema. Aquestes tenen en compte aspectes com la seguretat, la inclusió i la promoció de l’activitat física."
+                },
+                {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
@@ -1664,6 +1570,10 @@
                 {
                   "tipo": "texto",
                   "md": "**[[ef-t4-c-variables-de-transformacio-del-pati|Variables de transformació del pati]] (GCAT, 2017)**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "Per dissenyar un pati actiu cal analitzar les necessitats de cada centre i organitzar la intervenció. La proposta del GCAT (2017) recull diferents variables que orienten aquesta transformació."
                 },
                 {
                   "tipo": "lista",
@@ -1738,13 +1648,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El transport actiu escolar es defineix mitjançant factors personals, socials i ambientals, i es relaciona amb la composició corporal i el rendiment acadèmic en estudiants de 10 a 12 anys."
+                  "md": "Els desplaçaments d’anada i tornada de l’escola són una oportunitat per incorporar activitat física a la vida quotidiana. El **[[ef-t4-c-transport-escolar-actiu|transport escolar actiu]]** es basa en mitjans no motoritzats i la seva promoció implica tant els agents educatius com la gestió pública."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "[[ef-t4-c-transport-escolar-actiu|Transport escolar actiu]]:",
+                    "Transport escolar actiu:",
                     "Mitjans de transport no motoritzats.",
                     "Fomentar el transport actiu com a docents.",
                     "Afavorir adquisició d’hàbits → estil de vida.",
@@ -2170,7 +2080,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Les recomanacions de durada de l'activitat física moderada i vigorosa d'organitzacions dels EUA i els set requisits per a l'organització d'activitats extraescolars."
+                  "md": "Les activitats extraescolars també es poden orientar a la promoció de l’activitat física. Les recomanacions recollides a continuació concreten el temps de pràctica i les condicions dels espais, els professionals i l’oferta d’activitats."
                 },
                 {
                   "tipo": "tabla",
@@ -2241,7 +2151,11 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "[[ef-t4-c-educacio-fisica-de-qualitat|Educació física de qualitat]]"
+                  "md": "L’[[ef-t4-c-educacio-fisica-de-qualitat|educació física de qualitat]] és un dels components del model de promoció de l’activitat física escolar. Les presentacions hi associen el recurs audiovisual següent."
+                },
+                {
+                  "tipo": "texto",
+                  "md": "Educació física de qualitat"
                 },
                 {
                   "tipo": "lista",
@@ -2260,6 +2174,10 @@
               "numero": "4.11",
               "titulo": "Activitat de classe",
               "bloques": [
+                {
+                  "tipo": "texto",
+                  "md": "L’activitat de classe consisteix a aplicar els continguts sobre [[ef-t4-c-patis-actius|patis actius]] al disseny d’un programa de centre, justificant les decisions de la proposta."
+                },
                 {
                   "tipo": "texto",
                   "md": "Activitat grupal de classe"
@@ -2293,7 +2211,9 @@
           "id": "ef-t5-1",
           "numero": "1",
           "titulo": "Principis i estils d’ensenyança",
-          "ideas": [],
+          "ideas": [
+            "Aquest tema estudia com es pot organitzar el procés d’ensenyament de l’educació física orientada a la salut. Es distingeixen les tècniques i els estils d’ensenyança, la manera de presentar les activitats, la gestió de les sessions i les formes d’avaluació."
+          ],
           "apartados": [
             {
               "id": "ef-t5-5-1",
@@ -2433,7 +2353,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Les estratègies d'ensenyança inclouen les modalitats global, analítica i mixta, amb variants com la pura, seqüencial, progressiva i polaritzant l'atenció per estructurar les tasques."
+                  "md": "Les **estratègies d’ensenyança** fan referència a la manera de presentar les activitats a l’alumnat. Una mateixa tasca es pot plantejar de forma completa, dividida en parts o combinant les dues formes de pràctica, segons l’estratègia escollida."
                 },
                 {
                   "tipo": "lista",
@@ -2678,7 +2598,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'avaluació autèntica és significativa i funcional, amb tres dimensions: [[ef-t5-c-realisme|realisme]], repte cognitiu i judici avaluador."
+                  "md": "L’**avaluació autèntica** cerca que l’avaluació sigui significativa i funcional per a l’alumnat. Per entendre com es planteja, es distingeixen tres dimensions: el [[ef-t5-c-realisme|realisme]], el repte cognitiu i el judici avaluador."
                 },
                 {
                   "tipo": "lista",
@@ -2711,7 +2631,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'avaluació de l'alumnat es regeix per decrets autonòmics, segueix una jerarquia de centres i inclou avaluacions inicial, contínua i final segons Contreras Jordán (2009)."
+                  "md": "L’avaluació de l’alumnat permet obtenir informació sobre els seus aprenentatges en diferents moments del procés educatiu. S’emmarca en els decrets autonòmics i es concreta mitjançant les decisions del docent sobre els criteris, els instruments i els moments d’avaluació."
                 },
                 {
                   "tipo": "lista",
@@ -2744,7 +2664,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'avaluació del professorat d'educació física busca detectar aspectes positius i a millorar, amb funció educativa, analitzant qualitats crítiques, tècniques i aspectes com el disseny d'espais, tasques i la intervenció docent."
+                  "md": "L’avaluació en educació física també ha de tenir en compte l’actuació del professorat. L’objectiu és identificar els aspectes positius de la intervenció docent i aquells que es poden millorar, tant des del punt de vista tècnic com reflexiu."
                 },
                 {
                   "tipo": "lista",
@@ -2779,7 +2699,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'eina [[ef-t5-c-sofit|SOFIT]] és un mètode d'observació objectiva i directa per avaluar la qualitat de les classes d'Educació Física mesurant l'activitat física dels alumnes, el context de la classe i les intervencions del docent."
+                  "md": "Per valorar la qualitat d’una sessió d’educació física es pot observar què fa l’alumnat, en quin context es desenvolupa l’activitat i com intervé el docent. L’eina **[[ef-t5-c-sofit|SOFIT]]** permet recollir aquests aspectes de manera simultània."
                 },
                 {
                   "tipo": "lista",
@@ -2802,7 +2722,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Els instruments d'avaluació inclouen les escales d'observació, les rúbriques, les entrevistes i les proves específiques."
+                  "md": "Els **instruments d’avaluació** permeten recollir informació sobre l’aprenentatge de l’alumnat. Es poden seleccionar diferents instruments segons si es vol observar l’actuació, analitzar produccions, intercanviar informació oralment o utilitzar proves específiques."
                 },
                 {
                   "tipo": "lista",
@@ -2826,7 +2746,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Activitat de classe amb grups de tres per escollir un contingut i determinar tècnica, estil, estratègia, gestió i avaluació."
+                  "md": "Aquesta activitat proposa aplicar els continguts metodològics del tema a un contingut o saber bàsic, relacionant les decisions d’ensenyança, l’organització del grup i l’avaluació."
                 },
                 {
                   "tipo": "lista",
@@ -2855,7 +2775,9 @@
           "id": "ef-t6-1",
           "numero": "1",
           "titulo": "Capacitat cardiorespiratòria",
-          "ideas": [],
+          "ideas": [
+            "La **capacitat cardiorespiratòria** és una de les qualitats de la condició física relacionades amb la salut. En aquest tema estudiam els sistemes d’obtenció d’energia, l’evolució de les capacitats aeròbica i anaeròbica i el disseny d’activitats adaptades a l’edat escolar."
+          ],
           "apartados": [
             {
               "id": "ef-t6-6-1-1",
@@ -2864,7 +2786,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El [[ef-t6a-c-model-per-a-la-salut|Model per a la Salut]] busca minimitzar problemes de salut mitjançant hàbits d'exercici físic duradors en la infància i l'adolescència."
+                  "md": "Abans d’estudiar la [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]], convé recuperar el propòsit del [[ef-t6a-c-model-per-a-la-salut|model per a la salut]]: afavorir que els hàbits actius adquirits durant la infància i l’adolescència perdurin al llarg de la vida."
                 },
                 {
                   "tipo": "lista",
@@ -2900,7 +2822,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La salut es defineix com un estat de complet benestar físic, mental i social, no només com l'absència d'afeccions o malalties, segons l'OMS de 1948."
+                  "md": "La salut és el concepte central del model d’educació física estudiat. La definició de l’OMS recull les dimensions física, mental i social del benestar."
                 },
                 {
                   "tipo": "lista",
@@ -2921,7 +2843,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es defineixen activitat física, exercici físic i [[ef-t6c-c-condicio-fisica|condició física]], detallant-ne els mètodes de valoració, les qualitats, la relació amb la salut i la bateria ALPHA-Fitness estesa."
+                  "md": "L’activitat física, l’exercici físic i la [[ef-t6c-c-condicio-fisica|condició física]] permeten situar les diferents capacitats que es treballen en educació física. També cal distingir la [[ef-t6a-c-competencia-motriu|competència motriu]], les capacitats motrius i les habilitats motrius per comprendre com es relacionen."
                 },
                 {
                   "tipo": "lista",
@@ -2940,7 +2862,7 @@
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "**[[ef-t6a-c-competencia-motriu|Competència motriu]]:** elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius; habilitats motrius executades amb intel·ligència.",
+                    "**Competència motriu:** elaboració i execució eficaces i eficients de respostes complexes per a contextos que plantegen problemes motrius; habilitats motrius executades amb intel·ligència.",
                     "**[[ef-t6a-c-capacitat-motriu|Capacitat motriu]]:** predisposició motriu. Comprèn les capacitats coordinatives (consciència i domini del cos en moviment, implementació del moviment a l’espai i adequació temporal del moviment) i les capacitats condicionals (força, resistència, flexibilitat i [[ef-t6c-c-velocitat|velocitat]]).",
                     "**Habilitat motriu:** execució de moviments coordinats que responen a un objectiu motor; manifestació de les capacitats. Les habilitats motrius bàsiques (HMB) inclouen locomoció (córrer i saltar), manipulació d’objectes (agafar i tirar) i equilibri (girar i balancejar). Les habilitats motrius específiques (HME) estan condicionades pel context motriu."
                   ]
@@ -3030,6 +2952,10 @@
                   "md": "**Bateria ALPHA-Fitness estesa**"
                 },
                 {
+                  "tipo": "texto",
+                  "md": "La bateria **ALPHA-Fitness** estesa agrupa proves per valorar diferents components de la condició física relacionada amb la salut. La taula mostra quines proves corresponen a cada component."
+                },
+                {
                   "tipo": "tabla",
                   "titulo": "Activitat física, exercici físic i condició física",
                   "esquina": "Component de la condició física relacionada amb la salut",
@@ -3098,7 +3024,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]] és una qualitat fonamental de la [[ef-t6c-c-condicio-fisica|condició física]] relacionada amb la salut i mesura l'estat del sistema cardiovascular, respiratori i metabòlic."
+                  "md": "La **[[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]] ([[ef-t6b-c-cc|CC]])** està relacionada amb el funcionament dels sistemes cardiovascular i respiratori durant l’exercici. Per estudiar-la cal conèixer la importància de la capacitat aeròbica, els seus indicadors i la seva relació amb la salut."
                 },
                 {
                   "tipo": "lista",
@@ -3106,13 +3032,13 @@
                   "items": [
                     "Qualitat fonamental de la CF relacionada amb la salut.",
                     "Importància de la capacitat aeròbica.",
-                    "La [[ef-t6b-c-cc|CC]] representa una mesura directa de l’estat general de salut d’una persona i de manera específica de l’estat del sistema cardiovascular, respiratori i metabòlic.",
+                    "La CC representa una mesura directa de l’estat general de salut d’una persona i de manera específica de l’estat del sistema cardiovascular, respiratori i metabòlic.",
                     "Relació directa de bona capacitat aeròbica amb la disminució de risc de patir o desenvolupar malalties cardiovasculars i directament augmenta l’esperança de vida."
                   ]
                 },
                 {
                   "tipo": "texto",
-                  "md": "FIGURA: ens exposa la relació entre el concepte d’exercici físic i els components de la condició física, entre els quals es troba òbviament el de capacitat cardiorespiratòria."
+                  "md": "FIGURA: ens exposa la relació entre el concepte d’exercici físic i els components de la [[ef-t6c-c-condicio-fisica|condició física]], entre els quals es troba òbviament el de capacitat cardiorespiratòria."
                 },
                 {
                   "tipo": "texto",
@@ -3140,7 +3066,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'ATP i la fosfocreatina són reserves energètiques immediates i explosives d'emmagatzematge limitat, mentre que carbohidrats, greixos i proteïnes permeten la producció sostinguda d'energia."
+                  "md": "Per dur a terme les funcions del cos i l’exercici físic necessitam energia. L’ATP és la font immediata d’energia, però les seves reserves són limitades; per això cal estudiar la fosfocreatina i els altres substrats que permeten reposar-lo."
                 },
                 {
                   "tipo": "lista",
@@ -3302,7 +3228,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El sistema ATP-PCr és un procés de reaccions químiques retroalimentades per obtenir energia mitjançant la ruptura de l'ATP i la renovació ràpida dels seus magatzems amb la PCr en activitats de curta duració."
+                  "md": "El **sistema ATP-PCr**, o sistema del fosfagen, permet disposar d’energia ràpidament durant activitats de curta durada. El seu funcionament es basa en l’alliberament d’energia de l’ATP i la reposició ràpida d’aquesta molècula amb la participació de la fosfocreatina."
                 },
                 {
                   "tipo": "lista",
@@ -3331,7 +3257,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El sistema glucolític utilitza el glucogen muscular per generar ATP mitjançant la [[ef-t6a-c-glucolisi|glucòlisi]] durant activitats d'alta intensitat de 30 a 120 segons."
+                  "md": "El **sistema glucolític** és una altra via de reposició de l’ATP. Utilitza el glucogen muscular i permet sostenir esforços d’intensitat elevada durant un temps més llarg que el sistema ATP-PCr."
                 },
                 {
                   "tipo": "lista",
@@ -3339,7 +3265,7 @@
                   "items": [
                     "Sistema glucolític:",
                     "No es un sistema que es pugui utilitzar directament com a font d’energia, però es una via ràpida per a reposar i reemplaçar l’ATP ràpidament en cas de que sigui necessari.",
-                    "Sistema sostingut en el glucogen muscular. Per ser utilitzat com a font d’energia, el glucogen ha de ser descompost mitjançant reaccions químiques en glucosa i finalment en ATP. Aquest procés es denomina glucòlisi.",
+                    "Sistema sostingut en el glucogen muscular. Per ser utilitzat com a font d’energia, el glucogen ha de ser descompost mitjançant reaccions químiques en glucosa i finalment en ATP. Aquest procés es denomina [[ef-t6a-c-glucolisi|glucòlisi]].",
                     "El que hem d’entendre i tenir clar és que si les demandes d’oxigen de l’exercici físic son tant altes que no tenim capacitat suficient per mantenir el nivell d’exigència, estarem acumulant el que es coneix com a [[ef-t6a-c-acid-lactic|àcid làctic]] (subproducte del procés per mirar de generar més ATP), per tant estarem parlant de situacions de intensitat molt alta però d’una duració un graó més llarga que les activitats que requereixen ATP-PCr. Activitats d’uns 30” a 120”."
                   ]
                 },
@@ -3359,14 +3285,14 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El sistema de betaoxidació aeròbic obté energia mitjançant el [[ef-t6a-c-cicle-de-krebs|cicle de Krebs]] a partir de glucosa, triglicèrids i àcids grassos amb presència constant d'oxigen."
+                  "md": "El sistema aeròbic permet obtenir energia mitjançant el processament de diferents nutrients amb una disponibilitat suficient d’oxigen. Per comprendre quan predomina cada sistema energètic, es comparen els substrats, la intensitat i la durada de les activitats."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
                     "Sistema betaoxidació (aeròbic):",
-                    "Sistema per el qual s’obté energia del processament aeròbic, és a dir, amb presencia constant de la captació suficient d’oxigen, del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes a través del procés conegut com a CICLE DE KREBS.",
+                    "Sistema per el qual s’obté energia del processament aeròbic, és a dir, amb presencia constant de la captació suficient d’oxigen, del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes a través del procés conegut com a [[ef-t6a-c-cicle-de-krebs|CICLE DE KREBS]].",
                     "**Aquest procés té dues vies de captació d’energia**: [[ef-t6a-c-glucolisi|GLUCÒLISI]] A. (a on es posen en processament sobretot glucogen muscular i glucosa en sang) i la [[ef-t6a-c-lipolisi|LIPÒLISI]] A. (a on s’utilitzen sobretot triglicèrids musculars i àcids grassos lliures en sang)",
                     "En conclusió i el que hem de tenir clar, és que els dos primers sistemes es coneixen tradicionalment com a ANAERÒBICS i el tercer com a AERÒBIC. Tenir clar també que els 3 sistemes estan en funcionament de forma constant, el que passa és que en funció de la naturalesa de l’exercici físic a realitzar predominarà més un sistema o un altre.",
                     "Quadre resum de les característiques principals dels [[ef-t6c-c-sistemes-energetics|sistemes energètics]]."
@@ -3492,7 +3418,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "S’analitzen tres factors fisiològics del desenvolupament evolutiu de la [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]]: el pic màxim d’O2, el [[ef-t6a-c-llindar-del-lactat|llindar del lactat]] i l’economia de carrera."
+                  "md": "La [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]] experimenta canvis amb el creixement i la maduració. Per entendre aquesta evolució s’estudien tres factors fisiològics: el pic màxim d’oxigen, el [[ef-t6a-c-llindar-del-lactat|llindar del lactat]] i l’economia de carrera."
                 },
                 {
                   "tipo": "lista",
@@ -3533,7 +3459,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La [[ef-t6a-c-capacitat-anaerobica|capacitat anaeròbica]] millora evolutivament segons l'edat i depèn de la massa muscular, l'activitat glucolítica i la coordinació neuromuscular."
+                  "md": "La **[[ef-t6a-c-capacitat-anaerobica|capacitat anaeròbica]]** es desenvolupa a mesura que els infants creixen i maduren. Els canvis en la massa muscular, l’activitat glucolítica i la coordinació neuromuscular influeixen en la capacitat de produir esforços intensos."
                 },
                 {
                   "tipo": "lista",
@@ -3557,7 +3483,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La capacitat aeròbica millora mitjançant tres sessions setmanals de 30 a 60 minuts a una intensitat del 85% de la freqüència cardíaca màxima."
+                  "md": "El treball de la **capacitat aeròbica** s’ha d’adaptar al nivell i a la maduració dels practicants. Aquest apartat relaciona les adaptacions que es produeixen amb l’edat i les variables que cal considerar per dissenyar les sessions."
                 },
                 {
                   "tipo": "lista",
@@ -3604,7 +3530,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es presenten recomanacions de freqüència, durada, intensitat i format per dissenyar activitats que millorin les capacitats aeròbica i anaeròbica mitjançant enfocaments mixtos com sprints, HIIT, jocs reduïts, esports i circuits."
+                  "md": "El disseny d’activitats per millorar la [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]] ha de tenir en compte tant la capacitat aeròbica com l’anaeròbica. A l’àmbit escolar es planteja combinar diferents mètodes, adaptant-ne la freqüència, la intensitat, la durada i el format."
                 },
                 {
                   "tipo": "tabla",
@@ -3651,7 +3577,7 @@
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "Disseny d’activitats per a la millora de la [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]] (cap. aeròbica com anaeròbica).",
+                    "Disseny d’activitats per a la millora de la capacitat cardiorespiratòria (cap. aeròbica com anaeròbica).",
                     "Ambdues capacitats son importants per a la població escolar i per a la millora de la seva [[ef-t6c-c-condicio-fisica|condició física]].",
                     "Hem de tenir clar que per incidir en una millora aeròbica hem de, principalment, dissenyar activitats de llarga duració, però hem de sabre que els infants son per naturalesa propensos a realitzar activitats més intermitents. Igualment, estudis han evidenciat que en aquestes etapes inicials, exercicis intermitents i d’alta intensitat també incideixen en la millora de la capacitat aeròbica.",
                     "En aquest sentit, sabre que com a docents podem utilitzar enfocaments metodològics simultanis i més apropiats per al context escolar i per a la millora de les dues qualitats."
@@ -3685,7 +3611,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Activitat de classe en grups de tres per dissenyar un circuit amb enfocament mixt que millori la [[ef-t6c-c-condicio-fisica|condició física]] mitjançant la definició de temps, intensitat, repeticions, sèries i descansos."
+                  "md": "L’activitat de classe consisteix a dissenyar un circuit de millora de la [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]] amb un enfocament mixt i concretar les variables de les tasques."
                 },
                 {
                   "tipo": "lista",
@@ -3710,7 +3636,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Enllaç a un vídeo de La EF del siglo XXI sobre recursos complementaris per a l'educació física."
+                  "md": "Les presentacions inclouen el recurs audiovisual següent com a complement del tema de [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]]."
                 },
                 {
                   "tipo": "lista",
@@ -3730,7 +3656,9 @@
           "id": "ef-t6-2",
           "numero": "2",
           "titulo": "La força",
-          "ideas": [],
+          "ideas": [
+            "Aquest tema se centra en la **força** com a capacitat condicional relacionada amb la salut. Estudiam el sistema musculoesquelètic, l’evolució de la força amb la maduració, les evidències sobre el treball de força en edat escolar i les recomanacions per dissenyar activitats."
+          ],
           "apartados": [
             {
               "id": "ef-t6-6-2-1",
@@ -3739,7 +3667,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El recordatori defineix la capacitat física, els sistemes implicats, els tipus de capacitat, els processos energètics i els factors fisiològics del desenvolupament evolutiu."
+                  "md": "Abans d’introduir la força muscular, es recuperen els conceptes de [[ef-t6c-c-condicio-fisica|condició física]], [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]] i [[ef-t6c-c-sistemes-energetics|sistemes energètics]], que permeten situar el treball de força dins el conjunt de les capacitats físiques."
                 },
                 {
                   "tipo": "lista",
@@ -3747,7 +3675,7 @@
                   "items": [
                     "Capacitat d’una persona de realitzar activitat física i/o de suportar una sobrecàrrega física.",
                     "Musculoesquelètica, cardiorespiratòria, hematocirulatòria, endocrinometabòlica i psiconeurològica.",
-                    "[[ef-t6a-c-capacitat-cardiorespiratoria|Capacitat cardiorespiratòria]], força, velocitat-agilitat i flexibilitat.",
+                    "Capacitat cardiorespiratòria, força, velocitat-agilitat i flexibilitat.",
                     "**[[ef-t6b-c-cc|CC]]**: és la capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
                     "[[ef-t6b-c-fosfagen-atp-pcr|Fosfagen (ATP-PCr)]] → Molècula ATP es romp i allibera energia. PCr renova magatzems ATP ràpidament. ADP + reacció per alliberar PCr = ATP. I comencem de nou el procés."
                   ]
@@ -3826,6 +3754,10 @@
                   "md": "**Entrenament de força en edat escolar: [[ef-t6b-c-risc-real-o-mite|risc real o mite]]?**"
                 },
                 {
+                  "tipo": "texto",
+                  "md": "Per analitzar els mites relacionats amb l’entrenament de força en infants, es recullen les advertències i les conclusions dels articles i documents del material original. La taula permet comparar els riscos assenyalats i les recomanacions de cada font."
+                },
+                {
                   "tipo": "tabla",
                   "titulo": "Mites de la força i evidències",
                   "esquina": "Article o document",
@@ -3898,7 +3830,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es descriu la composició, jerarquia i tipus de fibres del sistema musculoesquelètic, incloent-hi la contracció lenta i ràpida."
+                  "md": "Per entendre la producció de força cal conèixer l’organització del múscul i els elements que intervenen en el moviment. El tipus de fibres musculars i el reclutament de les unitats motores també formen part de l’estudi del sistema musculoesquelètic."
                 },
                 {
                   "tipo": "lista",
@@ -3964,13 +3896,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El desenvolupament evolutiu de la força es basa en mecanismes neuromusculars durant la infància i en factors hormonals com els [[ef-t6b-c-androgens|andrògens]] i la hipertròfia a partir de la pubertat."
+                  "md": "Els mecanismes que expliquen la millora de la força canvien al llarg de la infància i l’adolescència. En les primeres etapes destaquen els factors neuromusculars, mentre que durant i després de la pubertat adquireixen més importància els canvis musculars i hormonals."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "En infants principalment predomini de mecanismes i factors neuromusculars (poc nivell d’andrògens).",
+                    "En infants principalment predomini de mecanismes i factors neuromusculars (poc nivell d’[[ef-t6b-c-androgens|andrògens]]).",
                     "Increment maduratiu en el reclutament, activació i coordinació d’UMs.",
                     "Disminució retard electromecànic, millores relacionades amb l’[[ef-t6b-c-stiffness-muscular|stiffness muscular]], millora [[ef-t6a-c-competencia-motriu|competència motriu]] i de la coordinació dels músculs implicats."
                   ]
@@ -4017,7 +3949,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El disseny d'activitats de força muscular per a infants de 7-8 anys requereix considerar variables com la selecció d'exercicis, l'ordre, les sèries, la [[ef-t6b-c-intensitat|intensitat]], la recuperació, la [[ef-t6c-c-velocitat|velocitat]] d'execució i la [[ef-t6b-c-frequencia|freqüència]]."
+                  "md": "El disseny d’un programa de força en edat escolar requereix adaptar els exercicis al domini corporal i al nivell de maduració de l’alumnat. També cal seleccionar i combinar amb cura les variables de les activitats per afavorir les adaptacions."
                 },
                 {
                   "tipo": "lista",
@@ -4206,7 +4138,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El mètode de millora de la força muscular en l'àmbit escolar es basa en les recerques de Bruno, Faigenbaum, Farrell, Bukowsky i Myer."
+                  "md": "Entre les propostes per treballar la força muscular dins l’escola, les presentacions recullen el mètode **[[ef-t6b-c-fundamental-integrative-training|Fundamental Integrative Training]]** i les referències associades."
                 },
                 {
                   "tipo": "lista",
@@ -4227,7 +4159,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Activitat en grups de tres per recercar consensos sobre el treball de força en edat escolar, extreure'n les idees rellevants i realitzar una exposició amb debat."
+                  "md": "En aquesta activitat es proposa treballar en grup per analitzar les evidències sobre el treball de força en edat escolar i exposar les conclusions de manera raonada."
                 },
                 {
                   "tipo": "lista",
@@ -4249,7 +4181,9 @@
           "id": "ef-t6-3",
           "numero": "3",
           "titulo": "Velocitat i agilitat",
-          "ideas": [],
+          "ideas": [
+            "La **velocitat** i l’**agilitat** són capacitats relacionades amb els moviments ràpids del cos. Aquest tema diferencia els seus components, estudia com evolucionen amb la maduració i recull orientacions per treballar-les mitjançant activitats adaptades."
+          ],
           "apartados": [
             {
               "id": "ef-t6-6-3-1",
@@ -4258,7 +4192,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El recordatori abasta la [[ef-t6c-c-condicio-fisica|condició física]], les capacitats cardiorespiratòria i força, els [[ef-t6c-c-sistemes-energetics|sistemes energètics]], el desenvolupament evolutiu i la composició del sistema musculoesquelètic."
+                  "md": "Per situar la [[ef-t6c-c-velocitat|velocitat]] i l’[[ef-t6c-c-agilitat|agilitat]] dins la [[ef-t6c-c-condicio-fisica|condició física]], es revisen els conceptes treballats anteriorment sobre les capacitats físiques, els [[ef-t6c-c-sistemes-energetics|sistemes energètics]] i la força muscular."
                 },
                 {
                   "tipo": "lista",
@@ -4281,7 +4215,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La [[ef-t6c-c-velocitat|velocitat]] és la capacitat de moure el cos el més ràpid possible, mentre que l'[[ef-t6c-c-agilitat|agilitat]] implica moure's ràpidament canviant de direcció amb control i equilibri."
+                  "md": "La [[ef-t6c-c-velocitat|velocitat]] i l’[[ef-t6c-c-agilitat|agilitat]] estan relacionades, però no fan referència exactament al mateix. La primera se centra en la rapidesa del moviment, mentre que l’agilitat incorpora també els canvis de direcció i el control corporal."
                 },
                 {
                   "tipo": "lista",
@@ -4303,7 +4237,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La [[ef-t6c-c-velocitat|velocitat]] es compon de tres fases: reacció o inicial, acceleració i màxima, a més dels conceptes de sprint i desacceleració."
+                  "md": "Durant una acció de [[ef-t6c-c-velocitat|velocitat]] es poden distingir diferents fases, des de la reacció inicial fins al moment en què s’assoleix la velocitat màxima. També cal considerar la desacceleració i l’esprint."
                 },
                 {
                   "tipo": "lista",
@@ -4326,7 +4260,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El desenvolupament evolutiu de la [[ef-t6c-c-velocitat|velocitat]] presenta dos pics, el primer dels 5 als 9 anys i el segon a l'adolescència, amb canvis en la longitud i freqüència de la gambada segons el pic de velocitat de creixement."
+                  "md": "La [[ef-t6c-c-velocitat|velocitat]] evoluciona al llarg del creixement, amb períodes de millora associats a la maduració nerviosa, els canvis corporals i els factors biomecànics de la carrera. La longitud i la freqüència de la gambada són dos dels elements que s’estudien."
                 },
                 {
                   "tipo": "lista",
@@ -4505,7 +4439,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "La planificació de la [[ef-t6c-c-velocitat|velocitat]] s'estructura per etats maduratius, combinant habilitats motrius, tècnica d'esprint, [[ef-t6b-c-pliometria|pliometria]] i força segons el desenvolupament de l'infant i l'adolescent."
+                  "md": "El treball de la [[ef-t6c-c-velocitat|velocitat]] s’organitza progressivament segons l’etapa de desenvolupament. Les activitats poden incidir en les habilitats motrius, la tècnica de carrera i els esprints, amb prioritats diferents segons la maduració."
                 },
                 {
                   "tipo": "lista",
@@ -4517,6 +4451,10 @@
                 {
                   "tipo": "texto",
                   "md": "**Planificació a llarg termini de la velocitat**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "La planificació següent diferencia les prioritats del treball de velocitat i les activitats complementàries en funció de les etapes de desenvolupament."
                 },
                 {
                   "tipo": "tabla",
@@ -4566,7 +4504,7 @@
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "Sessió de velocitat ha d’incloure exercicis específics, habilitats motrius relacionades, exercicis de força i de pliometria.",
+                    "Sessió de velocitat ha d’incloure exercicis específics, habilitats motrius relacionades, exercicis de força i de [[ef-t6b-c-pliometria|pliometria]].",
                     "Infància millora de la velocitat amb el moviment.",
                     "Pre-adolescència introducció pliometria. Adolescència inici treball de força aplicada. Post-adolescència incidència en treball de velocitat i força màxima.",
                     "As final el que hem de comprendre és que la millor manera d’incidir en aquesta capacitat es la combinació d’activitats i d’entrenaments sempre d’acord amb les possibilitats maduratives dels participants. Es pot incidir en les diferents manifestacions de la velocitat dins una mateixa sessió."
@@ -4584,7 +4522,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es presenten tres mètodes bàsics per a la millora: activitats de tècnica, habilitats d'esprints amb resistència o assistits, i treball de força, potència i mobilitat."
+                  "md": "Per millorar la [[ef-t6c-c-velocitat|velocitat]] es proposen mètodes que combinen la tècnica, les habilitats d’esprint i el treball de les capacitats físiques implicades."
                 },
                 {
                   "tipo": "lista",
@@ -4605,19 +4543,23 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'[[ef-t6c-c-agilitat|agilitat]] es defineix com a moviments ràpids amb canvis de direcció o [[ef-t6c-c-velocitat|velocitat]], classificada en quatre tipus segons la incertesa i depenent de la percepció i el canvi de direcció."
+                  "md": "L’**[[ef-t6c-c-agilitat|agilitat]]** combina la rapidesa del moviment amb la capacitat d’ajustar-lo davant un estímul. Per estudiar-la es distingeixen diferents tipus d’agilitat i els components físics i perceptius que intervenen en la resposta."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "Moviments ràpids del cos que requereixen de canvis de direcció, de velocitat o ambdues respostes a un estímul.",
+                    "Moviments ràpids del cos que requereixen de canvis de direcció, de [[ef-t6c-c-velocitat|velocitat]] o ambdues respostes a un estímul.",
                     "https://g-se.com/es/agilidad-y-deporte"
                   ]
                 },
                 {
                   "tipo": "texto",
                   "md": "**Classificació de l’agilitat (adaptada de Chelladurai, 1976)**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "La classificació de Chelladurai diferencia quatre tipus d’agilitat segons si es coneixen prèviament el moment i la direcció del moviment. Els exemples esportius permeten distingir aquestes situacions."
                 },
                 {
                   "tipo": "tabla",
@@ -4683,7 +4625,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "L'evolució de l'[[ef-t6c-c-agilitat|agilitat]] depèn del desenvolupament de les estructures físiques i de la millora cognitiva per a la presa de decisions, amb canvis significatius entre sexes a partir de la pubertat."
+                  "md": "L’evolució de l’[[ef-t6c-c-agilitat|agilitat]] depèn tant dels canvis en la capacitat física de modificar la direcció com de la maduració dels mecanismes de percepció i presa de decisions. Aquestes dues dimensions no evolucionen necessàriament de la mateixa manera."
                 },
                 {
                   "tipo": "lista",
@@ -4716,7 +4658,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es presenta la distribució del temps d'entrenament de l'[[ef-t6c-c-agilitat|agilitat]] segons l'etapa de maduració i l'enfocament en habilitats motrius, canvis de direcció i [[ef-t6c-c-agilitat-reactiva|agilitat reactiva]]."
+                  "md": "Les activitats d’[[ef-t6c-c-agilitat|agilitat]] es poden plantejar amb diferents graus de complexitat segons l’etapa madurativa. Es proposa variar els exercicis i combinar el treball de les habilitats motrius, els canvis de direcció i l’[[ef-t6c-c-agilitat-reactiva|agilitat reactiva]]."
                 },
                 {
                   "tipo": "lista",
@@ -4729,6 +4671,10 @@
                 {
                   "tipo": "texto",
                   "md": "**Distribució orientativa del temps d’entrenament de l’agilitat segons la maduració**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "La taula mostra com es distribueix el temps d’entrenament entre els tres components del treball de l’agilitat i com varia el nivell d’estructuració a mesura que avança la maduració."
                 },
                 {
                   "tipo": "tabla",
@@ -4800,7 +4746,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Activitat de classe que consisteix en el disseny de circuits de [[ef-t6c-c-condicio-fisica|condició física]] per grups de tres persones, amb argumentació de les càrregues i exercicis."
+                  "md": "L’activitat de classe proposa dissenyar un circuit de [[ef-t6c-c-condicio-fisica|condició física]] i justificar tant la selecció dels exercicis com les càrregues de treball."
                 },
                 {
                   "tipo": "lista",
@@ -4822,7 +4768,9 @@
           "id": "ef-t6-4",
           "numero": "4",
           "titulo": "Ensenyança de la condició física en l’àmbit escolar",
-          "ideas": [],
+          "ideas": [
+            "El treball de la condició física en l’àmbit escolar ha d’ajustar-se al desenvolupament de l’alumnat i afavorir la motivació. Aquest tema reuneix criteris pedagògics, orientacions sobre el feedback i models de desenvolupament de les capacitats condicionals."
+          ],
           "apartados": [
             {
               "id": "ef-t6-6-4-1",
@@ -4831,14 +4779,14 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Les condicions físiques, les capacitats cardiorespiratòria i de força, la [[ef-t6c-c-velocitat|velocitat]] i l'[[ef-t6c-c-agilitat|agilitat]] inclouen les seves estructures, desenvolupament evolutiu i recomanacions per al disseny d'activitats."
+                  "md": "Abans d’estudiar com ensenyar la [[ef-t6c-c-condicio-fisica|condició física]] en l’àmbit escolar, es recuperen els continguts sobre [[ef-t6a-c-capacitat-cardiorespiratoria|capacitat cardiorespiratòria]], força, [[ef-t6c-c-velocitat|velocitat]] i [[ef-t6c-c-agilitat|agilitat]], així com les seves característiques evolutives."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "[[ef-t6c-c-condicio-fisica|Condició física]], funcions, estructures i qualitats.",
-                    "[[ef-t6a-c-capacitat-cardiorespiratoria|Capacitat cardiorespiratòria]], [[ef-t6c-c-sistemes-energetics|sistemes energètics]], desenvolupament evolutiu i maduratiu.",
+                    "Condició física, funcions, estructures i qualitats.",
+                    "Capacitat cardiorespiratòria, [[ef-t6c-c-sistemes-energetics|sistemes energètics]], desenvolupament evolutiu i maduratiu.",
                     "La força, composició sistema musculoesquelètic, tipus de fibres, UM, recomanacions i disseny d’activitats.",
                     "La velocitat/agilitat, manifestacions, pics de millora, desenvolupament evolutiu, recomanacions i disseny d’activitats."
                   ]
@@ -4855,13 +4803,13 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Es presenta la relació entre les etapes maduratives de Piaget i les estratègies de motivació, indicacions i feedback adaptades a cada edat cognitiva."
+                  "md": "Per ensenyar la [[ef-t6c-c-condicio-fisica|condició física]] a l’escola cal tenir presents l’etapa de desenvolupament de l’infant i la manera de motivar-lo. Les etapes de Piaget serveixen de referència per relacionar les característiques cognitives amb les formes d’intervenció docent."
                 },
                 {
                   "tipo": "lista",
                   "ordenada": false,
                   "items": [
-                    "La [[ef-t6c-c-condicio-fisica|condició física]] és un contingut poc motivant en edat escolar (potenciar i transmetre motivació per la tasca).",
+                    "La condició física és un contingut poc motivant en edat escolar (potenciar i transmetre motivació per la tasca).",
                     "Presentar continguts en funció de l’etapa madurativa i evolutiva de l’infant (dinamitzar i jugar).",
                     "La teoria clàssica de Piaget ens parla de 4 etapes de desenvolupament maduratiu de l’infant."
                   ]
@@ -4876,6 +4824,10 @@
                 {
                   "tipo": "texto",
                   "md": "**Relació entre Piaget i les etapes d’entrenament juvenil**"
+                },
+                {
+                  "tipo": "texto",
+                  "md": "La taula relaciona les etapes del desenvolupament cognitiu amb les edats i les característiques que cal tenir en compte durant l’ensenyança i l’entrenament juvenil."
                 },
                 {
                   "tipo": "tabla",
@@ -5023,7 +4975,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El Decàleg pedagògic presenta deu principis clau per a la docència, com el feedback verbal, el clima favorable i la participació activa."
+                  "md": "El **decàleg pedagògic** recull deu orientacions per a la intervenció docent en el treball de la [[ef-t6c-c-condicio-fisica|condició física]]. Inclou aspectes de comunicació, observació, feedback i creació d’un clima favorable a l’aprenentatge."
                 },
                 {
                   "tipo": "lista",
@@ -5053,7 +5005,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "El model proposa dues etapes d'intervenció, primera infància i etapa prepuberal, i detalla el Model compost de desenvolupament juvenil amb edats i capacitats condicionals."
+                  "md": "El model de desenvolupament de les capacitats condicionals adapta el treball físic a les etapes de creixement. En l’àmbit escolar destaca la diferenciació entre la primera infància i l’etapa prepuberal, amb prioritats diferents per a cadascuna."
                 },
                 {
                   "tipo": "lista",
@@ -5102,7 +5054,7 @@
               "bloques": [
                 {
                   "tipo": "texto",
-                  "md": "Activitat en grups de tres persones durant vint minuts per dissenyar una sessió de [[ef-t6c-c-condicio-fisica|condició física]] i justificar-ne els exercicis i càrregues."
+                  "md": "L’activitat final consisteix a dissenyar una sessió centrada en una capacitat física i justificar l’elecció de les tasques i de les càrregues de treball."
                 },
                 {
                   "tipo": "lista",
@@ -5110,7 +5062,7 @@
                   "items": [
                     "Grups de 3.",
                     "20 minuts.",
-                    "Disseny de sessió de condició física, capacitat a elegir.",
+                    "Disseny de sessió de [[ef-t6c-c-condicio-fisica|condició física]], capacitat a elegir.",
                     "Argumentació i justificació de les seleccions dels exercicis i de les càrregues (repeticions i temps, sèries i temps, intensitats, descansos i temps)."
                   ]
                 }
@@ -6259,8 +6211,7 @@
       ],
       "explicacion": "Els models pedagògics són marcs teòrics que defineixen què s'ensenya, com, per què, per a qui i com s'avalua per assolir objectius formatius concrets.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Són marcs teòrics i sistemàtics que estableixen les bases, normes i directrius per al procés d'ensenyament i aprenentatge en una institució educativa, definint què s'ensenya, com, per què, per a qui i com s'avalua, per tal d'assolir objectius formatius concrets als estudiants."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6278,8 +6229,7 @@
       ],
       "explicacion": "La pedagogia és la ciència de l'educació que estudia els processos d'aprenentatge i ensenyament.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "La pedagogia és la ciència de l'educació que estudia els processos d'aprenentatge i ensenyament."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6297,8 +6247,7 @@
       ],
       "explicacion": "Els models pedagògics que es poden aplicar en Educació Física es classifiquen en dos tipus: 4 de bàsics i 6 d'emergents.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Els models pedagògics que es poden aplicar en Educació Física es classifiquen en dos tipus: 4 de bàsics i 6 d'emergents."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6317,8 +6266,7 @@
       ],
       "explicacion": "Les característiques de l'aprenentatge cooperatiu segons Johnson & Johnson són: interdependència positiva, interacció promotora, responsabilitat individual, habilitats interpersonals i autoavaluació grupal. La competició individual no n'és una.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Característiques (Johnson & Johnson): interdependència positiva, interacció promotora, responsabilitat individual, habilitats interpersonals i autoavaluació grupal."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6336,8 +6284,7 @@
       ],
       "explicacion": "Els pilars fonamentals de l'Educació Esportiva són el treball en equip i la cessió de responsabilitat a l'alumne per fomentar l'autonomia.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Pilars fonamentals: treball en equip i cessió de responsabilitat a l'alumne per fomentar l'autonomia (creació de pràctica esportiva autèntica)."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6393,8 +6340,7 @@
       ],
       "explicacion": "Els elements bàsics del model comprensiu són: transferència entre esports, representació, exageració, complexitat tàctica creixent i avaluació autèntica.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Elements bàsics: transferència entre esports, representació, exageració, complexitat tàctica creixent i avaluació autèntica."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6413,8 +6359,7 @@
       ],
       "explicacion": "El model de responsabilitat personal i social s'estructura en 5 nivells de responsabilitat, de l'I al V.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "S'estructura en 5 nivells de responsabilitat, de l'I al V."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6450,8 +6395,7 @@
       ],
       "explicacion": "L'alfabetització motora pretén desenvolupar la motivació, la confiança, la competència física, el coneixement i la comprensió necessaris per mantenir-se actiu tota la vida.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Pretén desenvolupar la motivació, la confiança, la competència física, el coneixement i la comprensió que un alumne hauria de tenir per arribar a uns nivells de pràctica d'activitat física per a tota la vida."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6488,8 +6432,7 @@
       ],
       "explicacion": "El model ludotècnic es basa en la teoria del condicionament operant de Skinner: l'aprenentatge constructivista i l'aprenentatge social per adquirir habilitats tècniques des de la comprensió.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Basat en la teoria del condicionament operant de Skinner: l'aprenentatge constructivista i l'aprenentatge social per adquirir habilitats tècniques des de la comprensió."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6526,8 +6469,7 @@
       ],
       "explicacion": "L'educació per a la salut posa la salut com a element central de l'E.F.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "La salut com a element central de l'E.F."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6545,8 +6487,7 @@
       ],
       "explicacion": "En la hibridació de models, el procés se centra en l'estudiant: el docent cedeix el protagonisme i la responsabilitat.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Procés centrat en l'estudiant (el docent cedeix el protagonisme i la responsabilitat)."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6564,8 +6505,7 @@
       ],
       "explicacion": "Les tècniques d'aprenentatge cooperatiu són: resultat col·lectiu, parelles-comprovar-executar, pensa-comparteix-actua i grups d'aprenentatge.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Tècniques d'aprenentatge cooperatiu: resultat col·lectiu, parelles-comprovar-executar, pensa-comparteix-actua i grups d'aprenentatge."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6584,8 +6524,7 @@
       ],
       "explicacion": "Els 4 objectius bàsics del model de responsabilitat personal i social són: autoestima, autoactualització, autocomprensió i relacions interpersonals.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "4 objectius bàsics: autoestima, autoactualització, autocomprensió i relacions interpersonals."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6603,8 +6542,7 @@
       ],
       "explicacion": "Les 9 estratègies educatives principals del model d'alfabetització motora són: Diversión, Modelado, Diversidad, Constancia, Comprensión, Imaginación, Carácter, Totalidad y Habilidad.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Les 9 estratègies educatives principals del model: Diversión, Modelado, Diversidad, Constancia, Comprensión, Imaginación, Carácter, Totalidad y Habilidad."
+      "estado": "aprobado"
     },
     {
       "tipo": "test",
@@ -6622,8 +6560,7 @@
       ],
       "explicacion": "Els 3 components de desenvolupament de l'estil actitudinal són: activitats corporals intencionades, organització seqüencial cap a les actituds i muntatges finals.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "3 components de desenvolupament: activitats corporals intencionades, organització seqüencial cap a les actituds i muntatges finals."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6637,8 +6574,7 @@
       "explicacion": "Cert. Així ho indica la taula de classificació dels models pedagògics.",
       "rebuscada": true,
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Els models pedagògics que es poden aplicar en Educació Física es classifiquen en dos tipus: 4 de bàsics i 6 d'emergents."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6665,8 +6601,7 @@
       "verdadera": true,
       "explicacion": "Cert. La interdependència positiva és la primera característica esmentada per Johnson & Johnson.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Característiques (Johnson & Johnson): interdependència positiva, interacció promotora, responsabilitat individual, habilitats interpersonals i autoavaluació grupal."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6735,8 +6670,7 @@
       "verdadera": true,
       "explicacion": "Cert. Les 9 estratègies són: Diversión, Modelado, Diversidad, Constancia, Comprensión, Imaginación, Carácter, Totalidad y Habilidad.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Les 9 estratègies educatives principals del model: Diversión, Modelado, Diversidad, Constancia, Comprensión, Imaginación, Carácter, Totalidad y Habilidad."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6749,8 +6683,7 @@
       "verdadera": false,
       "explicacion": "Fals: l'estil actitudinal busca experiències positives de TOT l'alumnat i evita l'abandonament de l'E.F. i l'A.F.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Es cerquen experiències positives de TOT l'alumnat i evitar l'abandonament de l'E.F. i l'A.F."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6763,8 +6696,7 @@
       "verdadera": true,
       "explicacion": "Cert. El model es basa en la teoria del condicionament operant de Skinner, l'aprenentatge constructivista i l'aprenentatge social.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Basat en la teoria del condicionament operant de Skinner: l'aprenentatge constructivista i l'aprenentatge social per adquirir habilitats tècniques des de la comprensió."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6791,8 +6723,7 @@
       "verdadera": false,
       "explicacion": "Fals: treballa l'organització d'un estil de vida i l'autogestió, reforçant l'autonomia, la competència i les relacions.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Organització d'un estil de vida i de l'autogestió. Reforçar l'autonomia, la competència i les relacions de l'alumnat."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6805,8 +6736,7 @@
       "verdadera": false,
       "explicacion": "Fals: en la hibridació, el procés se centra en l'estudiant i el docent cedeix el protagonisme i la responsabilitat.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Procés centrat en l'estudiant (el docent cedeix el protagonisme i la responsabilitat)."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6820,8 +6750,7 @@
       "explicacion": "Fals: l'Educació Esportiva porta l'esport a l'escola tal com es viu en la pràctica real, amb treball en equip i cessió de responsabilitat a l'alumnat.",
       "rebuscada": true,
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "L'Educació Esportiva porta l'esport a l'escola tal com es viu en la pràctica real: l'alumnat treballa en equip i assumeix responsabilitats, i així guanya autonomia."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6862,8 +6791,7 @@
       "verdadera": true,
       "explicacion": "Cert. Entre les tècniques d'aprenentatge cooperatiu hi ha: resultat col·lectiu, parelles-comprovar-executar, pensa-comparteix-actua i grups d'aprenentatge.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Tècniques d'aprenentatge cooperatiu: resultat col·lectiu, parelles-comprovar-executar, pensa-comparteix-actua i grups d'aprenentatge."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6891,8 +6819,7 @@
       "verdadera": true,
       "explicacion": "Cert. Un dels elements fonamentals és que requereix habilitats específiques (físiques, cognitives i afectives).",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Requereix d'habilitats específiques (físiques, cognitives i afectives)."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",
@@ -6905,8 +6832,7 @@
       "verdadera": true,
       "explicacion": "Cert. Serveixen per desenvolupar un procés d'ensenyament-aprenentatge durant una situació d'aprenentatge, un trimestre o un curs.",
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "Serveixen per desenvolupar un procés d'ensenyament-aprenentatge durant una situació d'aprenentatge, un trimestre o un curs."
+      "estado": "aprobado"
     },
     {
       "tipo": "clasificar",
@@ -7912,7 +7838,8 @@
       ],
       "explicacion": "L'IMC normal és 18,5-24,9 kg/m².",
       "origen": "ampliacion",
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "pasaje": "IMC = peso (kg) / estatura al cuadrado (m²) = 18,5_24,9"
     },
     {
       "tipo": "test",
@@ -9040,8 +8967,7 @@
       "verdadera": false,
       "rebuscada": true,
       "origen": "ampliacion",
-      "estado": "aprobado",
-      "pasaje": "El programa CSPAP és una aproximació multisectorial que busca que la comunitat educativa sigui més activa mitjançant cinc pilars per assolir 60 minuts d'activitat física moderada a vigorosa."
+      "estado": "aprobado"
     },
     {
       "tipo": "vf",

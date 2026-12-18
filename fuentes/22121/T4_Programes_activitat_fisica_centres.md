@@ -1,10 +1,13 @@
-# T4. Programes d’activitat física en els centres escolars
+# T-4. Programes d’activitat física en els centres escolars
 
-## 1. Programes d’activitat física en els centres escolars
+## 4. Programes d’activitat física en els centres escolars
+
+
+Els centres escolars disposen de diferents oportunitats per augmentar l’activitat física més enllà de les sessions d’educació física. Estudiam els programes globals de centre i les intervencions durant i fora de l’horari escolar, com els patis actius, les pauses actives o el transport actiu.
 
 ### 4.1. Programa CSPAP
 
-El programa CSPAP és una aproximació multisectorial que busca que la comunitat educativa sigui més activa mitjançant cinc pilars per assolir 60 minuts d'activitat física moderada a vigorosa.
+El **CSPAP** planteja una intervenció que aprofita diferents moments i agents de la vida escolar per augmentar l’activitat física. El programa combina cinc pilars per contribuir a assolir l’objectiu diari d’activitat física moderada o vigorosa.
 
 - Programa CSPAP → una aproximació multisectorial, en la que els centres escolars cerquen emprar totes les possibilitats per a què la comunitat educativa sigui més activa. PROGRAMA CSPAP (Comprehensive School Physical Activity Program): OBJECTIU D’ASSOLIMENT DE 60’ D’ACTIVITAT FÍSICA MVPA.
 
@@ -33,7 +36,7 @@ Els models socioecològics aporten informació per orientar el disseny de les in
 
 ### 4.3. Activitat física a l’escola
 
-Mesures basades en els models de Sallis i Bauman que destaquen el paper de l’entorn escolar com a facilitador de l’activitat física mitjançant patis i pauses actives.
+Els models socioecològics de Sallis i Bauman permeten considerar l’entorn escolar a l’hora de fomentar l’activitat física. Dins l’horari lectiu, els patis i les pauses actives són dues de les opcions que es proposen.
 
 - Mesures fonamentades en models de Sallis i Bauman.
 - Importància de l’entorn (paper dels centres educatius).
@@ -54,6 +57,8 @@ Durant el pati es produeix la majoria de les relacions socials: l’alumnat juga
 
 **Recomanacions institucionals**
 
+La transformació dels patis escolars es pot orientar a partir de les recomanacions de les institucions recollides en el tema. Aquestes tenen en compte aspectes com la seguretat, la inclusió i la promoció de l’activitat física.
+
 - **NCCDPHP** (National Center for Chronic Disease Prevention and Health Promotion, 2017): lideratge, seguretat, inclusió de tota la comunitat educativa, augment de l’AF i recollida d’informació.
 - **RE-AIM** (*Reach, Efficacy, Adoption, Implementation & Maintenance*): model socioecològic per orientar intervencions. Els patis actius han de reduir el sedentarisme i augmentar l’activitat física.
 - **NASPE** (National Association for Sport & Physical Education): no substituir el temps d’EF ni utilitzar el pati actiu com a recompensa o càstig; ha de ser part important del procés i del projecte educatiu.
@@ -66,6 +71,8 @@ Durant el pati es produeix la majoria de les relacions socials: l’alumnat juga
 - Colors i estructures atractives i estimulants.
 
 **Variables de transformació del pati (GCAT, 2017)**
+
+Per dissenyar un pati actiu cal analitzar les necessitats de cada centre i organitzar la intervenció. La proposta del GCAT (2017) recull diferents variables que orienten aquesta transformació.
 
 1. **Diagnòstic:** detectar les necessitats de canvi o millora, considerant la realitat única de cada centre.
 2. **Rellevància:** partir de les prioritats del centre.
@@ -94,7 +101,7 @@ Les **pauses actives** són interrupcions breus de 3–5 minuts, entre classes o
 
 ### 4.6. Activitat física abans i després de l’escola: transport actiu
 
-El transport actiu escolar es defineix mitjançant factors personals, socials i ambientals, i es relaciona amb la composició corporal i el rendiment acadèmic en estudiants de 10 a 12 anys.
+Els desplaçaments d’anada i tornada de l’escola són una oportunitat per incorporar activitat física a la vida quotidiana. El **transport escolar actiu** es basa en mitjans no motoritzats i la seva promoció implica tant els agents educatius com la gestió pública.
 
 - Transport escolar actiu:
 - Mitjans de transport no motoritzats.
@@ -184,7 +191,7 @@ Cal educar en els àmbits motriu, cognitiu i afectiu per afavorir experiències 
 
 ### 4.9. Recomanacions i requisits per a l’activitat extraescolar
 
-Les recomanacions de durada de l'activitat física moderada i vigorosa d'organitzacions dels EUA i els set requisits per a l'organització d'activitats extraescolars.
+Les activitats extraescolars també es poden orientar a la promoció de l’activitat física. Les recomanacions recollides a continuació concreten el temps de pràctica i les condicions dels espais, els professionals i l’oferta d’activitats.
 
 | Organització (EUA) | Recomanació per als programes extraescolars |
 |---|---|
@@ -204,10 +211,14 @@ Les recomanacions de durada de l'activitat física moderada i vigorosa d'organit
 
 ### 4.10. Educació física de qualitat
 
+L’educació física de qualitat és un dels components del model de promoció de l’activitat física escolar. Les presentacions hi associen el recurs audiovisual següent.
+
 Educació física de qualitat
 - https://www.youtube.com/watch?v=XD3sCUOvnCs
 
 ### 4.11. Activitat de classe
+
+L’activitat de classe consisteix a aplicar els continguts sobre patis actius al disseny d’un programa de centre, justificant les decisions de la proposta.
 
 Activitat grupal de classe
 - Sou 4 docents d’una escola i us han seleccionat per dissenyar i posar en marxa un programa de pati actiu; l’objectiu d’aquest serà incrementar els nivells d’activitat física dels escolars. Pel disseny d’aquesta proposta heu de definir:
