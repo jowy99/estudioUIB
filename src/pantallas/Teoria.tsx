@@ -364,7 +364,7 @@ export function Teoria({ datos, apartado }: { datos: Datos; apartado: string }) 
                 : <p>Este apartado no señala un punto concreto para esta pregunta: léelo entero aquí debajo.</p>}
             </aside>
           )}
-          <div class="prose" ref={prosa}>
+          <div class="prose" ref={prosa} lang={p.asignatura.idioma}>
             {pistaSubrayar && <p class="pista" role="note">Selecciona cualquier frase para subrayarla. <button onClick={cerrarPista}>Entendido</button></p>}
             {s.ideas.length > 0 && n === 1 && s.ideas.map(i => <Idea md={i} texto={x => <Md md={x} glosario={glosario} />} />)}
             <Bloques bloques={a.bloques} g={glosario} ds={p.diagramas} />
