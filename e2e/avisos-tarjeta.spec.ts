@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
+    localStorage.setItem('brot-clave-sync', 'x');   // sin clave no se pregunta al servidor
     let sub: unknown = null;
     const nueva = { endpoint: 'https://x/y', unsubscribe: async () => { sub = null; return true; }, toJSON: () => ({ endpoint: 'https://x/y', keys: { p256dh: 'a', auth: 'b' } }) };
     const reg = { pushManager: { getSubscription: async () => sub, subscribe: async () => (sub = nueva) } };
