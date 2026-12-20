@@ -83,7 +83,7 @@
       },
       {
         "id": "xilema",
-        "nombre": "Floema",
+        "nombre": "Xilema",
         "info": "Transporta la **saba bruta** (aigua i sals minerals) de les arrels cap a les fulles.",
         "x": 193,
         "y": 120
@@ -97,7 +97,7 @@
       },
       {
         "id": "floema",
-        "nombre": "Xilema",
+        "nombre": "Floema",
         "info": "Transporta la **saba elaborada** (sucres) des de les fulles fins als òrgans que la necessiten.",
         "x": 211,
         "y": 175

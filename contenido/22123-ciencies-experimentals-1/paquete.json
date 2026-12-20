@@ -1565,7 +1565,7 @@
                 },
                 {
                   "tipo": "texto",
-                  "md": "El dibuix original etiqueta les sals minerals i l'H₂O del sòl com a «floema (saba bruta)» i els nutrients com a «xilema (saba elaborada)». Aquestes etiquetes es transcriuen tal com apareixen, sense corregir-les; són pendents de revisió."
+                  "md": "El dibuix original tenia els noms intercanviats: etiquetava les sals minerals i l'H₂O del sòl com a «floema (saba bruta)» i els nutrients com a «xilema (saba elaborada)». Aquí s'han corregit: el **xilema** transporta la saba bruta i el **floema**, la saba elaborada."
                 },
                 {
                   "tipo": "diagrama",
@@ -5195,7 +5195,7 @@
         },
         {
           "id": "xilema",
-          "nombre": "Floema",
+          "nombre": "Xilema",
           "info": "Transporta la **saba bruta** (aigua i sals minerals) de les arrels cap a les fulles.",
           "x": 193,
           "y": 120
@@ -5209,7 +5209,7 @@
         },
         {
           "id": "floema",
-          "nombre": "Xilema",
+          "nombre": "Floema",
           "info": "Transporta la **saba elaborada** (sucres) des de les fulles fins als òrgans que la necessiten.",
           "x": 211,
           "y": 175
