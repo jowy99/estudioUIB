@@ -73,7 +73,7 @@ const EXTRAS = 'contenido/22121-educacio-fisica/actividades';
 type Pieza = { id: string; apartado: string; conceptos?: string[]; pasaje?: string } & Record<string, unknown>;
 const plano = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 const textos = (v: unknown): string[] => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(textos)
-  : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => k === 'sencillo' ? [] : textos(x)) : [];
+  : v && typeof v === 'object' ? Object.entries(v).flatMap(([, x]) => textos(x)) : [];
 const delApartado = new Map(temas.flatMap(t => t.subtemas.flatMap(s => s.apartados.map(a => [a.id, plano(textos(a.bloques).join(' '))] as const))));
 const extras = (existsSync(EXTRAS) ? readdirSync(EXTRAS).filter(f => f.endsWith('.json')).sort() : [])
   .map(f => JSON.parse(readFileSync(`${EXTRAS}/${f}`, 'utf8')) as { conceptos: Pieza[]; actividades: Pieza[] });

@@ -44,12 +44,19 @@ describe('estadoPush', () => {
     vi.stubGlobal('PushManager', {});
     vi.stubGlobal('Notification', { permission: 'default' });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false }));
-    vi.stubGlobal('localStorage', {
-      getItem: () => null,
-      setItem: () => {},
-      removeItem: () => {},
-    });
+    vi.stubGlobal('localStorage', { getItem: () => 'mi-clave', setItem: () => {}, removeItem: () => {} });
     await expect(estadoPush()).resolves.toBe('sin-servidor');
+  });
+
+  it('sin clave guardada no llama al servidor (cada 401 cuenta para bloquear la IP)', async () => {
+    vi.stubGlobal('navigator', { serviceWorker: {} });
+    vi.stubGlobal('PushManager', {});
+    vi.stubGlobal('Notification', { permission: 'default' });
+    const f = vi.fn().mockResolvedValue({ ok: false });
+    vi.stubGlobal('fetch', f);
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} });
+    await expect(estadoPush()).resolves.toBe('sin-servidor');
+    expect(f).not.toHaveBeenCalled();
   });
 
   it('envía x-brot-clave al pedir /api/push/clave (el servidor la exige)', async () => {
@@ -68,6 +75,7 @@ describe('estadoPush', () => {
     vi.stubGlobal('PushManager', {});
     vi.stubGlobal('Notification', { permission: 'denied' });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+    vi.stubGlobal('localStorage', { getItem: () => 'mi-clave', setItem: () => {}, removeItem: () => {} });
     await expect(estadoPush()).resolves.toBe('bloqueado');
   });
 
@@ -81,6 +89,7 @@ describe('estadoPush', () => {
     vi.stubGlobal('PushManager', {});
     vi.stubGlobal('Notification', { permission: 'granted' });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+    vi.stubGlobal('localStorage', { getItem: () => 'mi-clave', setItem: () => {}, removeItem: () => {} });
     await expect(estadoPush()).resolves.toBe('activado');
   });
 
@@ -94,6 +103,7 @@ describe('estadoPush', () => {
     vi.stubGlobal('PushManager', {});
     vi.stubGlobal('Notification', { permission: 'granted' });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+    vi.stubGlobal('localStorage', { getItem: () => 'mi-clave', setItem: () => {}, removeItem: () => {} });
     await expect(estadoPush()).resolves.toBe('desactivado');
   });
 });

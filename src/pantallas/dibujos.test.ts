@@ -35,6 +35,14 @@ describe('tarjetas de Educació Física', () => {
 
   it('no inventa dibujo para tarjetas desconocidas y no cambia Ciències', () => {
     expect(dibujoDe('ef', 'ef-t9-1', 0)).toBeUndefined();
-    expect(dibujoDe('ce1', 't1-1', 8)).toBe('d-1');
+    expect(dibujoDe('ce1', 't4-1', 8)).toBe('d-1');
+  });
+});
+
+describe('tarjetas de Biología, tema 1', () => {
+  it('usa la Tierra, el ammonites y el reloj de arena', () => {
+    const usados = ['t1-1', 't1-2', 't1-3'].map((id, i) => dibujoDe('ce1', id, i));
+    expect(usados).toEqual(['d-bio-tierra', 'd-bio-ammonites', 'd-bio-reloj']);
+    for (const id of usados) expect(iconos).toContain(`<symbol id="${id}"`);
   });
 });

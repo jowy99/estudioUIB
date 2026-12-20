@@ -1,7 +1,7 @@
-// Las tablas de dos columnas no parten palabras a media letra en pantallas pequeñas.
+// Las tablas no parten palabras a media letra ni se salen de la columna.
 import { expect, test } from '@playwright/test';
 
-for (const id of ['ef-t1-1-8', 'ef-t4-4-9', 'ef-t6-6-1-3', 't4-8-1']) {
+for (const id of ['ef-t1-1-6', 'ef-t4-4-9', 'ef-t6-6-1-3', 't4-8-1', 'ef-t6-6-1-5', 'ef-t6-6-1-8', 'ef-t6-6-4-2']) {
   test(`${id}: ninguna palabra partida ni desborde en las tablas`, async ({ page }) => {
     await page.goto(`/teoria/${id}`);
     await page.locator('main table').first().waitFor();
@@ -31,3 +31,8 @@ for (const id of ['ef-t1-1-8', 'ef-t4-4-9', 'ef-t6-6-1-3', 't4-8-1']) {
     expect(malas).toEqual([]);
   });
 }
+
+test('teoría declara el idioma del contenido', async ({ page }) => {
+  await page.goto('/teoria/ef-t1-1-1');
+  await expect(page.locator('main .prose')).toHaveAttribute('lang', 'ca');
+});

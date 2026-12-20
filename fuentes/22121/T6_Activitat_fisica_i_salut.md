@@ -1,10 +1,13 @@
-# T6. Activitat física i salut
+# T-6. Activitat física i salut
 
 ## 1. Capacitat cardiorespiratòria
 
+
+La **capacitat cardiorespiratòria** és una de les qualitats de la condició física relacionades amb la salut. En aquest tema estudiam els sistemes d’obtenció d’energia, l’evolució de les capacitats aeròbica i anaeròbica i el disseny d’activitats adaptades a l’edat escolar.
+
 ### 6.1.1. Model per a la salut
 
-El Model per a la Salut busca minimitzar problemes de salut mitjançant hàbits d'exercici físic duradors en la infància i l'adolescència.
+Abans d’estudiar la capacitat cardiorespiratòria, convé recuperar el propòsit del model per a la salut: afavorir que els hàbits actius adquirits durant la infància i l’adolescència perdurin al llarg de la vida.
 
 - Recordatori de conceptes del ‘Model per a la Salut’:
 - Objectiu de fomentar un efecte durador.
@@ -20,13 +23,13 @@ El Model per a la Salut busca minimitzar problemes de salut mitjançant hàbits 
 
 ### 6.1.2. Concepte de salut
 
-La salut es defineix com un estat de complet benestar físic, mental i social, no només com l'absència d'afeccions o malalties, segons l'OMS de 1948.
+La salut és el concepte central del model d’educació física estudiat. La definició de l’OMS recull les dimensions física, mental i social del benestar.
 
 - **Concepte de salut (OMS, 1948)**: “La salut és un estat de complet benestar físic, mental i social, i no tan sols la absència d’afeccions o malalties”.
 
 ### 6.1.3. Activitat física, exercici físic i condició física
 
-Es defineixen activitat física, exercici físic i condició física, detallant-ne els mètodes de valoració, les qualitats, la relació amb la salut i la bateria ALPHA-Fitness estesa.
+L’activitat física, l’exercici físic i la condició física permeten situar les diferents capacitats que es treballen en educació física. També cal distingir la competència motriu, les capacitats motrius i les habilitats motrius per comprendre com es relacionen.
 
 - Activitat física (mètodes de valoració).
 - Exercici físic (millora de la condició física).
@@ -63,6 +66,8 @@ Segons l’esquema d’Ortega, Ruiz, Castillo i Sjöström (2008), la condició 
 
 **Bateria ALPHA-Fitness estesa**
 
+La bateria **ALPHA-Fitness** estesa agrupa proves per valorar diferents components de la condició física relacionada amb la salut. La taula mostra quines proves corresponen a cada component.
+
 | Component de la condició física relacionada amb la salut | Proves |
 |---|---|
 | Capacitat aeròbica | Test d’anada i tornada de 20 m |
@@ -82,7 +87,7 @@ El diagrama diferencia els factors presents durant i després de l’exercici en
 
 ### 6.1.4. Capacitat cardiorespiratòria
 
-La capacitat cardiorespiratòria és una qualitat fonamental de la condició física relacionada amb la salut i mesura l'estat del sistema cardiovascular, respiratori i metabòlic.
+La **capacitat cardiorespiratòria (CC)** està relacionada amb el funcionament dels sistemes cardiovascular i respiratori durant l’exercici. Per estudiar-la cal conèixer la importància de la capacitat aeròbica, els seus indicadors i la seva relació amb la salut.
 
 - Qualitat fonamental de la CF relacionada amb la salut.
 - Importància de la capacitat aeròbica.
@@ -100,7 +105,7 @@ La figura distingeix activitat física (dins la qual hi ha exercici físic i esp
 
 ### 6.1.5. Sistemes energètics: ATP, PCr i reserves
 
-L'ATP i la fosfocreatina són reserves energètiques immediates i explosives d'emmagatzematge limitat, mentre que carbohidrats, greixos i proteïnes permeten la producció sostinguda d'energia.
+Per dur a terme les funcions del cos i l’exercici físic necessitam energia. L’ATP és la font immediata d’energia, però les seves reserves són limitades; per això cal estudiar la fosfocreatina i els altres substrats que permeten reposar-lo.
 
 - Energia d’ús immediat ATP (Adenosina trifosfat).
 - Emmagatzemat als teixits corporals.
@@ -137,7 +142,7 @@ Són valors aproximats que poden variar molt segons la mida de la persona, el gr
 
 ### 6.1.6. Sistema ATP-PCr (fosfagen)
 
-El sistema ATP-PCr és un procés de reaccions químiques retroalimentades per obtenir energia mitjançant la ruptura de l'ATP i la renovació ràpida dels seus magatzems amb la PCr en activitats de curta duració.
+El **sistema ATP-PCr**, o sistema del fosfagen, permet disposar d’energia ràpidament durant activitats de curta durada. El seu funcionament es basa en l’alliberament d’energia de l’ATP i la reposició ràpida d’aquesta molècula amb la participació de la fosfocreatina.
 
 - Sistema ATP-PCr:
 - Resum del que suposa obtenir energia mitjançant ATP i PCr.
@@ -149,7 +154,7 @@ La molècula d’ATP es romp i allibera energia. La PCr renova ràpidament els m
 
 ### 6.1.7. Sistema glucolític
 
-El sistema glucolític utilitza el glucogen muscular per generar ATP mitjançant la glucòlisi durant activitats d'alta intensitat de 30 a 120 segons.
+El **sistema glucolític** és una altra via de reposició de l’ATP. Utilitza el glucogen muscular i permet sostenir esforços d’intensitat elevada durant un temps més llarg que el sistema ATP-PCr.
 
 - Sistema glucolític:
 - No es un sistema que es pugui utilitzar directament com a font d’energia, però es una via ràpida per a reposar i reemplaçar l’ATP ràpidament en cas de que sigui necessari.
@@ -160,7 +165,7 @@ La glucòlisi pot ser **anaeròbica o aeròbica**; la primera es relaciona amb l
 
 ### 6.1.8. Sistema de betaoxidació (aeròbic)
 
-El sistema de betaoxidació aeròbic obté energia mitjançant el cicle de Krebs a partir de glucosa, triglicèrids i àcids grassos amb presència constant d'oxigen.
+El sistema aeròbic permet obtenir energia mitjançant el processament de diferents nutrients amb una disponibilitat suficient d’oxigen. Per comprendre quan predomina cada sistema energètic, es comparen els substrats, la intensitat i la durada de les activitats.
 
 - Sistema betaoxidació (aeròbic):
 - Sistema per el qual s’obté energia del processament aeròbic, és a dir, amb presencia constant de la captació suficient d’oxigen, del processament aeròbic de carbohidrats, greixos i petites quantitats de proteïnes a través del procés conegut com a CICLE DE KREBS.
@@ -185,7 +190,7 @@ Durant la major part dels exercicis funcionen tots els sistemes en algun grau; e
 
 ### 6.1.9. Desenvolupament de la capacitat cardiorespiratòria
 
-S’analitzen tres factors fisiològics del desenvolupament evolutiu de la capacitat cardiorespiratòria: el pic màxim d’O2, el llindar del lactat i l’economia de carrera.
+La capacitat cardiorespiratòria experimenta canvis amb el creixement i la maduració. Per entendre aquesta evolució s’estudien tres factors fisiològics: el pic màxim d’oxigen, el llindar del lactat i l’economia de carrera.
 
 - 3 factors fisiològics del desenvolupament evolutiu:
 - Pic màxim d’O2 → correspon a la despesa cardíaca i a la capacitat dels músculs d’extraure i utilitzar energia.
@@ -201,7 +206,7 @@ S’analitzen tres factors fisiològics del desenvolupament evolutiu de la capac
 
 ### 6.1.10. Capacitat anaeròbica
 
-La capacitat anaeròbica millora evolutivament segons l'edat i depèn de la massa muscular, l'activitat glucolítica i la coordinació neuromuscular.
+La **capacitat anaeròbica** es desenvolupa a mesura que els infants creixen i maduren. Els canvis en la massa muscular, l’activitat glucolítica i la coordinació neuromuscular influeixen en la capacitat de produir esforços intensos.
 
 - Millora evolutiva i madurativament.
 - **3 factors del desenvolupament de la capacitat**: increment de la massa muscular, increment activitat glucolítica, millora de la coordinació neuromuscular.
@@ -210,7 +215,7 @@ La capacitat anaeròbica millora evolutivament segons l'edat i depèn de la mass
 
 ### 6.1.11. Capacitat aeròbica
 
-La capacitat aeròbica millora mitjançant tres sessions setmanals de 30 a 60 minuts a una intensitat del 85% de la freqüència cardíaca màxima.
+El treball de la **capacitat aeròbica** s’ha d’adaptar al nivell i a la maduració dels practicants. Aquest apartat relaciona les adaptacions que es produeixen amb l’edat i les variables que cal considerar per dissenyar les sessions.
 
 - El que hem de tenir clar és que hi ha unes edats òptimes per a fer treball específic de certes capacitats, però que aquestes capacitats (força, resistència, velocitat, flexi) es poden treballar a qualsevol edat, sempre i quan estiguin adaptades al nivell i competència dels practicants (PEX força amb propi cos i no amb peses fins al pic de creixement).
 - Tenir clar també que tot i que podem treballar les capacitats en qualsevol edat, no hi haurà unes adaptacions màximes d’aquestes fins a un nivell de maduració adequat dels practicants
@@ -230,7 +235,7 @@ Segons la taula de factors per maximitzar el VO₂ pic en joves (Armstrong i Bar
 
 ### 6.1.12. Disseny d’activitats
 
-Es presenten recomanacions de freqüència, durada, intensitat i format per dissenyar activitats que millorin les capacitats aeròbica i anaeròbica mitjançant enfocaments mixtos com sprints, HIIT, jocs reduïts, esports i circuits.
+El disseny d’activitats per millorar la capacitat cardiorespiratòria ha de tenir en compte tant la capacitat aeròbica com l’anaeròbica. A l’àmbit escolar es planteja combinar diferents mètodes, adaptant-ne la freqüència, la intensitat, la durada i el format.
 
 | Variable | Recomanació general per millorar les capacitats aeròbica i anaeròbica |
 |---|---|
@@ -256,7 +261,7 @@ Els mètodes per a un enfocament mixt són les repeticions d’esprints, exercic
 
 ### 6.1.13. Activitat de classe
 
-Activitat de classe en grups de tres per dissenyar un circuit amb enfocament mixt que millori la condició física mitjançant la definició de temps, intensitat, repeticions, sèries i descansos.
+L’activitat de classe consisteix a dissenyar un circuit de millora de la capacitat cardiorespiratòria amb un enfocament mixt i concretar les variables de les tasques.
 
 - Grups de 3.
 - Realitzar proposta d’activitat per a la millora de la CC.
@@ -266,15 +271,18 @@ Activitat de classe en grups de tres per dissenyar un circuit amb enfocament mix
 
 ### 6.1.14. Recurs complementari
 
-Enllaç a un vídeo de La EF del siglo XXI sobre recursos complementaris per a l'educació física.
+Les presentacions inclouen el recurs audiovisual següent com a complement del tema de capacitat cardiorespiratòria.
 
 - https://www.youtube.com/watch?v=fsiyBHUGE34&ab_channel=LaEFdelsigloXXI
 
 ## 2. La força
 
+
+Aquest tema se centra en la **força** com a capacitat condicional relacionada amb la salut. Estudiam el sistema musculoesquelètic, l’evolució de la força amb la maduració, les evidències sobre el treball de força en edat escolar i les recomanacions per dissenyar activitats.
+
 ### 6.2.1. Recordatori de conceptes
 
-El recordatori defineix la capacitat física, els sistemes implicats, els tipus de capacitat, els processos energètics i els factors fisiològics del desenvolupament evolutiu.
+Abans d’introduir la força muscular, es recuperen els conceptes de condició física, capacitat cardiorespiratòria i sistemes energètics, que permeten situar el treball de força dins el conjunt de les capacitats físiques.
 
 - Capacitat d’una persona de realitzar activitat física i/o de suportar una sobrecàrrega física.
 - Musculoesquelètica, cardiorespiratòria, hematocirulatòria, endocrinometabòlica i psiconeurològica.
@@ -311,6 +319,8 @@ Les tres afirmacions que la presentació tracta com a **mites** són que les act
 
 **Entrenament de força en edat escolar: risc real o mite?**
 
+Per analitzar els mites relacionats amb l’entrenament de força en infants, es recullen les advertències i les conclusions dels articles i documents del material original. La taula permet comparar els riscos assenyalats i les recomanacions de cada font.
+
 | Article o document | Riscos o advertiments | Recomanacions o conclusions |
 |---|---|---|
 | AAP 1990 — *Strength training* | Risc de lesions a les plaques de creixement, sobretot en halterofília, powerlifting i culturisme en infants. | Gran prudència; evitar esports de força competitius i càrregues màximes en menors. |
@@ -323,7 +333,7 @@ Les tres afirmacions que la presentació tracta com a **mites** són que les act
 
 ### 6.2.4. Sistema musculoesquelètic
 
-Es descriu la composició, jerarquia i tipus de fibres del sistema musculoesquelètic, incloent-hi la contracció lenta i ràpida.
+Per entendre la producció de força cal conèixer l’organització del múscul i els elements que intervenen en el moviment. El tipus de fibres musculars i el reclutament de les unitats motores també formen part de l’estudi del sistema musculoesquelètic.
 
 - Músculs + del 40% de la massa corporal, magatzems d’energia i localització de gran part de les reaccions energètiques del nostre cos (metabolisme).
 - Músculs responsables del moviment corporal, ancorats en els ossos (contracció i relaxació).
@@ -350,7 +360,7 @@ La figura d’unitat motora mostra les dendrites, el nucli, l’axó terminal, l
 
 ### 6.2.5. Desenvolupament evolutiu
 
-El desenvolupament evolutiu de la força es basa en mecanismes neuromusculars durant la infància i en factors hormonals com els andrògens i la hipertròfia a partir de la pubertat.
+Els mecanismes que expliquen la millora de la força canvien al llarg de la infància i l’adolescència. En les primeres etapes destaquen els factors neuromusculars, mentre que durant i després de la pubertat adquireixen més importància els canvis musculars i hormonals.
 
 - En infants principalment predomini de mecanismes i factors neuromusculars (poc nivell d’andrògens).
 - Increment maduratiu en el reclutament, activació i coordinació d’UMs.
@@ -371,7 +381,7 @@ La figura il·lustra l’evolució del rendiment neuromuscular de la infància a
 
 ### 6.2.6. Disseny d’activitats
 
-El disseny d'activitats de força muscular per a infants de 7-8 anys requereix considerar variables com la selecció d'exercicis, l'ordre, les sèries, la intensitat, la recuperació, la velocitat d'execució i la freqüència.
+El disseny d’un programa de força en edat escolar requereix adaptar els exercicis al domini corporal i al nivell de maduració de l’alumnat. També cal seleccionar i combinar amb cura les variables de les activitats per afavorir les adaptacions.
 
 - Consens en establir edat d’inici en 7-8 anys (control corporal i de musculatura postural).
 - Activitats variades amb combinacions de sèries i de repeticions per a provocar estímuls adequats.
@@ -412,13 +422,13 @@ Es recomana combinar activitats de força amb exercicis pliomètrics, progressan
 
 ### 6.2.8. Fundamental Integrative Training
 
-El mètode de millora de la força muscular en l'àmbit escolar es basa en les recerques de Bruno, Faigenbaum, Farrell, Bukowsky i Myer.
+Entre les propostes per treballar la força muscular dins l’escola, les presentacions recullen el mètode **Fundamental Integrative Training** i les referències associades.
 
 - Mètode de millora de la força muscular en l’àmbit escolar. Bruno & Faigenbaum (2019), Bruno & Farrell (2017), Bukowsky, Faigenbaum, & Myer (2014), Faigenbaum & Bruno (2017).
 
 ### 6.2.9. Activitat de classe
 
-Activitat en grups de tres per recercar consensos sobre el treball de força en edat escolar, extreure'n les idees rellevants i realitzar una exposició amb debat.
+En aquesta activitat es proposa treballar en grup per analitzar les evidències sobre el treball de força en edat escolar i exposar les conclusions de manera raonada.
 
 - Grups de 3.
 - Recerca en grup d’evidències/consensos sobre el treball de força en edat escolar.
@@ -426,9 +436,12 @@ Activitat en grups de tres per recercar consensos sobre el treball de força en 
 
 ## 3. Velocitat i agilitat
 
+
+La **velocitat** i l’**agilitat** són capacitats relacionades amb els moviments ràpids del cos. Aquest tema diferencia els seus components, estudia com evolucionen amb la maduració i recull orientacions per treballar-les mitjançant activitats adaptades.
+
 ### 6.3.1. Recordatori
 
-El recordatori abasta la condició física, les capacitats cardiorespiratòria i força, els sistemes energètics, el desenvolupament evolutiu i la composició del sistema musculoesquelètic.
+Per situar la velocitat i l’agilitat dins la condició física, es revisen els conceptes treballats anteriorment sobre les capacitats físiques, els sistemes energètics i la força muscular.
 
 - Condició física, funcions, estructures i qualitats.
 - Capacitat cardiorespiratòria, sistemes energètics, desenvolupament evolutiu i maduratiu.
@@ -436,14 +449,14 @@ El recordatori abasta la condició física, les capacitats cardiorespiratòria i
 
 ### 6.3.2. Conceptes de velocitat i agilitat
 
-La velocitat és la capacitat de moure el cos el més ràpid possible, mentre que l'agilitat implica moure's ràpidament canviant de direcció amb control i equilibri.
+La velocitat i l’agilitat estan relacionades, però no fan referència exactament al mateix. La primera se centra en la rapidesa del moviment, mentre que l’agilitat incorpora també els canvis de direcció i el control corporal.
 
 - Velocitat → Capacitat de moure el cos o parts del cos el més ràpid possible. Diferents manifestacions. La força com a element fonamental en velocitat inicial explosiva.
 - Agilitat → capacitat de moure’s ràpidament i de canviar de direcció mentre es manté el control i l’equilibri. Combinació d’elements de força, velocitat, equilibri, potència i coordinació.
 
 ### 6.3.3. Velocitat: fases
 
-La velocitat es compon de tres fases: reacció o inicial, acceleració i màxima, a més dels conceptes de sprint i desacceleració.
+Durant una acció de velocitat es poden distingir diferents fases, des de la reacció inicial fins al moment en què s’assoleix la velocitat màxima. També cal considerar la desacceleració i l’esprint.
 
 - **3 fases**: reacció / inicial (de situació en estàtic als primers 5 metres), acceleració (fase en la qual s’assoleix la velocitat màxima, 15-30 metres) i màxima (punt a on el desplaçament ja no pot ser més ràpid).
 - **Conceptes de la velocitat**: sprint, desacceleració.
@@ -451,7 +464,7 @@ La velocitat es compon de tres fases: reacció o inicial, acceleració i màxima
 
 ### 6.3.4. Desenvolupament evolutiu de la velocitat
 
-El desenvolupament evolutiu de la velocitat presenta dos pics, el primer dels 5 als 9 anys i el segon a l'adolescència, amb canvis en la longitud i freqüència de la gambada segons el pic de velocitat de creixement.
+La velocitat evoluciona al llarg del creixement, amb períodes de millora associats a la maduració nerviosa, els canvis corporals i els factors biomecànics de la carrera. La longitud i la freqüència de la gambada són dos dels elements que s’estudien.
 
 - Dos pics d’evolució, dels 5 als 9 anys, abans de la pubertat (donada sobretot per la maduració del sistema nerviós, millora del reclutament motor i dels patrons de coordinació). ADOLESCÈNCIA millora per creixement d’extremitats, augment massa corporal i desenvolupament metabolisme anaeròbic. En aquest segon pic es comencen a veure diferències entre sexes.
 - **FACTORS BIOMECÀNICS**: longitud i freqüència de la gambada. Relació directe entre maduració/evolució i aspectes de la gambada com la freqüència/longitud.
@@ -482,11 +495,13 @@ PHV = pic de velocitat de creixement en alçada. Llegenda: ≈ sense canvi o apr
 
 ### 6.3.5. Disseny d’activitats de velocitat
 
-La planificació de la velocitat s'estructura per etats maduratius, combinant habilitats motrius, tècnica d'esprint, pliometria i força segons el desenvolupament de l'infant i l'adolescent.
+El treball de la velocitat s’organitza progressivament segons l’etapa de desenvolupament. Les activitats poden incidir en les habilitats motrius, la tècnica de carrera i els esprints, amb prioritats diferents segons la maduració.
 
 - Activitats específiques per a la millora de la velocitat.
 
 **Planificació a llarg termini de la velocitat**
+
+La planificació següent diferencia les prioritats del treball de velocitat i les activitats complementàries en funció de les etapes de desenvolupament.
 
 | Etapa | Prioritat de velocitat | Entrenament complementari i recomanacions |
 |---|---|---|
@@ -504,18 +519,20 @@ Amb l’augment de l’edat d’entrenament (de 0 a 12 anys o més d’experièn
 
 ### 6.3.6. Recomanacions
 
-Es presenten tres mètodes bàsics per a la millora: activitats de tècnica, habilitats d'esprints amb resistència o assistits, i treball de força, potència i mobilitat.
+Per millorar la velocitat es proposen mètodes que combinen la tècnica, les habilitats d’esprint i el treball de les capacitats físiques implicades.
 
 - **3 mètodes bàsics per a la millora**: activitats de tècnica, habilitats d'esprints (amb resistència i/o assistits), treball de força/potència i de la mobilitat.
 
 ### 6.3.7. Agilitat
 
-L'agilitat es defineix com a moviments ràpids amb canvis de direcció o velocitat, classificada en quatre tipus segons la incertesa i depenent de la percepció i el canvi de direcció.
+L’**agilitat** combina la rapidesa del moviment amb la capacitat d’ajustar-lo davant un estímul. Per estudiar-la es distingeixen diferents tipus d’agilitat i els components físics i perceptius que intervenen en la resposta.
 
 - Moviments ràpids del cos que requereixen de canvis de direcció, de velocitat o ambdues respostes a un estímul.
 - https://g-se.com/es/agilidad-y-deporte
 
 **Classificació de l’agilitat (adaptada de Chelladurai, 1976)**
+
+La classificació de Chelladurai diferencia quatre tipus d’agilitat segons si es coneixen prèviament el moment i la direcció del moviment. Els exemples esportius permeten distingir aquestes situacions.
 
 | Tipus | Definició | Exemple esportiu |
 |---|---|---|
@@ -531,7 +548,7 @@ L’agilitat depèn de dues grans dimensions:
 
 ### 6.3.8. Desenvolupament evolutiu de l’agilitat
 
-L'evolució de l'agilitat depèn del desenvolupament de les estructures físiques i de la millora cognitiva per a la presa de decisions, amb canvis significatius entre sexes a partir de la pubertat.
+L’evolució de l’agilitat depèn tant dels canvis en la capacitat física de modificar la direcció com de la maduració dels mecanismes de percepció i presa de decisions. Aquestes dues dimensions no evolucionen necessàriament de la mateixa manera.
 
 - Canvi de direcció i la funció cognitiva com a mecanismes significatius en l’evolució.
 - Sense canvis significatius fins a la pubertat entre sexes en la capacitat de canvis de direcció.
@@ -544,12 +561,14 @@ L'evolució de l'agilitat depèn del desenvolupament de les estructures físique
 
 ### 6.3.9. Disseny d’activitats d’agilitat
 
-Es presenta la distribució del temps d'entrenament de l'agilitat segons l'etapa de maduració i l'enfocament en habilitats motrius, canvis de direcció i agilitat reactiva.
+Les activitats d’agilitat es poden plantejar amb diferents graus de complexitat segons l’etapa madurativa. Es proposa variar els exercicis i combinar el treball de les habilitats motrius, els canvis de direcció i l’agilitat reactiva.
 
 - Activitats específiques per a la millora de l’agilitat i diversificació dels exercicis oferts.
 - https://www.researchgate.net/publication/271636448_Considerations_for_the_Development_of_Agility_During_Childhood_and_Adolescence
 
 **Distribució orientativa del temps d’entrenament de l’agilitat segons la maduració**
+
+La taula mostra com es distribueix el temps d’entrenament entre els tres components del treball de l’agilitat i com varia el nivell d’estructuració a mesura que avança la maduració.
 
 | Etapa | Habilitats motrius fonamentals (FMS) | Velocitat de canvi de direcció (CODS) | Entrenament de l’agilitat reactiva (RAT) | Nivell d’estructuració |
 |---|---:|---:|---:|---|
@@ -566,7 +585,7 @@ Es presenta la distribució del temps d'entrenament de l'agilitat segons l'etapa
 
 ### 6.3.10. Activitat de classe
 
-Activitat de classe que consisteix en el disseny de circuits de condició física per grups de tres persones, amb argumentació de les càrregues i exercicis.
+L’activitat de classe proposa dissenyar un circuit de condició física i justificar tant la selecció dels exercicis com les càrregues de treball.
 
 - Grups de 3.
 - Disseny de circuit de condició física.
@@ -574,9 +593,12 @@ Activitat de classe que consisteix en el disseny de circuits de condició físic
 
 ## 4. Ensenyança de la condició física en l’àmbit escolar
 
+
+El treball de la condició física en l’àmbit escolar ha d’ajustar-se al desenvolupament de l’alumnat i afavorir la motivació. Aquest tema reuneix criteris pedagògics, orientacions sobre el feedback i models de desenvolupament de les capacitats condicionals.
+
 ### 6.4.1. Recordatori
 
-Les condicions físiques, les capacitats cardiorespiratòria i de força, la velocitat i l'agilitat inclouen les seves estructures, desenvolupament evolutiu i recomanacions per al disseny d'activitats.
+Abans d’estudiar com ensenyar la condició física en l’àmbit escolar, es recuperen els continguts sobre capacitat cardiorespiratòria, força, velocitat i agilitat, així com les seves característiques evolutives.
 
 - Condició física, funcions, estructures i qualitats.
 - Capacitat cardiorespiratòria, sistemes energètics, desenvolupament evolutiu i maduratiu.
@@ -585,7 +607,7 @@ Les condicions físiques, les capacitats cardiorespiratòria i de força, la vel
 
 ### 6.4.2. Etapes maduratives, motivació, indicacions i feedback
 
-Es presenta la relació entre les etapes maduratives de Piaget i les estratègies de motivació, indicacions i feedback adaptades a cada edat cognitiva.
+Per ensenyar la condició física a l’escola cal tenir presents l’etapa de desenvolupament de l’infant i la manera de motivar-lo. Les etapes de Piaget serveixen de referència per relacionar les característiques cognitives amb les formes d’intervenció docent.
 
 - La condició física és un contingut poc motivant en edat escolar (potenciar i transmetre motivació per la tasca).
 - Presentar continguts en funció de l’etapa madurativa i evolutiva de l’infant (dinamitzar i jugar).
@@ -594,6 +616,8 @@ Es presenta la relació entre les etapes maduratives de Piaget i les estratègie
 - Relació etapes Piaget amb fases d’ensenyança esportiva.
 
 **Relació entre Piaget i les etapes d’entrenament juvenil**
+
+La taula relaciona les etapes del desenvolupament cognitiu amb les edats i les característiques que cal tenir en compte durant l’ensenyança i l’entrenament juvenil.
 
 | Etapa | Edat | Característiques cognitives |
 |---|---|---|
@@ -632,7 +656,7 @@ La recomanació textual del professor (a continuació) demana evitar el feedback
 
 ### 6.4.3. Decàleg pedagògic
 
-El Decàleg pedagògic presenta deu principis clau per a la docència, com el feedback verbal, el clima favorable i la participació activa.
+El **decàleg pedagògic** recull deu orientacions per a la intervenció docent en el treball de la condició física. Inclou aspectes de comunicació, observació, feedback i creació d’un clima favorable a l’aprenentatge.
 
 1. **Feedback verbal:** combinar feedback visual i verbal, amb èmfasi intern o extern.
 2. **Escoltar i aprendre:** estar atents a qualsevol oportunitat d’aprendre dels alumnes.
@@ -647,7 +671,7 @@ El Decàleg pedagògic presenta deu principis clau per a la docència, com el fe
 
 ### 6.4.4. Model per al desenvolupament de les capacitats condicionals
 
-El model proposa dues etapes d'intervenció, primera infància i etapa prepuberal, i detalla el Model compost de desenvolupament juvenil amb edats i capacitats condicionals.
+El model de desenvolupament de les capacitats condicionals adapta el treball físic a les etapes de creixement. En l’àmbit escolar destaca la diferenciació entre la primera infància i l’etapa prepuberal, amb prioritats diferents per a cadascuna.
 
 - Principal model d’aplicació proposa una ensenyança des de dos etapes d’intervenció: primera infància i etapa prepuberal.
 - **Primera infància**: jocs, patrons de moviment adaptats i aprenentatge HM (promoure diversió i interacció social).
@@ -668,7 +692,7 @@ El gràfic posa especial èmfasi en les FMS i la força en la primera infància;
 
 ### 6.4.5. Activitat de classe
 
-Activitat en grups de tres persones durant vint minuts per dissenyar una sessió de condició física i justificar-ne els exercicis i càrregues.
+L’activitat final consisteix a dissenyar una sessió centrada en una capacitat física i justificar l’elecció de les tasques i de les càrregues de treball.
 
 - Grups de 3.
 - 20 minuts.

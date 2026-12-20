@@ -18,7 +18,6 @@ async function sinDesborde(page: Page): Promise<void> {
 }
 
 test('Test · pasaje y concepto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   const href = await alPorQue(page, '/jugar?tipo=test&ids=t8-q4&n=1');
   expect(href).toContain('a=t8-q4');
   expect(href).toContain('resaltar=');
@@ -31,7 +30,6 @@ test('Test · pasaje y concepto', async ({ page }) => {
 });
 
 test('Test · pasaje sin concepto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   const href = await alPorQue(page, '/jugar?tipo=test&ids=t8-q23&n=1');
   expect(href).toContain('a=t8-q23');
   expect(href).not.toContain('resaltar=');
@@ -42,7 +40,6 @@ test('Test · pasaje sin concepto', async ({ page }) => {
 });
 
 test('Test · sin pasaje con concepto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   const href = await alPorQue(page, '/jugar?tipo=test&ids=t8-q1&n=1');
   expect(href).toContain('resaltar=');
   expect(href).toContain('c=');
@@ -54,7 +51,6 @@ test('Test · sin pasaje con concepto', async ({ page }) => {
 });
 
 test('Test · sin pasaje ni concepto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   const href = await alPorQue(page, '/jugar?tipo=test&ids=t8-q3&n=1');
   expect(href).not.toContain('resaltar=');
   await expect(page.locator('.porque-panel')).toBeVisible();
@@ -65,7 +61,6 @@ test('Test · sin pasaje ni concepto', async ({ page }) => {
 });
 
 test('V/F · pasaje y concepto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   const href = await alPorQue(page, '/jugar?tipo=vf&ids=t8-vf3&n=1');
   expect(href).toContain('a=t8-vf3');
   expect(href).toContain('resaltar=');
@@ -78,7 +73,6 @@ test('V/F · pasaje y concepto', async ({ page }) => {
 });
 
 test('V/F · pasaje sin concepto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   const href = await alPorQue(page, '/jugar?tipo=vf&ids=t8-vf8&n=1');
   expect(href).toContain('a=t8-vf8');
   expect(href).not.toContain('resaltar=');
@@ -89,7 +83,6 @@ test('V/F · pasaje sin concepto', async ({ page }) => {
 });
 
 test('V/F · sin pasaje ni concepto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('brot-registro', 'tecnico'));
   const href = await alPorQue(page, '/jugar?tipo=vf&ids=t8-vf1&n=1');
   expect(href).not.toContain('resaltar=');
   await expect(page.locator('.porque-panel')).toBeVisible();

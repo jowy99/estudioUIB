@@ -10,10 +10,15 @@ Tot el que se sap sobre l'origen de la vida (la primera cèl·lula) són hipòte
 
 #### 1.1.1. Hipòtesis històriques i científiques
 
-- **Creacionisme:** la vida es va originar per un acte diví.
-- **Generació espontània:** la vida pot sorgir de manera sobtada a partir de matèria inert en descomposició. Per exemple, els cucs de la carn podrida.
+Al llarg de la història s'han plantejat diferents hipòtesis per explicar com es va originar la vida a la Terra. Entre les primeres explicacions trobam el creacionisme i la generació espontània, que proposen dues maneres diferents d'entendre l'origen de la vida.
+
+**Creacionisme.** La vida es va originar per un acte diví.
+
+**Generació espontània.** La vida pot sorgir de manera sobtada a partir de matèria inert en descomposició. Per exemple, els cucs de la carn podrida.
 
 #### 1.1.2. Hipòtesis científiques modernes
+
+Les hipòtesis científiques modernes plantegen dues possibles explicacions sobre l'origen de la vida: que es formàs a partir de processos químics a la Terra primitiva o que la matèria orgànica hi arribàs des de l'exterior.
 
 **Hipòtesi del brou primordial o prebiòtic (teoria d'Oparin i Haldane).** La vida es va originar a partir de processos químics en els oceans primitius d'un planeta jove i molt actiu.
 
@@ -38,6 +43,8 @@ Els apunts recullen les evidències següents de l'existència de vida fa aproxi
 
 ### 1.3. Cronologia de les primeres formes de vida i de l'evolució
 
+Des de l'aparició de les primeres formes de vida fins a l'ésser humà, l'evolució ha passat per diferents etapes. La cronologia següent situa els esdeveniments més destacats i permet comparar el temps transcorregut entre ells. Les dates expressades en MA corresponen a milions d'anys.
+
 | Data | Esdeveniment |
 | --- | --- |
 | 4.000 MA | Comença la vida. Apareixen els primers microfòssils i estromatòlits (bacteris unicel·lulars, procariotes, heteròtrofs i anaeròbics). |
@@ -61,7 +68,7 @@ Anotació complementària: **òrgans vestigials**, com el còccix i l'apèndix (
 
 ### 2.1. Observació de les cèl·lules
 
-**Robert Hooke (1665)** va ser el primer a observar cèl·lules al microscopi (cel·les).
+L'estudi de la cèl·lula està relacionat amb les observacions fetes al microscopi. **Robert Hooke (1665)** va ser el primer a observar cèl·lules al microscopi (cel·les).
 
 ### 2.2. Tipus de cèl·lules
 
@@ -80,6 +87,8 @@ Els apunts relacionen els tipus de cèl·lules amb els regnes i fan una anotaci�
 *La correspondència A/V es manté segons l'esquema manuscrit, sense validar-ne la classificació.*
 
 ### 2.3. Teoria cel·lular
+
+La teoria cel·lular explica quin paper té la cèl·lula en els éssers vius, com s'origina i quines funcions du a terme. Es pot estructurar en quatre principis:
 
 1. La unitat estructural i funcional dels éssers vius és la **cèl·lula**.
 2. Tots els éssers vius estan constituïts per unitats bàsiques (cèl·lules).
@@ -103,11 +112,11 @@ La cèl·lula procariota no té nucli. L'esquema de l'estructura d'un bacteri id
 
 ### 2.5. Cèl·lula eucariota
 
-La forma de la cèl·lula depèn de la seva funció.
+Dins les cèl·lules eucariotes distingim la cèl·lula animal i la vegetal. Per estudiar-les, ens fixam en els elements i orgànuls que formen part de cadascuna. La forma de la cèl·lula depèn de la seva funció.
 
 #### 2.5.1. Cèl·lula animal
 
-El dibuix identifica els elements següents:
+Per estudiar l'estructura de la cèl·lula animal, distingim els elements cel·lulars i els diferents orgànuls que apareixen al dibuix:
 
 - Membrana cel·lular.
 - Nucli (membrana nuclear i ADN).
@@ -123,7 +132,7 @@ La membrana cel·lular, el nucli i el citoplasma estan assenyalats com a **eleme
 
 #### 2.5.2. Cèl·lula vegetal
 
-El dibuix identifica els elements següents:
+La cèl·lula vegetal comparteix diversos elements amb l'animal i presenta estructures com la paret cel·lular, els cloroplasts i un vacúol gran. El dibuix identifica els elements següents:
 
 - Paret cel·lular.
 - Membrana.
@@ -138,6 +147,8 @@ El dibuix identifica els elements següents:
 
 ### 2.6. Elements cel·lulars
 
+Per entendre l'estructura de la cèl·lula, cal conèixer els seus elements i la funció que compleix cadascun. Entre aquests elements trobam la membrana, el citoplasma, el nucli i la paret cel·lular.
+
 | Element | Característiques i funcions |
 | --- | --- |
 | Membrana cel·lular | Delimita la cèl·lula respecte de l'exterior i participa en el transport de substàncies entre l'interior i l'exterior. És semipermeable. Entren nutrients, O₂ i H₂O; surten CO₂ i substàncies de rebuig. |
@@ -147,7 +158,11 @@ El dibuix identifica els elements següents:
 
 ### 2.7. Orgànuls cel·lulars
 
+Els orgànuls cel·lulars duen a terme diferents funcions, com la síntesi i el transport de substàncies, la respiració cel·lular o la divisió de la cèl·lula.
+
 #### 2.7.1. Reticle endoplasmàtic i ribosomes
+
+El reticle endoplasmàtic i els ribosomes estan relacionats amb la síntesi de substàncies. Es distingeixen el reticle rugós i el llis segons si tenen ribosomes adossats o no.
 
 - **Reticle endoplasmàtic rugós:** té ribosomes adossats i és responsable de la síntesi de proteïnes.
 - **Reticle endoplasmàtic llis:** no té ribosomes i és responsable de la síntesi i el transport de lípids.
@@ -155,7 +170,7 @@ El dibuix identifica els elements següents:
 
 #### 2.7.2. Aparell de Golgi
 
-Modifica i transporta les proteïnes i els lípids fabricats al reticle endoplasmàtic mitjançant vesícules cap a l'interior o l'exterior de la cèl·lula.
+L'**aparell de Golgi** està relacionat amb les substàncies fabricades al reticle endoplasmàtic. Modifica i transporta les proteïnes i els lípids mitjançant vesícules cap a l'interior o l'exterior de la cèl·lula.
 
 #### 2.7.3. Mitocondris
 
@@ -166,6 +181,8 @@ Als mitocondris es du a terme la **respiració cel·lular**:
 **Nutrients + O₂ → H₂O + CO₂ + energia (ATP).**
 
 #### 2.7.4. Altres orgànuls
+
+A més dels orgànuls relacionats amb la síntesi, el transport i la respiració cel·lular, trobam altres orgànuls amb funcions específiques d'emmagatzematge, digestió, divisió cel·lular i fotosíntesi.
 
 | Orgànul | Funció |
 | --- | --- |
@@ -197,6 +214,8 @@ Una **espècie** és un conjunt d'organismes o poblacions naturals capaços d'en
 
 ### 3.2. Els tres dominis dels éssers vius
 
+Els éssers vius es classifiquen en tres dominis: Archaea, Bacteria i Eukarya. Per distingir-los, ens fixam en la seva organització cel·lular i en els organismes que formen part de cada domini.
+
 - **Archaea i Bacteria:** organismes d'una sola cèl·lula. Semblen simples, però tenen moltes maneres d'alimentar-se i viure.
 - **Eukarya:** animals, plantes, fongs i protists. Poden estar formats per una o moltes cèl·lules.
 
@@ -221,12 +240,18 @@ Anotacions de l'esquema sobre l'origen dels grups:
 
 ### 3.4. Arquees, bacteris i protists
 
+Dins la diversitat dels éssers vius, estudiam les característiques de les arquees, els bacteris i alguns protists. Aquests grups presenten diferents formes de vida i maneres d'alimentar-se.
+
 #### 3.4.1. Arquees (4.000 MA)
+
+Les arquees es caracteritzen per la seva semblança amb els bacteris i per la seva presència en diferents ambients, entre els quals destaquen els ambients extrems.
 
 - Són semblants als bacteris i tenen formes inusuals.
 - Extremòfils: vivien en ambients extrems, com les fonts hidrotermals. Ara n'hi ha pertot.
 
 #### 3.4.2. Bacteris (4.000 MA)
+
+Els bacteris destaquen per la seva abundància i per la diversitat d'hàbitats i metabolismes que presenten.
 
 - Són els éssers vius més abundants, amb una gran varietat d'hàbitats i metabolismes.
 - La majoria són aerobis que mengen substàncies orgàniques, segons els apunts.
@@ -234,6 +259,8 @@ Anotacions de l'esquema sobre l'origen dels grups:
 - **Penicil·lina:** primer fàrmac antibiòtic (fong).
 
 #### 3.4.3. Protists
+
+Per conèixer els protists, podem comparar dos exemples: els paramecis i l'euglena.
 
 - **Paramecis:** protists ciliats, de forma ovalada, que viuen en aigua dolça estancada.
 - **Euglena:** protista autòtrof fotosintètic, però heteròtrof quan no té llum.
@@ -256,7 +283,11 @@ La biodiversitat és essencial per a la vida i aporta beneficis directes en l'à
 
 ### 3.7. Pèrdua de biodiversitat i protecció
 
+La biodiversitat es pot veure afectada per diferents factors. Per evitar-ne la pèrdua, es plantegen formes de conservació i accions destinades a protegir les espècies i els seus hàbitats.
+
 #### 3.7.1. Causes de la pèrdua de biodiversitat
+
+La pèrdua de biodiversitat està relacionada amb diferents causes, entre les quals trobam la destrucció dels hàbitats, els canvis en el medi i la sobreexplotació de les espècies.
 
 - Destrucció i fragmentació d'hàbitats.
 - Contaminació.
@@ -267,10 +298,14 @@ La biodiversitat és essencial per a la vida i aporta beneficis directes en l'à
 
 #### 3.7.2. Formes de protecció
 
+Es distingeixen dues formes de conservació de la biodiversitat:
+
 - Conservació **in situ**.
 - Conservació **ex situ**.
 
 #### 3.7.3. Accions per evitar la pèrdua de biodiversitat
+
+Per evitar la pèrdua de biodiversitat, es proposen accions de protecció, recuperació i restauració, així com mesures relacionades amb la investigació, la legislació i l'educació.
 
 - Establir llocs protegits.
 - Centres de recuperació i preservació.
@@ -285,13 +320,15 @@ La biodiversitat és essencial per a la vida i aporta beneficis directes en l'à
 
 ### 3.8. Tipus d'espècies segons l'origen i la distribució
 
+Les espècies es poden classificar segons el lloc d'on provenen, la seva distribució geogràfica i els efectes que poden tenir sobre l'ecosistema on viuen. A partir d'aquests criteris distingim les espècies autòctones, introduïdes, endèmiques i invasores.
+
 #### 3.8.1. Espècie autòctona
 
-És un ésser viu originari de l'ecosistema en què viu.
+Una **espècie autòctona** és un ésser viu originari de l'ecosistema en què viu.
 
 #### 3.8.2. Espècie al·lòctona, introduïda, forana o exòtica
 
-És una espècie no nativa del lloc en què es considera introduïda. Els seus exemplars han estat transportats pels humans, accidentalment o deliberadament, a una nova ubicació on l'espècie pot arribar a establir-se o no.
+Una **espècie al·lòctona** (també anomenada introduïda, forana o exòtica) és una espècie no nativa del lloc en què es considera introduïda. Els seus exemplars han estat transportats pels humans, accidentalment o deliberadament, a una nova ubicació on l'espècie pot arribar a establir-se o no.
 
 Les espècies introduïdes poden danyar o no l'ecosistema en què s'introdueixen, alterant o no el nínxol ecològic d'altres espècies.
 
@@ -303,13 +340,15 @@ L'**endemisme** és el terme usat en biologia per indicar que la distribució d'
 
 #### 3.8.4. Espècie invasora
 
-És una planta o un animal introduït, de manera intencional o casual, en un ecosistema diferent del seu origen.
+Una **espècie invasora** és una planta o un animal introduït, de manera intencional o casual, en un ecosistema diferent del seu origen.
 
 El manuscrit explica que «es converteix en una plaga perquè no té mecanismes naturals per sobreviure i els depredadors poden extingir-la». Aquesta formulació es manté literalment perquè és dubtosa i no s'ha verificat.
 
 Les espècies invasores poden causar problemes lleus o catàstrofes, desplaçar espècies natives, canviar la fisonomia d'una zona o propagar noves malalties.
 
 #### 3.8.5. Exemples dels apunts
+
+Els exemples següents permeten relacionar els diferents tipus d'espècies amb organismes concrets.
 
 | Tipus d'espècie | Exemples |
 | --- | --- |
@@ -328,14 +367,14 @@ Els científics anomenen aquests elements **formes acel·lulars** perquè no com
 
 ### 4.1. Regne Monera
 
-Organismes procariotes i unicel·lulars. Es distingeixen dos grups:
+El **regne Monera** està format per organismes procariotes i unicel·lulars. Es distingeixen dos grups:
 
 - **Eubacteris (bacteris vertaders):** sense orgànuls, només amb paret cel·lular, segons l'esquema. Exemples de formes: bacil, coc…
 - **Arqueobacteris:** molt diferents dels eubacteris des del punt de vista bioquímic; associats a condicions extremes.
 
 ### 4.2. Regne dels protoctists
 
-Organismes eucariotes unicel·lulars o pluricel·lulars. En algun moment tenen mobilitat i, segons els apunts, només tenen en comú que són eucariotes.
+Els **protoctists** són organismes eucariotes unicel·lulars o pluricel·lulars. En algun moment tenen mobilitat i, segons els apunts, només tenen en comú que són eucariotes.
 
 | Grup | Característiques | Exemples o anotacions |
 | --- | --- | --- |
@@ -363,6 +402,8 @@ Les plantes són organismes eucariotes, vegetals, pluricel·lulars i autòtrofs.
 
 #### 4.4.1. Classificació de les plantes
 
+Per classificar les plantes, ens fixam en la presència o absència de vasos conductors, flors, fruits i llavors, i en la dependència de l'aigua per reproduir-se.
+
 | Grup | Característiques | Exemples |
 | --- | --- | --- |
 | Briòfits | Sense vasos conductors, sense flors i sense llavors. Depenen de l'aigua per reproduir-se. | Molsa. |
@@ -376,11 +417,11 @@ L'esquema relaciona les sals minerals i l'H₂O del sòl, el CO₂ atmosfèric i
 
 **Sals minerals + H₂O — (CO₂ atmosfèric i llum solar) → nutrients (sucres…) + O₂.**
 
-El dibuix original etiqueta les sals minerals i l'H₂O del sòl com a «floema (saba bruta)» i els nutrients com a «xilema (saba elaborada)». Aquestes etiquetes es transcriuen tal com apareixen, sense corregir-les; són pendents de revisió.
+El dibuix original tenia els noms intercanviats: etiquetava les sals minerals i l'H₂O del sòl com a «floema (saba bruta)» i els nutrients com a «xilema (saba elaborada)». Aquí s'han corregit: el **xilema** transporta la saba bruta i el **floema**, la saba elaborada.
 
 #### 4.4.3. Parts de la flor
 
-El dibuix de la flor identifica les parts següents:
+A la flor es distingeixen una part masculina i una part femenina, a més d'altres estructures. Les parts que apareixen al dibuix són les següents:
 
 - Part masculina: **estam**, amb antera (pol·len).
 - Part femenina: **estigma, estil i ovari**.
@@ -393,6 +434,8 @@ El dibuix de la flor identifica les parts següents:
 Els animals són organismes pluricel·lulars, eucariotes i heteròtrofs. El manuscrit els agrupa en invertebrats i vertebrats.
 
 #### 4.5.1. Invertebrats
+
+Dins els animals invertebrats es distingeixen diversos grups. Alguns inclouen, al seu torn, diferents subgrups, com és el cas dels mol·luscs i els artròpodes.
 
 | Grup | Subgrups o exemples |
 | --- | --- |
@@ -424,6 +467,8 @@ El **medi ambient** és el conjunt de característiques físiques, químiques i 
 
 ### 5.2. Factors ambientals
 
+Les condicions del medi ambient que afecten els éssers vius es poden agrupar en dos tipus de factors, segons si estan relacionats amb la presència d'altres éssers vius o amb les característiques del medi.
+
 - **Factors biòtics:** apareixen com a conseqüència de la presència d'altres éssers vius. Per exemple, la lluita pel menjar o per l'espai.
 - **Factors abiòtics:** no depenen directament dels éssers vius. Per exemple, la humitat, la temperatura, la llum i la qualitat de l'aire.
 
@@ -433,14 +478,14 @@ Un **ecosistema** és una porció de la biosfera (interfase de la geosfera, la h
 
 #### 5.3.1. Biòtop
 
-És l'espai físic on viuen els éssers vius. Els seus components són:
+El **biòtop** és l'espai físic on viuen els éssers vius d'un ecosistema. Els seus components són:
 
 - **Medi:** aquàtic o terrestre (terra i aire).
 - **Factors ambientals:** conjunt de condicions físiques i químiques del biòtop, com la llum, l'aigua, la salinitat, la temperatura i el pH.
 
 #### 5.3.2. La vida al medi aeri o terrestre
 
-Està influïda per molts factors. Els principals factors limitants són la temperatura i la humitat.
+La vida al medi aeri o terrestre està influïda per molts factors. Els principals factors limitants són la temperatura i la humitat.
 
 **Temperatura.** És molt diversa en funció de la nit, el dia i l'estació. Es distingeixen dos tipus d'animals:
 
@@ -453,15 +498,19 @@ Està influïda per molts factors. Els principals factors limitants són la temp
 
 #### 5.3.3. La vida al medi aquàtic
 
+Al medi aquàtic, la vida està condicionada per factors com la salinitat, la llum i la temperatura de l'aigua.
+
 - **Salinitat:** hi ha aigües dolces i salades, amb diferents éssers vius que hi habiten.
 - **Llum:** la intensitat de la llum es redueix amb la profunditat.
 - **Temperatura:** varia poc, però com més temperatura, menys O₂.
 
 #### 5.3.4. Biocenosi
 
-És el conjunt d'éssers vius que habiten un ecosistema. Està integrada per les poblacions de diverses espècies que habiten l'ecosistema.
+La **biocenosi** és el conjunt d'éssers vius que habiten un ecosistema. Està integrada per les poblacions de diverses espècies que habiten l'ecosistema.
 
 ### 5.4. Hàbitat i nínxol ecològic
+
+Per descriure com viu una espècie dins un ecosistema, cal diferenciar el lloc on habita de la funció que hi compleix. Aquests dos conceptes corresponen a l'hàbitat i al nínxol ecològic.
 
 - **Hàbitat:** lloc físic on viu una població i on troba les condicions adequades per desenvolupar-se.
 - **Nínxol ecològic:** funció que compleix una espècie a l'ecosistema. Exemple: les abelles.
@@ -479,6 +528,8 @@ Durant el pas d'energia d'un nivell tròfic al següent, només es transfereix e
 ## Tema 6 — El cos humà
 
 ### 6.1. Les funcions vitals
+
+El cos humà du a terme tres funcions vitals: nutrició, relació i reproducció. En cadascuna intervenen diferents aparells i sistemes.
 
 #### 6.1.1. Nutrició
 
@@ -504,6 +555,8 @@ En la funció de relació intervenen:
 
 #### 6.1.3. Reproducció
 
+En la funció de reproducció es distingeixen dos aparells reproductors:
+
 - Aparell reproductor masculí.
 - Aparell reproductor femení.
 
@@ -515,6 +568,8 @@ L'aparell digestiu té dues parts:
 - **Glàndules annexes:** glàndules salivals (saliva), fetge (bilis) i pàncrees (sucs pancreàtics).
 
 #### 6.2.1. Boca
+
+A la boca, els aliments es tallen en trossos més petits i es mesclen amb la saliva per formar el bol alimentari. En aquest procés intervenen les dents, les glàndules salivals i la llengua.
 
 **Dents.** Hi ha 32 dents, distribuïdes segons la seva funció:
 
@@ -533,24 +588,28 @@ La **masticació** consisteix a tallar l'aliment en trossos més petits.
 
 #### 6.2.2. Faringe
 
-Es produeix la **deglució** del bol alimentari cap a l'esòfag.
+Després de formar-se a la boca, el bol alimentari passa per la faringe. Aquí es produeix la **deglució** del bol alimentari cap a l'esòfag.
 
 #### 6.2.3. Esòfag
 
-És un tub que envia el bol alimentari de la faringe a l'estómac. Al llarg de l'esòfag, el bol continua digerint els hidrats de carboni amb la saliva. El desplaçament es produeix gràcies a les contraccions peristàltiques de les parets.
+L'**esòfag** és un tub que envia el bol alimentari de la faringe a l'estómac. Al llarg de l'esòfag, el bol continua digerint els hidrats de carboni amb la saliva. El desplaçament es produeix gràcies a les contraccions peristàltiques de les parets.
 
 #### 6.2.4. Estómac
 
-Hi trobam les glàndules gàstriques, que alliberen a l'estómac pepsina, proteases i àcid clorhídric (pH de 2 a 2,5).
+Quan el bol alimentari arriba a l'estómac, comença la digestió de les proteïnes. Hi trobam les glàndules gàstriques, que alliberen a l'estómac pepsina, proteases i àcid clorhídric (pH de 2 a 2,5).
 
 Comença la digestió de les proteïnes a aminoàcids (nutrients), segons els apunts. El bol alimentari passa a anomenar-se **quim**.
 
 #### 6.2.5. Intestí prim
 
+A l'intestí prim s'acaba la digestió dels aliments i es produeix l'absorció dels nutrients. Aquests processos tenen lloc en el duodè, el jejú i l'ili.
+
 - **Duodè:** és on aboquen la bilis i els sucs pancreàtics, que contenen amilasa pancreàtica, proteases i lipases. Acaba la digestió dels hidrats de carboni i les proteïnes, i comença i acaba la digestió dels greixos a àcids grassos. Es forma el **quil**.
 - **Jejú i ili:** es produeix l'absorció dels nutrients (glúcids simples, aminoàcids i àcids grassos) cap al torrent circulatori gràcies a les microvellositats intestinals.
 
 #### 6.2.6. Intestí gros
+
+L'intestí gros és la part del tub digestiu on s'absorbeix l'aigua, es compacten les femtes i, finalment, s'expulsen. Es divideix en tres parts:
 
 1. **Cec:** és on hi ha l'apèndix.
 2. **Còlon:** és on s'absorbeix l'aigua i es compacten les femtes.
@@ -558,7 +617,11 @@ Comença la digestió de les proteïnes a aminoàcids (nutrients), segons els ap
 
 ### 6.3. Aparell respiratori
 
+L'aparell respiratori transporta l'oxigen a la sang i permet expulsar el diòxid de carboni. El recorregut va des de les fosses nasals fins als alvèols, on es produeix l'intercanvi de gasos.
+
 #### 6.3.1. Fosses nasals
+
+A les fosses nasals es troben els elements que intervenen en el filtratge de l'aire i en l'olfacte.
 
 - Pèls: encalenteixen i filtren l'aire, segons els apunts.
 - Glàndules mucolítiques: produeixen mucus, que filtra l'aire.
@@ -570,33 +633,37 @@ Figura com a part de l'aparell respiratori, sense cap explicació addicional al 
 
 #### 6.3.3. Laringe
 
+A la laringe trobam diferents estructures, entre les quals hi ha l'epiglotis i les cordes vocals.
+
 - **Epiglotis:** impedeix que el menjar vagi a la tràquea.
 - Cordes vocals.
 - Nou d'Adam: canvi de veu en els homes.
 
 #### 6.3.4. Tràquea
 
-Està formada per discs cartilaginosos entapissats de cèl·lules ciliades i glàndules mucolítiques.
+La **tràquea** està formada per discs cartilaginosos entapissats de cèl·lules ciliades i glàndules mucolítiques.
 
 #### 6.3.5. Bronquis
 
-Bifurcació de la tràquea cap a la dreta i l'esquerra.
+Els **bronquis** són la bifurcació de la tràquea cap a la dreta i l'esquerra.
 
 #### 6.3.6. Bronquíols
 
-Ramificacions dels bronquis que formen l'arbre bronquial.
+Els **bronquíols** són les ramificacions dels bronquis que formen l'arbre bronquial.
 
 #### 6.3.7. Alvèols
 
-Són saquets situats a cada cap d'un bronquíol (1 × 10⁶ per pulmó, segons els apunts). És on es produeix l'intercanvi de gasos amb la sang per **difusió simple**.
+Els **alvèols** són saquets situats a cada cap d'un bronquíol (1 × 10⁶ per pulmó, segons els apunts). És on es produeix l'intercanvi de gasos amb la sang per **difusió simple**.
 
 El dibuix identifica O₂, CO₂, venes i artèries en l'intercanvi gasós.
 
 ### 6.4. Aparell circulatori sanguini
 
-Consta de tres elements: els vasos sanguinis, el líquid circulant (la sang) i el cor.
+L'aparell circulatori sanguini transporta els nutrients i l'oxigen a les cèl·lules a través de la sang. Consta de tres elements: els vasos sanguinis, el líquid circulant (la sang) i el cor.
 
 #### 6.4.1. Vasos sanguinis
+
+Els vasos sanguinis es diferencien segons el recorregut de la sang respecte del cor i les seves característiques. Es distingeixen tres tipus: venes, artèries i capil·lars.
 
 | Vas sanguini | Característiques |
 | --- | --- |
@@ -629,7 +696,7 @@ Al dibuix del tub de sang figuren també les anotacions «400 rpm», «(ba)» al
 
 #### 6.4.3. El cor
 
-El dibuix del cor identifica els elements següents:
+Per entendre el recorregut de la sang pel cor, cal conèixer les seves cavitats, les vàlvules i els vasos sanguinis que hi entren o en surten. El dibuix identifica els elements següents:
 
 **Cavitats:** aurícula dreta, ventricle dret, aurícula esquerra i ventricle esquerre.
 
@@ -675,7 +742,7 @@ Els **òrgans excretors** eliminen els productes de rebuig del metabolisme cel·
 
 #### 6.5.1. Sistema urinari
 
-El dibuix del sistema urinari identifica el ronyó dret, el ronyó esquerre, els dos urèters, la bufeta urinària i la uretra.
+Els ronyons formen part del sistema urinari. A l'esquema d'aquest sistema es poden identificar el ronyó dret, el ronyó esquerre, els dos urèters, la bufeta urinària i la uretra.
 
 Disposició de les estructures representades:
 

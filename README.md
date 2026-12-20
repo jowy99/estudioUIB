@@ -9,7 +9,7 @@ La interfaz está en castellano y conserva el idioma original del material de es
 ## Funcionalidades
 
 - **Estudio organizado:** asignaturas, temas, subtemas y apartados, con seguimiento de lectura, reanudación, esquemas y mapas conceptuales. El avance de lectura y el dominio de conceptos se muestran por separado.
-- **Teoría en dos registros:** cada apartado puede leerse en **Coloquial** (más cercano, con ejemplos) o **Técnico** (texto original). El interruptor está bajo el título del apartado y en la barra de lectura, y se recuerda. Si un apartado no tiene versión coloquial se muestra la técnica con un aviso. En «¿Por qué?» el coloquial avisa y ofrece «Verlo en técnico». Hoy el coloquial cubre el T4 completo.
+- **Teoría:** cada apartado con texto técnico original, glosario contextual, tarjetas de conceptos y preguntas de autoevaluación.
 - **Apuntes personales:** notas y subrayados por apartado, glosario contextual, tarjetas y recopilación en «Mi resumen», que puede imprimirse o guardarse como PDF desde el navegador.
 - **Búsqueda global:** encuentra conceptos, texto de teoría y preguntas. Se abre desde el buscador, con `Ctrl/Cmd + K` o con `/`.
 - **Práctica:** test, verdadero/falso, contrarreloj de 60 segundos, completar huecos, relacionar conceptos, clasificar, explicar con autoevaluación, dibujo mudo y reconocimiento de partes en diagramas. La disponibilidad depende del contenido cargado.

@@ -57,7 +57,6 @@ export function Explica({ datos }: { datos: Datos }): preact.JSX.Element {
           placeholder="Con tus palabras, como si se lo contaras a alguien que no sabe nada del tema." onInput={e => setTexto((e.target as HTMLTextAreaElement).value)} />
         {!visto && <button class="btn primary or-comprobar" onClick={() => setVisto(true)}>{texto.trim() ? 'Comparar' : 'Ver la explicación'}</button>}
         {visto && <div class="xp-comparar">
-          {c.sencilla && <div class="xp-caja"><b>Así de sencillo</b><p><Md md={c.sencilla} /></p></div>}
           <div class="xp-caja"><b>Definición de los apuntes</b><p><Md md={c.definicion} /></p></div>
           {(c.ejemplos ?? []).length > 0 && <div class="xp-caja"><b>Ejemplos</b><ul>{(c.ejemplos ?? []).map(e => <li><Md md={e} /></li>)}</ul></div>}
           {texto.trim() && <><b class="xp-h">¿Qué hiciste bien?</b>

@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 
 test('Tabla de teoría: la cabecera lleva línea de 2 px del color del tema y texto en 16 px', async ({ page }) => {
-  await page.goto('/teoria/ef-t1-1-2');
+  await page.goto('/teoria/ef-t1-1-6');
   const th = page.locator('.compare thead th').first();
   await th.waitFor();
   const e = await th.evaluate(el => { const c = getComputedStyle(el); return { b: c.borderBottomWidth, f: c.fontSize }; });
