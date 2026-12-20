@@ -4,6 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Paquete } from '../contenido/esquema.ts';
 import { ajuste, bd, guardarPaquete, paquetes as paquetesGuardados, todosLosEventos } from './db.ts';
 import type { Evento } from './eventos.ts';
+import { sinMalas } from '../estudio/juego.ts';
 import type { FechaExamen } from '../estudio/examenes.ts';
 import type { ConfigSimulacros } from '../estudio/simulacros.ts';
 import { CONFIG_SIMULACROS } from '../estudio/simulacros.ts';
@@ -41,11 +42,18 @@ if (typeof addEventListener === 'function') addEventListener('brot-evento', e =>
   dispatchEvent(new Event('datos'));
 });
 
+const vistas = new WeakMap<Datos, Datos>();   // una vez por lectura: las pantallas reciben siempre el mismo objeto
+function visibles(d: Datos): Datos {
+  let v = vistas.get(d);
+  if (!v) { const paquetes = sinMalas(d.paquetes, d.eventos); vistas.set(d, v = paquetes === d.paquetes ? d : { ...d, paquetes }); }
+  return v;
+}
+
 export function useDatos(): Datos | null {
   const [datos, setDatos] = useState<Datos | null>(null);
   useEffect(() => {
     let vivo = true;
-    const leer = () => { (cache ??= cargar()).then(d => { if (vivo) setDatos(d); }); };
+    const leer = () => { (cache ??= cargar()).then(d => { if (vivo) setDatos(visibles(d)); }); };
     leer();
     addEventListener('datos', leer);
     return () => { vivo = false; removeEventListener('datos', leer); };

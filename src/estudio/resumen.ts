@@ -1,4 +1,4 @@
-import type { Evento } from '../datos/eventos.ts';
+import { malas, type Evento } from '../datos/eventos.ts';
 
 export interface Misiones { respondidasHoy: number; leidoHoy: boolean; asignaturasSemana: number }
 
@@ -49,8 +49,9 @@ export function erroresPendientes(eventos: Evento[]): string[] {
     const prev = ultima.get(act);
     if (!prev || e.fecha > prev.fecha || (e.fecha === prev.fecha && e.id > prev.id)) ultima.set(act, e);
   }
+  const fuera = malas(eventos);
   return [...ultima.entries()]
-    .filter(([, e]) => e.datos.acierto === false)
+    .filter(([id, e]) => e.datos.acierto === false && !fuera.has(id))
     .sort((x, y) => (x[1].fecha < y[1].fecha ? 1 : x[1].fecha > y[1].fecha ? -1 : 0))
     .map(([id]) => id);
 }

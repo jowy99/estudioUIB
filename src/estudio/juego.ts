@@ -1,4 +1,5 @@
 // Motor de los juegos de preguntas: qué juegos hay para cada tema, preparar una partida y puntuarla.
+import { malas } from '../datos/eventos.ts';
 import type { Actividad, Paquete } from '../contenido/esquema.ts';
 import type { Evento } from '../datos/eventos.ts';
 import { huecos } from './huecos.ts';
@@ -18,6 +19,14 @@ function apartadosDe(p: Paquete, f: Filtro): Set<string> {
     for (const s of t.subtemas) for (const a of s.apartados) if (!f.apartados || f.apartados.includes(a.id)) ids.add(a.id);
   }
   return ids;
+}
+
+/** Los paquetes con las preguntas marcadas como mal en borrador: así ningún juego las ofrece.
+ *  Si no hay ninguna, devuelve la misma lista. */
+export function sinMalas(paquetes: Paquete[], eventos: Evento[]): Paquete[] {
+  const fuera = malas(eventos);
+  if (!fuera.size) return paquetes;
+  return paquetes.map(p => ({ ...p, actividades: p.actividades.map(a => fuera.has(a.id) ? { ...a, estado: 'borrador' as const } : a) }));
 }
 
 /** Actividades jugables (no borrador) de los paquetes que pasan el filtro. */

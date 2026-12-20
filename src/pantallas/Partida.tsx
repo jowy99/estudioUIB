@@ -13,7 +13,8 @@ import { sesionRepaso } from '../estudio/repaso.ts';
 import { copiar, preguntaActividad } from '../estudio/claude.ts';
 import { localizar } from '../contenido/util.ts';
 import { erroresPendientes } from '../estudio/resumen.ts';
-import { dudosas } from '../datos/eventos.ts';
+import { dudosas, malas } from '../datos/eventos.ts';
+import { PreguntaMala } from '../ui/PreguntaMala.tsx';
 
 import { alPulsarEnlace, navegar, otraVez } from '../router.ts';
 import { avisar } from '../ui/Toast.tsx';
@@ -160,7 +161,8 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
   if (acabada) {
     const total = resultados.length, pct = total ? Math.round(aciertos / total * 100) : 0;
     const segundos = Math.round((Date.now() - inicio.current) / 1000);
-    const falladas = preguntas.slice(0, total).filter((_, k) => !resultados[k]);
+    const fuera = malas(datos.eventos);
+    const falladas = preguntas.slice(0, total).filter((p, k) => !resultados[k] && !fuera.has(p.actividad.id));
     return (
       <div class="p-juego" style={estilo}>
         <section class="screen on" aria-labelledby="r-h">
@@ -224,6 +226,7 @@ export function Partida({ datos, minutos }: { datos: Datos; minutos?: number }):
                 const l = localizar(datos.paquetes, a.apartado);
                 void copiar(preguntaActividad(a, l?.p.asignatura.nombre ?? '', l ? `${l.a.numero} ${l.a.titulo}` : '', l?.p.asignatura.idioma ?? 'es', elegida === null ? undefined : typeof elegida === 'boolean' ? (elegida ? 'Verdadero' : 'Falso') : String(elegida))).then(ok => avisar(ok ? 'Pregunta copiada: pégala en claude.ai' : 'No se pudo copiar', ok ? 'ok' : 'error'));
               }}><Icono id="i-notes" /><span>Copiar pregunta para Claude</span></button>
+              <PreguntaMala key={a.id} id={a.id} alQuitar={siguiente} />
             </span>
           </div>
         )}
