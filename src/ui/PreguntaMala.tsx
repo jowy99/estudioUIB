@@ -3,7 +3,7 @@ import { useRef, useState } from 'preact/hooks';
 import { registrar } from '../datos/db.ts';
 import { Icono } from './Iconos.tsx';
 
-const MOTIVOS = [['respuesta', 'La respuesta está mal'], ['confusa', 'No se entiende'], ['errata', 'Hay una errata']] as const;
+export const MOTIVOS = [['respuesta', 'La respuesta está mal'], ['confusa', 'No se entiende'], ['errata', 'Hay una errata']] as const;
 
 export function PreguntaMala({ id, alQuitar }: { id: string; alQuitar: () => void }): preact.JSX.Element {
   const hoja = useRef<HTMLDialogElement>(null);
