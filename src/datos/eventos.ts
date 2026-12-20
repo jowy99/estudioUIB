@@ -151,7 +151,17 @@ export function fusionar(a: Evento[], b: Evento[]): Evento[] {
 export function dudosas(eventos: Evento[]): string[] {
   const estado = new Map<string, boolean>();
   for (const e of ordenar(eventos)) {
-    if (e.tipo === 'marca' && typeof e.datos.actividad === 'string') estado.set(e.datos.actividad, e.datos.dudosa === true);
+    if (e.tipo === 'marca' && typeof e.datos.actividad === 'string' && typeof e.datos.dudosa === 'boolean') estado.set(e.datos.actividad, e.datos.dudosa);
   }
-  return [...estado].filter(([, d]) => d).map(([id]) => id);
+  const fuera = malas(eventos);
+  return [...estado].filter(([id, d]) => d && !fuera.has(id)).map(([id]) => id);
+}
+
+/** Preguntas marcadas como mal (`mala`: el motivo; `null` la recupera): manda la última marca de cada actividad. */
+export function malas(eventos: Evento[]): Set<string> {
+  const estado = new Map<string, boolean>();
+  for (const e of ordenar(eventos)) {
+    if (e.tipo === 'marca' && typeof e.datos.actividad === 'string' && 'mala' in e.datos) estado.set(e.datos.actividad, typeof e.datos.mala === 'string');
+  }
+  return new Set([...estado].filter(([, m]) => m).map(([id]) => id));
 }
