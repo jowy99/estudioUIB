@@ -63,5 +63,12 @@
     "selector": "a",
     "texto": "Reforzar",
     "motivo": "Barra inferior con cinco nombres: los laterales de la pestaña activa miden 11 px a 360 y 14 px a 390 (mínimo 16) y no hay solución sin ocultar nombres. Elegida la opción D por el usuario el 18-12-2026."
+  },
+  {
+    "codigo": "I-01",
+    "selector": "a",
+    "texto": "Apuntes",
+    "ruta": "/apuntes",
+    "motivo": "Misma barra inferior: la pestaña activa «Apuntes» mide 14 px a 390 (mínimo 16). Ampliación de la excepción del 18-12, elegida por el usuario el 20-12-2026."
   }
 ]
