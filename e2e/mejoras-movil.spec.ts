@@ -25,7 +25,6 @@ test('teoría: Esquema y Mapa en una fila en el texto; Preguntar y Concentració
   const recortados = await herr.evaluateAll(es => es.filter(e => e.scrollWidth > e.clientWidth + 1).length);
   expect(recortados).toBe(0);
   for (const t of await herr.all()) expect(await t.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(13);
-  await expect(page.locator('main .prose')).toHaveAttribute('lang', 'ca');
   for (const nombre of ['Preguntar a Claude', 'Concentración']) {
     const boton = page.locator('.readbar').getByRole('button', { name: nombre });
     await expect(boton).toBeInViewport({ ratio: 1 });

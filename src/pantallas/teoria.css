@@ -265,11 +265,11 @@ body.concentrado .p-teoria{padding-bottom:96px}
 [data-theme="light"] .frag-resaltado{background:var(--hl-y);box-shadow:-6px 0 0 var(--warn);animation-name:resalta-claro}
 @keyframes resalta-claro{50%{box-shadow:-6px 0 0 var(--warn),0 0 0 8px color-mix(in srgb,var(--hl-y) 70%,transparent)}}
 
-/* Móvil: esquema, mapa, preguntar y concentración en una fila de 4 iconos. */
+/* Móvil: esquema y mapa en dos columnas. */
 @media (max-width:699.98px){
   .p-teoria .herr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
   .p-teoria .herr .vistas-movil,.p-teoria .herr .tools{display:contents}
-  .p-teoria .herr .vista-btn,.p-teoria .herr .tool:not(.tool-tam):not(.tool-d){display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:60px;min-width:0;width:auto;margin:0;padding:8px 2px;border-radius:16px;text-align:center;white-space:normal;font-size:11px;line-height:1.2;font-weight:600}
+  .p-teoria .herr .vista-btn,.p-teoria .herr .tool:not(.tool-tam):not(.tool-d){display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:60px;min-width:0;width:auto;margin:0;padding:8px 2px;border-radius:16px;text-align:center;white-space:normal;font-size:13px;line-height:1.2;font-weight:600}
   .p-teoria .herr svg{width:22px;height:22px;margin:0;flex:none}
   .p-teoria .herr .largo{display:none}
 }
