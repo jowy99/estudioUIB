@@ -80,7 +80,7 @@ body:has(.tabs)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:
 .tabs .tab-txt{font-size:11px;line-height:13px;font-weight:600;white-space:nowrap}
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .tabs{bottom:var(--tabs-bottom);padding:var(--s1)}
-  .tabs a{height:40px}
+  .tabs a{height:44px}
   body:has(.tabs)::after{height:calc(72px + env(safe-area-inset-bottom))}
 }
 .tabs a[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);anchor-name:--tab-m}
