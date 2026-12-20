@@ -417,7 +417,7 @@ L'esquema relaciona les sals minerals i l'H₂O del sòl, el CO₂ atmosfèric i
 
 **Sals minerals + H₂O — (CO₂ atmosfèric i llum solar) → nutrients (sucres…) + O₂.**
 
-El dibuix original etiqueta les sals minerals i l'H₂O del sòl com a «floema (saba bruta)» i els nutrients com a «xilema (saba elaborada)». Aquestes etiquetes es transcriuen tal com apareixen, sense corregir-les; són pendents de revisió.
+El dibuix original tenia els noms intercanviats: etiquetava les sals minerals i l'H₂O del sòl com a «floema (saba bruta)» i els nutrients com a «xilema (saba elaborada)». Aquí s'han corregit: el **xilema** transporta la saba bruta i el **floema**, la saba elaborada.
 
 #### 4.4.3. Parts de la flor
 

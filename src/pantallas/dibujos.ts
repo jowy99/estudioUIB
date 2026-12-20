@@ -9,7 +9,9 @@ const EF: Record<string, string> = {
   'ef-t6-1': 'd-ef-pulso', 'ef-t6-2': 'd-ef-pesa', 'ef-t6-3': 'd-ef-crono', 'ef-t6-4': 'd-ef-etapas',
 };
 
+const BIO: Record<string, string> = { 't1-1': 'd-bio-tierra', 't1-2': 'd-bio-ammonites', 't1-3': 'd-bio-reloj' };
+
 export function dibujoDe(asignatura: string, subtema: string, indice: number): string | undefined {
-  if (asignatura === 'ce1') return `d-${indice % 7}`;
+  if (asignatura === 'ce1') return BIO[subtema] ?? `d-${indice % 7}`;
   return asignatura === 'ef' ? EF[subtema] : undefined;
 }

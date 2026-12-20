@@ -127,6 +127,9 @@ mark.exam{background:none;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--ac
 .compare tbody th{font-weight:600;color:var(--muted);width:30%}
 .compare thead th:first-child{width:40%}
 @media (min-width:700px){.compare thead th:first-child{width:28%}}
+/* Con sitio, las columnas se reparten según el texto: con anchos fijos se partían palabras. */
+@media (min-width:700px){.compare,.prose .compare{table-layout:auto;overflow-wrap:break-word}.prose .compare tbody th,.prose .compare thead th:first-child{width:auto}.prose .compare tbody th,.prose .compare tbody td{overflow-wrap:break-word}}
+@media (min-width:700px) and (max-width:899px){.compare th,.compare td,.prose .compare tbody td,.prose .compare tbody th{padding-inline:9px}.compare{font-size:14.5px}}
 /* En móvil las columnas se ajustan al contenido: con ancho fijo se partían las palabras. */
 @media (max-width:699px){.compare:not(.fichas){table-layout:auto;overflow-wrap:break-word}.compare:not(.fichas) tbody th,.compare:not(.fichas) tbody td{padding-inline:10px;overflow-wrap:break-word}}
 @media (max-width:359px){.compare:not(.fichas) thead th,.compare:not(.fichas) tbody th,.compare:not(.fichas) tbody td{padding-inline:12px}.compare:not(.fichas) tbody th,.compare:not(.fichas) tbody td{font-size:13px}}
@@ -278,7 +281,7 @@ body.concentrado .p-teoria{padding-bottom:96px}
 [data-theme="light"] .frag-resaltado{background:var(--hl-y);box-shadow:-6px 0 0 var(--warn);animation-name:resalta-claro}
 @keyframes resalta-claro{50%{box-shadow:-6px 0 0 var(--warn),0 0 0 8px color-mix(in srgb,var(--hl-y) 70%,transparent)}}
 
-/* Móvil: esquema, mapa, preguntar y concentración en una fila de 4 iconos. */
+/* Móvil: esquema y mapa en dos columnas. */
 @media (max-width:699.98px){
   .p-teoria .herr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
   .p-teoria .herr .vistas-movil,.p-teoria .herr .tools{display:contents}

@@ -46,9 +46,12 @@ export async function estadoPush(): Promise<EstadoPush> {
     return 'no-soportado';
   }
 
-  // 2. Comprobar que el servidor soporta push
+  // 2. Comprobar que el servidor soporta push. Sin clave no se pregunta: respondería 401
+  // y cada 401 cuenta como clave incorrecta (a la décima bloquea la IP, también para vincular).
+  const cabecera = cabeceraClave();
+  if (!cabecera['x-brot-clave']) return 'sin-servidor';
   try {
-    const r = await fetch('/api/push/clave', { headers: cabeceraClave() });
+    const r = await fetch('/api/push/clave', { headers: cabecera });
     if (!r.ok) return 'sin-servidor';
   } catch {
     return 'sin-servidor';
