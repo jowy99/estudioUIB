@@ -15,19 +15,23 @@ test('teoría: «Entendido» no se parte', async ({ page }) => {
   expect(lineas).toBe(1);
 });
 
-test('teoría: las cuatro herramientas van en una fila de iconos (2×2 por debajo de 360 px)', async ({ page }) => {
+test('teoría: Esquema y Mapa en una fila en el texto; Preguntar y Concentración en la barra de lectura', async ({ page }) => {
   await page.goto('/teoria/ef-t1-1-1');
   const herr = page.locator('.herr').locator('a:visible, button:visible');
-  await expect(herr).toHaveCount(4);
-  const cajas = await Promise.all([0, 1, 2, 3].map(async i => (await herr.nth(i).boundingBox())!));
-  const columnas = page.viewportSize()!.width < 360 ? 2 : 4;
-  for (const [i, c] of cajas.entries()) {
-    expect(Math.abs(c.y - cajas[i - (i % columnas)]!.y)).toBeLessThan(1);
-    expect(c.height).toBeGreaterThanOrEqual(56);
-  }
-  expect(new Set(cajas.map(c => Math.round(c.y))).size).toBe(4 / columnas);
+  await expect(herr).toHaveCount(2);
+  const cajas = await Promise.all([0, 1].map(async i => (await herr.nth(i).boundingBox())!));
+  expect(Math.abs(cajas[0]!.y - cajas[1]!.y)).toBeLessThan(1);
+  for (const c of cajas) expect(c.height).toBeGreaterThanOrEqual(56);
   const recortados = await herr.evaluateAll(es => es.filter(e => e.scrollWidth > e.clientWidth + 1).length);
   expect(recortados).toBe(0);
+  for (const t of await herr.all()) expect(await t.evaluate(e => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(13);
+  await expect(page.locator('main .prose')).toHaveAttribute('lang', 'ca');
+  for (const nombre of ['Preguntar a Claude', 'Concentración']) {
+    const boton = page.locator('.readbar').getByRole('button', { name: nombre });
+    await expect(boton).toBeInViewport({ ratio: 1 });
+    const caja = (await boton.boundingBox())!;
+    expect(Math.min(caja.width, caja.height)).toBeGreaterThanOrEqual(43.5);
+  }
 });
 
 test('corrección: la explicación y «Siguiente» quedan a la vista en una hoja', async ({ page }) => {

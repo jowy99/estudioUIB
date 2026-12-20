@@ -99,14 +99,16 @@ test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ p
         conTerm: marcados.some(e => f.contains(e)),
         conTexto: norm(f.textContent ?? '').includes(norm(t)),
         conPasaje: ps ? norm(f.textContent ?? '').includes(norm(ps).slice(0, 40)) : false,
+        pasajeEnTexto: !!ps && [...document.querySelectorAll('.prose :is(p, li, td)')].some(e => norm(e.textContent ?? '').includes(norm(ps).slice(0, 40))),
       };
     }, { id: c, t: termino, ps: pasaje });
     await expect.poll(() => page.evaluate(() => { const b = document.querySelector('.frag-resaltado')!.getBoundingClientRect(); return b.top >= 0 && b.top < innerHeight; }), { timeout: 4000, message: href }).toBe(true);
     expect(r.fondo, href).not.toBe('rgba(0, 0, 0, 0)');
-    // Si la teoría marca ese concepto con un .term, el resaltado debe ser SU bloque; si no, el que contiene el término.
-    if (r.hayTerm) expect(r.conTerm, `?c=${c}: el resaltado debe contener su .term`).toBe(true);
-    // Con pasaje fijado el resaltado es el pasaje si se ve en el registro activo (el pasaje es texto técnico); si no, el término.
-    else expect(r.conPasaje || r.conTexto, `«${termino}»${pasaje ? ' o el pasaje de ' + actId : ''} debe estar en el fragmento resaltado`).toBe(true);
+    // Con pasaje fijado y presente en el apartado, el resaltado es el pasaje (manda sobre el término).
+    if (r.pasajeEnTexto) expect(r.conPasaje, `el resaltado debe ser el pasaje de ${actId}`).toBe(true);
+    // Si no, y la teoría marca ese concepto con un .term, el resaltado debe ser SU bloque.
+    else if (r.hayTerm) expect(r.conTerm, `?c=${c}: el resaltado debe contener su .term`).toBe(true);
+    else expect(r.conTexto, `«${termino}» debe estar en el fragmento resaltado`).toBe(true);
   }
   expect(probadas).toBeGreaterThan(0);
 });
