@@ -68,7 +68,7 @@ test('barra de abajo: por debajo de 360 px solo la activa lleva nombre; si no, t
     if (!estrecha || activa) await expect(a.locator('.tab-txt')).toBeVisible();
     else await expect(a.locator('.tab-txt')).toBeHidden();
     const caja = (await a.boundingBox())!;
-    expect(Math.round(caja.height)).toBe(estrecha ? 56 : 48);
+    expect(Math.round(caja.height)).toBe(56);
     expect(caja.width).toBeGreaterThanOrEqual(44);
   }
   if (estrecha) await expect(page.locator('nav.tabs a[aria-current="page"]')).toHaveCSS('padding-left', '16px');
