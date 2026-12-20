@@ -19,7 +19,7 @@ export function PreguntaMala({ id, alQuitar }: { id: string; alQuitar: () => voi
     <>
       <button type="button" class="linkish" onClick={() => { setMotivo(null); hoja.current?.showModal(); }}><Icono id="i-aviso" /><span>La pregunta está mal</span></button>
       <dialog class="mal" ref={hoja} aria-labelledby="mal-t" onClick={e => { if (e.target === e.currentTarget) cerrar(); }} onKeyDown={e => { const m = MOTIVOS[Number(e.key) - 1]; if (m) setMotivo(m[0]); }}>
-        <h2 id="mal-t">¿Qué le pasa?</h2>
+        <h3 id="mal-t">¿Qué le pasa?</h3>
         {MOTIVOS.map(([v, t], k) => <button type="button" class="mal-op" aria-pressed={motivo === v} onClick={() => setMotivo(v)}><span class="k" aria-hidden="true">{k + 1}</span>{t}</button>)}
         <p>No volverá a salirte. La guardamos para corregirla.</p>
         <button type="button" class="btn primary" disabled={!motivo} onClick={marcar}>Marcar y quitar</button>
