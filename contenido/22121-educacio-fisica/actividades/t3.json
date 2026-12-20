@@ -4,85 +4,73 @@
    "id": "t3-c-salut",
    "apartado": "t3-3-1",
    "termino": "Salut",
-   "definicion": "En el model, la salut es planteja com a objectiu i resultat; la formació ha d'incidir en diversos dominis, especialment el socioafectiu i el motor.",
-   "sencilla": "La salut és allò que es vol aconseguir amb la formació."
+   "definicion": "En el model, la salut es planteja com a objectiu i resultat; la formació ha d'incidir en diversos dominis, especialment el socioafectiu i el motor."
   },
   {
    "id": "t3-c-motivacio-intrinseca",
    "apartado": "t3-3-1",
    "termino": "Motivació intrínseca",
-   "definicion": "Impuls intern que es genera mitjançant activitats rellevants, l'autonomia i la capacitat de prendre decisions de l'alumnat.",
-   "sencilla": "Ganes de fer-ho per plaer propi, no per una nota."
+   "definicion": "Impuls intern que es genera mitjançant activitats rellevants, l'autonomia i la capacitat de prendre decisions de l'alumnat."
   },
   {
    "id": "t3-c-resposta-afectiva",
    "apartado": "t3-3-1",
    "termino": "Resposta afectiva positiva",
-   "definicion": "Que les sessions d'EF generin una resposta emocional positiva en l'alumnat.",
-   "sencilla": "Gaudir i sentir-se bé amb l'activitat física."
+   "definicion": "Que les sessions d'EF generin una resposta emocional positiva en l'alumnat."
   },
   {
    "id": "t3-c-intensitat",
    "apartado": "t3-3-2",
    "termino": "Intensitat",
-   "definicion": "Indicador de la demanda metabòlica de l'activitat física.",
-   "sencilla": "Quanta energia gastes en fer l'activitat."
+   "definicion": "Indicador de la demanda metabòlica de l'activitat física."
   },
   {
    "id": "t3-c-mode",
    "apartado": "t3-3-2",
    "termino": "Mode",
-   "definicion": "Naturalesa de l'activitat en funció de les habilitats o capacitats implicades (força, cardio, etc.).",
-   "sencilla": "El tipus d'activitat que fas."
+   "definicion": "Naturalesa de l'activitat en funció de les habilitats o capacitats implicades (força, cardio, etc.)."
   },
   {
    "id": "t3-c-frequencia",
    "apartado": "t3-3-2",
    "termino": "Freqüència",
-   "definicion": "Nombre de sessions diàries o setmanals d'activitat física.",
-   "sencilla": "Quantes vegades al dia o a la setmana t'exercites."
+   "definicion": "Nombre de sessions diàries o setmanals d'activitat física."
   },
   {
    "id": "t3-c-durada",
    "apartado": "t3-3-2",
    "termino": "Durada",
-   "definicion": "Temps real d'activitat dins un marc específic.",
-   "sencilla": "Quants minuts o hores dura l'activitat."
+   "definicion": "Temps real d'activitat dins un marc específic."
   },
   {
    "id": "t3-c-met",
    "apartado": "t3-3-3",
    "termino": "MET",
-   "definicion": "Unitat metabòlica de repòs, equivalent a 3,5 ml O₂/kg/min.",
-   "sencilla": "Una mesura del que gastes en repòs."
+   "definicion": "Unitat metabòlica de repòs, equivalent a 3,5 ml O₂/kg/min."
   },
   {
    "id": "t3-c-obesitat",
    "apartado": "t3-3-6",
    "termino": "Obesitat",
-   "definicion": "Tema que s'aborda amb l'evolució mundial (1975-2014), la inactivitat física del 70-80% de la població adolescent i els determinants de la salut, com l'IMC (interval normal: 18,5-24,9 kg/m²).",
-   "sencilla": "Es relaciona amb el pes i l'estatura (IMC) i amb ser poc actiu."
+   "definicion": "Tema que s'aborda amb l'evolució mundial (1975-2014), la inactivitat física del 70-80% de la població adolescent i els determinants de la salut, com l'IMC (interval normal: 18,5-24,9 kg/m²)."
   },
   {
    "id": "t3-c-tcm",
    "apartado": "t3-3-7",
    "termino": "Temps de compromís motor (TCM)",
-   "definicion": "Indicador de l’èxit pedagògic i l’aprenentatge; l’objectiu és que superi el 50 % del temps.",
-   "sencilla": "El temps que l'alumne realment es mou i participa a classe."
+   "definicion": "Indicador de l’èxit pedagògic i l’aprenentatge; l’objectiu és que superi el 50 % del temps."
   },
   {
    "id": "t3-c-competencia-motriu",
    "apartado": "t3-3-8",
    "termino": "Competència motriu",
-   "definicion": "Procés dinàmic que evoluciona segons l'edat i les experiències de la persona, les seves capacitats i les habilitats. És la capacitat d'orientar i regular els seus propis moviments, comprendre els aspectes perceptius i cognitius i generar una resposta adaptada a una situació concreta.",
-   "sencilla": "Saber què fer i com fer-ho amb el cos, adaptant-se a cada situació."
+   "definicion": "Procés dinàmic que evoluciona segons l'edat i les experiències de la persona, les seves capacitats i les habilitats. És la capacitat d'orientar i regular els seus propis moviments, comprendre els aspectes perceptius i cognitius i generar una resposta adaptada a una situació concreta."
   },
   {
    "id": "t3-c-feedback",
    "apartado": "t3-3-8",
    "termino": "Feedback",
-   "definicion": "Informació que es dona sobre el rendiment motor: intrínsec (informació pròpia i interna) o extrínsec (informació d'una altra persona, externa).",
-   "sencilla": "La informació que rebem sobre com ho estem fent, que pot venir de dins nostre o d'una altra persona."
+   "definicion": "Informació que es dona sobre el rendiment motor: intrínsec (informació pròpia i interna) o extrínsec (informació d'una altra persona, externa)."
   }
  ],
  "actividades": [

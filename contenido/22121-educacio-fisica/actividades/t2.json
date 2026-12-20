@@ -4,106 +4,91 @@
    "id": "t2-c-activitat-fisica",
    "apartado": "t2-2-1",
    "termino": "Activitat física",
-   "definicion": "Qualsevol moviment corporal que provoqui un consum energètic.",
-   "sencilla": "Moure el cos i gastar energia, encara que sigui fer una cosa quotidiana."
+   "definicion": "Qualsevol moviment corporal que provoqui un consum energètic."
   },
   {
    "id": "t2-c-exercici-fisic",
    "apartado": "t2-2-1",
    "termino": "Exercici físic",
-   "definicion": "Activitat física planificada, estructurada i repetitiva, amb l'objectiu de millorar o mantenir un o més indicadors de condició física i composició corporal.",
-   "sencilla": "Un entrenament que es fa de manera organitzada per millorar la forma física."
+   "definicion": "Activitat física planificada, estructurada i repetitiva, amb l'objectiu de millorar o mantenir un o més indicadors de condició física i composició corporal."
   },
   {
    "id": "t2-c-condicio-fisica",
    "apartado": "t2-2-1",
    "termino": "Condició física",
-   "definicion": "Capacitat d'una persona de dur a terme activitats físiques que requereixin resistència, força i flexibilitat. En relació amb la composició corporal s'esmenta l'IMC.",
-   "sencilla": "La forma física per fer activitats, que depèn de la resistència, la força i la flexibilitat."
+   "definicion": "Capacitat d'una persona de dur a terme activitats físiques que requereixin resistència, força i flexibilitat. En relació amb la composició corporal s'esmenta l'IMC."
   },
   {
    "id": "t2-c-salut",
    "apartado": "t2-2-1",
    "termino": "Salut",
-   "definicion": "Un estat de benestar o equilibri físic, psicològic, socioafectiu, laboral, etc. La determinen el component genètic, l'entorn físic, el component familiar, les característiques individuals i el component econòmic i social.",
-   "sencilla": "Estar bé i en equilibri: físicament, psicològicament, amb els altres i a la feina."
+   "definicion": "Un estat de benestar o equilibri físic, psicològic, socioafectiu, laboral, etc. La determinen el component genètic, l'entorn físic, el component familiar, les característiques individuals i el component econòmic i social."
   },
   {
    "id": "t2-c-inactivitat-fisica",
    "apartado": "t2-2-3",
    "termino": "Inactivitat física",
-   "definicion": "No arribar a les recomanacions d'activitat física establertes.",
-   "sencilla": "No fer prou exercici o moviment durant el dia."
+   "definicion": "No arribar a les recomanacions d'activitat física establertes."
   },
   {
    "id": "t2-c-sedentarisme",
    "apartado": "t2-2-3",
    "termino": "Sedentarisme",
-   "definicion": "Comportament durant la vigília amb una despesa energètica igual o inferior a 1,5 MET mentre s'està assegut, reclinat o estirat.",
-   "sencilla": "Estar assegut o estirat sense fer gairebé res."
+   "definicion": "Comportament durant la vigília amb una despesa energètica igual o inferior a 1,5 MET mentre s'està assegut, reclinat o estirat."
   },
   {
    "id": "t2-c-capacitat-cardiorespiratoria",
    "apartado": "t2-2-3",
    "termino": "Capacitat cardiorespiratòria",
-   "definicion": "Capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada.",
-   "sencilla": "Poder fer esport molt de temps sense quedar sense alè."
+   "definicion": "Capacitat general dels sistemes cardiovascular i respiratori de realitzar exercici vigorós de manera prolongada."
   },
   {
    "id": "t2-c-forca-muscular",
    "apartado": "t2-2-3",
    "termino": "Força muscular",
-   "definicion": "Qualitat que l'estudi HELENA (joves de 12–17 anys) valora amb la prensió manual i el salt de longitud; a més fitness muscular, menys risc metabòlic.",
-   "sencilla": "Tener força amb els músculs, com prémer bé amb la mà o saltar lluny."
+   "definicion": "Qualitat que l'estudi HELENA (joves de 12–17 anys) valora amb la prensió manual i el salt de longitud; a més fitness muscular, menys risc metabòlic."
   },
   {
    "id": "t2-c-educacio-per-la-salut",
    "apartado": "t2-2-4",
    "termino": "Educació per a la salut",
-   "definicion": "Model que planteja la salut com a objectiu principal de l'EF, davant la preocupació creixent per l'aparició en infants i joves de malalties tradicionalment pròpies d'edats avançades. Es pretén fomentar la motivació intrínseca i construir un estil de vida actiu i saludable que minimitzi l'aparició d'aquestes malalties: conducta → hàbit → estil de vida.",
-   "sencilla": "Aprendre a cuidar la salut des de petits per reduir l'aparició de malalties."
+   "definicion": "Model que planteja la salut com a objectiu principal de l'EF, davant la preocupació creixent per l'aparició en infants i joves de malalties tradicionalment pròpies d'edats avançades. Es pretén fomentar la motivació intrínseca i construir un estil de vida actiu i saludable que minimitzi l'aparició d'aquestes malalties: conducta → hàbit → estil de vida."
   },
   {
    "id": "t2-c-ceps",
    "apartado": "t2-2-5",
    "termino": "CEPS",
-   "definicion": "Centres educatius promotors de salut. Programa dirigit als centres educatius adscrits a la Conselleria d'Educació i Universitat tant sostinguts amb fons públics com de titularitat privada, amb l'objectiu que tota la comunitat educativa adopti hàbits de vida saludable i que el centre educatiu es converteixi en un entorn afavoridor per a la salut i el benestar.",
-   "sencilla": "Escoles que cuiden la salut de tothom que hi estudia o hi treballa."
+   "definicion": "Centres educatius promotors de salut. Programa dirigit als centres educatius adscrits a la Conselleria d'Educació i Universitat tant sostinguts amb fons públics com de titularitat privada, amb l'objectiu que tota la comunitat educativa adopti hàbits de vida saludable i que el centre educatiu es converteixi en un entorn afavoridor per a la salut i el benestar."
   },
   {
    "id": "t2-c-eix-tematic",
    "apartado": "t2-2-5",
    "termino": "Eix temàtic",
-   "definicion": "Cal triar almenys un eix temàtic: alimentació i vida activa, benestar emocional, educació afectiva i sexual, prevenció d'addiccions, prevenció de riscos i accidents.",
-   "sencilla": "El tema principal que l'escola escull per treballar la salut."
+   "definicion": "Cal triar almenys un eix temàtic: alimentació i vida activa, benestar emocional, educació afectiva i sexual, prevenció d'addiccions, prevenció de riscos i accidents."
   },
   {
    "id": "t2-c-area-intervencio",
    "apartado": "t2-2-5",
    "termino": "Àrea d'intervenció",
-   "definicion": "Projecte de centre, entorn físic, ambient social, competències per a la vida, comunitat i equip del centre.",
-   "sencilla": "Els camps on l'escola actua per millorar la salut, com les instal·lacions o el tracte entre persones."
+   "definicion": "Projecte de centre, entorn físic, ambient social, competències per a la vida, comunitat i equip del centre."
   },
   {
    "id": "t2-c-cspap",
    "apartado": "t2-2-6",
    "termino": "CSPAP",
-   "definicion": "Comprehensive School Physical Activity Program. Model global en què els centres escolars aprofiten totes les possibilitats disponibles perquè la comunitat educativa sigui més activa.",
-   "sencilla": "Un programa perquè l'escola aprofiti tots els moments del dia per moure's més."
+   "definicion": "Comprehensive School Physical Activity Program. Model global en què els centres escolars aprofiten totes les possibilitats disponibles perquè la comunitat educativa sigui més activa."
   },
   {
    "id": "t2-c-met",
    "apartado": "t2-2-6",
    "termino": "MET",
-   "definicion": "Unitat metabòlica de repòs, indicador de la intensitat de la tasca o de la despesa energètica; equival a 1 kcal/kg/h, com quan una persona està asseguda tranquil·lament.",
-   "sencilla": "Una unitat per saber la intensitat o la despesa d'energia d'una activitat."
+   "definicion": "Unitat metabòlica de repòs, indicador de la intensitat de la tasca o de la despesa energètica; equival a 1 kcal/kg/h, com quan una persona està asseguda tranquil·lament."
   },
   {
    "id": "t2-c-ef-optimitzada",
    "apartado": "t2-2-8",
    "termino": "Educació física optimitzada per a la salut",
-   "definicion": "Pretén proporcionar eines perquè l'alumnat sigui físicament actiu durant tota la vida. L'objectiu és desenvolupar estils de vida saludables més enllà de l'àmbit escolar.",
-   "sencilla": "Aprendre a fer esport de veritat per seguir movent-se tota la vida."
+   "definicion": "Pretén proporcionar eines perquè l'alumnat sigui físicament actiu durant tota la vida. L'objectiu és desenvolupar estils de vida saludables més enllà de l'àmbit escolar."
   }
  ],
  "actividades": [

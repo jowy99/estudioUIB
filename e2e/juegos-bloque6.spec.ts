@@ -70,13 +70,15 @@ test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ p
     await expect(page.locator('.prose')).toBeVisible();
     const hayTexto = await page.evaluate((t) => {
       const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      // Solo cuenta el registro visible (coloquial o técnico): el otro está oculto y la app no resalta en él.
-      const prosa = document.querySelector('.prose')?.cloneNode(true) as HTMLElement | undefined;
-      const oculto = document.querySelector('article')?.classList.contains('is-simple') ? 'p.full' : 'p.simple';
-      prosa?.querySelectorAll(oculto).forEach(e => e.remove());
-      return norm(prosa?.textContent ?? '').includes(norm(t));
+      return norm(document.querySelector('.prose')?.textContent ?? '').includes(norm(t));
     }, termino);
     if (!hayTexto) {
+      // Sin el término en el texto: con pasaje de la actividad se resalta ese pasaje; sin pasaje sale el recuadro.
+      const actSin = new URL(href, 'http://x').searchParams.get('a') ?? '';
+      if (PASAJES[actSin]) {
+        await expect(page.locator('.frag-resaltado'), href).toHaveCount(1, { timeout: 6000 });
+        continue;
+      }
       await expect(page.locator('.porque-panel'), href).toBeVisible({ timeout: 4000 });
       await expect(page.locator('.avisos')).not.toContainText('No he encontrado');
       await expect(page.locator('.frag-resaltado'), href).toHaveCount(0);
@@ -97,14 +99,16 @@ test('«¿Por qué?» salta al fragmento de la teoría y lo resalta', async ({ p
         conTerm: marcados.some(e => f.contains(e)),
         conTexto: norm(f.textContent ?? '').includes(norm(t)),
         conPasaje: ps ? norm(f.textContent ?? '').includes(norm(ps).slice(0, 40)) : false,
+        pasajeEnTexto: !!ps && [...document.querySelectorAll('.prose :is(p, li, td)')].some(e => norm(e.textContent ?? '').includes(norm(ps).slice(0, 40))),
       };
     }, { id: c, t: termino, ps: pasaje });
     await expect.poll(() => page.evaluate(() => { const b = document.querySelector('.frag-resaltado')!.getBoundingClientRect(); return b.top >= 0 && b.top < innerHeight; }), { timeout: 4000, message: href }).toBe(true);
     expect(r.fondo, href).not.toBe('rgba(0, 0, 0, 0)');
-    // Si la teoría marca ese concepto con un .term, el resaltado debe ser SU bloque; si no, el que contiene el término.
-    if (r.hayTerm) expect(r.conTerm, `?c=${c}: el resaltado debe contener su .term`).toBe(true);
-    // Con pasaje fijado el resaltado es el pasaje si se ve en el registro activo (el pasaje es texto técnico); si no, el término.
-    else expect(r.conPasaje || r.conTexto, `«${termino}»${pasaje ? ' o el pasaje de ' + actId : ''} debe estar en el fragmento resaltado`).toBe(true);
+    // Con pasaje fijado y presente en el apartado, el resaltado es el pasaje (manda sobre el término).
+    if (r.pasajeEnTexto) expect(r.conPasaje, `el resaltado debe ser el pasaje de ${actId}`).toBe(true);
+    // Si no, y la teoría marca ese concepto con un .term, el resaltado debe ser SU bloque.
+    else if (r.hayTerm) expect(r.conTerm, `?c=${c}: el resaltado debe contener su .term`).toBe(true);
+    else expect(r.conTexto, `«${termino}» debe estar en el fragmento resaltado`).toBe(true);
   }
   expect(probadas).toBeGreaterThan(0);
 });

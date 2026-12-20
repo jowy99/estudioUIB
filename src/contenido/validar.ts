@@ -95,7 +95,7 @@ function textoDe(valor: unknown): string[] {
   if (Array.isArray(valor)) return valor.flatMap(v => textoDe(v));
   if (valor && typeof valor === 'object') {
     const entradas = Object.entries(valor as Record<string, unknown>);
-    return entradas.flatMap(([k, v]) => k !== 'sencillo' ? textoDe(v) : []);
+    return entradas.flatMap(([, v]) => textoDe(v));
   }
   return [];
 }
