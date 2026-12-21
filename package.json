@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "dexie": "^4.4.7",
-    "playwright-core": "1.66.0",
+    "playwright-core": "1.66.1",
     "preact": "^11.3.0",
     "three": "^0.187.0",
     "ts-fsrs": "^6.0.1",
@@ -30,14 +30,14 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@babel/core": "^7.29.17",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^24.19.4",
     "@types/three": "^0.187.0",
     "@types/web-push": "^3.6.4",
     "fake-indexeddb": "^6.2.9",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
     "vite-plugin-pwa": "2.0.0",
     "vitest": "^5.1.2"
   }
