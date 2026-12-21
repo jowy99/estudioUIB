@@ -10,6 +10,7 @@ import { confusiones } from '../estudio/confusiones.ts';
 import { dudosas } from '../datos/eventos.ts';
 import { Icono } from '../ui/Iconos.tsx';
 import { Estado } from '../ui/Estado.tsx';
+import { Marcadas } from '../ui/Marcadas.tsx';
 
 const color = (c: { claro: string; oscuro: string }) => ({ '--c': c.claro, '--cd': c.oscuro }) as Record<string, string>;
 
@@ -71,6 +72,7 @@ export function Errores({ datos }: { datos: Datos }): preact.JSX.Element {
       <p class="sec-sub">Preguntas que fallaste y aún no has acertado. Al acertarlas, salen de aquí</p>
       {jugables > 0 && <a class="btn primary sec-repasar" href={`/jugar?tipo=test&solo=errores&n=${jugables}`} onClick={alPulsarEnlace}>Repasar solo estas ({jugables})</a>}
       {marcadas > 0 && <div class="card sec-dudosas"><b>{marcadas} {marcadas === 1 ? 'pregunta dudosa' : 'preguntas dudosas'}</b><a class="btn soft" href={`/jugar?tipo=test&solo=dudosas&n=${marcadas}`} onClick={alPulsarEnlace}>Repasarlas</a></div>}
+      <Marcadas paquetes={datos.paquetes} eventos={datos.eventos} />
       {confusiones(datos.eventos).length ? <section class="card cf" aria-labelledby="cf-t"><h2 id="cf-t">Sueles confundir</h2>
         {confusiones(datos.eventos).slice(0, 3).map(({ a, b, veces }) => { const concepto = (id: string) => datos.paquetes.flatMap(p => p.conceptos).find(c => c.id === id); const A = concepto(a), B = concepto(b); return A && B && (
           <div class="cf-par"><div class="cf-col"><b>{A.termino}</b><p>{A.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '')}</p></div><span class="cf-vs" aria-hidden="true">≠</span><div class="cf-col"><b>{B.termino}</b><p>{B.definicion.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, t?: string) => t ?? id).replace(/\*\*/g, '')}</p></div>

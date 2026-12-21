@@ -33,3 +33,27 @@ test('marcar una pregunta como mal: pasa a la siguiente y no vuelve a salir', as
   await page.waitForTimeout(500);   // que la marca llegue a la base antes de recargar
   expect(await total(page)).toBe(antes - 1);
 });
+
+test('las marcadas salen en Para reforzar, con su respuesta, y se pueden recuperar', async ({ page }) => {
+  const antes = await total(page);
+  await page.getByRole('button', { name: /Verdadero/ }).click();
+  await page.getByRole('button', { name: 'La pregunta está mal' }).click();
+  await page.keyboard.press('2');
+  await page.getByRole('button', { name: 'Marcar y quitar' }).click();
+  await page.waitForTimeout(500);
+
+  await page.goto('/errores');
+  const card = page.locator('.mk-card');
+  await expect(card.locator('.mk-n')).toHaveText('1 pregunta marcada como mal');
+  await expect(card.locator('.mk-q')).not.toBeVisible();   // plegada
+  await card.locator('summary').click();
+  await expect(card.locator('.mk-q')).toBeVisible();
+  await expect(card.getByText('No se entiende')).toBeVisible();
+  await expect(card.locator('.mk-sol b')).toHaveText(/^Respuesta: (Verdadero|Falso)$/);
+  const boton = card.getByRole('button', { name: 'Recuperar' });
+  expect(Math.round((await boton.boundingBox())!.height)).toBeGreaterThanOrEqual(44);
+  await boton.click();
+  await expect(card).toHaveCount(0);
+  await page.waitForTimeout(500);
+  expect(await total(page)).toBe(antes);
+});
